@@ -31,13 +31,16 @@ async function allows(agent: string, path: string): Promise<boolean> {
     named ?? rules.find((rule) => [rule.userAgent].flat().includes('*'));
   assert.ok(group, `a group applies to ${agent}`);
 
+  // A trailing $ anchors the rule to the whole path (RFC 9309).
+  const matches = (prefix: string) =>
+    prefix.endsWith('$')
+      ? path === prefix.slice(0, -1)
+      : path.startsWith(prefix);
   const longest = (prefixes: (string | undefined)[]) =>
     Math.max(
       -1,
       ...prefixes
-        .filter(
-          (prefix): prefix is string => !!prefix && path.startsWith(prefix)
-        )
+        .filter((prefix): prefix is string => !!prefix && matches(prefix))
         .map((prefix) => prefix.length)
     );
   return longest([group.allow].flat()) >= longest([group.disallow].flat());
@@ -94,10 +97,34 @@ test('agents reading for a person and AI search can open everything llms.txt lin
 });
 
 test('training crawlers can open nothing llms.txt links', async () => {
-  for (const agent of ['GPTBot', 'ClaudeBot', 'Google-Extended', 'CCBot']) {
+  for (const agent of ['GPTBot', 'ClaudeBot', 'CCBot']) {
     for (const path of llmsPaths()) {
       assert.ok(!(await allows(agent, path)), `${agent} may fetch ${path}`);
     }
+  }
+});
+
+test('Gemini can open the design system and nothing else', async () => {
+  const brand = [
+    '/brand',
+    '/brand.md',
+    '/brand/guidelines.md',
+    '/brand/tokens/williecubed.css',
+  ];
+  const closed = [
+    '/llms.txt',
+    '/writings/hello',
+    '/brands',
+    '/brand-new',
+    '/',
+    '/search',
+  ];
+  assert.ok(llmsPaths().includes('/brand.md'));
+  for (const path of brand) {
+    assert.ok(await allows('Google-Extended', path), `blocked from ${path}`);
+  }
+  for (const path of closed) {
+    assert.ok(!(await allows('Google-Extended', path)), `may fetch ${path}`);
   }
 });
 

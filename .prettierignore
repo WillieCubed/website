@@ -3,3 +3,6 @@ public/pagefind/
 public/search-index.json
 test-results/
 playwright-report/
+# Generated Markdown keeps compact, unpadded tables.
+public/brand.md
+public/brand/DESIGN.md

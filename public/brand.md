@@ -1,0 +1,219 @@
+# WillieCubed design system
+
+Warm paper, deep green ink, one typeface family, flat surfaces with hairline borders, and generous space. Calm by default, with small moments of play.
+
+Version 1.0.0. Generated from brand/system/source.mjs; canonical copy at https://willie.page/brand.md. Tokens: [CSS](https://willie.page/brand/tokens/williecubed.css), [JSON](https://willie.page/brand/tokens/williecubed.tokens.json). Example pages: [reading](https://willie.page/brand/examples/reading.html), [interactive](https://willie.page/brand/examples/interactive.html). Logo rules: [guidelines](https://willie.page/brand/guidelines.md).
+
+## Rules
+
+MUST:
+
+- Use the color roles, never raw hex values or a framework’s default palette.
+- Support light and dark schemes, following the system setting.
+- Text meets WCAG 2.2 AA contrast: 4.5:1 for body text, 3:1 for large text and UI boundaries.
+- Respect prefers-reduced-motion: no movement, only instant or opacity changes.
+- Core content and navigation work without JavaScript where the medium allows.
+- Every interactive element is reachable and visible with the keyboard.
+- Use the logo files as supplied; follow the logo guidelines.
+
+SHOULD:
+
+- Be fun without being obnoxious: one small surprise that rewards attention beats constant animation.
+- Let type and space carry hierarchy before color does.
+- Keep one accent per surface; most of a page is neutral.
+- Prefer a sentence of plain explanation over an icon whose meaning must be guessed.
+- Show real content immediately and enhance it in place.
+
+Avoid:
+
+- Purple, blue, or rainbow gradients, and gradient text.
+- Inter, Roboto, or a system default font in place of Atkinson Hyperlegible.
+- Drop shadows on cards or sections.
+- Glassmorphism beyond a sticky top bar.
+- Emoji in headings or as bullets.
+- A centered hero with a large headline, a subtitle, and two buttons as the default opening.
+- Pure black or pure white page backgrounds.
+- Title Case Headings.
+- All-caps or overline text, including small labels, eyebrows, and table headers. Labels use sentence case.
+
+## Color
+
+Use roles, not the base palette. Each role has a light and a dark value; with CSS, write `light-dark(light, dark)` and set `color-scheme: light dark`. Text roles start with `on-` and pair with the role of the same name.
+
+| Role | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `primary` | `#2f6f5e` | `#93d3bf` | Main actions, links, focus rings, the one accent on a surface. |
+| `on-primary` | `#ffffff` | `#00382c` | Text and icons on primary. |
+| `primary-container` | `#c9e8db` | `#2f6f5e` | Selected states, highlighted panels, tonal buttons. |
+| `on-primary-container` | `#0f2b23` | `#aeefda` | Text on primary-container. |
+| `secondary` | `#4c635b` | `#b3ccc2` | Less prominent actions and filters. |
+| `on-secondary` | `#ffffff` | `#1e352e` | Text on secondary. |
+| `secondary-container` | `#d5e7df` | `#374e46` | Chips, tags, quiet selected states. |
+| `on-secondary-container` | `#263d35` | `#d0e8de` | Text on secondary-container. |
+| `tertiary` | `#a05a3c` | `#ffb4a8` | A warm counterpoint, used sparingly for emphasis. |
+| `on-tertiary` | `#ffffff` | `#53211a` | Text on tertiary. |
+| `tertiary-container` | `#f3dfd4` | `#72372f` | Warm callouts. |
+| `on-tertiary-container` | `#3b1e12` | `#ffd9d2` | Text on tertiary-container. |
+| `surface` | `#f4f5ef` | `#111413` | The page background. |
+| `surface-dim` | `#e1e3dc` | `#111413` | A recessed page area. |
+| `surface-bright` | `#fbfcf9` | `#363a38` | A raised page area. |
+| `surface-container-lowest` | `#fbfcf9` | `#0b0f0e` | Cards on the page. |
+| `surface-container-low` | `#f4f5ef` | `#191c1b` | Quiet sections. |
+| `surface-container` | `#eef0e9` | `#1d201f` | Panels and sidebars. |
+| `surface-container-high` | `#e7eae2` | `#272b29` | Trays, inputs, hovered rows. |
+| `surface-container-highest` | `#dfe3da` | `#323534` | The strongest neutral fill. |
+| `on-surface` | `#1c231e` | `#e1e3e0` | Body text and icons. |
+| `on-surface-variant` | `#5c665e` | `#bfc9c4` | Secondary text. Meets 4.5:1 on every surface container. |
+| `outline` | `#7f8981` | `#89938e` | Input borders and dividers that must be seen. |
+| `outline-variant` | `#dfe3da` | `#3f4945` | Hairline borders on cards and tables. |
+| `error` | `#b3261e` | `#ffb4ab` | Errors and destructive actions. |
+| `on-error` | `#ffffff` | `#690005` | Text on error. |
+| `error-container` | `#f9dedc` | `#93000a` | Error messages and banners. |
+| `on-error-container` | `#410e0b` | `#ffdad6` | Text on error-container. |
+
+Status roles follow the same pattern, each with `on-`, `-container`, and `on-…-container` variants (see the tokens):
+
+| Role | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `success` | `#2d6b2a` | `#94d789` | Completed, saved, healthy. |
+| `success-container` | `#aff4a3` | `#125214` | Success messages and badges. |
+| `warning` | `#7e5700` | `#f7bd56` | Needs attention but not broken. |
+| `warning-container` | `#ffdeac` | `#604100` | Warning messages and badges. |
+| `info` | `#315f9c` | `#a7c8ff` | Neutral notices and tips. |
+| `info-container` | `#d5e3ff` | `#104783` | Info messages and badges. |
+
+Chart series, assigned in this order:
+
+| Token | Name | Light | Dark |
+| --- | --- | --- | --- |
+| `chart-1` | green | `#226453` | `#98d9c4` |
+| `chart-2` | clay | `#b96e4e` | `#dd8c6b` |
+| `chart-3` | blue | `#2b5a97` | `#b0cdff` |
+| `chart-4` | ochre | `#a97814` | `#cd9734` |
+| `chart-5` | plum | `#754981` | `#efbafa` |
+| `chart-6` | slate | `#76838b` | `#95a3aa` |
+
+Base palette, for the logo and illustration: Accent green `#2f6f5e`, Ink `#1c231e`, Paper `#f4f5ef`, Mint `#8fd1b8`, Tray `#e7eae2`, Muted `#69736b`.
+
+## Type
+
+Atkinson Hyperlegible Next for everything; Atkinson Hyperlegible Mono for code and tabular data. Load both: `https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@200..800&family=Atkinson+Hyperlegible+Next:wght@200..800&display=swap`. Fallbacks: `'Atkinson Hyperlegible Next', system-ui, sans-serif` and `'Atkinson Hyperlegible Mono', ui-monospace, monospace`.
+
+| Style | Size / line | Weight | Tracking | Use |
+| --- | --- | --- | --- | --- |
+| `display-large` | 57/64px | 600 | -0.04em | A short, singular statement on a wide landing page. |
+| `display-medium` | 45/52px | 600 | -0.04em | A prominent introduction when the largest display is too much. |
+| `display-small` | 36/44px | 600 | -0.04em | A compact hero or the main title of a visual page. |
+| `headline-large` | 32/40px | 700 | -0.025em | The title of a substantial story or project page. |
+| `headline-medium` | 28/36px | 600 | -0.025em | A page title or a major section with room to breathe. |
+| `headline-small` | 24/32px | 600 | -0.025em | A section heading inside long-form content. |
+| `title-large` | 22/28px | 600 | 0em | A card, feature, or local content group title. |
+| `title-medium` | 16/24px | 500 | 0.015em | A list item or smaller content group title. |
+| `title-small` | 14/20px | 500 | 0.01em | A compact row or supporting title. |
+| `body-large` | 18/28px | 400 | 0em | An introduction or optional subtitle below a title. |
+| `body-medium` | 16/24px | 400 | 0em | The default for paragraphs and sustained reading. |
+| `body-small` | 14/16px | 400 | 0.04em | A short supporting note; use body medium for longer text. |
+| `label-large` | 14/20px | 600 | 0.01em | Buttons, prominent links, and navigation. |
+| `label-medium` | 12/16px | 600 | 0.05em | Categories and compact interface labels. |
+| `label-small` | 11/16px | 600 | 0.025em | Tiny metadata with enough contrast and space. |
+
+## Space, shape, depth
+
+A 4px grid. Choose the relationship, then its size:
+
+| Role | Size | Use |
+| --- | --- | --- |
+| `related` | 4px | Closely related metadata or items in a small group. |
+| `inline` | 8px | Icon and label, adjacent controls, label to field. |
+| `stack` | 16px | Content blocks within a group. |
+| `group` | 24px | Groups within a section. |
+| `section` | 32px | Sections. |
+| `control-block` | 8px | Control padding along the block axis. |
+| `control-inline` | 16px | Control padding along the inline axis. |
+| `panel` | 24px | Content inset within a panel or card. |
+
+Radius: 4px (links, small tags); 8px (inputs and menus); 12px (tiles and nested panels); 16px (cards, dialogs, figures); 9999px (buttons, chips, avatars, progress tracks).
+
+Depth: Flat. Separate surfaces with a surface-container step or a 1px outline-variant border, not shadows. A shadow appears only on something floating above the page: a menu, popover, or dialog. Translucent blur is reserved for a sticky top bar.
+
+Motion: 160ms for hover, press, and focus feedback; 350ms for a control changing shape; 420ms for an element moving between places; 520ms for scheme change. Easing `cubic-bezier(0.2, 0.8, 0.2, 1)` for movement, `cubic-bezier(0.2, 0, 0, 1)` for state changes.
+
+Breakpoints: medium 600px, expanded 840px, large 1200px.
+
+Icons: Line icons on a 24px grid, 2px stroke, round caps and joins, drawn in currentColor. Lucide matches this style. Icons accompany labels; an icon-only control needs an accessible name.
+
+## Surface modes
+
+### Reading
+
+Hypertext people read: prose, links, figures, notes.
+
+- Measure 60–75 characters (max-width 42rem for body text).
+- body-large (18/28) for long prose; body-medium (16/24) elsewhere.
+- One headline style per level; headings in sentence case.
+- Links are primary with an underline; visited links do not change color.
+- Spacing on the roomy end: section between major parts, stack between paragraphs.
+- Figures and tables sit on surface-container-lowest with a 16px radius and a caption in body-small, on-surface-variant.
+- Footnotes and asides use body-medium in on-surface-variant.
+
+### Interactive
+
+Surfaces people operate: controls, data, results.
+
+- Compact spacing: inline and stack inside components, group between them.
+- Controls are 40px tall in dense areas and 48px elsewhere; no target is smaller than 24px.
+- Labels in label-large; data and numbers in body-medium with tabular figures.
+- One primary action per view; everything else tonal, outlined, or quiet.
+- Results update in place. Show the previous value until the new one is ready; never replace a whole area with a spinner.
+- Motion only for state feedback: effects duration and easing. No decorative animation.
+- Wide layouts may use a side panel on surface-container; content stays on surface.
+
+## Components
+
+- **Button, primary:** Filled primary with on-primary text, full radius, label-large, 40–48px tall, padding control-inline. One per view.
+- **Button, tonal:** primary-container fill with on-primary-container text. The default for secondary actions.
+- **Button, outlined:** Transparent with a 1px outline border and on-surface text.
+- **Button, quiet:** Text only in primary; a surface-container-high fill appears on hover.
+- **Pressed and focus:** Pressed controls tighten from full radius to 8–16px. Focus is a 3px primary outline at a 3px offset, on keyboard focus only.
+- **Text field:** surface-container-high fill, 8px radius, 1px outline border (a boundary must reach 3:1) that becomes 2px primary on focus. Label above in label-large; help or error text below in body-small, tied to the field with aria-describedby.
+- **Select and menu:** Trigger looks like a text field with a chevron. The menu is surface-container-lowest, 12px radius, outline-variant border, the only place a small shadow is allowed.
+- **Checkbox, radio, switch:** primary when on; an outline border with an on-surface-variant mark when off. Selection never relies on color alone: add a check or a change in shape.
+- **Card:** surface-container-lowest, 1px outline-variant border, 16px radius, panel padding, no shadow. The whole card is the link when it leads somewhere.
+- **Table:** No outer border on the page; header row in label-medium, on-surface-variant; 1px outline-variant row dividers; numbers right-aligned with tabular figures; hovered row surface-container-high.
+- **Tabs:** Labels in title-small; the active tab gets on-surface text and a 3px primary indicator under it; others on-surface-variant. Use real tabs (tablist, tab, tabpanel, arrow keys) only when they switch panels; to filter one view, use a segmented button.
+- **Segmented button:** A full-radius outline group; the selected segment gets secondary-container fill, on-secondary-container text, and a check icon.
+- **Chip and tag:** secondary-container fill, on-secondary-container text, full radius, label-medium.
+- **Badge and status:** The status role’s container fill with its on-container text, full radius, label-small. Pair color with a word or icon.
+- **Notice:** The status container color, 12px radius, an icon and one sentence; actions as quiet buttons.
+- **Dialog:** surface-container-lowest, 16px radius, a scrim behind at 32% black, title in headline-small, actions bottom right.
+- **Top bar:** surface color, sticky; may use a translucent blur. Title in title-large.
+- **Side panel:** surface-container, no border on the outer edge, panel padding.
+- **Empty state:** One sentence in body-large saying what will appear and one action. No illustration required.
+- **Loading:** Keep layout stable with placeholders in surface-container-high. A progress bar uses primary on a full-radius outline-variant track.
+- **Code:** Mono font, surface-container fill, 8px radius; inline code at 0.9em.
+- **Chart:** Series take the categorical colors in order; gridlines outline-variant; axis labels label-medium in on-surface-variant. Never rely on hue alone: label series directly, and add a marker or pattern where series touch.
+
+## Writing
+
+Plain and direct. Say what you mean in as few words as it takes, to a reader you respect.
+
+- Lead with the answer or the point. Context comes after, if it is needed.
+- Say who does what. Prefer active verbs and a named actor.
+- Use plain words. Do not dress up a simple idea to sound smart.
+- State claims without hedging. Qualify only when the uncertainty is real, and say what it is.
+- Use literal statements, not metaphors or aphorisms standing in for a claim.
+- Keep sentences short. Avoid long appositives set off with em dashes.
+- Do not describe what you are about to say. Say it.
+- Use sentence case for headings, buttons, and labels.
+- Buttons name the action with a verb: “Save draft”, not “OK”.
+- Error messages say what happened and what to do next.
+
+Do not write like this:
+
+- “That’s the real thing: a word with a dream.” A dramatic colon reveal instead of a plain statement.
+- “That’s not X. That’s Y.” A manufactured contrast.
+- “Here’s the thing.” / “There’s the rub.” Throat-clearing before the point.
+- “In this section, we will explore…” Describing the text instead of writing it.
+- “It’s worth noting that…” / “Importantly,” Filler that adds no information.
+- “Seamless”, “robust”, “leverage”, “unlock”, “elevate” Vague marketing words.
+- “Word, uncovered.” Fragment headlines that perform instead of inform.

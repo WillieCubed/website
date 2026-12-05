@@ -1,0 +1,810 @@
+<!doctype html>
+<!-- Version 1.0.0. Generated from brand/system/source.mjs; canonical copy at https://willie.page/brand.md. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Interactive page example · WillieCubed design system</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@200..800&family=Atkinson+Hyperlegible+Next:wght@200..800&display=swap"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        /* Base palette: for the logo and illustration. Interfaces use the roles below. */
+        --wc-green: #2f6f5e;
+        --wc-ink: #1c231e;
+        --wc-paper: #f4f5ef;
+        --wc-mint: #8fd1b8;
+        --wc-tray: #e7eae2;
+        --wc-muted: #69736b;
+        /* Color roles: each follows the light or dark scheme. */
+        --wc-primary: light-dark(#2f6f5e, #93d3bf);
+        --wc-on-primary: light-dark(#ffffff, #00382c);
+        --wc-primary-container: light-dark(#c9e8db, #2f6f5e);
+        --wc-on-primary-container: light-dark(#0f2b23, #aeefda);
+        --wc-secondary: light-dark(#4c635b, #b3ccc2);
+        --wc-on-secondary: light-dark(#ffffff, #1e352e);
+        --wc-secondary-container: light-dark(#d5e7df, #374e46);
+        --wc-on-secondary-container: light-dark(#263d35, #d0e8de);
+        --wc-tertiary: light-dark(#a05a3c, #ffb4a8);
+        --wc-on-tertiary: light-dark(#ffffff, #53211a);
+        --wc-tertiary-container: light-dark(#f3dfd4, #72372f);
+        --wc-on-tertiary-container: light-dark(#3b1e12, #ffd9d2);
+        --wc-surface: light-dark(#f4f5ef, #111413);
+        --wc-surface-dim: light-dark(#e1e3dc, #111413);
+        --wc-surface-bright: light-dark(#fbfcf9, #363a38);
+        --wc-surface-container-lowest: light-dark(#fbfcf9, #0b0f0e);
+        --wc-surface-container-low: light-dark(#f4f5ef, #191c1b);
+        --wc-surface-container: light-dark(#eef0e9, #1d201f);
+        --wc-surface-container-high: light-dark(#e7eae2, #272b29);
+        --wc-surface-container-highest: light-dark(#dfe3da, #323534);
+        --wc-on-surface: light-dark(#1c231e, #e1e3e0);
+        --wc-on-surface-variant: light-dark(#5c665e, #bfc9c4);
+        --wc-outline: light-dark(#7f8981, #89938e);
+        --wc-outline-variant: light-dark(#dfe3da, #3f4945);
+        --wc-error: light-dark(#b3261e, #ffb4ab);
+        --wc-on-error: light-dark(#ffffff, #690005);
+        --wc-error-container: light-dark(#f9dedc, #93000a);
+        --wc-on-error-container: light-dark(#410e0b, #ffdad6);
+        --wc-success: light-dark(#2d6b2a, #94d789);
+        --wc-on-success: light-dark(#ffffff, #003a06);
+        --wc-success-container: light-dark(#aff4a3, #125214);
+        --wc-on-success-container: light-dark(#002202, #aff4a3);
+        --wc-warning: light-dark(#7e5700, #f7bd56);
+        --wc-on-warning: light-dark(#ffffff, #432c00);
+        --wc-warning-container: light-dark(#ffdeac, #604100);
+        --wc-on-warning-container: light-dark(#281900, #ffdeac);
+        --wc-info: light-dark(#315f9c, #a7c8ff);
+        --wc-on-info: light-dark(#ffffff, #003060);
+        --wc-info-container: light-dark(#d5e3ff, #104783);
+        --wc-on-info-container: light-dark(#001b3b, #d5e3ff);
+        --wc-chart-1: light-dark(#226453, #98d9c4);
+        --wc-chart-2: light-dark(#b96e4e, #dd8c6b);
+        --wc-chart-3: light-dark(#2b5a97, #b0cdff);
+        --wc-chart-4: light-dark(#a97814, #cd9734);
+        --wc-chart-5: light-dark(#754981, #efbafa);
+        --wc-chart-6: light-dark(#76838b, #95a3aa);
+        --wc-brand-cube-top: light-dark(#8fd1b8, #f4f5ef);
+        --wc-brand-cube-left: light-dark(#2f6f5e, #8fd1b8);
+        --wc-brand-cube-right: light-dark(#1c231e, #2f6f5e);
+        --wc-font-display: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+        --wc-font-sans: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+        --wc-font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
+        --wc-text-display-large: 57px;
+        --wc-text-display-large--line-height: 64px;
+        --wc-text-display-large--font-weight: 600;
+        --wc-text-display-large--letter-spacing: -0.04em;
+        --wc-text-display-large--font-family: var(--wc-font-display);
+        --wc-text-display-medium: 45px;
+        --wc-text-display-medium--line-height: 52px;
+        --wc-text-display-medium--font-weight: 600;
+        --wc-text-display-medium--letter-spacing: -0.04em;
+        --wc-text-display-medium--font-family: var(--wc-font-display);
+        --wc-text-display-small: 36px;
+        --wc-text-display-small--line-height: 44px;
+        --wc-text-display-small--font-weight: 600;
+        --wc-text-display-small--letter-spacing: -0.04em;
+        --wc-text-display-small--font-family: var(--wc-font-display);
+        --wc-text-headline-large: 32px;
+        --wc-text-headline-large--line-height: 40px;
+        --wc-text-headline-large--font-weight: 700;
+        --wc-text-headline-large--letter-spacing: -0.025em;
+        --wc-text-headline-large--font-family: var(--wc-font-display);
+        --wc-text-headline-medium: 28px;
+        --wc-text-headline-medium--line-height: 36px;
+        --wc-text-headline-medium--font-weight: 600;
+        --wc-text-headline-medium--letter-spacing: -0.025em;
+        --wc-text-headline-medium--font-family: var(--wc-font-display);
+        --wc-text-headline-small: 24px;
+        --wc-text-headline-small--line-height: 32px;
+        --wc-text-headline-small--font-weight: 600;
+        --wc-text-headline-small--letter-spacing: -0.025em;
+        --wc-text-headline-small--font-family: var(--wc-font-display);
+        --wc-text-title-large: 22px;
+        --wc-text-title-large--line-height: 28px;
+        --wc-text-title-large--font-weight: 600;
+        --wc-text-title-large--letter-spacing: 0em;
+        --wc-text-title-large--font-family: var(--wc-font-display);
+        --wc-text-title-medium: 16px;
+        --wc-text-title-medium--line-height: 24px;
+        --wc-text-title-medium--font-weight: 500;
+        --wc-text-title-medium--letter-spacing: 0.015em;
+        --wc-text-title-medium--font-family: var(--wc-font-display);
+        --wc-text-title-small: 14px;
+        --wc-text-title-small--line-height: 20px;
+        --wc-text-title-small--font-weight: 500;
+        --wc-text-title-small--letter-spacing: 0.01em;
+        --wc-text-title-small--font-family: var(--wc-font-display);
+        --wc-text-body-large: 18px;
+        --wc-text-body-large--line-height: 28px;
+        --wc-text-body-large--font-weight: 400;
+        --wc-text-body-large--letter-spacing: 0em;
+        --wc-text-body-large--font-family: var(--wc-font-display);
+        --wc-text-body-medium: 16px;
+        --wc-text-body-medium--line-height: 24px;
+        --wc-text-body-medium--font-weight: 400;
+        --wc-text-body-medium--letter-spacing: 0em;
+        --wc-text-body-medium--font-family: var(--wc-font-display);
+        --wc-text-body-small: 14px;
+        --wc-text-body-small--line-height: 16px;
+        --wc-text-body-small--font-weight: 400;
+        --wc-text-body-small--letter-spacing: 0.04em;
+        --wc-text-body-small--font-family: var(--wc-font-display);
+        --wc-text-label-large: 14px;
+        --wc-text-label-large--line-height: 20px;
+        --wc-text-label-large--font-weight: 600;
+        --wc-text-label-large--letter-spacing: 0.01em;
+        --wc-text-label-large--font-family: var(--wc-font-display);
+        --wc-text-label-medium: 12px;
+        --wc-text-label-medium--line-height: 16px;
+        --wc-text-label-medium--font-weight: 600;
+        --wc-text-label-medium--letter-spacing: 0.05em;
+        --wc-text-label-medium--font-family: var(--wc-font-display);
+        --wc-text-label-small: 11px;
+        --wc-text-label-small--line-height: 16px;
+        --wc-text-label-small--font-weight: 600;
+        --wc-text-label-small--letter-spacing: 0.025em;
+        --wc-text-label-small--font-family: var(--wc-font-display);
+        --wc-space-2xs: 0.25rem;
+        --wc-space-xs: 0.25rem;
+        --wc-space-sm: 0.5rem;
+        --wc-space-md: 0.75rem;
+        --wc-space-lg: 1rem;
+        --wc-space-xl: 1.5rem;
+        --wc-space-2xl: 2rem;
+        --wc-space-3xl: 3rem;
+        --wc-space-related: var(--wc-space-xs);
+        --wc-space-inline: var(--wc-space-sm);
+        --wc-space-stack: var(--wc-space-lg);
+        --wc-space-group: var(--wc-space-xl);
+        --wc-space-section: var(--wc-space-2xl);
+        --wc-space-control-block: var(--wc-space-sm);
+        --wc-space-control-inline: var(--wc-space-lg);
+        --wc-space-panel: var(--wc-space-xl);
+        --wc-radius-sm: 4px;
+        --wc-radius-lg: 8px;
+        --wc-radius-xl: 12px;
+        --wc-radius-2xl: 16px;
+        --wc-radius-full: 9999px;
+        --wc-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+        --wc-ease-theme: cubic-bezier(0.22, 1, 0.36, 1);
+        --wc-ease-effects: cubic-bezier(0.2, 0, 0, 1);
+        --wc-duration-effects: 160ms;
+        --wc-duration-shape: 350ms;
+        --wc-duration-transition: 420ms;
+        --wc-duration-theme: 520ms;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--wc-surface);
+        color: var(--wc-on-surface);
+        font-family: var(--wc-font-sans);
+        font-size: var(--wc-text-body-medium);
+        line-height: var(--wc-text-body-medium--line-height);
+        -webkit-font-smoothing: antialiased;
+      }
+      :focus-visible {
+        outline: 3px solid var(--wc-primary);
+        outline-offset: 3px;
+      }
+      .top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--wc-space-inline);
+        padding: var(--wc-space-md) var(--wc-space-xl);
+        border-bottom: 1px solid var(--wc-outline-variant);
+      }
+      .top h1 {
+        margin: 0;
+        font-size: var(--wc-text-title-large);
+        line-height: var(--wc-text-title-large--line-height);
+        font-weight: 600;
+      }
+      .top p {
+        margin: 0;
+        color: var(--wc-on-surface-variant);
+        font-size: var(--wc-text-body-small);
+        letter-spacing: var(--wc-text-body-small--letter-spacing);
+      }
+      .actions {
+        display: flex;
+        gap: var(--wc-space-inline);
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        min-height: calc(100vh - 73px);
+      }
+      @media (min-width: 840px) {
+        .layout {
+          grid-template-columns: 300px minmax(0, 1fr);
+        }
+      }
+      aside {
+        padding: var(--wc-space-panel);
+        background: var(--wc-surface-container);
+      }
+      aside h2,
+      .card h2 {
+        margin: 0 0 var(--wc-space-stack);
+        font-size: var(--wc-text-title-medium);
+        line-height: var(--wc-text-title-medium--line-height);
+        font-weight: 600;
+        letter-spacing: var(--wc-text-title-medium--letter-spacing);
+      }
+      .field {
+        display: grid;
+        gap: var(--wc-space-inline);
+        margin-bottom: var(--wc-space-group);
+      }
+      label,
+      .field-label {
+        font-size: var(--wc-text-label-large);
+        line-height: var(--wc-text-label-large--line-height);
+        font-weight: 600;
+        letter-spacing: var(--wc-text-label-large--letter-spacing);
+      }
+      .help {
+        color: var(--wc-on-surface-variant);
+        font-size: var(--wc-text-body-small);
+        line-height: 20px;
+        letter-spacing: var(--wc-text-body-small--letter-spacing);
+      }
+      input[type='text'],
+      select {
+        width: 100%;
+        min-height: 40px;
+        padding: 0 var(--wc-space-md);
+        border: 1px solid var(--wc-outline);
+        border-radius: var(--wc-radius-lg);
+        background: var(--wc-surface-container-high);
+        color: var(--wc-on-surface);
+        font: inherit;
+      }
+      input[type='text']:focus,
+      select:focus {
+        outline: 2px solid var(--wc-primary);
+        outline-offset: -1px;
+      }
+      input[type='range'] {
+        width: 100%;
+        accent-color: var(--wc-primary);
+      }
+      .value {
+        font-variant-numeric: tabular-nums;
+        color: var(--wc-on-surface-variant);
+        font-weight: 400;
+      }
+      .segmented {
+        display: flex;
+        border: 1px solid var(--wc-outline);
+        border-radius: 9999px;
+        overflow: hidden;
+      }
+      .segmented label {
+        flex: 1;
+        position: relative;
+      }
+      .segmented input {
+        position: absolute;
+        opacity: 0;
+        inset: 0;
+      }
+      .segmented span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        cursor: pointer;
+      }
+      .segmented label + label span {
+        border-left: 1px solid var(--wc-outline);
+      }
+      .segmented input:checked + span,
+      .segmented button[aria-pressed='true'] {
+        background: var(--wc-secondary-container);
+        color: var(--wc-on-secondary-container);
+      }
+      .segmented input:checked + span::before,
+      .segmented button[aria-pressed='true']::before {
+        content: '';
+        width: 16px;
+        height: 16px;
+        margin-right: var(--wc-space-related);
+        background: currentColor;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+          center / contain no-repeat;
+      }
+      .segmented button {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        border: 0;
+        background: none;
+        color: var(--wc-on-surface);
+        font: inherit;
+        font-size: var(--wc-text-label-large);
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .segmented button + button {
+        border-left: 1px solid var(--wc-outline);
+      }
+      .segmented button:focus-visible {
+        outline: 3px solid var(--wc-primary);
+        outline-offset: -3px;
+      }
+      .day-type {
+        max-width: 24rem;
+        margin-bottom: var(--wc-space-stack);
+      }
+      .segmented input:focus-visible + span {
+        outline: 3px solid var(--wc-primary);
+        outline-offset: -3px;
+      }
+      .switch {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 48px;
+        cursor: pointer;
+      }
+      .switch input {
+        appearance: none;
+        width: 52px;
+        height: 32px;
+        margin: 0;
+        border: 2px solid var(--wc-outline);
+        border-radius: 9999px;
+        background: var(--wc-surface-container-highest);
+        position: relative;
+        cursor: pointer;
+        transition: background-color var(--wc-duration-effects)
+          var(--wc-ease-effects);
+      }
+      .switch input::after {
+        content: '';
+        position: absolute;
+        top: 4px;
+        left: 4px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--wc-on-surface-variant);
+        transition: transform var(--wc-duration-shape) var(--wc-ease-standard);
+      }
+      .switch input:checked {
+        border-color: var(--wc-primary);
+        background: var(--wc-primary);
+      }
+      .switch input:checked::after {
+        transform: translateX(20px);
+        background: var(--wc-on-primary);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--wc-space-inline);
+        min-height: 40px;
+        padding: 0 var(--wc-space-control-inline);
+        border: 1px solid transparent;
+        border-radius: 9999px;
+        font: inherit;
+        font-size: var(--wc-text-label-large);
+        font-weight: 600;
+        letter-spacing: var(--wc-text-label-large--letter-spacing);
+        white-space: nowrap;
+        cursor: pointer;
+        transition:
+          background-color var(--wc-duration-effects) var(--wc-ease-effects),
+          border-radius var(--wc-duration-shape) var(--wc-ease-standard);
+      }
+      .btn:active {
+        border-radius: var(--wc-radius-lg);
+      }
+      .btn-primary {
+        background: var(--wc-primary);
+        color: var(--wc-on-primary);
+      }
+      .btn-primary:hover {
+        background: color-mix(
+          in srgb,
+          var(--wc-primary) 88%,
+          var(--wc-on-primary)
+        );
+      }
+      .btn-tonal {
+        background: var(--wc-primary-container);
+        color: var(--wc-on-primary-container);
+      }
+      .btn-outlined {
+        border-color: var(--wc-outline);
+        background: transparent;
+        color: var(--wc-on-surface);
+      }
+      .btn-quiet {
+        background: transparent;
+        color: var(--wc-primary);
+      }
+      .btn-quiet:hover,
+      .btn-outlined:hover {
+        background: var(--wc-surface-container-high);
+      }
+      .content {
+        display: grid;
+        gap: var(--wc-space-group);
+        align-content: start;
+        padding: var(--wc-space-panel);
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: var(--wc-space-stack);
+      }
+      .card {
+        padding: var(--wc-space-panel);
+        border: 1px solid var(--wc-outline-variant);
+        border-radius: var(--wc-radius-2xl);
+        background: var(--wc-surface-container-lowest);
+      }
+      .stat-label {
+        color: var(--wc-on-surface-variant);
+        font-size: var(--wc-text-label-medium);
+        line-height: var(--wc-text-label-medium--line-height);
+        font-weight: 600;
+        letter-spacing: var(--wc-text-label-medium--letter-spacing);
+      }
+      .stat-value {
+        margin-top: var(--wc-space-related);
+        font-size: var(--wc-text-headline-medium);
+        line-height: var(--wc-text-headline-medium--line-height);
+        font-weight: 600;
+        letter-spacing: var(--wc-text-headline-medium--letter-spacing);
+        font-variant-numeric: tabular-nums;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--wc-space-related);
+        padding: var(--wc-space-related) var(--wc-space-sm);
+        border-radius: 9999px;
+        font-size: var(--wc-text-label-small);
+        line-height: var(--wc-text-label-small--line-height);
+        font-weight: 600;
+        letter-spacing: var(--wc-text-label-small--letter-spacing);
+      }
+      .badge-success {
+        background: var(--wc-success-container);
+        color: var(--wc-on-success-container);
+      }
+      .badge-warning {
+        background: var(--wc-warning-container);
+        color: var(--wc-on-warning-container);
+      }
+      .badge-info {
+        background: var(--wc-info-container);
+        color: var(--wc-on-info-container);
+      }
+      .chart svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .axis {
+        fill: var(--wc-on-surface-variant);
+        font-family: var(--wc-font-sans);
+        font-size: 12px;
+      }
+      .table-scroll {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-variant-numeric: tabular-nums;
+      }
+      th {
+        padding: var(--wc-space-sm) var(--wc-space-md);
+        border-bottom: 1px solid var(--wc-outline-variant);
+        color: var(--wc-on-surface-variant);
+        font-size: var(--wc-text-label-medium);
+        font-weight: 600;
+        letter-spacing: var(--wc-text-label-medium--letter-spacing);
+        text-align: left;
+      }
+      td {
+        padding: var(--wc-space-md);
+        border-bottom: 1px solid var(--wc-outline-variant);
+      }
+      tbody tr:hover {
+        background: var(--wc-surface-container-high);
+      }
+      .num {
+        text-align: right;
+      }
+      .notice {
+        display: flex;
+        align-items: center;
+        gap: var(--wc-space-md);
+        padding: var(--wc-space-md) var(--wc-space-lg);
+        border-radius: var(--wc-radius-xl);
+        background: var(--wc-warning-container);
+        color: var(--wc-on-warning-container);
+      }
+      .notice p {
+        flex: 1;
+        margin: 0;
+      }
+      .notice .btn-quiet {
+        color: inherit;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <h1>Headway planner</h1>
+        <p>Sample data. Changes are not saved.</p>
+      </div>
+      <div class="actions">
+        <button class="btn btn-outlined" type="button">Export</button>
+        <button class="btn btn-primary" type="button">Save scenario</button>
+      </div>
+    </header>
+    <div class="layout">
+      <aside aria-label="Scenario controls">
+        <h2>Scenario</h2>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" type="text" value="Weekday core network" />
+        </div>
+        <div class="field">
+          <label for="headway"
+            >Headway <span class="value" id="headway-value">12 min</span></label
+          >
+          <input
+            id="headway"
+            type="range"
+            min="5"
+            max="30"
+            step="1"
+            value="12"
+            aria-describedby="headway-help"
+          />
+          <span class="help" id="headway-help"
+            >Minutes between buses at peak.</span
+          >
+        </div>
+        <div class="field">
+          <label for="corridor">Corridor</label>
+          <select id="corridor">
+            <option>Downtown loop</option>
+            <option>Airport line</option>
+            <option>University</option>
+          </select>
+        </div>
+        <div class="field">
+          <span class="field-label" id="period-label">Period</span>
+          <div
+            class="segmented"
+            role="radiogroup"
+            aria-labelledby="period-label"
+          >
+            <label
+              ><input type="radio" name="period" checked /><span
+                >Peak</span
+              ></label
+            >
+            <label
+              ><input type="radio" name="period" /><span>Midday</span></label
+            >
+            <label
+              ><input type="radio" name="period" /><span>Night</span></label
+            >
+          </div>
+        </div>
+        <label class="switch"
+          >Include weekends <input type="checkbox" role="switch" checked
+        /></label>
+        <div class="actions">
+          <button class="btn btn-tonal" type="button">Compare</button>
+          <button class="btn btn-quiet" type="button">Reset</button>
+        </div>
+      </aside>
+      <main class="content">
+        <div class="notice" role="status">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"
+            />
+          </svg>
+          <p>This scenario needs 4 more buses than the current fleet.</p>
+          <button class="btn btn-quiet" type="button">Review fleet</button>
+        </div>
+        <div class="stats" aria-live="polite">
+          <div class="card">
+            <div class="stat-label">Weekly boardings</div>
+            <div class="stat-value" id="boardings">48,200</div>
+          </div>
+          <div class="card">
+            <div class="stat-label">Buses needed</div>
+            <div class="stat-value" id="buses">22</div>
+          </div>
+          <div class="card">
+            <div class="stat-label">Average wait</div>
+            <div class="stat-value" id="wait">6 min</div>
+          </div>
+        </div>
+        <section class="card chart" aria-labelledby="chart-title">
+          <h2 id="chart-title">Boardings by hour</h2>
+          <div class="segmented day-type" role="group" aria-label="Day type">
+            <button type="button" aria-pressed="true" data-scale="1">
+              Weekday
+            </button>
+            <button type="button" aria-pressed="false" data-scale="0.7">
+              Saturday
+            </button>
+            <button type="button" aria-pressed="false" data-scale="0.55">
+              Sunday
+            </button>
+          </div>
+          <svg
+            viewBox="0 0 960 220"
+            role="img"
+            aria-label="Boardings by hour, current service compared with this scenario"
+          >
+            <g stroke="var(--wc-outline-variant)">
+              <line x1="40" x2="952" y1="20" y2="20" />
+              <line x1="40" x2="952" y1="80" y2="80" />
+              <line x1="40" x2="952" y1="140" y2="140" />
+            </g>
+            <g class="axis">
+              <text x="32" y="24" text-anchor="end">4k</text>
+              <text x="32" y="84" text-anchor="end">2k</text>
+              <text x="32" y="144" text-anchor="end">0</text>
+              <text x="48" y="164">6a</text>
+              <text x="268" y="164">10a</text>
+              <text x="492" y="164">2p</text>
+              <text x="716" y="164">6p</text>
+              <text x="884" y="164">10p</text>
+            </g>
+            <g id="bars"></g>
+            <g class="axis">
+              <rect
+                x="40"
+                y="190"
+                width="12"
+                height="12"
+                rx="2"
+                fill="none"
+                stroke="var(--wc-chart-2)"
+                stroke-width="1.5"
+              />
+              <text x="58" y="200">Current, outlined</text>
+              <rect
+                x="188"
+                y="190"
+                width="12"
+                height="12"
+                rx="2"
+                fill="var(--wc-chart-1)"
+              />
+              <text x="206" y="200">This scenario, filled</text>
+            </g>
+          </svg>
+        </section>
+        <section class="card" aria-labelledby="routes-title">
+          <h2 id="routes-title">Routes</h2>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Route</th>
+                  <th>Status</th>
+                  <th class="num">Buses</th>
+                  <th class="num">Boardings</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>2 · Main Street</td>
+                  <td><span class="badge badge-success">On target</span></td>
+                  <td class="num">8</td>
+                  <td class="num">18,400</td>
+                </tr>
+                <tr>
+                  <td>9 · Airport</td>
+                  <td>
+                    <span class="badge badge-warning">Short 4 buses</span>
+                  </td>
+                  <td class="num">7</td>
+                  <td class="num">14,100</td>
+                </tr>
+                <tr>
+                  <td>14 · University</td>
+                  <td><span class="badge badge-info">Proposed</span></td>
+                  <td class="num">7</td>
+                  <td class="num">15,700</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script>
+      // Results update in place as the controls change.
+      const hours = [
+        0.3, 0.9, 1, 0.6, 0.45, 0.5, 0.55, 0.6, 0.8, 1, 0.85, 0.5, 0.35, 0.25,
+        0.15, 0.1,
+      ];
+      const range = document.getElementById('headway');
+      const bars = document.getElementById('bars');
+      function render() {
+        const h = Number(range.value);
+        const scale = Number(
+          document.querySelector('.day-type [aria-pressed=true]').dataset.scale
+        );
+        const lift = 1 + (15 - h) * 0.035;
+        document.getElementById('headway-value').textContent = `${h} min`;
+        document.getElementById('wait').textContent =
+          `${Math.round(h / 2)} min`;
+        document.getElementById('buses').textContent = Math.round(264 / h);
+        document.getElementById('boardings').textContent = Math.round(
+          41000 * lift
+        ).toLocaleString();
+        bars.innerHTML = hours
+          .map((v, i) => {
+            const x = 52 + i * 56;
+            const cur = v * 110 * scale;
+            const next = Math.min(v * 110 * lift * scale, 120);
+            return `<rect x="${x + 0.75}" y="${140 - cur + 0.75}" width="18.5" height="${Math.max(cur - 1.5, 0)}" rx="3" fill="none" stroke="var(--wc-chart-2)" stroke-width="1.5"/><rect x="${x + 22}" y="${140 - next}" width="20" height="${next}" rx="3" fill="var(--wc-chart-1)"/>`;
+          })
+          .join('');
+      }
+      range.addEventListener('input', render);
+      const days = document.querySelectorAll('.day-type button');
+      days.forEach((day) =>
+        day.addEventListener('click', () => {
+          days.forEach((d) =>
+            d.setAttribute('aria-pressed', String(d === day))
+          );
+          render();
+        })
+      );
+      render();
+    </script>
+  </body>
+</html>

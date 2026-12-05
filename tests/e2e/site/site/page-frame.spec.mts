@@ -52,14 +52,24 @@ for (const width of [390, 1440, 1920]) {
         .locator('h1')
         .first()
         .evaluate((node) => getComputedStyle(node).fontSize);
-      for (let i = 0; i < 4; i++) {
-        await page.evaluate(async () => {
-          document.documentElement.style.scrollSnapType = 'none';
-          window.scrollTo(0, document.documentElement.scrollHeight);
-          await new Promise(requestAnimationFrame);
-          await new Promise(requestAnimationFrame);
-        });
-      }
+      // A long page can still grow while late content settles, so keep
+      // scrolling until the window actually rests at the end.
+      await expect
+        .poll(
+          () =>
+            page.evaluate(async () => {
+              const root = document.documentElement;
+              root.style.scrollSnapType = 'none';
+              window.scrollTo(0, root.scrollHeight);
+              await new Promise(requestAnimationFrame);
+              await new Promise(requestAnimationFrame);
+              return (
+                window.scrollY + window.innerHeight >= root.scrollHeight - 1
+              );
+            }),
+          { message: `${route}: scrolled to the end` }
+        )
+        .toBe(true);
       await expect(page.locator('html')).toHaveAttribute(
         'data-footer-sheet',
         ''

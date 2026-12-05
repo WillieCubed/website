@@ -264,54 +264,37 @@ function LogoVersionSelection() {
     <section className="brand-rule" aria-labelledby="choosing">
       <h4 id="choosing">Choosing a version</h4>
       <p>Start at the top and use the first one that fits.</p>
-      <ul className="brand-selection">
+      <ol className="brand-selection">
         {usage.selection.map((choice) => (
           <li key={choice.when}>
-            <p className="brand-selection-when">{choice.when}</p>
+            <strong>{choice.when}</strong>
             {choice.use.length > 0 ? (
-              <div className="brand-selection-uses">
-                {choice.use.map((use) => {
-                  const entry = kitEntry(use.name);
-                  return (
+              <span>
+                {choice.use.map((use, i) => (
+                  <span key={use.name}>
+                    {i > 0 && ' or '}
                     <a
-                      key={use.name}
-                      className="brand-selection-use"
-                      data-dark={entry.dark || undefined}
                       href={
-                        entry.downloads.find((f) => f.label === 'SVG')?.href
+                        kitEntry(use.name).downloads.find(
+                          (f) => f.label === 'SVG'
+                        )?.href
                       }
                       download
                     >
-                      <span className="brand-selection-thumb">
-                        <Image
-                          src={entry.preview}
-                          alt=""
-                          aria-hidden="true"
-                          width={
-                            'width' in entry
-                              ? Math.round((entry.width / entry.height) * 28)
-                              : 28
-                          }
-                          height={28}
-                          loading="eager"
-                        />
-                      </span>
-                      <span className="brand-selection-label">
-                        {use.label}
-                        {use.background !== 'any' &&
-                          !use.label.includes(`on ${use.background}`) &&
-                          `, on ${use.background}`}
-                      </span>
+                      {use.label}
                     </a>
-                  );
-                })}
-              </div>
+                    {use.background !== 'any' &&
+                      !use.label.includes(`on ${use.background}`) &&
+                      ` on ${use.background} backgrounds`}
+                  </span>
+                ))}
+              </span>
             ) : (
-              <p className="brand-selection-note">{choice.note}</p>
+              <span>{choice.note}</span>
             )}
           </li>
         ))}
-      </ul>
+      </ol>
     </section>
   );
 }

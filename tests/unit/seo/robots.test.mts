@@ -94,10 +94,27 @@ test('agents reading for a person and AI search can open everything llms.txt lin
 });
 
 test('training crawlers can open nothing llms.txt links', async () => {
-  for (const agent of ['GPTBot', 'ClaudeBot', 'Google-Extended', 'CCBot']) {
+  for (const agent of ['GPTBot', 'ClaudeBot', 'CCBot']) {
     for (const path of llmsPaths()) {
       assert.ok(!(await allows(agent, path)), `${agent} may fetch ${path}`);
     }
+  }
+});
+
+test('Gemini can open the design system but nothing else llms.txt links', async () => {
+  const isBrand = (path: string) =>
+    path === '/llms.txt' ||
+    path === '/brand' ||
+    path.startsWith('/brand.') ||
+    path.startsWith('/brand/');
+  const paths = llmsPaths();
+  assert.ok(paths.includes('/brand.md'));
+  for (const path of [...paths, '/llms.txt']) {
+    assert.equal(
+      await allows('Google-Extended', path),
+      isBrand(path),
+      `Google-Extended on ${path}`
+    );
   }
 });
 

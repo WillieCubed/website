@@ -50,12 +50,12 @@
   --wc-on-info: light-dark(#ffffff, #003060);
   --wc-info-container: light-dark(#d5e3ff, #104783);
   --wc-on-info-container: light-dark(#001b3b, #d5e3ff);
-  --wc-chart-1: light-dark(#367564, #85c5b1);
-  --wc-chart-2: light-dark(#9e583a, #f9a481);
-  --wc-chart-3: light-dark(#3f6baa, #8fbafe);
-  --wc-chart-4: light-dark(#8e6200, #e8af4a);
-  --wc-chart-5: light-dark(#875a93, #daa7e6);
-  --wc-chart-6: light-dark(#5f6d74, #adbbc3);
+  --wc-chart-1: light-dark(#226453, #98d9c4);
+  --wc-chart-2: light-dark(#b96e4e, #dd8c6b);
+  --wc-chart-3: light-dark(#2b5a97, #b0cdff);
+  --wc-chart-4: light-dark(#a97814, #cd9734);
+  --wc-chart-5: light-dark(#754981, #efbafa);
+  --wc-chart-6: light-dark(#76838b, #95a3aa);
   --wc-brand-cube-top: light-dark(#8fd1b8, #f4f5ef);
   --wc-brand-cube-left: light-dark(#2f6f5e, #8fd1b8);
   --wc-brand-cube-right: light-dark(#1c231e, #2f6f5e);

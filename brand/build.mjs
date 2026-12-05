@@ -14,7 +14,7 @@ import * as prettier from 'prettier';
 import SVGtoPDF from 'svg-to-pdfkit';
 
 import { COLOR } from './palette.mjs';
-import { formattedBrandFiles } from './system/build.mjs';
+import { formattedBrandFiles, writeKitArchive } from './system/build.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 // Every generated file gets this timestamp so rebuilding unchanged assets
@@ -1145,28 +1145,7 @@ write(
 );
 
 // Everything in one archive.
-for (const f of fs.readdirSync(OUT, { recursive: true }))
-  fs.utimesSync(path.join(OUT, f), BUILD_EPOCH, BUILD_EPOCH);
-execFileSync(
-  'zip',
-  [
-    '-qrX',
-    'williecubed-brand.zip',
-    'mark',
-    'lockups',
-    'web',
-    'social',
-    'apple',
-    'android',
-    'tokens',
-    'guidelines.json',
-    'guidelines.md',
-    '-x',
-    '*.DS_Store',
-  ],
-  { cwd: OUT }
-);
-const zipBytes = fs.statSync(path.join(OUT, 'williecubed-brand.zip')).size;
+const zipBytes = writeKitArchive(OUT);
 
 // ---------- Manifest for /brand ----------
 

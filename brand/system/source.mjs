@@ -110,6 +110,7 @@ export const cube = {
  * Status and chart colors are derived from these seeds with Material tonal
  * palettes, so they share the roles' tone structure.
  * Success sits at a yellower green than primary so the two never read as one.
+ * Chart tones alternate so neighboring series also differ in lightness.
  */
 export const statusSeeds = {
   success: { seed: '#3f7d3a', use: 'Completed, saved, healthy.' },
@@ -227,7 +228,7 @@ export const modes = {
     summary: 'Surfaces people operate: controls, data, results.',
     rules: [
       'Compact spacing: inline and stack inside components, group between them.',
-      'Controls are 40px tall in dense areas, 48px elsewhere; hit targets are at least 48px.',
+      'Controls are 40px tall in dense areas and 48px elsewhere; no target is smaller than 24px.',
       'Labels in label-large; data and numbers in body-medium with tabular figures.',
       'One primary action per view; everything else tonal, outlined, or quiet.',
       'Results update in place. Show the previous value until the new one is ready; never replace a whole area with a spinner.',
@@ -261,7 +262,7 @@ export const components = [
   ],
   [
     'Text field',
-    'surface-container-high fill, 8px radius, 1px outline-variant border that becomes 2px primary on focus. Label above in label-large; help or error text below in body-small.',
+    'surface-container-high fill, 8px radius, 1px outline border (a boundary must reach 3:1) that becomes 2px primary on focus. Label above in label-large; help or error text below in body-small, tied to the field with aria-describedby.',
   ],
   [
     'Select and menu',
@@ -269,7 +270,7 @@ export const components = [
   ],
   [
     'Checkbox, radio, switch',
-    'primary when on, outline when off; 48px hit target even when the glyph is 20px.',
+    'primary when on; an outline border with an on-surface-variant mark when off. Selection never relies on color alone: add a check or a change in shape.',
   ],
   [
     'Card',
@@ -281,7 +282,11 @@ export const components = [
   ],
   [
     'Tabs',
-    'Labels in title-small; the active tab gets on-surface text and a 3px primary indicator under it; others on-surface-variant.',
+    'Labels in title-small; the active tab gets on-surface text and a 3px primary indicator under it; others on-surface-variant. Use real tabs (tablist, tab, tabpanel, arrow keys) only when they switch panels; to filter one view, use a segmented button.',
+  ],
+  [
+    'Segmented button',
+    'A full-radius outline group; the selected segment gets secondary-container fill, on-secondary-container text, and a check icon.',
   ],
   [
     'Chip and tag',
@@ -321,7 +326,7 @@ export const components = [
   ],
   [
     'Chart',
-    'Series take the categorical colors in order; gridlines outline-variant; axis labels label-medium in on-surface-variant; label lines directly instead of a legend when there are four or fewer.',
+    'Series take the categorical colors in order; gridlines outline-variant; axis labels label-medium in on-surface-variant. Never rely on hue alone: label series directly, and add a marker or pattern where series touch.',
   ],
 ];
 

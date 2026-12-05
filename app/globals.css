@@ -51,12 +51,12 @@
   --color-on-info: light-dark(#ffffff, #003060);
   --color-info-container: light-dark(#d5e3ff, #104783);
   --color-on-info-container: light-dark(#001b3b, #d5e3ff);
-  --color-chart-1: light-dark(#367564, #85c5b1);
-  --color-chart-2: light-dark(#9e583a, #f9a481);
-  --color-chart-3: light-dark(#3f6baa, #8fbafe);
-  --color-chart-4: light-dark(#8e6200, #e8af4a);
-  --color-chart-5: light-dark(#875a93, #daa7e6);
-  --color-chart-6: light-dark(#5f6d74, #adbbc3);
+  --color-chart-1: light-dark(#226453, #98d9c4);
+  --color-chart-2: light-dark(#b96e4e, #dd8c6b);
+  --color-chart-3: light-dark(#2b5a97, #b0cdff);
+  --color-chart-4: light-dark(#a97814, #cd9734);
+  --color-chart-5: light-dark(#754981, #efbafa);
+  --color-chart-6: light-dark(#76838b, #95a3aa);
   --color-brand-cube-top: light-dark(#8fd1b8, #f4f5ef);
   --color-brand-cube-left: light-dark(#2f6f5e, #8fd1b8);
   --color-brand-cube-right: light-dark(#1c231e, #2f6f5e);

@@ -1,0 +1,71 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import test from 'node:test';
+
+import { plannedFiles } from '../../../brand/system/build.mjs';
+import { allRoles, contrast } from '../../../brand/system/derive.mjs';
+
+const ROOT = join(import.meta.dirname, '../../..');
+
+test('every file generated from the brand system matches its source', async () => {
+  for (const [rel, expected] of await plannedFiles()) {
+    const actual = readFileSync(join(ROOT, rel), 'utf8');
+    assert.ok(
+      actual === expected,
+      `${rel} differs from brand/system/source.mjs; run pnpm brand:system`
+    );
+  }
+});
+
+test('every text role meets 4.5:1 on its paired role in both schemes', () => {
+  const roles = allRoles();
+  for (const [name, [light, dark]] of Object.entries(roles)) {
+    if (!name.startsWith('on-')) continue;
+    const pair = roles[name.slice(3) as keyof typeof roles];
+    if (pair === undefined) continue;
+    assert.ok(contrast(light, pair[0]) >= 4.5, `${name} light`);
+    assert.ok(contrast(dark, pair[1]) >= 4.5, `${name} dark`);
+  }
+});
+
+test('status and chart colors read on the page surface in both schemes', () => {
+  const roles = allRoles();
+  const surface = roles.surface;
+  const card = roles['surface-container-lowest'];
+  for (const [name, [light, dark]] of Object.entries(roles)) {
+    if (!/^(success|warning|info|chart-\d)$/.test(name)) continue;
+    for (const [bg, i] of [
+      [surface, 0],
+      [surface, 1],
+      [card, 0],
+      [card, 1],
+    ] as const) {
+      const ratio = contrast(i === 0 ? light : dark, bg[i]);
+      assert.ok(ratio >= 3, `${name} on ${bg[i]}: ${ratio.toFixed(2)}`);
+    }
+  }
+});
+
+test('secondary text keeps 4.5:1 on every surface container', () => {
+  const roles = allRoles();
+  const [light, dark] = roles['on-surface-variant'];
+  for (const [name, [l, d]] of Object.entries(roles)) {
+    if (!name.startsWith('surface')) continue;
+    assert.ok(contrast(light, l) >= 4.5, `light on ${name}`);
+    assert.ok(contrast(dark, d) >= 4.5, `dark on ${name}`);
+  }
+});
+
+test('the brief stays free of any product or tool it might be used for', () => {
+  const brief = readFileSync(join(ROOT, 'public/brand.md'), 'utf8');
+  for (const word of [
+    /artifact/i,
+    /microsite/i,
+    /chatbot/i,
+    /\bLLM\b/,
+    /\bagent/i,
+  ]) {
+    assert.doesNotMatch(brief, word);
+  }
+});

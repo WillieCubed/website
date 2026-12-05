@@ -240,6 +240,41 @@ export function getPublicResources(
       label: 'Brand',
       resources: [
         {
+          label: 'Design system',
+          path: '/brand.md',
+          format: 'Markdown',
+          description:
+            'The complete WillieCubed design system on one page: color roles for light and dark, type, spacing, components, surface modes, and writing rules.',
+        },
+        {
+          label: 'Design system (DESIGN.md)',
+          path: '/brand/DESIGN.md',
+          format: 'Markdown',
+          description:
+            'The same system in the DESIGN.md format, with YAML tokens.',
+        },
+        {
+          label: 'Design tokens',
+          path: '/brand/tokens/williecubed.css',
+          format: 'CSS',
+          description:
+            'Every token as CSS custom properties with light-dark() color roles. JSON in the W3C format is at /brand/tokens/williecubed.tokens.json.',
+        },
+        {
+          label: 'Example reading page',
+          path: '/brand/examples/reading.html',
+          format: 'HTML',
+          description:
+            'A self-contained page of prose, a figure, a table, and notes.',
+        },
+        {
+          label: 'Example interactive page',
+          path: '/brand/examples/interactive.html',
+          format: 'HTML',
+          description:
+            'A self-contained page of controls, results, a chart, and a table.',
+        },
+        {
           label: 'Brand guidelines',
           path: '/brand/guidelines.md',
           format: 'Markdown',

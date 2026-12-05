@@ -1,5 +1,5 @@
 {
-  "$description": "WillieCubed brand tokens",
+  "$description": "WillieCubed design tokens. Version 1.0.0. Generated from brand/system/source.mjs; canonical copy at https://willie.page/brand.md.",
   "color": {
     "green": {
       "$type": "color",
@@ -30,24 +30,510 @@
       "$type": "color",
       "$value": "#69736b",
       "$description": "Secondary text."
+    },
+    "light": {
+      "primary": {
+        "$type": "color",
+        "$value": "#2f6f5e",
+        "$description": "Main actions, links, focus rings, the one accent on a surface."
+      },
+      "on-primary": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "Text and icons on primary."
+      },
+      "primary-container": {
+        "$type": "color",
+        "$value": "#c9e8db",
+        "$description": "Selected states, highlighted panels, tonal buttons."
+      },
+      "on-primary-container": {
+        "$type": "color",
+        "$value": "#0f2b23",
+        "$description": "Text on primary-container."
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "#4c635b",
+        "$description": "Less prominent actions and filters."
+      },
+      "on-secondary": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "Text on secondary."
+      },
+      "secondary-container": {
+        "$type": "color",
+        "$value": "#d5e7df",
+        "$description": "Chips, tags, quiet selected states."
+      },
+      "on-secondary-container": {
+        "$type": "color",
+        "$value": "#263d35",
+        "$description": "Text on secondary-container."
+      },
+      "tertiary": {
+        "$type": "color",
+        "$value": "#a05a3c",
+        "$description": "A warm counterpoint, used sparingly for emphasis."
+      },
+      "on-tertiary": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "Text on tertiary."
+      },
+      "tertiary-container": {
+        "$type": "color",
+        "$value": "#f3dfd4",
+        "$description": "Warm callouts."
+      },
+      "on-tertiary-container": {
+        "$type": "color",
+        "$value": "#3b1e12",
+        "$description": "Text on tertiary-container."
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "#f4f5ef",
+        "$description": "The page background."
+      },
+      "surface-dim": {
+        "$type": "color",
+        "$value": "#e1e3dc",
+        "$description": "A recessed page area."
+      },
+      "surface-bright": {
+        "$type": "color",
+        "$value": "#fbfcf9",
+        "$description": "A raised page area."
+      },
+      "surface-container-lowest": {
+        "$type": "color",
+        "$value": "#fbfcf9",
+        "$description": "Cards on the page."
+      },
+      "surface-container-low": {
+        "$type": "color",
+        "$value": "#f4f5ef",
+        "$description": "Quiet sections."
+      },
+      "surface-container": {
+        "$type": "color",
+        "$value": "#eef0e9",
+        "$description": "Panels and sidebars."
+      },
+      "surface-container-high": {
+        "$type": "color",
+        "$value": "#e7eae2",
+        "$description": "Trays, inputs, hovered rows."
+      },
+      "surface-container-highest": {
+        "$type": "color",
+        "$value": "#dfe3da",
+        "$description": "The strongest neutral fill."
+      },
+      "on-surface": {
+        "$type": "color",
+        "$value": "#1c231e",
+        "$description": "Body text and icons."
+      },
+      "on-surface-variant": {
+        "$type": "color",
+        "$value": "#5c665e",
+        "$description": "Secondary text. Meets 4.5:1 on every surface container."
+      },
+      "outline": {
+        "$type": "color",
+        "$value": "#7f8981",
+        "$description": "Input borders and dividers that must be seen."
+      },
+      "outline-variant": {
+        "$type": "color",
+        "$value": "#dfe3da",
+        "$description": "Hairline borders on cards and tables."
+      },
+      "error": {
+        "$type": "color",
+        "$value": "#b3261e",
+        "$description": "Errors and destructive actions."
+      },
+      "on-error": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "Text on error."
+      },
+      "error-container": {
+        "$type": "color",
+        "$value": "#f9dedc",
+        "$description": "Error messages and banners."
+      },
+      "on-error-container": {
+        "$type": "color",
+        "$value": "#410e0b",
+        "$description": "Text on error-container."
+      },
+      "success": {
+        "$type": "color",
+        "$value": "#2d6b2a",
+        "$description": "Completed, saved, healthy."
+      },
+      "on-success": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "Text on success."
+      },
+      "success-container": {
+        "$type": "color",
+        "$value": "#aff4a3",
+        "$description": "success messages and badges."
+      },
+      "on-success-container": {
+        "$type": "color",
+        "$value": "#002202",
+        "$description": "Text on success-container."
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "#7e5700",
+        "$description": "Needs attention but not broken."
+      },
+      "on-warning": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "Text on warning."
+      },
+      "warning-container": {
+        "$type": "color",
+        "$value": "#ffdeac",
+        "$description": "warning messages and badges."
+      },
+      "on-warning-container": {
+        "$type": "color",
+        "$value": "#281900",
+        "$description": "Text on warning-container."
+      },
+      "info": {
+        "$type": "color",
+        "$value": "#315f9c",
+        "$description": "Neutral notices and tips."
+      },
+      "on-info": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "Text on info."
+      },
+      "info-container": {
+        "$type": "color",
+        "$value": "#d5e3ff",
+        "$description": "info messages and badges."
+      },
+      "on-info-container": {
+        "$type": "color",
+        "$value": "#001b3b",
+        "$description": "Text on info-container."
+      },
+      "chart-1": {
+        "$type": "color",
+        "$value": "#367564",
+        "$description": "Chart series 1 (green)."
+      },
+      "chart-2": {
+        "$type": "color",
+        "$value": "#9e583a",
+        "$description": "Chart series 2 (clay)."
+      },
+      "chart-3": {
+        "$type": "color",
+        "$value": "#3f6baa",
+        "$description": "Chart series 3 (blue)."
+      },
+      "chart-4": {
+        "$type": "color",
+        "$value": "#8e6200",
+        "$description": "Chart series 4 (ochre)."
+      },
+      "chart-5": {
+        "$type": "color",
+        "$value": "#875a93",
+        "$description": "Chart series 5 (plum)."
+      },
+      "chart-6": {
+        "$type": "color",
+        "$value": "#5f6d74",
+        "$description": "Chart series 6 (slate)."
+      },
+      "brand-cube-top": {
+        "$type": "color",
+        "$value": "#8fd1b8",
+        "$description": "A face of the cube mark."
+      },
+      "brand-cube-left": {
+        "$type": "color",
+        "$value": "#2f6f5e",
+        "$description": "A face of the cube mark."
+      },
+      "brand-cube-right": {
+        "$type": "color",
+        "$value": "#1c231e",
+        "$description": "A face of the cube mark."
+      }
+    },
+    "dark": {
+      "primary": {
+        "$type": "color",
+        "$value": "#93d3bf",
+        "$description": "Main actions, links, focus rings, the one accent on a surface."
+      },
+      "on-primary": {
+        "$type": "color",
+        "$value": "#00382c",
+        "$description": "Text and icons on primary."
+      },
+      "primary-container": {
+        "$type": "color",
+        "$value": "#2f6f5e",
+        "$description": "Selected states, highlighted panels, tonal buttons."
+      },
+      "on-primary-container": {
+        "$type": "color",
+        "$value": "#aeefda",
+        "$description": "Text on primary-container."
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "#b3ccc2",
+        "$description": "Less prominent actions and filters."
+      },
+      "on-secondary": {
+        "$type": "color",
+        "$value": "#1e352e",
+        "$description": "Text on secondary."
+      },
+      "secondary-container": {
+        "$type": "color",
+        "$value": "#374e46",
+        "$description": "Chips, tags, quiet selected states."
+      },
+      "on-secondary-container": {
+        "$type": "color",
+        "$value": "#d0e8de",
+        "$description": "Text on secondary-container."
+      },
+      "tertiary": {
+        "$type": "color",
+        "$value": "#ffb4a8",
+        "$description": "A warm counterpoint, used sparingly for emphasis."
+      },
+      "on-tertiary": {
+        "$type": "color",
+        "$value": "#53211a",
+        "$description": "Text on tertiary."
+      },
+      "tertiary-container": {
+        "$type": "color",
+        "$value": "#72372f",
+        "$description": "Warm callouts."
+      },
+      "on-tertiary-container": {
+        "$type": "color",
+        "$value": "#ffd9d2",
+        "$description": "Text on tertiary-container."
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "#111413",
+        "$description": "The page background."
+      },
+      "surface-dim": {
+        "$type": "color",
+        "$value": "#111413",
+        "$description": "A recessed page area."
+      },
+      "surface-bright": {
+        "$type": "color",
+        "$value": "#363a38",
+        "$description": "A raised page area."
+      },
+      "surface-container-lowest": {
+        "$type": "color",
+        "$value": "#0b0f0e",
+        "$description": "Cards on the page."
+      },
+      "surface-container-low": {
+        "$type": "color",
+        "$value": "#191c1b",
+        "$description": "Quiet sections."
+      },
+      "surface-container": {
+        "$type": "color",
+        "$value": "#1d201f",
+        "$description": "Panels and sidebars."
+      },
+      "surface-container-high": {
+        "$type": "color",
+        "$value": "#272b29",
+        "$description": "Trays, inputs, hovered rows."
+      },
+      "surface-container-highest": {
+        "$type": "color",
+        "$value": "#323534",
+        "$description": "The strongest neutral fill."
+      },
+      "on-surface": {
+        "$type": "color",
+        "$value": "#e1e3e0",
+        "$description": "Body text and icons."
+      },
+      "on-surface-variant": {
+        "$type": "color",
+        "$value": "#bfc9c4",
+        "$description": "Secondary text. Meets 4.5:1 on every surface container."
+      },
+      "outline": {
+        "$type": "color",
+        "$value": "#89938e",
+        "$description": "Input borders and dividers that must be seen."
+      },
+      "outline-variant": {
+        "$type": "color",
+        "$value": "#3f4945",
+        "$description": "Hairline borders on cards and tables."
+      },
+      "error": {
+        "$type": "color",
+        "$value": "#ffb4ab",
+        "$description": "Errors and destructive actions."
+      },
+      "on-error": {
+        "$type": "color",
+        "$value": "#690005",
+        "$description": "Text on error."
+      },
+      "error-container": {
+        "$type": "color",
+        "$value": "#93000a",
+        "$description": "Error messages and banners."
+      },
+      "on-error-container": {
+        "$type": "color",
+        "$value": "#ffdad6",
+        "$description": "Text on error-container."
+      },
+      "success": {
+        "$type": "color",
+        "$value": "#94d789",
+        "$description": "Completed, saved, healthy."
+      },
+      "on-success": {
+        "$type": "color",
+        "$value": "#003a06",
+        "$description": "Text on success."
+      },
+      "success-container": {
+        "$type": "color",
+        "$value": "#125214",
+        "$description": "success messages and badges."
+      },
+      "on-success-container": {
+        "$type": "color",
+        "$value": "#aff4a3",
+        "$description": "Text on success-container."
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "#f7bd56",
+        "$description": "Needs attention but not broken."
+      },
+      "on-warning": {
+        "$type": "color",
+        "$value": "#432c00",
+        "$description": "Text on warning."
+      },
+      "warning-container": {
+        "$type": "color",
+        "$value": "#604100",
+        "$description": "warning messages and badges."
+      },
+      "on-warning-container": {
+        "$type": "color",
+        "$value": "#ffdeac",
+        "$description": "Text on warning-container."
+      },
+      "info": {
+        "$type": "color",
+        "$value": "#a7c8ff",
+        "$description": "Neutral notices and tips."
+      },
+      "on-info": {
+        "$type": "color",
+        "$value": "#003060",
+        "$description": "Text on info."
+      },
+      "info-container": {
+        "$type": "color",
+        "$value": "#104783",
+        "$description": "info messages and badges."
+      },
+      "on-info-container": {
+        "$type": "color",
+        "$value": "#d5e3ff",
+        "$description": "Text on info-container."
+      },
+      "chart-1": {
+        "$type": "color",
+        "$value": "#85c5b1",
+        "$description": "Chart series 1 (green)."
+      },
+      "chart-2": {
+        "$type": "color",
+        "$value": "#f9a481",
+        "$description": "Chart series 2 (clay)."
+      },
+      "chart-3": {
+        "$type": "color",
+        "$value": "#8fbafe",
+        "$description": "Chart series 3 (blue)."
+      },
+      "chart-4": {
+        "$type": "color",
+        "$value": "#e8af4a",
+        "$description": "Chart series 4 (ochre)."
+      },
+      "chart-5": {
+        "$type": "color",
+        "$value": "#daa7e6",
+        "$description": "Chart series 5 (plum)."
+      },
+      "chart-6": {
+        "$type": "color",
+        "$value": "#adbbc3",
+        "$description": "Chart series 6 (slate)."
+      },
+      "brand-cube-top": {
+        "$type": "color",
+        "$value": "#f4f5ef",
+        "$description": "A face of the cube mark."
+      },
+      "brand-cube-left": {
+        "$type": "color",
+        "$value": "#8fd1b8",
+        "$description": "A face of the cube mark."
+      },
+      "brand-cube-right": {
+        "$type": "color",
+        "$value": "#2f6f5e",
+        "$description": "A face of the cube mark."
+      }
     }
   },
   "font": {
     "display": {
       "$type": "fontFamily",
-      "$value": [
-        "Atkinson Hyperlegible Next",
-        "system-ui",
-        "sans-serif"
-      ]
+      "$value": ["Atkinson Hyperlegible Next", "system-ui", "sans-serif"]
     },
     "mono": {
       "$type": "fontFamily",
-      "$value": [
-        "Atkinson Hyperlegible Mono",
-        "ui-monospace",
-        "monospace"
-      ]
+      "$value": ["Atkinson Hyperlegible Mono", "ui-monospace", "monospace"]
     }
   },
   "typography": {
@@ -305,6 +791,197 @@
         },
         "lineHeight": 1.4545454545454546
       }
+    }
+  },
+  "space": {
+    "2xs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "xs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "2xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
+    "3xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      }
+    },
+    "related": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Closely related metadata or items in a small group."
+    },
+    "inline": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Icon and label, adjacent controls, label to field."
+    },
+    "stack": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Content blocks within a group."
+    },
+    "group": {
+      "$type": "dimension",
+      "$value": "{space.xl}",
+      "$description": "Groups within a section."
+    },
+    "section": {
+      "$type": "dimension",
+      "$value": "{space.2xl}",
+      "$description": "Sections."
+    },
+    "control-block": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Control padding along the block axis."
+    },
+    "control-inline": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Control padding along the inline axis."
+    },
+    "panel": {
+      "$type": "dimension",
+      "$value": "{space.xl}",
+      "$description": "Content inset within a panel or card."
+    }
+  },
+  "radius": {
+    "sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Links, small tags."
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Inputs and menus."
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Tiles and nested panels."
+    },
+    "2xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Cards, dialogs, figures."
+    },
+    "full": {
+      "$type": "dimension",
+      "$value": {
+        "value": 9999,
+        "unit": "px"
+      },
+      "$description": "Buttons, chips, avatars, progress tracks."
+    }
+  },
+  "duration": {
+    "effects": {
+      "$type": "duration",
+      "$value": {
+        "value": 160,
+        "unit": "ms"
+      },
+      "$description": "Hover, press, and focus feedback."
+    },
+    "shape": {
+      "$type": "duration",
+      "$value": {
+        "value": 350,
+        "unit": "ms"
+      },
+      "$description": "A control changing shape."
+    },
+    "transition": {
+      "$type": "duration",
+      "$value": {
+        "value": 420,
+        "unit": "ms"
+      },
+      "$description": "An element moving between places."
+    },
+    "theme": {
+      "$type": "duration",
+      "$value": {
+        "value": 520,
+        "unit": "ms"
+      },
+      "$description": "Scheme change."
+    }
+  },
+  "easing": {
+    "standard": {
+      "$type": "cubicBezier",
+      "$value": [0.2, 0.8, 0.2, 1],
+      "$description": "Moving or resizing an element."
+    },
+    "theme": {
+      "$type": "cubicBezier",
+      "$value": [0.22, 1, 0.36, 1],
+      "$description": "Light and dark scheme changes."
+    },
+    "effects": {
+      "$type": "cubicBezier",
+      "$value": [0.2, 0, 0, 1],
+      "$description": "Color and opacity state changes."
     }
   }
 }

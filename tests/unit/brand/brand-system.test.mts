@@ -31,18 +31,16 @@ test('every text role meets 4.5:1 on its paired role in both schemes', () => {
 
 test('status and chart colors read on the page surface in both schemes', () => {
   const roles = allRoles();
-  const surface = roles.surface;
-  const card = roles['surface-container-lowest'];
+  const backgrounds = [
+    roles.surface,
+    roles['surface-container-lowest'],
+    roles['surface-container'],
+  ];
   for (const [name, [light, dark]] of Object.entries(roles)) {
     if (!/^(success|warning|info|chart-\d)$/.test(name)) continue;
-    for (const [bg, i] of [
-      [surface, 0],
-      [surface, 1],
-      [card, 0],
-      [card, 1],
-    ] as const) {
-      const ratio = contrast(i === 0 ? light : dark, bg[i]);
-      assert.ok(ratio >= 3, `${name} on ${bg[i]}: ${ratio.toFixed(2)}`);
+    for (const [bgLight, bgDark] of backgrounds) {
+      assert.ok(contrast(light, bgLight) >= 3, `${name} on ${bgLight}`);
+      assert.ok(contrast(dark, bgDark) >= 3, `${name} on ${bgDark}`);
     }
   }
 });
@@ -57,15 +55,25 @@ test('secondary text keeps 4.5:1 on every surface container', () => {
   }
 });
 
-test('the brief stays free of any product or tool it might be used for', () => {
-  const brief = readFileSync(join(ROOT, 'public/brand.md'), 'utf8');
-  for (const word of [
-    /artifact/i,
-    /microsite/i,
-    /chatbot/i,
-    /\bLLM\b/,
-    /\bagent/i,
+test('no brand file names what it will be used for', () => {
+  for (const rel of [
+    'public/brand.md',
+    'public/brand/DESIGN.md',
+    'public/brand/examples/reading.html',
+    'public/brand/examples/interactive.html',
+    'brand/system/source.mjs',
+    'docs/reference/design/brand.md',
   ]) {
-    assert.doesNotMatch(brief, word);
+    const text = readFileSync(join(ROOT, rel), 'utf8');
+    for (const word of [
+      /artifact/i,
+      /microsite/i,
+      /chatbot/i,
+      /\bLLMs?\b/,
+      /\bagents?\b/i,
+      /\bprompts?\b/i,
+    ]) {
+      assert.doesNotMatch(text, word, rel);
+    }
   }
 });

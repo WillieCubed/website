@@ -4,6 +4,9 @@ import { MCP_ENDPOINT } from '@/lib/mcp/constants';
 import { absoluteUrl } from '@/lib/site/urls';
 import { isPrivatePreview } from '@/lib/studio/config';
 
+/** The design system and the summary that links it, open to Gemini. */
+const BRAND_PATHS = ['/llms.txt', '/brand'];
+
 /**
  * Return crawler rules that allow public indexing and MCP access while
  * blocking other API paths and AI training crawlers.
@@ -35,7 +38,6 @@ export default function robots(): MetadataRoute.Robots {
           'GPTBot',
           'ClaudeBot',
           'anthropic-ai',
-          'Google-Extended',
           'Applebot-Extended',
           'meta-externalagent',
           'FacebookBot',
@@ -45,6 +47,14 @@ export default function robots(): MetadataRoute.Robots {
           'AI2Bot',
           'Omgilibot',
         ],
+        disallow: ['/'],
+      },
+      // Gemini honors Google-Extended even for a URL a person pastes into a
+      // chat, so the brand pages that exist to be reused are open to it. The
+      // rest of the site, including the writings, stays out of training.
+      {
+        userAgent: ['Google-Extended'],
+        allow: BRAND_PATHS,
         disallow: ['/'],
       },
     ],

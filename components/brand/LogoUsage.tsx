@@ -282,15 +282,7 @@ function LogoVersionSelection() {
                       }
                       download
                     >
-                      <span className="brand-selection-thumb">
-                        <Image
-                          src={entry.preview}
-                          alt=""
-                          aria-hidden="true"
-                          width={80}
-                          height={24}
-                        />
-                      </span>
+                      {/* bisect: thumbnail removed */}
                       <span className="brand-selection-label">
                         {use.label}
                         {use.background !== 'any' &&

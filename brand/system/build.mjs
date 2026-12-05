@@ -6,6 +6,7 @@
 // The logo generator also writes the brand kit files on a full rebuild. This
 // script runs anywhere, without Xcode, and keeps the byte counts the brand
 // page prints in the kit manifest current.
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,6 +25,39 @@ async function format(rel, text) {
   if (!/\.(ts|css|json|html)$/.test(rel)) return text;
   const options = (await prettier.resolveConfig(path.join(ROOT, rel))) ?? {};
   return prettier.format(text, { ...options, filepath: path.join(ROOT, rel) });
+}
+
+// Every generated file gets this timestamp so rebuilding unchanged files
+// produces a byte-identical archive.
+const BUILD_EPOCH = new Date('2026-01-01T00:00:00Z');
+
+/** What the downloadable kit archive holds, relative to the kit folder. */
+export const ZIP_CONTENTS = [
+  'mark',
+  'lockups',
+  'web',
+  'social',
+  'apple',
+  'android',
+  'tokens',
+  'examples',
+  'DESIGN.md',
+  'guidelines.json',
+  'guidelines.md',
+];
+
+/** Rebuilds the kit archive in `dir` and returns its size in bytes. */
+export function writeKitArchive(dir) {
+  const archive = path.join(dir, 'williecubed-brand.zip');
+  fs.rmSync(archive, { force: true });
+  for (const f of fs.readdirSync(dir, { recursive: true }))
+    fs.utimesSync(path.join(dir, f), BUILD_EPOCH, BUILD_EPOCH);
+  execFileSync(
+    'zip',
+    ['-qrX', 'williecubed-brand.zip', ...ZIP_CONTENTS, '-x', '*.DS_Store'],
+    { cwd: dir }
+  );
+  return fs.statSync(archive).size;
 }
 
 /** brandFiles(), formatted the way the repository stores them. */
@@ -96,6 +130,19 @@ async function main() {
     const abs = path.join(ROOT, rel);
     fs.mkdirSync(path.dirname(abs), { recursive: true });
     fs.writeFileSync(abs, data);
+  }
+  if (stale.some(([rel]) => rel.startsWith('public/brand/'))) {
+    const bytes = writeKitArchive(path.join(ROOT, 'public/brand'));
+    const kitPath = path.join(ROOT, 'lib/brand/kit.json');
+    fs.writeFileSync(
+      kitPath,
+      fs
+        .readFileSync(kitPath, 'utf8')
+        .replace(
+          /("href": "\/brand\/williecubed-brand\.zip",\n\s+"bytes": )\d+/,
+          `$1${bytes}`
+        )
+    );
   }
   console.log(
     stale.length > 0

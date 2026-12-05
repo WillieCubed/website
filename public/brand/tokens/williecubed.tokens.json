@@ -185,7 +185,7 @@
       "success-container": {
         "$type": "color",
         "$value": "#aff4a3",
-        "$description": "success messages and badges."
+        "$description": "Success messages and badges."
       },
       "on-success-container": {
         "$type": "color",
@@ -205,7 +205,7 @@
       "warning-container": {
         "$type": "color",
         "$value": "#ffdeac",
-        "$description": "warning messages and badges."
+        "$description": "Warning messages and badges."
       },
       "on-warning-container": {
         "$type": "color",
@@ -225,7 +225,7 @@
       "info-container": {
         "$type": "color",
         "$value": "#d5e3ff",
-        "$description": "info messages and badges."
+        "$description": "Info messages and badges."
       },
       "on-info-container": {
         "$type": "color",
@@ -234,32 +234,32 @@
       },
       "chart-1": {
         "$type": "color",
-        "$value": "#367564",
+        "$value": "#226453",
         "$description": "Chart series 1 (green)."
       },
       "chart-2": {
         "$type": "color",
-        "$value": "#9e583a",
+        "$value": "#b96e4e",
         "$description": "Chart series 2 (clay)."
       },
       "chart-3": {
         "$type": "color",
-        "$value": "#3f6baa",
+        "$value": "#2b5a97",
         "$description": "Chart series 3 (blue)."
       },
       "chart-4": {
         "$type": "color",
-        "$value": "#8e6200",
+        "$value": "#a97814",
         "$description": "Chart series 4 (ochre)."
       },
       "chart-5": {
         "$type": "color",
-        "$value": "#875a93",
+        "$value": "#754981",
         "$description": "Chart series 5 (plum)."
       },
       "chart-6": {
         "$type": "color",
-        "$value": "#5f6d74",
+        "$value": "#76838b",
         "$description": "Chart series 6 (slate)."
       },
       "brand-cube-top": {
@@ -432,7 +432,7 @@
       "success-container": {
         "$type": "color",
         "$value": "#125214",
-        "$description": "success messages and badges."
+        "$description": "Success messages and badges."
       },
       "on-success-container": {
         "$type": "color",
@@ -452,7 +452,7 @@
       "warning-container": {
         "$type": "color",
         "$value": "#604100",
-        "$description": "warning messages and badges."
+        "$description": "Warning messages and badges."
       },
       "on-warning-container": {
         "$type": "color",
@@ -472,7 +472,7 @@
       "info-container": {
         "$type": "color",
         "$value": "#104783",
-        "$description": "info messages and badges."
+        "$description": "Info messages and badges."
       },
       "on-info-container": {
         "$type": "color",
@@ -481,32 +481,32 @@
       },
       "chart-1": {
         "$type": "color",
-        "$value": "#85c5b1",
+        "$value": "#98d9c4",
         "$description": "Chart series 1 (green)."
       },
       "chart-2": {
         "$type": "color",
-        "$value": "#f9a481",
+        "$value": "#dd8c6b",
         "$description": "Chart series 2 (clay)."
       },
       "chart-3": {
         "$type": "color",
-        "$value": "#8fbafe",
+        "$value": "#b0cdff",
         "$description": "Chart series 3 (blue)."
       },
       "chart-4": {
         "$type": "color",
-        "$value": "#e8af4a",
+        "$value": "#cd9734",
         "$description": "Chart series 4 (ochre)."
       },
       "chart-5": {
         "$type": "color",
-        "$value": "#daa7e6",
+        "$value": "#efbafa",
         "$description": "Chart series 5 (plum)."
       },
       "chart-6": {
         "$type": "color",
-        "$value": "#adbbc3",
+        "$value": "#95a3aa",
         "$description": "Chart series 6 (slate)."
       },
       "brand-cube-top": {

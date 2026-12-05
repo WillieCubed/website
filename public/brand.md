@@ -75,22 +75,22 @@ Status roles follow the same pattern, each with `on-`, `-container`, and `on-…
 | Role | Light | Dark | Use |
 | --- | --- | --- | --- |
 | `success` | `#2d6b2a` | `#94d789` | Completed, saved, healthy. |
-| `success-container` | `#aff4a3` | `#125214` | success messages and badges. |
+| `success-container` | `#aff4a3` | `#125214` | Success messages and badges. |
 | `warning` | `#7e5700` | `#f7bd56` | Needs attention but not broken. |
-| `warning-container` | `#ffdeac` | `#604100` | warning messages and badges. |
+| `warning-container` | `#ffdeac` | `#604100` | Warning messages and badges. |
 | `info` | `#315f9c` | `#a7c8ff` | Neutral notices and tips. |
-| `info-container` | `#d5e3ff` | `#104783` | info messages and badges. |
+| `info-container` | `#d5e3ff` | `#104783` | Info messages and badges. |
 
 Chart series, assigned in this order:
 
 | Token | Name | Light | Dark |
 | --- | --- | --- | --- |
-| `chart-1` | green | `#367564` | `#85c5b1` |
-| `chart-2` | clay | `#9e583a` | `#f9a481` |
-| `chart-3` | blue | `#3f6baa` | `#8fbafe` |
-| `chart-4` | ochre | `#8e6200` | `#e8af4a` |
-| `chart-5` | plum | `#875a93` | `#daa7e6` |
-| `chart-6` | slate | `#5f6d74` | `#adbbc3` |
+| `chart-1` | green | `#226453` | `#98d9c4` |
+| `chart-2` | clay | `#b96e4e` | `#dd8c6b` |
+| `chart-3` | blue | `#2b5a97` | `#b0cdff` |
+| `chart-4` | ochre | `#a97814` | `#cd9734` |
+| `chart-5` | plum | `#754981` | `#efbafa` |
+| `chart-6` | slate | `#76838b` | `#95a3aa` |
 
 Base palette, for the logo and illustration: Accent green `#2f6f5e`, Ink `#1c231e`, Paper `#f4f5ef`, Mint `#8fd1b8`, Tray `#e7eae2`, Muted `#69736b`.
 
@@ -160,7 +160,7 @@ Hypertext people read: prose, links, figures, notes.
 Surfaces people operate: controls, data, results.
 
 - Compact spacing: inline and stack inside components, group between them.
-- Controls are 40px tall in dense areas, 48px elsewhere; hit targets are at least 48px.
+- Controls are 40px tall in dense areas and 48px elsewhere; no target is smaller than 24px.
 - Labels in label-large; data and numbers in body-medium with tabular figures.
 - One primary action per view; everything else tonal, outlined, or quiet.
 - Results update in place. Show the previous value until the new one is ready; never replace a whole area with a spinner.
@@ -174,12 +174,13 @@ Surfaces people operate: controls, data, results.
 - **Button, outlined:** Transparent with a 1px outline border and on-surface text.
 - **Button, quiet:** Text only in primary; a surface-container-high fill appears on hover.
 - **Pressed and focus:** Pressed controls tighten from full radius to 8–16px. Focus is a 3px primary outline at a 3px offset, on keyboard focus only.
-- **Text field:** surface-container-high fill, 8px radius, 1px outline-variant border that becomes 2px primary on focus. Label above in label-large; help or error text below in body-small.
+- **Text field:** surface-container-high fill, 8px radius, 1px outline border (a boundary must reach 3:1) that becomes 2px primary on focus. Label above in label-large; help or error text below in body-small, tied to the field with aria-describedby.
 - **Select and menu:** Trigger looks like a text field with a chevron. The menu is surface-container-lowest, 12px radius, outline-variant border, the only place a small shadow is allowed.
-- **Checkbox, radio, switch:** primary when on, outline when off; 48px hit target even when the glyph is 20px.
+- **Checkbox, radio, switch:** primary when on; an outline border with an on-surface-variant mark when off. Selection never relies on color alone: add a check or a change in shape.
 - **Card:** surface-container-lowest, 1px outline-variant border, 16px radius, panel padding, no shadow. The whole card is the link when it leads somewhere.
 - **Table:** No outer border on the page; header row in label-medium, on-surface-variant; 1px outline-variant row dividers; numbers right-aligned with tabular figures; hovered row surface-container-high.
-- **Tabs:** Labels in title-small; the active tab gets on-surface text and a 3px primary indicator under it; others on-surface-variant.
+- **Tabs:** Labels in title-small; the active tab gets on-surface text and a 3px primary indicator under it; others on-surface-variant. Use real tabs (tablist, tab, tabpanel, arrow keys) only when they switch panels; to filter one view, use a segmented button.
+- **Segmented button:** A full-radius outline group; the selected segment gets secondary-container fill, on-secondary-container text, and a check icon.
 - **Chip and tag:** secondary-container fill, on-secondary-container text, full radius, label-medium.
 - **Badge and status:** The status role’s container fill with its on-container text, full radius, label-small. Pair color with a word or icon.
 - **Notice:** The status container color, 12px radius, an icon and one sentence; actions as quiet buttons.
@@ -189,7 +190,7 @@ Surfaces people operate: controls, data, results.
 - **Empty state:** One sentence in body-large saying what will appear and one action. No illustration required.
 - **Loading:** Keep layout stable with placeholders in surface-container-high. A progress bar uses primary on a full-radius outline-variant track.
 - **Code:** Mono font, surface-container fill, 8px radius; inline code at 0.9em.
-- **Chart:** Series take the categorical colors in order; gridlines outline-variant; axis labels label-medium in on-surface-variant; label lines directly instead of a legend when there are four or fewer.
+- **Chart:** Series take the categorical colors in order; gridlines outline-variant; axis labels label-medium in on-surface-variant. Never rely on hue alone: label series directly, and add a marker or pattern where series touch.
 
 ## Writing
 

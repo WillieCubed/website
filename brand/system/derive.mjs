@@ -29,7 +29,7 @@ export function statusRoles() {
     out[`${name}-container`] = [
       tone(p, 90),
       tone(p, 30),
-      `${name} messages and badges.`,
+      `${name[0].toUpperCase()}${name.slice(1)} messages and badges.`,
     ];
     out[`on-${name}-container`] = [
       tone(p, 10),
@@ -42,9 +42,12 @@ export function statusRoles() {
 
 /** Categorical chart colors, [light, dark], readable on surface in each. */
 export function chartColors() {
+  // Alternate tones so neighbors differ in lightness, not only hue.
+  const light = [38, 54, 38, 54, 38, 54];
+  const dark = [82, 66, 82, 66, 82, 66];
   return chartSeeds.map(([name, hex], i) => {
     const p = palette(hex);
-    return [`chart-${i + 1}`, name, tone(p, 45), tone(p, 75)];
+    return [`chart-${i + 1}`, name, tone(p, light.at(i)), tone(p, dark.at(i))];
   });
 }
 

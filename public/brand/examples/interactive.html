@@ -62,12 +62,12 @@
         --wc-on-info: light-dark(#ffffff, #003060);
         --wc-info-container: light-dark(#d5e3ff, #104783);
         --wc-on-info-container: light-dark(#001b3b, #d5e3ff);
-        --wc-chart-1: light-dark(#367564, #85c5b1);
-        --wc-chart-2: light-dark(#9e583a, #f9a481);
-        --wc-chart-3: light-dark(#3f6baa, #8fbafe);
-        --wc-chart-4: light-dark(#8e6200, #e8af4a);
-        --wc-chart-5: light-dark(#875a93, #daa7e6);
-        --wc-chart-6: light-dark(#5f6d74, #adbbc3);
+        --wc-chart-1: light-dark(#226453, #98d9c4);
+        --wc-chart-2: light-dark(#b96e4e, #dd8c6b);
+        --wc-chart-3: light-dark(#2b5a97, #b0cdff);
+        --wc-chart-4: light-dark(#a97814, #cd9734);
+        --wc-chart-5: light-dark(#754981, #efbafa);
+        --wc-chart-6: light-dark(#76838b, #95a3aa);
         --wc-brand-cube-top: light-dark(#8fd1b8, #f4f5ef);
         --wc-brand-cube-left: light-dark(#2f6f5e, #8fd1b8);
         --wc-brand-cube-right: light-dark(#1c231e, #2f6f5e);
@@ -267,7 +267,7 @@
         width: 100%;
         min-height: 40px;
         padding: 0 var(--wc-space-md);
-        border: 1px solid var(--wc-outline-variant);
+        border: 1px solid var(--wc-outline);
         border-radius: var(--wc-radius-lg);
         background: var(--wc-surface-container-high);
         color: var(--wc-on-surface);
@@ -312,9 +312,45 @@
       .segmented label + label span {
         border-left: 1px solid var(--wc-outline);
       }
-      .segmented input:checked + span {
+      .segmented input:checked + span,
+      .segmented button[aria-pressed='true'] {
         background: var(--wc-secondary-container);
         color: var(--wc-on-secondary-container);
+      }
+      .segmented input:checked + span::before,
+      .segmented button[aria-pressed='true']::before {
+        content: '';
+        width: 16px;
+        height: 16px;
+        margin-right: var(--wc-space-related);
+        background: currentColor;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+          center / contain no-repeat;
+      }
+      .segmented button {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        border: 0;
+        background: none;
+        color: var(--wc-on-surface);
+        font: inherit;
+        font-size: var(--wc-text-label-large);
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .segmented button + button {
+        border-left: 1px solid var(--wc-outline);
+      }
+      .segmented button:focus-visible {
+        outline: 3px solid var(--wc-primary);
+        outline-offset: -3px;
+      }
+      .day-type {
+        max-width: 24rem;
+        margin-bottom: var(--wc-space-stack);
       }
       .segmented input:focus-visible + span {
         outline: 3px solid var(--wc-primary);
@@ -348,7 +384,7 @@
         width: 20px;
         height: 20px;
         border-radius: 50%;
-        background: var(--wc-outline);
+        background: var(--wc-on-surface-variant);
         transition: transform var(--wc-duration-shape) var(--wc-ease-standard);
       }
       .switch input:checked {
@@ -464,28 +500,6 @@
         background: var(--wc-info-container);
         color: var(--wc-on-info-container);
       }
-      .tabs {
-        display: flex;
-        gap: var(--wc-space-lg);
-        margin: 0 0 var(--wc-space-stack);
-        border-bottom: 1px solid var(--wc-outline-variant);
-      }
-      .tabs button {
-        min-height: 48px;
-        padding: 0 var(--wc-space-related);
-        border: 0;
-        border-bottom: 3px solid transparent;
-        background: none;
-        color: var(--wc-on-surface-variant);
-        font: inherit;
-        font-size: var(--wc-text-title-small);
-        font-weight: 500;
-        cursor: pointer;
-      }
-      .tabs button[aria-selected='true'] {
-        border-bottom-color: var(--wc-primary);
-        color: var(--wc-on-surface);
-      }
       .chart svg {
         display: block;
         width: 100%;
@@ -540,7 +554,9 @@
         color: inherit;
       }
       @media (prefers-reduced-motion: reduce) {
-        * {
+        *,
+        *::before,
+        *::after {
           transition: none !important;
         }
       }
@@ -575,8 +591,11 @@
             max="30"
             step="1"
             value="12"
+            aria-describedby="headway-help"
           />
-          <span class="help">Minutes between buses at peak.</span>
+          <span class="help" id="headway-help"
+            >Minutes between buses at peak.</span
+          >
         </div>
         <div class="field">
           <label for="corridor">Corridor</label>
@@ -634,7 +653,7 @@
           <p>This scenario needs 4 more buses than the current fleet.</p>
           <button class="btn btn-quiet" type="button">Review fleet</button>
         </div>
-        <div class="stats">
+        <div class="stats" aria-live="polite">
           <div class="card">
             <div class="stat-label">Weekly boardings</div>
             <div class="stat-value" id="boardings">48,200</div>
@@ -650,14 +669,14 @@
         </div>
         <section class="card chart" aria-labelledby="chart-title">
           <h2 id="chart-title">Boardings by hour</h2>
-          <div class="tabs" role="tablist" aria-label="Day type">
-            <button role="tab" aria-selected="true" type="button">
+          <div class="segmented day-type" role="group" aria-label="Day type">
+            <button type="button" aria-pressed="true" data-scale="1">
               Weekday
             </button>
-            <button role="tab" aria-selected="false" type="button">
+            <button type="button" aria-pressed="false" data-scale="0.7">
               Saturday
             </button>
-            <button role="tab" aria-selected="false" type="button">
+            <button type="button" aria-pressed="false" data-scale="0.55">
               Sunday
             </button>
           </div>
@@ -689,18 +708,20 @@
                 width="12"
                 height="12"
                 rx="2"
-                fill="var(--wc-chart-6)"
+                fill="none"
+                stroke="var(--wc-chart-2)"
+                stroke-width="1.5"
               />
-              <text x="58" y="200">Current</text>
+              <text x="58" y="200">Current, outlined</text>
               <rect
-                x="128"
+                x="188"
                 y="190"
                 width="12"
                 height="12"
                 rx="2"
                 fill="var(--wc-chart-1)"
               />
-              <text x="146" y="200">This scenario</text>
+              <text x="206" y="200">This scenario, filled</text>
             </g>
           </svg>
         </section>
@@ -753,6 +774,9 @@
       const bars = document.getElementById('bars');
       function render() {
         const h = Number(range.value);
+        const scale = Number(
+          document.querySelector('.day-type [aria-pressed=true]').dataset.scale
+        );
         const lift = 1 + (15 - h) * 0.035;
         document.getElementById('headway-value').textContent = `${h} min`;
         document.getElementById('wait').textContent =
@@ -764,18 +788,20 @@
         bars.innerHTML = hours
           .map((v, i) => {
             const x = 52 + i * 56;
-            const cur = v * 110;
-            const next = Math.min(v * 110 * lift, 120);
-            return `<rect x="${x}" y="${140 - cur}" width="20" height="${cur}" rx="3" fill="var(--wc-chart-6)"/><rect x="${x + 22}" y="${140 - next}" width="20" height="${next}" rx="3" fill="var(--wc-chart-1)"/>`;
+            const cur = v * 110 * scale;
+            const next = Math.min(v * 110 * lift * scale, 120);
+            return `<rect x="${x + 0.75}" y="${140 - cur + 0.75}" width="18.5" height="${Math.max(cur - 1.5, 0)}" rx="3" fill="none" stroke="var(--wc-chart-2)" stroke-width="1.5"/><rect x="${x + 22}" y="${140 - next}" width="20" height="${next}" rx="3" fill="var(--wc-chart-1)"/>`;
           })
           .join('');
       }
       range.addEventListener('input', render);
-      document.querySelectorAll('[role=tab]').forEach((tab) =>
-        tab.addEventListener('click', () => {
-          document
-            .querySelectorAll('[role=tab]')
-            .forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+      const days = document.querySelectorAll('.day-type button');
+      days.forEach((day) =>
+        day.addEventListener('click', () => {
+          days.forEach((d) =>
+            d.setAttribute('aria-pressed', String(d === day))
+          );
+          render();
         })
       );
       render();

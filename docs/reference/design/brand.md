@@ -79,7 +79,7 @@ When changing geometry, review the diagram together with the file. A correct
 number rendered against an unexpected crop can still teach the wrong
 placement.
 
-### Rules for downloads, agents, and tools
+### Machine-readable rules
 
 `public/brand/guidelines.json` and `public/brand/guidelines.md` express the same
 rules with absolute URLs. Both are included in the kit zip, and `/llms.txt`
@@ -113,28 +113,22 @@ writing rules. Edit it, then run `pnpm brand:system`. That command writes:
 The site's stylesheet is an output like the others, so the site cannot use a
 color the published system does not describe. `tests/unit/brand/brand-system.test.mts`
 fails when any output differs from the source, when a text role drops below
-4.5:1 on its pair, or when the brief names a product it might be used for.
+4.5:1 on its pair, or when a brand file names what it will be used for.
 
 ### Why the brief is neutral
 
-The brief describes surfaces and components, never the tools or products that
-will read it. A reader applying it to a document, a small tool, or a slide gets
-the same rules. Wiring the brand into a particular workflow belongs in that
-workflow's own instructions.
-
-### Who may read it
-
-`app/robots.ts` keeps AI training crawlers off the site, with one exception:
-`Google-Extended` may read `/llms.txt` and everything under `/brand`. Gemini
-honors that token even when a person pastes a link into a chat, so without the
-exception it refuses to read the brand. The writings stay closed to it.
+The brief describes surfaces, components, and rules, never what someone
+will make with them. The same rules then apply to anything built in the
+brand. Instructions about when to use the brand belong wherever that work is
+set up, not in the brief.
 
 ### Rebuilding the logo kit
 
-`pnpm brand:build` also writes the `public/brand/` files above, so a full
-rebuild keeps them in the zip. `pnpm brand:system` runs without Xcode and
-updates the byte counts the brand page prints; the zip itself refreshes on the
-next full rebuild.
+`pnpm brand:build` also writes the `public/brand/` files above and puts them,
+with `DESIGN.md` and the example pages, in `williecubed-brand.zip`.
+`pnpm brand:system` runs without Xcode: when a kit file changes, it rebuilds
+the zip from the files already in `public/brand/` and updates the byte counts
+the brand page prints.
 
 ## The site's own exception
 

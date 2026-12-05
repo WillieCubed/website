@@ -29,6 +29,7 @@
     "media:fetch": "tsx scripts/media/fetch.mts fetch",
     "format": "prettier --write .",
     "brand:build": "node brand/build.mjs",
+    "brand:system": "node brand/system/build.mjs",
     "prepare": "husky",
     "brand:seeds": "node brand/resolve-brands.mjs",
     "test": "tsx --env-file=tests/unit/test.env --test --test-concurrency=2 'tests/unit/**/*.test.mts'",

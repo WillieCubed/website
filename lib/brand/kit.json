@@ -861,12 +861,12 @@
     {
       "label": "Design tokens (DTCG JSON)",
       "href": "/brand/tokens/williecubed.tokens.json",
-      "bytes": 7596
+      "bytes": 25750
     },
     {
       "label": "CSS custom properties",
       "href": "/brand/tokens/williecubed.css",
-      "bytes": 3813
+      "bytes": 7864
     }
   ],
   "appIcons": [

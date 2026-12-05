@@ -3,3 +3,6 @@ public/pagefind/
 public/search-index.json
 test-results/
 playwright-report/
+# Agent briefs stay compact: padded tables cost tokens.
+public/brand.md
+public/brand/DESIGN.md

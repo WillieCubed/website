@@ -91,6 +91,51 @@ independent policy source.
 the zip. That distinction keeps explanatory page graphics separate from the
 assets someone should use in their own work.
 
+## The design system
+
+[`brand/system/source.mjs`](../../../brand/system/source.mjs) holds the rest
+of the brand: color roles for light and dark, status and chart colors, spacing,
+radius, depth, motion, icons, two surface modes, component recipes, and the
+writing rules. Edit it, then run `pnpm brand:system`. That command writes:
+
+- `public/brand.md`: the whole system on one page, served at `/brand.md`.
+- `public/brand/DESIGN.md`: the same prose with YAML tokens, in the DESIGN.md
+  format.
+- `public/brand/tokens/`: CSS custom properties with `light-dark()` roles, and
+  W3C DTCG JSON.
+- `public/brand/examples/`: a reading page and an interactive page, each one
+  self-contained HTML file.
+- The marked regions of `app/globals.css`: the site's own colors, spacing, and
+  motion.
+- `lib/theme/tokens.ts`: colors for metadata, generated images, and plain
+  route-handler pages.
+
+The site's stylesheet is an output like the others, so the site cannot use a
+color the published system does not describe. `tests/unit/brand/brand-system.test.mts`
+fails when any output differs from the source, when a text role drops below
+4.5:1 on its pair, or when the brief names a product it might be used for.
+
+### Why the brief is neutral
+
+The brief describes surfaces and components, never the tools or products that
+will read it. A reader applying it to a document, a small tool, or a slide gets
+the same rules. Wiring the brand into a particular workflow belongs in that
+workflow's own instructions.
+
+### Who may read it
+
+`app/robots.ts` keeps AI training crawlers off the site, with one exception:
+`Google-Extended` may read `/llms.txt` and everything under `/brand`. Gemini
+honors that token even when a person pastes a link into a chat, so without the
+exception it refuses to read the brand. The writings stay closed to it.
+
+### Rebuilding the logo kit
+
+`pnpm brand:build` also writes the `public/brand/` files above, so a full
+rebuild keeps them in the zip. `pnpm brand:system` runs without Xcode and
+updates the byte counts the brand page prints; the zip itself refreshes on the
+next full rebuild.
+
 ## The site's own exception
 
 The cube on willie.page's footer shifts between one color and the full-color

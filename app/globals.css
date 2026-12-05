@@ -10,6 +10,7 @@
   /* Material 3 roles as light-dark() pairs: each follows color-scheme, which
      is the system's unless the visitor picked one in the command palette
      (the theme boundary below). */
+  /* @generated brand:colors start: edit the brand system source, then run pnpm brand:system */
   --color-primary: light-dark(#2f6f5e, #93d3bf);
   --color-on-primary: light-dark(#ffffff, #00382c);
   --color-primary-container: light-dark(#c9e8db, #2f6f5e);
@@ -31,7 +32,6 @@
   --color-surface-container-high: light-dark(#e7eae2, #272b29);
   --color-surface-container-highest: light-dark(#dfe3da, #323534);
   --color-on-surface: light-dark(#1c231e, #e1e3e0);
-  /* Dark enough for 4.5:1 on every surface container and brand container. */
   --color-on-surface-variant: light-dark(#5c665e, #bfc9c4);
   --color-outline: light-dark(#7f8981, #89938e);
   --color-outline-variant: light-dark(#dfe3da, #3f4945);
@@ -39,12 +39,30 @@
   --color-on-error: light-dark(#ffffff, #690005);
   --color-error-container: light-dark(#f9dedc, #93000a);
   --color-on-error-container: light-dark(#410e0b, #ffdad6);
-
+  --color-success: light-dark(#2d6b2a, #94d789);
+  --color-on-success: light-dark(#ffffff, #003a06);
+  --color-success-container: light-dark(#aff4a3, #125214);
+  --color-on-success-container: light-dark(#002202, #aff4a3);
+  --color-warning: light-dark(#7e5700, #f7bd56);
+  --color-on-warning: light-dark(#ffffff, #432c00);
+  --color-warning-container: light-dark(#ffdeac, #604100);
+  --color-on-warning-container: light-dark(#281900, #ffdeac);
+  --color-info: light-dark(#315f9c, #a7c8ff);
+  --color-on-info: light-dark(#ffffff, #003060);
+  --color-info-container: light-dark(#d5e3ff, #104783);
+  --color-on-info-container: light-dark(#001b3b, #d5e3ff);
+  --color-chart-1: light-dark(#367564, #85c5b1);
+  --color-chart-2: light-dark(#9e583a, #f9a481);
+  --color-chart-3: light-dark(#3f6baa, #8fbafe);
+  --color-chart-4: light-dark(#8e6200, #e8af4a);
+  --color-chart-5: light-dark(#875a93, #daa7e6);
+  --color-chart-6: light-dark(#5f6d74, #adbbc3);
   --color-brand-cube-top: light-dark(#8fd1b8, #f4f5ef);
   --color-brand-cube-left: light-dark(#2f6f5e, #8fd1b8);
   --color-brand-cube-right: light-dark(#1c231e, #2f6f5e);
   --color-scrim: #000000;
   --color-on-scrim: #ffffff;
+  /* @generated brand:colors end */
 
   /* Site-language aliases. Every alias resolves through a Material role. */
   --color-ground: var(--color-surface);
@@ -130,6 +148,7 @@
   --text-body-small--font-weight: 400;
 
   /* Named spacing steps used as p-lg, gap-md, and so on */
+  /* @generated brand:spacing start: edit the brand system source, then run pnpm brand:system */
   --spacing-2xs: 0.25rem;
   --spacing-xs: 0.25rem;
   --spacing-sm: 0.5rem;
@@ -138,8 +157,6 @@
   --spacing-xl: 1.5rem;
   --spacing-2xl: 2rem;
   --spacing-3xl: 3rem;
-
-  /* Semantic roles: choose the relationship before choosing its size. */
   --spacing-related: var(--spacing-xs);
   --spacing-inline: var(--spacing-sm);
   --spacing-stack: var(--spacing-lg);
@@ -148,6 +165,7 @@
   --spacing-control-block: var(--spacing-sm);
   --spacing-control-inline: var(--spacing-lg);
   --spacing-panel: var(--spacing-xl);
+  /* @generated brand:spacing end */
   --spacing-section-roomy: 2.5rem;
   --spacing-editor-clearance: 7rem;
   --spacing-fold-preview: 9.5rem;
@@ -179,9 +197,11 @@
   --breakpoint-desktop-large: 1440px;
 
   /* Motion */
+  /* @generated brand:motion start: edit the brand system source, then run pnpm brand:system */
   --ease-site: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-theme: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-theme: 520ms;
+  /* @generated brand:motion end */
 }
 
 :root {

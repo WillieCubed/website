@@ -1,0 +1,615 @@
+<!doctype html>
+<!-- @stamp -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Interactive page example · WillieCubed design system</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="@fonts" />
+    <style>
+      /* @tokens */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--wc-surface);
+        color: var(--wc-on-surface);
+        font-family: var(--wc-font-sans);
+        font-size: var(--wc-text-body-medium);
+        line-height: var(--wc-text-body-medium--line-height);
+        -webkit-font-smoothing: antialiased;
+      }
+      :focus-visible {
+        outline: 3px solid var(--wc-primary);
+        outline-offset: 3px;
+      }
+      .top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--wc-space-inline);
+        padding: var(--wc-space-md) var(--wc-space-xl);
+        border-bottom: 1px solid var(--wc-outline-variant);
+      }
+      .top h1 {
+        margin: 0;
+        font-size: var(--wc-text-title-large);
+        line-height: var(--wc-text-title-large--line-height);
+        font-weight: 600;
+      }
+      .top p {
+        margin: 0;
+        color: var(--wc-on-surface-variant);
+        font-size: var(--wc-text-body-small);
+        letter-spacing: var(--wc-text-body-small--letter-spacing);
+      }
+      .actions {
+        display: flex;
+        gap: var(--wc-space-inline);
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        min-height: calc(100vh - 73px);
+      }
+      @media (min-width: 840px) {
+        .layout {
+          grid-template-columns: 300px minmax(0, 1fr);
+        }
+      }
+      aside {
+        padding: var(--wc-space-panel);
+        background: var(--wc-surface-container);
+      }
+      aside h2,
+      .card h2 {
+        margin: 0 0 var(--wc-space-stack);
+        font-size: var(--wc-text-title-medium);
+        line-height: var(--wc-text-title-medium--line-height);
+        font-weight: 600;
+        letter-spacing: var(--wc-text-title-medium--letter-spacing);
+      }
+      .field {
+        display: grid;
+        gap: var(--wc-space-inline);
+        margin-bottom: var(--wc-space-group);
+      }
+      label,
+      .field-label {
+        font-size: var(--wc-text-label-large);
+        line-height: var(--wc-text-label-large--line-height);
+        font-weight: 600;
+        letter-spacing: var(--wc-text-label-large--letter-spacing);
+      }
+      .help {
+        color: var(--wc-on-surface-variant);
+        font-size: var(--wc-text-body-small);
+        line-height: 20px;
+        letter-spacing: var(--wc-text-body-small--letter-spacing);
+      }
+      input[type='text'],
+      select {
+        width: 100%;
+        min-height: 40px;
+        padding: 0 var(--wc-space-md);
+        border: 1px solid var(--wc-outline-variant);
+        border-radius: var(--wc-radius-lg);
+        background: var(--wc-surface-container-high);
+        color: var(--wc-on-surface);
+        font: inherit;
+      }
+      input[type='text']:focus,
+      select:focus {
+        outline: 2px solid var(--wc-primary);
+        outline-offset: -1px;
+      }
+      input[type='range'] {
+        width: 100%;
+        accent-color: var(--wc-primary);
+      }
+      .value {
+        font-variant-numeric: tabular-nums;
+        color: var(--wc-on-surface-variant);
+        font-weight: 400;
+      }
+      .segmented {
+        display: flex;
+        border: 1px solid var(--wc-outline);
+        border-radius: 9999px;
+        overflow: hidden;
+      }
+      .segmented label {
+        flex: 1;
+        position: relative;
+      }
+      .segmented input {
+        position: absolute;
+        opacity: 0;
+        inset: 0;
+      }
+      .segmented span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        cursor: pointer;
+      }
+      .segmented label + label span {
+        border-left: 1px solid var(--wc-outline);
+      }
+      .segmented input:checked + span {
+        background: var(--wc-secondary-container);
+        color: var(--wc-on-secondary-container);
+      }
+      .segmented input:focus-visible + span {
+        outline: 3px solid var(--wc-primary);
+        outline-offset: -3px;
+      }
+      .switch {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 48px;
+        cursor: pointer;
+      }
+      .switch input {
+        appearance: none;
+        width: 52px;
+        height: 32px;
+        margin: 0;
+        border: 2px solid var(--wc-outline);
+        border-radius: 9999px;
+        background: var(--wc-surface-container-highest);
+        position: relative;
+        cursor: pointer;
+        transition: background-color var(--wc-duration-effects)
+          var(--wc-ease-effects);
+      }
+      .switch input::after {
+        content: '';
+        position: absolute;
+        top: 4px;
+        left: 4px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--wc-outline);
+        transition: transform var(--wc-duration-shape) var(--wc-ease-standard);
+      }
+      .switch input:checked {
+        border-color: var(--wc-primary);
+        background: var(--wc-primary);
+      }
+      .switch input:checked::after {
+        transform: translateX(20px);
+        background: var(--wc-on-primary);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--wc-space-inline);
+        min-height: 40px;
+        padding: 0 var(--wc-space-control-inline);
+        border: 1px solid transparent;
+        border-radius: 9999px;
+        font: inherit;
+        font-size: var(--wc-text-label-large);
+        font-weight: 600;
+        letter-spacing: var(--wc-text-label-large--letter-spacing);
+        white-space: nowrap;
+        cursor: pointer;
+        transition:
+          background-color var(--wc-duration-effects) var(--wc-ease-effects),
+          border-radius var(--wc-duration-shape) var(--wc-ease-standard);
+      }
+      .btn:active {
+        border-radius: var(--wc-radius-lg);
+      }
+      .btn-primary {
+        background: var(--wc-primary);
+        color: var(--wc-on-primary);
+      }
+      .btn-primary:hover {
+        background: color-mix(
+          in srgb,
+          var(--wc-primary) 88%,
+          var(--wc-on-primary)
+        );
+      }
+      .btn-tonal {
+        background: var(--wc-primary-container);
+        color: var(--wc-on-primary-container);
+      }
+      .btn-outlined {
+        border-color: var(--wc-outline);
+        background: transparent;
+        color: var(--wc-on-surface);
+      }
+      .btn-quiet {
+        background: transparent;
+        color: var(--wc-primary);
+      }
+      .btn-quiet:hover,
+      .btn-outlined:hover {
+        background: var(--wc-surface-container-high);
+      }
+      .content {
+        display: grid;
+        gap: var(--wc-space-group);
+        align-content: start;
+        padding: var(--wc-space-panel);
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: var(--wc-space-stack);
+      }
+      .card {
+        padding: var(--wc-space-panel);
+        border: 1px solid var(--wc-outline-variant);
+        border-radius: var(--wc-radius-2xl);
+        background: var(--wc-surface-container-lowest);
+      }
+      .stat-label {
+        color: var(--wc-on-surface-variant);
+        font-size: var(--wc-text-label-medium);
+        line-height: var(--wc-text-label-medium--line-height);
+        font-weight: 600;
+        letter-spacing: var(--wc-text-label-medium--letter-spacing);
+      }
+      .stat-value {
+        margin-top: var(--wc-space-related);
+        font-size: var(--wc-text-headline-medium);
+        line-height: var(--wc-text-headline-medium--line-height);
+        font-weight: 600;
+        letter-spacing: var(--wc-text-headline-medium--letter-spacing);
+        font-variant-numeric: tabular-nums;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--wc-space-related);
+        padding: var(--wc-space-related) var(--wc-space-sm);
+        border-radius: 9999px;
+        font-size: var(--wc-text-label-small);
+        line-height: var(--wc-text-label-small--line-height);
+        font-weight: 600;
+        letter-spacing: var(--wc-text-label-small--letter-spacing);
+      }
+      .badge-success {
+        background: var(--wc-success-container);
+        color: var(--wc-on-success-container);
+      }
+      .badge-warning {
+        background: var(--wc-warning-container);
+        color: var(--wc-on-warning-container);
+      }
+      .badge-info {
+        background: var(--wc-info-container);
+        color: var(--wc-on-info-container);
+      }
+      .tabs {
+        display: flex;
+        gap: var(--wc-space-lg);
+        margin: 0 0 var(--wc-space-stack);
+        border-bottom: 1px solid var(--wc-outline-variant);
+      }
+      .tabs button {
+        min-height: 48px;
+        padding: 0 var(--wc-space-related);
+        border: 0;
+        border-bottom: 3px solid transparent;
+        background: none;
+        color: var(--wc-on-surface-variant);
+        font: inherit;
+        font-size: var(--wc-text-title-small);
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .tabs button[aria-selected='true'] {
+        border-bottom-color: var(--wc-primary);
+        color: var(--wc-on-surface);
+      }
+      .chart svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .axis {
+        fill: var(--wc-on-surface-variant);
+        font-family: var(--wc-font-sans);
+        font-size: 12px;
+      }
+      .table-scroll {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-variant-numeric: tabular-nums;
+      }
+      th {
+        padding: var(--wc-space-sm) var(--wc-space-md);
+        border-bottom: 1px solid var(--wc-outline-variant);
+        color: var(--wc-on-surface-variant);
+        font-size: var(--wc-text-label-medium);
+        font-weight: 600;
+        letter-spacing: var(--wc-text-label-medium--letter-spacing);
+        text-align: left;
+      }
+      td {
+        padding: var(--wc-space-md);
+        border-bottom: 1px solid var(--wc-outline-variant);
+      }
+      tbody tr:hover {
+        background: var(--wc-surface-container-high);
+      }
+      .num {
+        text-align: right;
+      }
+      .notice {
+        display: flex;
+        align-items: center;
+        gap: var(--wc-space-md);
+        padding: var(--wc-space-md) var(--wc-space-lg);
+        border-radius: var(--wc-radius-xl);
+        background: var(--wc-warning-container);
+        color: var(--wc-on-warning-container);
+      }
+      .notice p {
+        flex: 1;
+        margin: 0;
+      }
+      .notice .btn-quiet {
+        color: inherit;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <h1>Headway planner</h1>
+        <p>Sample data. Changes are not saved.</p>
+      </div>
+      <div class="actions">
+        <button class="btn btn-outlined" type="button">Export</button>
+        <button class="btn btn-primary" type="button">Save scenario</button>
+      </div>
+    </header>
+    <div class="layout">
+      <aside aria-label="Scenario controls">
+        <h2>Scenario</h2>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" type="text" value="Weekday core network" />
+        </div>
+        <div class="field">
+          <label for="headway"
+            >Headway <span class="value" id="headway-value">12 min</span></label
+          >
+          <input
+            id="headway"
+            type="range"
+            min="5"
+            max="30"
+            step="1"
+            value="12"
+          />
+          <span class="help">Minutes between buses at peak.</span>
+        </div>
+        <div class="field">
+          <label for="corridor">Corridor</label>
+          <select id="corridor">
+            <option>Downtown loop</option>
+            <option>Airport line</option>
+            <option>University</option>
+          </select>
+        </div>
+        <div class="field">
+          <span class="field-label" id="period-label">Period</span>
+          <div
+            class="segmented"
+            role="radiogroup"
+            aria-labelledby="period-label"
+          >
+            <label
+              ><input type="radio" name="period" checked /><span
+                >Peak</span
+              ></label
+            >
+            <label
+              ><input type="radio" name="period" /><span>Midday</span></label
+            >
+            <label
+              ><input type="radio" name="period" /><span>Night</span></label
+            >
+          </div>
+        </div>
+        <label class="switch"
+          >Include weekends <input type="checkbox" role="switch" checked
+        /></label>
+        <div class="actions">
+          <button class="btn btn-tonal" type="button">Compare</button>
+          <button class="btn btn-quiet" type="button">Reset</button>
+        </div>
+      </aside>
+      <main class="content">
+        <div class="notice" role="status">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"
+            />
+          </svg>
+          <p>This scenario needs 4 more buses than the current fleet.</p>
+          <button class="btn btn-quiet" type="button">Review fleet</button>
+        </div>
+        <div class="stats">
+          <div class="card">
+            <div class="stat-label">Weekly boardings</div>
+            <div class="stat-value" id="boardings">48,200</div>
+          </div>
+          <div class="card">
+            <div class="stat-label">Buses needed</div>
+            <div class="stat-value" id="buses">22</div>
+          </div>
+          <div class="card">
+            <div class="stat-label">Average wait</div>
+            <div class="stat-value" id="wait">6 min</div>
+          </div>
+        </div>
+        <section class="card chart" aria-labelledby="chart-title">
+          <h2 id="chart-title">Boardings by hour</h2>
+          <div class="tabs" role="tablist" aria-label="Day type">
+            <button role="tab" aria-selected="true" type="button">
+              Weekday
+            </button>
+            <button role="tab" aria-selected="false" type="button">
+              Saturday
+            </button>
+            <button role="tab" aria-selected="false" type="button">
+              Sunday
+            </button>
+          </div>
+          <svg
+            viewBox="0 0 960 220"
+            role="img"
+            aria-label="Boardings by hour, current service compared with this scenario"
+          >
+            <g stroke="var(--wc-outline-variant)">
+              <line x1="40" x2="952" y1="20" y2="20" />
+              <line x1="40" x2="952" y1="80" y2="80" />
+              <line x1="40" x2="952" y1="140" y2="140" />
+            </g>
+            <g class="axis">
+              <text x="32" y="24" text-anchor="end">4k</text>
+              <text x="32" y="84" text-anchor="end">2k</text>
+              <text x="32" y="144" text-anchor="end">0</text>
+              <text x="48" y="164">6a</text>
+              <text x="268" y="164">10a</text>
+              <text x="492" y="164">2p</text>
+              <text x="716" y="164">6p</text>
+              <text x="884" y="164">10p</text>
+            </g>
+            <g id="bars"></g>
+            <g class="axis">
+              <rect
+                x="40"
+                y="190"
+                width="12"
+                height="12"
+                rx="2"
+                fill="var(--wc-chart-6)"
+              />
+              <text x="58" y="200">Current</text>
+              <rect
+                x="128"
+                y="190"
+                width="12"
+                height="12"
+                rx="2"
+                fill="var(--wc-chart-1)"
+              />
+              <text x="146" y="200">This scenario</text>
+            </g>
+          </svg>
+        </section>
+        <section class="card" aria-labelledby="routes-title">
+          <h2 id="routes-title">Routes</h2>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Route</th>
+                  <th>Status</th>
+                  <th class="num">Buses</th>
+                  <th class="num">Boardings</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>2 · Main Street</td>
+                  <td><span class="badge badge-success">On target</span></td>
+                  <td class="num">8</td>
+                  <td class="num">18,400</td>
+                </tr>
+                <tr>
+                  <td>9 · Airport</td>
+                  <td>
+                    <span class="badge badge-warning">Short 4 buses</span>
+                  </td>
+                  <td class="num">7</td>
+                  <td class="num">14,100</td>
+                </tr>
+                <tr>
+                  <td>14 · University</td>
+                  <td><span class="badge badge-info">Proposed</span></td>
+                  <td class="num">7</td>
+                  <td class="num">15,700</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script>
+      // Results update in place as the controls change.
+      const hours = [
+        0.3, 0.9, 1, 0.6, 0.45, 0.5, 0.55, 0.6, 0.8, 1, 0.85, 0.5, 0.35, 0.25,
+        0.15, 0.1,
+      ];
+      const range = document.getElementById('headway');
+      const bars = document.getElementById('bars');
+      function render() {
+        const h = Number(range.value);
+        const lift = 1 + (15 - h) * 0.035;
+        document.getElementById('headway-value').textContent = `${h} min`;
+        document.getElementById('wait').textContent =
+          `${Math.round(h / 2)} min`;
+        document.getElementById('buses').textContent = Math.round(264 / h);
+        document.getElementById('boardings').textContent = Math.round(
+          41000 * lift
+        ).toLocaleString();
+        bars.innerHTML = hours
+          .map((v, i) => {
+            const x = 52 + i * 56;
+            const cur = v * 110;
+            const next = Math.min(v * 110 * lift, 120);
+            return `<rect x="${x}" y="${140 - cur}" width="20" height="${cur}" rx="3" fill="var(--wc-chart-6)"/><rect x="${x + 22}" y="${140 - next}" width="20" height="${next}" rx="3" fill="var(--wc-chart-1)"/>`;
+          })
+          .join('');
+      }
+      range.addEventListener('input', render);
+      document.querySelectorAll('[role=tab]').forEach((tab) =>
+        tab.addEventListener('click', () => {
+          document
+            .querySelectorAll('[role=tab]')
+            .forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+        })
+      );
+      render();
+    </script>
+  </body>
+</html>

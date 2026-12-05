@@ -55,7 +55,7 @@ function PageCompositionExamples() {
           <figcaption>Reading page</figcaption>
           <article>
             <p className="brand-type-eyebrow font-mono">
-              FIELD NOTES · SEPTEMBER 2026
+              Field notes · September 2026
             </p>
             <h4 className="text-headline-large">A city that moves together</h4>
             <p className="brand-type-annotation">
@@ -80,7 +80,7 @@ function PageCompositionExamples() {
         <figure className="brand-type-layout brand-type-landing">
           <figcaption>Prominent introduction</figcaption>
           <div>
-            <p className="brand-type-eyebrow font-mono">WILLIE CHALMERS III</p>
+            <p className="brand-type-eyebrow font-mono">Willie Chalmers III</p>
             <h4 className="text-display-small desktop:text-display-medium">
               I build software and systems for people.
             </h4>
@@ -97,7 +97,7 @@ function PageCompositionExamples() {
         <figure className="brand-type-layout brand-type-local">
           <figcaption>Local content and controls</figcaption>
           <div className="brand-type-local-card">
-            <p className="text-label-medium brand-type-category">PROJECT</p>
+            <p className="text-label-medium brand-type-category">Project</p>
             <h4 className="text-title-large">A better way home</h4>
             <p className="text-body-medium">
               A practical idea, explained in one or two sentences.

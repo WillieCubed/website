@@ -34,6 +34,7 @@ Avoid:
 - A centered hero with a large headline, a subtitle, and two buttons as the default opening.
 - Pure black or pure white page backgrounds.
 - Title Case Headings.
+- All-caps or overline text, including small labels, eyebrows, and table headers. Labels use sentence case.
 
 ## Color
 

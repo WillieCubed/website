@@ -69,6 +69,32 @@ for (const width of [390, 1440, 1920]) {
         (await page.locator('html').getAttribute('data-footer-static')) !==
         null;
       if (!stationary) expect(sheet!.x).toBeGreaterThan(0);
+      // TEMP diagnostic for a CI-only failure; removed after.
+      console.log(
+        'FRAME-DIAG',
+        route,
+        width,
+        JSON.stringify(
+          await page.evaluate(() => {
+            const r = document.documentElement;
+            const s = getComputedStyle(r);
+            const m = document.querySelector<HTMLElement>('#main');
+            const f = document.querySelector<HTMLElement>('footer');
+            return {
+              sy: scrollY,
+              sh: r.scrollHeight,
+              ih: innerHeight,
+              fp: s.getPropertyValue('--footer-p'),
+              sp: s.getPropertyValue('--sheet-p'),
+              fh: f?.offsetHeight,
+              mainSW: m?.scrollWidth,
+              mainCW: m?.clientWidth,
+              docSW: r.scrollWidth,
+              attrs: r.getAttributeNames().join(' '),
+            };
+          })
+        )
+      );
       const end = await contentEdges(main);
       const footer = await contentEdges(brand);
       expect(

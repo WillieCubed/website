@@ -13,7 +13,8 @@ import PDFDocument from 'pdfkit';
 import * as prettier from 'prettier';
 import SVGtoPDF from 'svg-to-pdfkit';
 
-import { typeScale } from './type-scale.mjs';
+import { COLOR } from './palette.mjs';
+import { formattedBrandFiles } from './system/build.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 // Every generated file gets this timestamp so rebuilding unchanged assets
@@ -25,26 +26,6 @@ const BOLD = opentype.loadSync(
   path.join(HERE, 'fonts/AtkinsonHyperlegibleNext-Bold.ttf')
 );
 
-const COLOR = {
-  green: {
-    hex: '#2f6f5e',
-    name: 'Accent green',
-    role: 'The mark’s tile and the site’s accent.',
-  },
-  ink: {
-    hex: '#1c231e',
-    name: 'Ink',
-    role: 'Text and the mark’s shadow facet.',
-  },
-  paper: {
-    hex: '#f4f5ef',
-    name: 'Paper',
-    role: 'Page background and the mark’s top facet.',
-  },
-  mint: { hex: '#8fd1b8', name: 'Mint', role: 'The mark’s lit facet.' },
-  tray: { hex: '#e7eae2', name: 'Tray', role: 'Card and tile surfaces.' },
-  muted: { hex: '#69736b', name: 'Muted', role: 'Secondary text.' },
-};
 const C = Object.fromEntries(Object.entries(COLOR).map(([k, v]) => [k, v.hex]));
 
 // ---------- Geometry ----------
@@ -853,66 +834,14 @@ write('android/play-store-512.png', png(mark.square(186), 512), {
   purpose: 'Google Play store listing icon (512px, full bleed)',
 });
 
-// Design tokens in the W3C Design Tokens Community Group format.
-const tokens = {
-  $description: 'WillieCubed brand tokens',
-  color: Object.fromEntries(
-    Object.entries(COLOR).map(([k, v]) => [
-      k,
-      { $type: 'color', $value: v.hex, $description: v.role },
-    ])
-  ),
-  font: {
-    display: {
-      $type: 'fontFamily',
-      $value: ['Atkinson Hyperlegible Next', 'system-ui', 'sans-serif'],
-    },
-    mono: {
-      $type: 'fontFamily',
-      $value: ['Atkinson Hyperlegible Mono', 'ui-monospace', 'monospace'],
-    },
-  },
-  typography: Object.fromEntries(
-    typeScale.map((role) => [
-      role.name,
-      {
-        $type: 'typography',
-        $description: role.use,
-        $value: {
-          fontFamily: '{font.display}',
-          fontSize: { value: role.size, unit: 'px' },
-          fontWeight: role.weight,
-          letterSpacing: {
-            value: Number(
-              (parseFloat(role.letterSpacing) * role.size).toFixed(3)
-            ),
-            unit: 'px',
-          },
-          lineHeight: role.lineHeight / role.size,
-        },
-      },
-    ])
-  ),
-};
-write(
-  'tokens/williecubed.tokens.json',
-  JSON.stringify(tokens, null, 2) + '\n',
-  { group: 'tokens', purpose: 'Design tokens (W3C DTCG format)' }
-);
-write(
-  'tokens/williecubed.css',
-  `:root {\n${Object.entries(COLOR)
-    .map(([k, v]) => `  --wc-${k}: ${v.hex};`)
-    .join(
-      '\n'
-    )}\n  --wc-font-display: 'Atkinson Hyperlegible Next', system-ui, sans-serif;\n  --wc-font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;\n${typeScale
-    .map(
-      (role) =>
-        `  --wc-text-${role.name}: ${role.size}px;\n  --wc-text-${role.name}--line-height: ${role.lineHeight}px;\n  --wc-text-${role.name}--font-weight: ${role.weight};\n  --wc-text-${role.name}--letter-spacing: ${role.letterSpacing};\n  --wc-text-${role.name}--font-family: var(--wc-font-display);`
-    )
-    .join('\n')}\n}\n`,
-  { group: 'tokens', purpose: 'CSS custom properties' }
-);
+// Design tokens, the tokens-plus-prose system file, and the example pages come from the design
+// system source, so a full rebuild keeps them in the kit and the zip.
+for (const [rel, data, purpose] of await formattedBrandFiles()) {
+  write(rel, data, {
+    group: rel.startsWith('tokens/') ? 'tokens' : 'system',
+    purpose,
+  });
+}
 
 await Promise.all(pending);
 

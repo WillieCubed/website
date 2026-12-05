@@ -4,8 +4,8 @@ import { MCP_ENDPOINT } from '@/lib/mcp/constants';
 import { absoluteUrl } from '@/lib/site/urls';
 import { isPrivatePreview } from '@/lib/studio/config';
 
-/** The design system and the summary that links it, open to Gemini. */
-const BRAND_PATHS = ['/llms.txt', '/brand'];
+/** The design system: the brand page, its files, and the one-page brief. */
+const BRAND_PATHS = ['/brand$', '/brand.md', '/brand/'];
 
 /**
  * Return crawler rules that allow public indexing and MCP access while
@@ -31,8 +31,8 @@ export default function robots(): MetadataRoute.Robots {
       // writings and the search artifacts that carry their full text. Search
       // crawlers and link-preview bots (Slackbot, LinkedInBot,
       // facebookexternalhit, Twitterbot) are not listed, so results and
-      // unfurls work. Google-Extended and Applebot-Extended opt out of
-      // training only; Googlebot and Applebot still index the site.
+      // unfurls work. Applebot-Extended opts out of training only; Applebot
+      // still indexes the site. Google-Extended has its own group below.
       {
         userAgent: [
           'GPTBot',
@@ -50,8 +50,9 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/'],
       },
       // Gemini honors Google-Extended even for a URL a person pastes into a
-      // chat, so the brand pages that exist to be reused are open to it. The
-      // rest of the site, including the writings, stays out of training.
+      // chat, so the brand pages that exist to be reused are open to it.
+      // Everything else, including the writings and the summary that lists
+      // them, stays out of training.
       {
         userAgent: ['Google-Extended'],
         allow: BRAND_PATHS,

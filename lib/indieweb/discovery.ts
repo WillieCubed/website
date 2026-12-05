@@ -142,7 +142,7 @@ export function buildLlmsSummary(
     // The crawler policy holds the same line: agents reading for a person and AI
     // search are welcome, training crawlers are disallowed site-wide except for
     // Google-Extended on the brand pages, which Gemini needs to read a pasted link.
-    `Assistants fetching pages for a reader and AI search engines are welcome to use this file, the pages it links, and the MCP server. AI training crawlers are not: [robots.txt](${SITE_URL}/robots.txt) disallows them across the whole site, except that Google-Extended may read this file and the design system under /brand.`,
+    `Assistants fetching pages for a reader and AI search engines are welcome to use this file, the pages it links, and the MCP server. AI training crawlers are not: [robots.txt](${SITE_URL}/robots.txt) disallows them across the whole site, except that Google-Extended may read the design system under /brand.`,
   ];
 
   if (writings.length > 0) {

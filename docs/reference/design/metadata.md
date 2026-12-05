@@ -105,3 +105,13 @@ When checking those previews, record which platform and client displayed them
 and whether the visible text still identifies both the initiative and the part.
 That result will help distinguish a title that needs editing from a platform
 that displays less text. Until then, keep the complete contextual title.
+
+## Crawler access
+
+`app/robots.ts` welcomes search engines and assistants that fetch a page for
+a reader, and keeps AI training crawlers off the whole site. One exception:
+`Google-Extended` may read `/brand`, `/brand.md`, and everything under
+`/brand/`. Gemini honors that token even when a person pastes a link into a
+chat, so without the exception it refuses to read the published design
+system. `/llms.txt` stays closed to it because it lists every writing's title
+and description.

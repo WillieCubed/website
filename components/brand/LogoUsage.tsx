@@ -269,38 +269,26 @@ function LogoVersionSelection() {
           <li key={choice.when}>
             <p className="brand-selection-when">{choice.when}</p>
             {choice.use.length > 0 ? (
-              <div className="brand-selection-uses">
-                {choice.use.map((use) => {
-                  const entry = kitEntry(use.name);
-                  return (
+              <p className="brand-selection-uses">
+                {choice.use.map((use, i) => (
+                  <span key={use.name}>
+                    {i > 0 && ' or '}
                     <a
-                      key={use.name}
-                      className="brand-selection-use"
-                      data-dark={entry.dark || undefined}
                       href={
-                        entry.downloads.find((f) => f.label === 'SVG')?.href
+                        kitEntry(use.name).downloads.find(
+                          (f) => f.label === 'SVG'
+                        )?.href
                       }
                       download
                     >
-                      <span className="brand-selection-thumb">
-                        <Image
-                          src={entry.preview}
-                          alt=""
-                          aria-hidden="true"
-                          width={80}
-                          height={24}
-                        />
-                      </span>
-                      <span className="brand-selection-label">
-                        {use.label}
-                        {use.background !== 'any' &&
-                          !use.label.includes(`on ${use.background}`) &&
-                          `, on ${use.background}`}
-                      </span>
+                      {use.label}
                     </a>
-                  );
-                })}
-              </div>
+                    {use.background !== 'any' &&
+                      !use.label.includes(`on ${use.background}`) &&
+                      ` on ${use.background} backgrounds`}
+                  </span>
+                ))}
+              </p>
             ) : (
               <p className="brand-selection-note">{choice.note}</p>
             )}

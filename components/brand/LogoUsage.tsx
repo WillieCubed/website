@@ -91,7 +91,6 @@ export function LogoUsage() {
 
       <LogoClearSpace />
       <LogoMinimumSizes />
-      <LogoVersionSelection />
       <LogoMistakes />
       <LogoGuidelines />
     </section>
@@ -254,47 +253,6 @@ function LogoMinimumSizes() {
           </figure>
         ))}
       </div>
-    </section>
-  );
-}
-
-function LogoVersionSelection() {
-  const { usage } = kit;
-  return (
-    <section className="brand-rule" aria-labelledby="choosing">
-      <h4 id="choosing">Choosing a version</h4>
-      <p>Start at the top and use the first one that fits.</p>
-      <ul className="brand-selection">
-        {usage.selection.map((choice) => (
-          <li key={choice.when}>
-            <p className="brand-selection-when">{choice.when}</p>
-            {choice.use.length > 0 ? (
-              <p className="brand-selection-uses">
-                {choice.use.map((use, i) => (
-                  <span key={use.name}>
-                    {i > 0 && ' or '}
-                    <a
-                      href={
-                        kitEntry(use.name).downloads.find(
-                          (f) => f.label === 'SVG'
-                        )?.href
-                      }
-                      download
-                    >
-                      {use.label}
-                    </a>
-                    {use.background !== 'any' &&
-                      !use.label.includes(`on ${use.background}`) &&
-                      ` on ${use.background} backgrounds`}
-                  </span>
-                ))}
-              </p>
-            ) : (
-              <p className="brand-selection-note">{choice.note}</p>
-            )}
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }

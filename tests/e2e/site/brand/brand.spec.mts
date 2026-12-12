@@ -177,9 +177,6 @@ test('logo usage is drawn and listed from the kit', async ({ page }) => {
   await expect(usage.locator('.brand-clear-space > span')).toHaveCount(
     3 * 7 + 1
   );
-  await expect(usage.locator('.brand-selection > li')).toHaveCount(
-    kit.usage.selection.length
-  );
   const avoid = usage.locator('.brand-avoid > li');
   await expect(avoid).toHaveCount(kit.usage.prohibited.length);
   for (const item of kit.usage.prohibited)

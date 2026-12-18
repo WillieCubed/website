@@ -172,7 +172,7 @@ export function PlatformFiles({ title }: PlatformFilesProps) {
         <summary className="site-control" aria-label={`${title}: browse files`}>
           {title}: files and setup
         </summary>
-        <h4>{title}</h4>
+        <h3>{title}</h3>
         <PlatformGuidance title={title} />
         <ul className="brand-files">
           {group.files.map((file) => (

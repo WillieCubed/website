@@ -80,9 +80,9 @@ function AvoidExample({ id }: AvoidExampleProps) {
 export function LogoUsage() {
   return (
     <section aria-labelledby="usage">
-      <h3 id="usage" className="brand-subheading">
+      <h2 id="usage" className="brand-subheading">
         Rules
-      </h3>
+      </h2>
       <p className="brand-section-note">
         Three rules keep the logo legible: leave room around it, don’t shrink it
         past its minimum, and don’t alter it. The numbers come straight from the
@@ -102,7 +102,7 @@ function LogoClearSpace() {
   const lockup = kitEntry('williecubed-lockup-ink');
   return (
     <section className="brand-rule" aria-labelledby="clear-space">
-      <h4 id="clear-space">Clear space</h4>
+      <h3 id="clear-space">Clear space</h3>
       <p>
         The cube needs room around it. I call that room <em>x</em>: a quarter of
         the cube’s height, the same gap that sits between the cube and my name.
@@ -145,7 +145,7 @@ function LogoClearSpace() {
               <ClearSpace src={entry.preview} usage={entry.usage} gap={gap} />
             </div>
             <figcaption>
-              <h5>{title}</h5>
+              <h4>{title}</h4>
               <p>{rule}</p>
             </figcaption>
           </figure>
@@ -163,7 +163,7 @@ function LogoMinimumSizes() {
   const small16 = tile.small?.downloads.find((file) => file.label === 'PNG 16');
   return (
     <section className="brand-rule" aria-labelledby="minimum-size">
-      <h4 id="minimum-size">Minimum size</h4>
+      <h3 id="minimum-size">Minimum size</h3>
       <p>
         Sizes measure the logo’s height. At {usage.smallMaxPx}px or smaller, I
         switch to a version with wider gaps so the faces don’t blur together.
@@ -243,7 +243,7 @@ function LogoMinimumSizes() {
               ))}
             </div>
             <figcaption>
-              <h5>{mark.label}, small</h5>
+              <h4>{mark.label}, small</h4>
               <AssetDownloads
                 files={mark.small?.downloads ?? []}
                 png="PNG 96"
@@ -260,7 +260,7 @@ function LogoMistakes() {
   const { usage } = kit;
   return (
     <section className="brand-rule" aria-labelledby="avoid">
-      <h4 id="avoid">What to avoid</h4>
+      <h3 id="avoid">What to avoid</h3>
       <p>
         The files already look the way they should. Most mistakes come from
         changing them.

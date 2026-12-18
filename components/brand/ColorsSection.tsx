@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 
 import CopyHex from '@/components/brand/CopyHex';
+import ReferenceTable, { HexCell } from '@/components/brand/ReferenceTable';
 
 import { kit } from '@/lib/brand/kit';
 import { system } from '@/lib/brand/system';
@@ -20,32 +21,24 @@ export default function ColorsSection() {
         green in them. The logo doesn’t need a separate set of colors to feel at
         home here.
       </p>
-      <ul className="brand-swatches">
-        {kit.colors.map((color) => (
-          <li key={color.key} className="brand-swatch">
-            <span
-              className="brand-chip"
-              style={{ backgroundColor: color.hex }}
-            />
-            <h3>{color.name}</h3>
-            <p>{color.role}</p>
-            <dl>
-              <dt>Hex</dt>
-              <dd>
-                <CopyHex name={color.name} value={color.hex} />
-              </dd>
-              <dt>RGB</dt>
-              <dd>
-                <code>{color.rgb}</code>
-              </dd>
-              <dt>OKLCH</dt>
-              <dd>
-                <code>{color.oklch}</code>
-              </dd>
-            </dl>
-          </li>
-        ))}
-      </ul>
+      <section aria-labelledby="color-palette">
+        <h2 id="color-palette" className="brand-subheading">
+          Palette
+        </h2>
+        <ul className="brand-swatches">
+          {kit.colors.map((color) => (
+            <li key={color.key} className="brand-swatch">
+              <span
+                className="brand-chip"
+                style={{ backgroundColor: color.hex }}
+              />
+              <h3>{color.name}</h3>
+              <CopyHex name={color.name} value={color.hex} />
+              <p>{color.role}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section aria-labelledby="color-roles">
         <h2 id="color-roles" className="brand-subheading">
@@ -75,10 +68,6 @@ export default function ColorsSection() {
                   </span>
                   <code>{role.fill}</code>
                   <p>{role.use}</p>
-                  <p className="brand-role-values">
-                    <code>{role.light}</code> light · <code>{role.dark}</code>{' '}
-                    dark
-                  </p>
                 </li>
               ))}
             </ul>
@@ -103,6 +92,46 @@ export default function ColorsSection() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section aria-labelledby="color-reference">
+        <h2 id="color-reference" className="brand-subheading">
+          Reference
+        </h2>
+        <p className="brand-section-note">
+          Every value on this page, for looking one up.
+        </p>
+        <ReferenceTable
+          caption="Palette values"
+          columns={['Color', 'Hex', 'RGB', 'OKLCH']}
+          rows={kit.colors.map((color) => [
+            color.name,
+            <HexCell key="hex" value={color.hex} />,
+            <code key="rgb">{color.rgb}</code>,
+            <code key="oklch">{color.oklch}</code>,
+          ])}
+        />
+        <ReferenceTable
+          caption="Role values"
+          columns={['Role', 'Light', 'Dark', 'Use']}
+          rows={[
+            ...system.roleGroups.flatMap((group) =>
+              group.pairs.map((role) => ({ ...role, name: role.fill }))
+            ),
+            ...system.lines,
+            ...system.chart.map((color) => ({
+              name: color.key,
+              light: color.light,
+              dark: color.dark,
+              use: `Chart series, ${color.name}.`,
+            })),
+          ].map((role) => [
+            <code key="name">{role.name}</code>,
+            <HexCell key="light" value={role.light} />,
+            <HexCell key="dark" value={role.dark} />,
+            role.use,
+          ])}
+        />
       </section>
     </section>
   );

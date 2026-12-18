@@ -7,6 +7,8 @@ export interface BrandPage {
   /** The document title, which has to make sense away from the site. */
   title: string;
   description: string;
+  /** One line for the chapter's card on the overview. */
+  summary?: string;
 }
 
 const OVERVIEW = sitePage('/brand');
@@ -27,6 +29,8 @@ export const brandChapters = [
     title: 'Brand logo',
     description:
       'The WillieCubed cube and its lockups to download, with clear space, minimum sizes, and what to avoid.',
+    summary:
+      'The cube, the versions with my name, and the rules for using them.',
   },
   {
     path: '/brand/colors',
@@ -34,6 +38,8 @@ export const brandChapters = [
     title: 'Brand colors',
     description:
       'The WillieCubed palette, the role each color plays in light and dark, and the chart colors.',
+    summary:
+      'The palette, the role each color plays in light and dark, and the chart colors.',
   },
   {
     path: '/brand/typography',
@@ -41,12 +47,14 @@ export const brandChapters = [
     title: 'Brand typography',
     description:
       'The WillieCubed typefaces, the type roles, and how they compose a page.',
+    summary: 'Two typefaces, fifteen type roles, and how they compose a page.',
   },
   {
     path: '/brand/space-and-shape',
     label: 'Space and shape',
     title: 'Brand space and shape',
     description: 'The WillieCubed spacing, corner radii, depth, and motion.',
+    summary: 'Spacing, corners, depth, and motion.',
   },
   {
     path: '/brand/applications',
@@ -54,6 +62,7 @@ export const brandChapters = [
     title: 'Brand applications',
     description:
       'Browser icons, social cards, and app icons made from the WillieCubed cube.',
+    summary: 'Browser icons, social cards, and app icons.',
   },
 ] as const satisfies readonly BrandPage[];
 

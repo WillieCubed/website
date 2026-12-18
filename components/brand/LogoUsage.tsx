@@ -104,10 +104,12 @@ function LogoClearSpace() {
     <section className="brand-rule" aria-labelledby="clear-space">
       <h3 id="clear-space">Clear space</h3>
       <p>
-        The cube needs room around it. I call that room <em>x</em>: a quarter of
-        the cube’s height, the same gap that sits between the cube and my name.
-        Every file ends where its drawing ends, so leave <em>x</em> clear
-        outside the file on every side.
+        <em>x</em> is a quarter of the cube’s height. Keep at least <em>x</em>{' '}
+        of empty space on every side of the logo. In each drawing the green band
+        is that space, and the four squares show <em>x</em> stacked against the
+        cube. In a lockup, <em>x</em> is also the gap between the cube and my
+        name. Every file ends where its drawing ends, so the space starts at the
+        file’s edge.
       </p>
       <div className="brand-clear-space-grid">
         {[

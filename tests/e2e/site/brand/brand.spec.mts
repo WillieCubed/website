@@ -59,6 +59,9 @@ test('typography guide shows composition and the complete role catalog', async (
   ).toBeVisible();
   await expect(guide.locator('[data-type-role]')).toHaveCount(15);
   await expect(
+    guide.getByRole('table', { name: 'Type role values' }).locator('tbody tr')
+  ).toHaveCount(15);
+  await expect(
     guide.locator('[data-type-role="display-large"] .brand-role-sample')
   ).toHaveCSS('font-size', '57px');
   await expect(
@@ -90,6 +93,10 @@ test('brand downloads, navigation, and disclosures work', async ({ page }) => {
   ];
   for (const file of expectedDownloads) expect(downloads).toContain(file.href);
   await page.goto('/brand');
+  const cards = page.locator('.brand-overview-card');
+  await expect(cards).toHaveCount(BRAND_PATHS.length - 1);
+  for (const [index, path] of BRAND_PATHS.slice(1).entries())
+    await expect(cards.nth(index)).toHaveAttribute('href', path);
   const pages = page.getByRole('navigation', { name: 'Brand pages' });
   await expect(pages.getByRole('link')).toHaveCount(BRAND_PATHS.length);
   await expect(

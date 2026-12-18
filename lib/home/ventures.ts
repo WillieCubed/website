@@ -237,8 +237,8 @@ const CURFEW_EVENING = {
   '--dusk-muted': '#5b5150',
 };
 
-/** Curfew's schedule window, as its website shows the current app. */
-const CURFEW_SCHEDULE = picture('curfew-schedule', 1080, 720);
+/** Curfew's Today window, counting down to the evening's curfew. */
+const CURFEW_TODAY = picture('curfew-today', 1080, 532);
 
 export const ventures: Venture[] = [
   {
@@ -252,8 +252,8 @@ export const ventures: Venture[] = [
     hidden: !CURFEW_LAUNCHED,
     body: {
       kind: 'scene',
-      ...CURFEW_SCHEDULE,
-      alt: 'Curfew’s weekly schedule, with work ending at 6:00 PM each day',
+      ...CURFEW_TODAY,
+      alt: 'Curfew’s Today view counting down 8:56 until curfew at 10:00 PM, with a Call it a day button',
       palette: CURFEW_EVENING,
     },
     detail: {

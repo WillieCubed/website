@@ -30,7 +30,7 @@ export const brandChapters = [
     description:
       'The WillieCubed cube and its lockups to download, with clear space, minimum sizes, and what to avoid.',
     summary:
-      'The cube, the versions with my name, and the rules for using them.',
+      'Cube, wordmark, and name lockups in SVG and PNG, with clear space and minimum sizes.',
   },
   {
     path: '/brand/colors',
@@ -39,7 +39,7 @@ export const brandChapters = [
     description:
       'The WillieCubed palette, the role each color plays in light and dark, and the chart colors.',
     summary:
-      'The palette, the role each color plays in light and dark, and the chart colors.',
+      'Six palette colors, twelve color roles in light and dark, and six chart colors.',
   },
   {
     path: '/brand/typography',
@@ -47,14 +47,16 @@ export const brandChapters = [
     title: 'Brand typography',
     description:
       'The WillieCubed typefaces, the type roles, and how they compose a page.',
-    summary: 'Two typefaces, fifteen type roles, and how they compose a page.',
+    summary:
+      'Atkinson Hyperlegible Next and Mono in fifteen roles, from a 57px display to an 11px label.',
   },
   {
     path: '/brand/space-and-shape',
     label: 'Space and shape',
     title: 'Brand space and shape',
     description: 'The WillieCubed spacing, corner radii, depth, and motion.',
-    summary: 'Spacing, corners, depth, and motion.',
+    summary:
+      'Eight spacing roles from 4px to 32px, five corner radii, and four motion durations.',
   },
   {
     path: '/brand/applications',
@@ -62,7 +64,8 @@ export const brandChapters = [
     title: 'Brand applications',
     description:
       'Browser icons, social cards, and app icons made from the WillieCubed cube.',
-    summary: 'Browser icons, social cards, and app icons.',
+    summary:
+      'Favicon, avatar, link preview, and app icons for Apple and Android.',
   },
 ] as const satisfies readonly BrandPage[];
 

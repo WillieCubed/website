@@ -5,7 +5,7 @@ import { Downloads } from '@/components/brand/Downloads.tsx';
 import { kit } from '@/lib/brand/kit';
 
 const INTRO =
-  'The cube, the colors, the type, and the rules I use across my projects.';
+  'Reference and guidance for how to make things feel like, well, me!';
 export default function BrandIntro() {
   return (
     <section className="brand-intro" aria-labelledby="brand-title">

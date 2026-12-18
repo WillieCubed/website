@@ -29,6 +29,7 @@ function Download({
       download
       aria-label={shortLabel ? label : undefined}
     >
+      <Icon name="download" size={16} />
       {shortLabel ? (
         <>
           <span className="brand-download-label-full">{label}</span>

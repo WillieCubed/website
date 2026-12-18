@@ -1,6 +1,7 @@
 import { typeFamilies, typeScale } from '@/brand/type-scale.mjs';
 import type { CSSProperties } from 'react';
 
+import CopyValue from '@/components/brand/CopyValue';
 import ReferenceTable from '@/components/brand/ReferenceTable';
 import SiteLink from '@/components/link/SiteLink';
 
@@ -207,15 +208,13 @@ function TypeReference() {
         Reference
       </h2>
       <p className="brand-type-guidance">
-        Every role’s values in one table. Each role is a class,{' '}
-        <code>text-</code> and its name, and a set of tokens under the same
-        name.
+        Every role’s values in one table. Select a class name to copy it.
       </p>
       <ReferenceTable
         caption="Type role values"
         columns={['Role', 'Size', 'Line height', 'Weight', 'Tracking', 'Use']}
         rows={typeScale.map((role) => [
-          <code key="name">{role.name}</code>,
+          <CopyValue key="name" value={`text-${role.name}`} />,
           `${role.size}px`,
           `${role.lineHeight}px`,
           role.weight,

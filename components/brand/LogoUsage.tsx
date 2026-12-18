@@ -12,7 +12,6 @@ function kitEntry(name: string) {
   if (!entry) throw new Error(`The brand kit has no ${name}`);
   return entry;
 }
-const percent = (share: number) => `${Math.round(share * 1000) / 10}%`;
 const SIZE_GROUPS: Array<{ label: string; kind: KitUsage['kind'] }> = [
   { label: 'Cube with the tile', kind: 'tile' },
   { label: 'Cube without the tile', kind: 'cube' },
@@ -116,17 +115,17 @@ function LogoClearSpace() {
           {
             entry: tile,
             title: 'With the tile',
-            rule: `x is ${percent(tile.usage.clearSpace?.ofWidth ?? 0)} of the tile’s width.`,
+            rule: 'x comes from the cube inside the tile, not from the tile’s edge.',
           },
           {
             entry: cube,
             title: 'Without the tile',
-            rule: `x is ${percent(cube.usage.clearSpace?.ofHeight ?? 0)} of the file’s height.`,
+            rule: 'x is a quarter of the file’s height.',
           },
           {
             entry: lockup,
             title: 'Lockups',
-            rule: `x is the gap between the cube and the name, ${percent(lockup.usage.clearSpace?.ofHeight ?? 0)} of the file’s height.`,
+            rule: 'x is also the gap between the cube and the name.',
             gap: true,
           },
         ].map(({ entry, title, rule, gap }) => (

@@ -24,7 +24,7 @@ test('brand actions keep separate focus and press states with usable targets', a
   await action.scrollIntoViewIfNeeded();
   await action.focus();
   await expect(action).toHaveCSS('outline-width', '3px');
-  await expect(action).toHaveCSS('border-radius', '12px');
+  await expect(action).toHaveCSS('border-radius', '24px');
   const before = (await action.boundingBox())!;
   expect(before.width).toBeGreaterThanOrEqual(48);
   expect(before.height).toBeGreaterThanOrEqual(48);

@@ -288,7 +288,8 @@
 .brand-more-formats {
   --control-fill: var(--color-card);
   --control-ink: var(--color-ink);
-  --control-rest-radius: 12px;
+  --control-rest-radius: 24px;
+  --control-border: 1px solid var(--color-outline-variant);
   width: 48px;
   height: 48px;
   flex: none;

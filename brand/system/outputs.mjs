@@ -439,32 +439,33 @@ ${scheme(1)}
 }
 
 /** The role pairs the brand page shows: a fill with the text that sits on it. */
+// Each fill, the text role made for it, and the plain name the page shows.
 const ROLE_GROUPS = [
   [
     'Surfaces',
     [
-      ['surface', 'on-surface'],
-      ['surface-container-lowest', 'on-surface'],
-      ['surface-container', 'on-surface'],
-      ['surface-container-high', 'on-surface-variant'],
+      ['surface', 'on-surface', 'Page'],
+      ['surface-container-lowest', 'on-surface', 'Card'],
+      ['surface-container', 'on-surface', 'Panel'],
+      ['surface-container-high', 'on-surface-variant', 'Tray'],
     ],
   ],
   [
     'Accents',
     [
-      ['primary', 'on-primary'],
-      ['primary-container', 'on-primary-container'],
-      ['secondary-container', 'on-secondary-container'],
-      ['tertiary-container', 'on-tertiary-container'],
+      ['primary', 'on-primary', 'Accent'],
+      ['primary-container', 'on-primary-container', 'Selected'],
+      ['secondary-container', 'on-secondary-container', 'Chip'],
+      ['tertiary-container', 'on-tertiary-container', 'Warm callout'],
     ],
   ],
   [
     'Status',
     [
-      ['success-container', 'on-success-container'],
-      ['warning-container', 'on-warning-container'],
-      ['info-container', 'on-info-container'],
-      ['error-container', 'on-error-container'],
+      ['success-container', 'on-success-container', 'Success'],
+      ['warning-container', 'on-warning-container', 'Warning'],
+      ['info-container', 'on-info-container', 'Info'],
+      ['error-container', 'on-error-container', 'Error'],
     ],
   ],
 ];
@@ -485,23 +486,38 @@ export function systemJson(sizes) {
     version: VERSION,
     roleGroups: ROLE_GROUPS.map(([name, pairs]) => ({
       name,
-      pairs: pairs.map(([fill, text]) => ({
+      pairs: pairs.map(([fill, text, label]) => ({
         fill,
         text,
+        label,
         light: all[fill][0],
         dark: all[fill][1],
         use: all[fill][2],
       })),
     })),
-    lines: ['outline', 'outline-variant'].map((name) => ({
+    lines: [
+      ['outline', 'Border'],
+      ['outline-variant', 'Hairline'],
+    ].map(([name, label]) => ({
       name,
+      label,
       light: all[name][0],
       dark: all[name][1],
       use: all[name][2],
     })),
+    // Every role in each scheme, for specimens that show both at once.
+    schemes: {
+      light: Object.fromEntries(
+        Object.entries(all).map(([name, [light]]) => [name, light])
+      ),
+      dark: Object.fromEntries(
+        Object.entries(all).map(([name, [, dark]]) => [name, dark])
+      ),
+    },
     chart: chartColors().map(([key, name, light, dark]) => ({
       key,
       name,
+      label: name[0].toUpperCase() + name.slice(1),
       light,
       dark,
     })),

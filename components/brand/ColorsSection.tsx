@@ -1,6 +1,8 @@
 import type { CSSProperties } from 'react';
 
+import ColorUsage from '@/components/brand/ColorUsage';
 import CopyHex from '@/components/brand/CopyHex';
+import CopyValue from '@/components/brand/CopyValue';
 import ReferenceTable, { HexCell } from '@/components/brand/ReferenceTable';
 
 import { kit } from '@/lib/brand/kit';
@@ -15,12 +17,11 @@ export default function ColorsSection() {
         Colors
       </h1>
       <p className="brand-section-note">
-        I use the same palette for the cube and this site. The paper color
-        becomes its top face, the text color becomes its shaded face, and mint
-        fills the third. Even the almost-black and almost-white have a little
-        green in them. The logo doesn’t need a separate set of colors to feel at
-        home here.
+        The cube and this site share one palette. Even the near-black and
+        near-white carry a little green.
       </p>
+      <ColorUsage />
+
       <section aria-labelledby="color-palette">
         <h2 id="color-palette" className="brand-subheading">
           Palette
@@ -66,8 +67,9 @@ export default function ColorsSection() {
                   >
                     Aa
                   </span>
-                  <code>{role.fill}</code>
+                  <h4>{role.label}</h4>
                   <p>{role.use}</p>
+                  <code>{role.fill}</code>
                 </li>
               ))}
             </ul>
@@ -87,8 +89,8 @@ export default function ColorsSection() {
           {system.chart.map((color) => (
             <li key={color.key}>
               <span style={{ background: pair(color.light, color.dark) }} />
+              <h3>{color.label}</h3>
               <code>{color.key}</code>
-              <p>{color.name}</p>
             </li>
           ))}
         </ul>
@@ -99,7 +101,7 @@ export default function ColorsSection() {
           Reference
         </h2>
         <p className="brand-section-note">
-          Every value on this page, for looking one up.
+          Every value on this page. Select one to copy it.
         </p>
         <ReferenceTable
           caption="Palette values"
@@ -107,13 +109,13 @@ export default function ColorsSection() {
           rows={kit.colors.map((color) => [
             color.name,
             <HexCell key="hex" value={color.hex} />,
-            <code key="rgb">{color.rgb}</code>,
-            <code key="oklch">{color.oklch}</code>,
+            <CopyValue key="rgb" value={color.rgb} />,
+            <CopyValue key="oklch" value={color.oklch} />,
           ])}
         />
         <ReferenceTable
           caption="Role values"
-          columns={['Role', 'Light', 'Dark', 'Use']}
+          columns={['Role', 'Token', 'Light', 'Dark', 'Use']}
           rows={[
             ...system.roleGroups.flatMap((group) =>
               group.pairs.map((role) => ({ ...role, name: role.fill }))
@@ -121,12 +123,14 @@ export default function ColorsSection() {
             ...system.lines,
             ...system.chart.map((color) => ({
               name: color.key,
+              label: `${color.label} series`,
               light: color.light,
               dark: color.dark,
-              use: `Chart series, ${color.name}.`,
+              use: 'Charts.',
             })),
           ].map((role) => [
-            <code key="name">{role.name}</code>,
+            role.label,
+            <CopyValue key="name" value={role.name} />,
             <HexCell key="light" value={role.light} />,
             <HexCell key="dark" value={role.dark} />,
             role.use,

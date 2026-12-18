@@ -251,14 +251,14 @@
 .brand-overview-shapes,
 .brand-overview-icons {
   display: flex;
-  flex-wrap: wrap;
+  width: 100%;
   align-items: center;
   justify-content: center;
   gap: var(--spacing-lg);
 }
 .brand-overview-shapes span {
-  width: 56px;
-  height: 56px;
+  flex: 0 1 56px;
+  aspect-ratio: 1;
   background: var(--brand-green);
 }
 .brand-overview-icons img {
@@ -342,4 +342,167 @@
    card. */
 .brand-sections > * {
   min-width: 0;
+}
+
+/* A value that copies itself. The icon marks it as a control. */
+.brand-copy-value {
+  /* Holds its hidden status text, so the text scrolls with the table. */
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  min-height: 32px;
+  padding: 0 var(--spacing-sm);
+  margin-inline-start: calc(-1 * var(--spacing-sm));
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: none;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.brand-copy-value svg {
+  flex: none;
+  color: var(--color-muted);
+}
+.brand-copy-value:hover {
+  background: var(--color-surface-container-high);
+}
+.brand-copy-value:hover svg,
+.brand-copy-value[data-status='copied'] svg {
+  color: var(--color-accent);
+}
+.brand-copy-value:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.brand-page :is(.brand-roles h4, .brand-chart-colors h3) {
+  margin-block: 0;
+  color: var(--color-ink);
+  font-size: var(--text-title-medium);
+  font-weight: 600;
+}
+.brand-page :is(.brand-roles, .brand-chart-colors) li code {
+  margin-top: var(--spacing-xs);
+  color: var(--color-muted);
+}
+
+/* How color is used: the share each color takes, then two small scenes, each
+   shown in light and in dark. */
+.brand-color-shares {
+  margin: 0 0 var(--spacing-xl);
+}
+.brand-color-shares > div {
+  display: flex;
+  overflow: hidden;
+  height: 3rem;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-xl);
+}
+.brand-color-shares figcaption {
+  margin-top: var(--spacing-sm);
+  color: var(--color-muted);
+  font-size: var(--text-body-small);
+}
+/* The drawing takes the spare height, so captions line up across a row. */
+.brand-color-figure {
+  grid-template-rows: 1fr auto;
+  border: 1px solid var(--color-outline-variant);
+}
+.brand-color-scenes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 600px) {
+  .brand-color-scenes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.brand-color-scene {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-md);
+  min-width: 0;
+  min-height: 320px;
+  padding: var(--spacing-xl);
+  background: var(--scene-surface);
+  color: var(--scene-on-surface);
+}
+.brand-color-scene p {
+  margin: 0;
+}
+.brand-scene-meta {
+  color: var(--scene-on-surface-variant);
+  font-size: var(--text-label-medium);
+}
+.brand-scene-title {
+  font-size: var(--text-title-large);
+  line-height: var(--text-title-large--line-height);
+  font-weight: 600;
+  text-wrap: balance;
+}
+.brand-scene-body {
+  font-size: var(--text-body-small);
+  line-height: 1.5;
+}
+.brand-scene-link {
+  color: var(--scene-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.brand-scene-actions,
+.brand-scene-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: var(--text-label-medium);
+  font-weight: 600;
+}
+.brand-scene-button,
+.brand-scene-quiet,
+.brand-scene-chips span,
+.brand-scene-status {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-3xl);
+}
+.brand-scene-button {
+  background: var(--scene-primary);
+  color: var(--scene-on-primary);
+}
+.brand-scene-quiet {
+  color: var(--scene-primary);
+}
+.brand-scene-chips span {
+  background: var(--scene-surface-container-high);
+  color: var(--scene-on-surface-variant);
+}
+.brand-scene-chips span[data-selected] {
+  background: var(--scene-primary-container);
+  color: var(--scene-on-primary-container);
+}
+.brand-scene-status[data-status='success'] {
+  background: var(--scene-success-container);
+  color: var(--scene-on-success-container);
+}
+.brand-scene-status[data-status='warning'] {
+  background: var(--scene-warning-container);
+  color: var(--scene-on-warning-container);
+}
+.brand-scene-panel {
+  display: grid;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-xl);
+  background: var(--scene-surface-container-high);
+}
+.brand-scene-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--spacing-xs);
+  height: 56px;
+  margin-top: var(--spacing-sm);
+}
+.brand-scene-bars span {
+  flex: 1;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
 }

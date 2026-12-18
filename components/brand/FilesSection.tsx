@@ -13,7 +13,7 @@ const GROUPS = [
   {
     id: 'files-system',
     title: 'Design system',
-    note: 'This page as plain text: colors, type, spacing, components, and writing rules.',
+    note: 'The brand as plain text: colors, type, spacing, components, and writing rules.',
     files: system.files.system,
   },
   {
@@ -37,7 +37,7 @@ export default function FilesSection() {
         Files
       </h2>
       <p className="brand-section-note">
-        Everything on this page comes from one source, and these are its files.
+        The whole brand comes from one source, and these are its files.
       </p>
       <div className="brand-files">
         {GROUPS.map((group) => (

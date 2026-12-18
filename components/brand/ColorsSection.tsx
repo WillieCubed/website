@@ -10,9 +10,9 @@ const pair = (light: string, dark: string) => `light-dark(${light}, ${dark})`;
 export default function ColorsSection() {
   return (
     <section className="brand-chapter" aria-labelledby="color">
-      <h2 id="color" tabIndex={-1}>
+      <h1 id="color" tabIndex={-1}>
         Colors
-      </h2>
+      </h1>
       <p className="brand-section-note">
         I use the same palette for the cube and this site. The paper color
         becomes its top face, the text color becomes its shaded face, and mint
@@ -48,9 +48,9 @@ export default function ColorsSection() {
       </ul>
 
       <section aria-labelledby="color-roles">
-        <h3 id="color-roles" className="brand-subheading">
+        <h2 id="color-roles" className="brand-subheading">
           Roles
-        </h3>
+        </h2>
         <p className="brand-section-note">
           A page never picks a hex. It picks a role, and each role has a light
           and a dark value. Every fill below is shown with the text color made
@@ -58,7 +58,7 @@ export default function ColorsSection() {
         </p>
         {system.roleGroups.map((group) => (
           <div key={group.name} className="brand-roles">
-            <h4>{group.name}</h4>
+            <h3>{group.name}</h3>
             <ul>
               {group.pairs.map((role) => (
                 <li key={role.fill}>
@@ -87,9 +87,9 @@ export default function ColorsSection() {
       </section>
 
       <section aria-labelledby="color-charts">
-        <h3 id="color-charts" className="brand-subheading">
+        <h2 id="color-charts" className="brand-subheading">
           Charts
-        </h3>
+        </h2>
         <p className="brand-section-note">
           Six series colors, used in this order. Neighbors differ in lightness
           as well as hue, so a chart never depends on hue alone.

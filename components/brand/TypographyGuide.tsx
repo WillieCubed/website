@@ -36,9 +36,9 @@ export default function TypographyGuide() {
 function PageCompositionExamples() {
   return (
     <section className="brand-type-section" aria-labelledby="type-compose">
-      <h3 id="type-compose" className="brand-subheading">
+      <h2 id="type-compose" className="brand-subheading">
         Composing a page
-      </h3>
+      </h2>
       <p className="brand-type-guidance">
         Start with the content’s place in the page. Use a headline for a reading
         page title, then an optional body-large subtitle that adds context
@@ -57,7 +57,7 @@ function PageCompositionExamples() {
             <p className="brand-type-eyebrow font-mono">
               Field notes · September 2026
             </p>
-            <h4 className="text-headline-large">A city that moves together</h4>
+            <h3 className="text-headline-large">A city that moves together</h3>
             <p className="brand-type-annotation">
               Subtitle, when it helps · body large
             </p>
@@ -69,7 +69,7 @@ function PageCompositionExamples() {
               Every trip tells us something about the city around us. The
               details matter most when we listen to the people making them.
             </p>
-            <h5 className="text-headline-small">What we noticed</h5>
+            <h4 className="text-headline-small">What we noticed</h4>
             <p className="text-body-medium">
               A useful story gives each idea room to breathe and a clear place
               in the whole.
@@ -81,9 +81,9 @@ function PageCompositionExamples() {
           <figcaption>Prominent introduction</figcaption>
           <div>
             <p className="brand-type-eyebrow font-mono">Willie Chalmers III</p>
-            <h4 className="text-display-small desktop:text-display-medium">
+            <h3 className="text-display-small desktop:text-display-medium">
               I build software and systems for people.
-            </h4>
+            </h3>
             <p className="text-body-large">
               Across products and public life, I make complicated things easier
               to use.
@@ -98,7 +98,7 @@ function PageCompositionExamples() {
           <figcaption>Local content and controls</figcaption>
           <div className="brand-type-local-card">
             <p className="text-label-medium brand-type-category">Project</p>
-            <h4 className="text-title-large">A better way home</h4>
+            <h3 className="text-title-large">A better way home</h3>
             <p className="text-body-medium">
               A practical idea, explained in one or two sentences.
             </p>
@@ -119,9 +119,9 @@ function PageCompositionExamples() {
 function TypefaceGuidance() {
   return (
     <section className="brand-type-section" aria-labelledby="type-faces">
-      <h3 id="type-faces" className="brand-subheading">
+      <h2 id="type-faces" className="brand-subheading">
         The two faces
-      </h3>
+      </h2>
       <div className="brand-type-faces">
         <div className="brand-type-face">
           <p className="brand-type-face-sample">Atkinson Hyperlegible Next</p>
@@ -147,9 +147,9 @@ function TypefaceGuidance() {
 function TypeRoleCatalog() {
   return (
     <section className="brand-type-section" aria-labelledby="type-roles">
-      <h3 id="type-roles" className="brand-subheading">
+      <h2 id="type-roles" className="brand-subheading">
         Type roles
-      </h3>
+      </h2>
       <p className="brand-type-guidance">
         These are the site’s adapted Material 3 roles, shown at their actual
         sizes. Pick a role by what the text does, then choose the appropriate
@@ -160,7 +160,7 @@ function TypeRoleCatalog() {
         {typeFamilies.map((family) => (
           <div className="brand-type-group" key={family.name}>
             <div className="brand-type-group-heading">
-              <h4>{family.name}</h4>
+              <h3>{family.name}</h3>
               <p>{family.description}</p>
             </div>
             <div className="brand-type-role-list">
@@ -175,7 +175,7 @@ function TypeRoleCatalog() {
                     key={role.name}
                   >
                     <div className="brand-type-role-description">
-                      <h5>{role.name.replace('-', ' ')}</h5>
+                      <h4>{role.name.replace('-', ' ')}</h4>
                       <p>{role.use}</p>
                       <code>text-{role.name}</code>
                     </div>

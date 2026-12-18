@@ -3,18 +3,18 @@ import { system } from '@/lib/brand/system';
 export default function ShapeSection() {
   return (
     <section className="brand-chapter" aria-labelledby="shape">
-      <h2 id="shape" tabIndex={-1}>
+      <h1 id="shape" tabIndex={-1}>
         Space and shape
-      </h2>
+      </h1>
       <p className="brand-section-note">
         Spacing is named for the relationship it expresses, not its size.
         Corners get rounder as things get larger, and controls are fully round.
       </p>
 
       <section aria-labelledby="spacing">
-        <h3 id="spacing" className="brand-subheading">
+        <h2 id="spacing" className="brand-subheading">
           Spacing
-        </h3>
+        </h2>
         <ul className="brand-rows brand-spacing">
           {system.spacing.map((step) => (
             <li key={step.role}>
@@ -31,9 +31,9 @@ export default function ShapeSection() {
       </section>
 
       <section aria-labelledby="radius">
-        <h3 id="radius" className="brand-subheading">
+        <h2 id="radius" className="brand-subheading">
           Corners
-        </h3>
+        </h2>
         <ul className="brand-radii">
           {system.radius.map((radius) => (
             <li key={radius.name}>
@@ -49,16 +49,16 @@ export default function ShapeSection() {
       </section>
 
       <section aria-labelledby="elevation">
-        <h3 id="elevation" className="brand-subheading">
+        <h2 id="elevation" className="brand-subheading">
           Depth
-        </h3>
+        </h2>
         <p className="brand-section-note">{system.elevation}</p>
       </section>
 
       <section aria-labelledby="motion">
-        <h3 id="motion" className="brand-subheading">
+        <h2 id="motion" className="brand-subheading">
           Motion
-        </h3>
+        </h2>
         <p className="brand-section-note">
           Motion answers an action. Nothing moves for decoration, and everything
           stops when someone asks for reduced motion.

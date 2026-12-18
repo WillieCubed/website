@@ -3,7 +3,7 @@
 .brand-roles + .brand-roles {
   margin-top: var(--spacing-xl);
 }
-.brand-roles h4 {
+.brand-roles h3 {
   margin: 0 0 var(--spacing-md);
   color: var(--color-muted);
   font-size: var(--text-label-large);

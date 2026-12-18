@@ -125,8 +125,8 @@
   border-radius: var(--radius-xl);
   background: var(--color-card);
 }
-.brand-type-layout h4,
-.brand-type-layout h5 {
+.brand-type-layout h3,
+.brand-type-layout h4 {
   margin: 0;
   color: var(--color-ink);
   text-wrap: balance;
@@ -143,14 +143,14 @@
   font-weight: 600;
   letter-spacing: 0.04em;
 }
-.brand-type-reading h4 {
+.brand-type-reading h3 {
   margin-bottom: 12px;
 }
 .brand-type-reading p.text-body-medium {
   max-width: 62ch;
   margin: var(--spacing-stack) 0 0;
 }
-.brand-type-reading h5 {
+.brand-type-reading h4 {
   margin-top: 28px;
 }
 .brand-type-reading .brand-type-subtitle {

@@ -9,6 +9,7 @@ import SkipLink from '@/components/site/SkipLink';
 
 import { PUBLICATION_URI } from '@/lib/atproto/config';
 import { ENDPOINT_DISCOVERY_LINKS } from '@/lib/indieweb/discovery-links';
+import { cubeEntranceScript } from '@/lib/site/cube-entrance';
 import { site } from '@/lib/site/identity';
 import { SPECULATION_RULES } from '@/lib/site/speculation-rules';
 import { isPrivatePreview } from '@/lib/studio/config';
@@ -103,6 +104,10 @@ export default async function RootLayout({
         <script
           id="theme-transition"
           dangerouslySetInnerHTML={{ __html: themeTransitionScript }}
+        />
+        <script
+          id="cube-entrance"
+          dangerouslySetInnerHTML={{ __html: cubeEntranceScript }}
         />
         {/* IndieWeb discovery: where to send mentions and posts, who vouches
             for this site, and where the feeds live. */}

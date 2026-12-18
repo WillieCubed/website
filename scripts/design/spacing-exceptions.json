@@ -8,6 +8,13 @@
   },
   {
     "file": "components/site/footer-dock.css",
+    "selector": ".site-footer .site-footer__mark-button",
+    "property": "margin-inline-start",
+    "value": "calc(-1 * (var(--spacing-sm) + 1px) * var(--dock, 1))",
+    "reason": "Hangs the cube control's token padding and 1px border outside the text line so the cube artwork aligns with the tagline and page links."
+  },
+  {
+    "file": "components/site/footer-dock.css",
     "selector": ".site-footer",
     "property": "--footer-brand-size",
     "value": "clamp(22px, 6.7vw, 30px)",

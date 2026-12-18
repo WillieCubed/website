@@ -1,36 +1,27 @@
-/* Curfew's launch tile: a regular tile whose picture is Curfew's evening
-   scene, framed the way other tiles frame a screenshot. */
+/* Curfew's tile: its evening landscape fills the whole tile, with a live
+   clock set in the middle on frosted glass. */
 .home {
   /* The scene's --dusk-* colors arrive inline with the tile's venture
      record, so it stays Curfew's evening in both themes. */
-  .slideshow {
-    position: absolute;
-    inset: 0;
-  }
-  .launch-frame {
-    position: absolute;
-    left: 7%;
-    right: 7%;
-    top: 15%;
-    bottom: 64px;
-    overflow: hidden;
-    border-radius: 9px;
+  .tile.launch,
+  .tile.launch[data-branded]:is(.hover, .hit) {
     background: var(--dusk-near);
     color: var(--dusk-ink);
-    box-shadow:
-      0 1px 0 color-mix(in srgb, var(--color-scrim) 5%, transparent),
-      0 18px 40px -22px color-mix(in srgb, var(--color-scrim) 50%, transparent);
-    transition: translate 420ms var(--ease-site);
   }
-  .tile.hit .launch-frame {
-    translate: 0 -8px;
+  .tile.launch .head,
+  .tile.launch[data-branded]:is(.hover, .hit) .head {
+    color: var(--dusk-muted);
   }
 
-  /* The sun drops and the sky darkens a step with each slide. */
+  .curfew-scene {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
   .landscape {
     position: absolute;
     inset: 0;
-    overflow: hidden;
     background: linear-gradient(
       180deg,
       var(--dusk-sky) 0%,
@@ -38,29 +29,20 @@
       var(--dusk-glow) 75%
     );
   }
-  .landscape::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--dusk-night);
-    opacity: calc(var(--dusk, 0) * 0.45);
-    transition: opacity 1400ms var(--ease-site);
-  }
+  /* The sun sets straight behind the clock, so the scene stays balanced. */
   .landscape .sun {
     position: absolute;
-    left: 76%;
-    top: calc(26% + var(--dusk, 0) * 40%);
-    width: 30%;
+    left: 50%;
+    top: 34%;
+    width: 34%;
     aspect-ratio: 1;
     border-radius: 50%;
     background: var(--dusk-sun);
-    box-shadow: 0 0 60px 6px
+    box-shadow: 0 0 80px 10px
       color-mix(in srgb, var(--dusk-sun) 40%, transparent);
     translate: -50% 0;
     transform: translate(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -8px));
-    transition:
-      top 1400ms var(--ease-site),
-      transform 600ms var(--ease-site);
+    transition: transform 600ms var(--ease-site);
   }
   .landscape svg {
     position: absolute;
@@ -83,56 +65,12 @@
     transform: translate(calc(var(--px, 0) * -3px), calc(var(--py, 0) * -1px));
   }
 
-  .slides {
+  .curfew-stage {
     position: absolute;
     inset: 0;
-  }
-  .slide {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    visibility: hidden;
-    transition:
-      opacity 520ms var(--ease-site),
-      visibility 0s linear 520ms;
-  }
-  .slide[data-current] {
-    opacity: 1;
-    visibility: visible;
-    transition: opacity 520ms var(--ease-site);
-  }
-
-  /* Each slide's one object stands on the ridge. */
-  .slide-stage {
-    position: absolute;
-    inset: var(--spacing-lg) var(--spacing-lg) 30%;
     display: grid;
-    place-items: end center;
-  }
-  .scene {
-    margin: 0;
-    font-size: var(--text-body-small);
-    opacity: 0;
-    translate: 0 12px;
-    transition:
-      opacity 480ms var(--ease-site) 120ms,
-      translate 640ms var(--ease-site) 120ms;
-  }
-  .slide[data-current] .scene {
-    opacity: 1;
-    translate: 0 0;
-  }
-  .slide-shot {
-    width: auto;
-    max-width: 88%;
-    max-height: 100%;
-    border-radius: var(--radius-sm);
-    box-shadow: 0 18px 40px -18px rgb(0 0 0 / 70%);
-    translate: 0 12px;
-    transition: translate 640ms var(--ease-site) 120ms;
-  }
-  .slide[data-current] .slide-shot {
-    translate: 0 0;
+    place-items: center;
+    padding: var(--spacing-lg);
   }
 
   /* The lockout screen's clock is the Mac's system face, so this one is
@@ -141,17 +79,22 @@
     display: grid;
     justify-items: center;
     gap: var(--spacing-xs);
+    margin: 0;
     padding: var(--spacing-md) var(--spacing-lg);
     border: 1px solid color-mix(in srgb, var(--dusk-ink) 18%, transparent);
     border-radius: var(--radius-lg);
     background: color-mix(in srgb, var(--dusk-near) 38%, transparent);
     backdrop-filter: blur(18px) saturate(1.2);
     text-align: center;
+    transition: translate 420ms var(--ease-site);
+  }
+  .tile.hit .clock {
+    translate: 0 -4px;
   }
   .clock b {
     color: var(--dusk-ink);
     font:
-      600 clamp(32px, 3.2vw, 52px) / 1 -apple-system,
+      600 clamp(32px, 3.6vw, 56px) / 1 -apple-system,
       BlinkMacSystemFont,
       'SF Pro Display',
       system-ui,
@@ -162,107 +105,5 @@
   }
   .clock span {
     color: var(--dusk-muted);
-  }
-
-  .notice,
-  .request {
-    width: min(100%, 300px);
-    padding: var(--spacing-md) var(--spacing-lg);
-    border-radius: var(--radius-lg);
-    background: var(--dusk-card);
-    color: var(--dusk-card-ink);
-    box-shadow: 0 18px 40px -18px rgb(0 0 0 / 70%);
-  }
-  .notice {
-    display: grid;
-    gap: var(--spacing-related);
-  }
-  .notice b {
-    color: var(--dusk-rust);
-    font-size: var(--text-label-medium);
-    font-weight: 600;
-  }
-  .request p {
-    margin: 0;
-  }
-  .request .choices {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--spacing-sm);
-    margin-top: var(--spacing-md);
-  }
-  .request .choices span {
-    padding: var(--spacing-xs) 0;
-    border-radius: var(--radius-sm);
-    background: var(--dusk-card-muted);
-    font-weight: 600;
-    text-align: center;
-  }
-  .request .choices span:last-child {
-    background: var(--dusk-rust);
-    color: var(--dusk-card);
-  }
-  .stars {
-    align-self: start;
-    width: 100%;
-    fill: var(--dusk-ink);
-  }
-
-  /* Pause and the slide dots sit under the picture in the tile's own ink. */
-  .slide-controls {
-    position: absolute;
-    left: 50%;
-    bottom: var(--spacing-sm);
-    z-index: 3;
-    display: flex;
-    align-items: center;
-    translate: -50% 0;
-  }
-  .slide-pause {
-    --control-ink: var(--color-muted);
-    display: grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-  }
-  .slide-pause .site-control__surface {
-    width: 32px;
-  }
-  .slideshow .pager {
-    display: flex;
-    padding: 0;
-  }
-  .slideshow .pager button {
-    width: 32px;
-    min-width: 32px;
-  }
-  .slideshow[data-playing] .pager button[aria-current='true']::after {
-    background: color-mix(in srgb, var(--color-ink) 22%, transparent);
-  }
-  /* While the slides play, the current dot fills over the slide's hold. */
-  .slide-timer {
-    position: absolute;
-    z-index: 1;
-    top: 50%;
-    left: 50%;
-    width: 22px;
-    height: 8px;
-    translate: -50% -50%;
-    border-radius: var(--radius-sm);
-    background: var(--b-primary, var(--color-ink));
-    transform-origin: left;
-    animation: slide-timer 6000ms linear forwards;
-  }
-
-  @media (max-width: 839px) {
-    .launch-frame {
-      top: 44px;
-    }
-  }
-}
-
-@keyframes slide-timer {
-  from {
-    scale: 0 1;
   }
 }

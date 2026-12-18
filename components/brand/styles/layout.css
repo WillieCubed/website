@@ -51,7 +51,7 @@
   padding-inline-end: var(--spacing-2xl);
   mask-image: linear-gradient(
     to right,
-    #000 calc(100% - var(--spacing-2xl)),
+    var(--color-scrim) calc(100% - var(--spacing-2xl)),
     transparent
   );
   margin: 0;

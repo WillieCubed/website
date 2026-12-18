@@ -41,7 +41,7 @@ for (const layout of layouts) {
     for (const [route, selector, pressed] of [
       ['/', '.palette-trigger[data-control-size="medium"]', '12px'],
       ['/search', '#main form button[type="submit"]', '8px'],
-      ['/brand', '.brand-more-formats', '8px'],
+      ['/brand/logo', '.brand-more-formats', '8px'],
       ['/status', 'button.weather-reading', '8px'],
       ['/writings', '.site-breadcrumb-menu-trigger', '8px'],
       ['/writings', '.feeds-button', '8px'],

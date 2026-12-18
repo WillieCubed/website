@@ -15,6 +15,7 @@ const PAGES = [
   { path: '/writings', title: 'Writings' },
   { path: '/initiatives', title: 'Initiatives' },
   { path: '/brand', title: 'Brand' },
+  { path: '/brand/logo', title: 'Brand logo' },
 ];
 
 for (const { path, title } of PAGES) {

@@ -1,3 +1,4 @@
+import { brandChapters } from '@/lib/brand/pages';
 import { site } from '@/lib/site/identity';
 import { routedPages } from '@/lib/site/navigation';
 
@@ -35,6 +36,14 @@ export const STATIC_PAGES: EntityCard[] = [
       kind: 'page',
       title: page.label,
       description: page.description,
+    })
+  ),
+  ...brandChapters.map(
+    (chapter): EntityCard => ({
+      href: chapter.path,
+      kind: 'page',
+      title: chapter.title,
+      description: chapter.description,
     })
   ),
   SEARCH_PAGE,

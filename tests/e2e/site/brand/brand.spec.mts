@@ -3,11 +3,21 @@ import { expect, test } from '@playwright/test';
 
 import kit from '../../../../lib/brand/kit.json' with { type: 'json' };
 
+/** The brand's pages: the overview, then its five chapters. */
+const BRAND_PATHS = [
+  '/brand',
+  '/brand/logo',
+  '/brand/colors',
+  '/brand/typography',
+  '/brand/space-and-shape',
+  '/brand/applications',
+];
+
 test('brand actions keep separate focus and press states with usable targets', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/brand');
+  await page.goto('/brand/logo');
   const action = page
     .getByRole('button', { name: 'More formats', exact: true })
     .first();
@@ -25,7 +35,9 @@ test('brand actions keep separate focus and press states with usable targets', a
   await page.mouse.up();
   await page.keyboard.press('Escape');
 
+  await page.goto('/brand/colors');
   const copies = page.locator('.brand-copy button');
+  await expect(copies).not.toHaveCount(0);
   for (const copy of await copies.all()) {
     const box = (await copy.boundingBox())!;
     expect(box.width).toBeGreaterThanOrEqual(48);
@@ -36,7 +48,7 @@ test('brand actions keep separate focus and press states with usable targets', a
 test('typography guide shows composition and the complete role catalog', async ({
   page,
 }) => {
-  await page.goto('/brand#type');
+  await page.goto('/brand/typography');
   const guide = page.locator('section[aria-labelledby="type"]');
   await expect(
     guide.getByRole('heading', { name: 'Composing a page' })
@@ -55,10 +67,15 @@ test('typography guide shows composition and the complete role catalog', async (
 });
 
 test('brand downloads, navigation, and disclosures work', async ({ page }) => {
-  await page.goto('/brand');
-  const downloads = await page
-    .locator('a[download]')
-    .evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+  const downloads: Array<string | null> = [];
+  for (const path of BRAND_PATHS) {
+    await page.goto(path);
+    downloads.push(
+      ...(await page
+        .locator('a[download]')
+        .evaluateAll((links) => links.map((link) => link.getAttribute('href'))))
+    );
+  }
   const expectedDownloads = [
     kit.archive,
     ...kit.tokens,
@@ -72,6 +89,12 @@ test('brand downloads, navigation, and disclosures work', async ({ page }) => {
     ...kit.platforms.flatMap((group) => group.files),
   ];
   for (const file of expectedDownloads) expect(downloads).toContain(file.href);
+  await page.goto('/brand');
+  const pages = page.getByRole('navigation', { name: 'Brand pages' });
+  await expect(pages.getByRole('link')).toHaveCount(BRAND_PATHS.length);
+  await expect(
+    pages.getByRole('link', { name: 'Overview', exact: true })
+  ).toHaveAttribute('aria-current', 'page');
   await page
     .getByRole('button', { name: 'Open menu for Brand', exact: true })
     .click();
@@ -79,7 +102,18 @@ test('brand downloads, navigation, and disclosures work', async ({ page }) => {
     page
       .getByRole('navigation', { name: 'Brand destinations' })
       .getByRole('link')
-  ).toHaveCount(8);
+  ).toHaveCount(BRAND_PATHS.length);
+  await page
+    .getByRole('navigation', { name: 'Brand destinations' })
+    .getByRole('link', { name: 'Logo', exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/brand\/logo$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Logo');
+  await expect(
+    page
+      .getByRole('navigation', { name: 'Brand pages' })
+      .getByRole('link', { name: 'Logo', exact: true })
+  ).toHaveAttribute('aria-current', 'page');
 
   const mark = page.locator('figure').filter({
     has: page.getByRole('heading', { name: 'The cube', exact: true }),
@@ -98,24 +132,26 @@ test('brand downloads, navigation, and disclosures work', async ({ page }) => {
     mark.getByRole('link', { name: 'PNG 2048', exact: true })
   ).toBeVisible();
   await page
-    .getByRole('button', { name: 'Open menu for Brand', exact: true })
+    .getByRole('button', { name: 'Open menu for Logo', exact: true })
     .click();
   await page
-    .getByRole('navigation', { name: 'Brand destinations' })
+    .getByRole('navigation', { name: 'Logo destinations' })
     .getByRole('link', { name: 'Colors', exact: true })
     .click();
-  await expect(page).toHaveURL(/#color$/);
-  await expect(page.locator('#color')).toBeFocused();
+  await expect(page).toHaveURL(/\/brand\/colors$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Colors');
   await page
-    .getByRole('button', { name: 'Open menu for Brand', exact: true })
+    .getByRole('button', { name: 'Open menu for Colors', exact: true })
     .click();
   await page.keyboard.press('Escape');
   await expect(
-    page.getByRole('navigation', { name: 'Brand destinations' })
+    page.getByRole('navigation', { name: 'Colors destinations' })
   ).not.toBeVisible();
   await expect(
-    page.getByRole('button', { name: 'Open menu for Brand', exact: true })
+    page.getByRole('button', { name: 'Open menu for Colors', exact: true })
   ).toBeFocused();
+
+  await page.goto('/brand/applications');
 
   const platform = page.locator('.brand-platform').filter({
     has: page.locator('summary[aria-label="Web and PWA: browse files"]'),
@@ -158,7 +194,7 @@ test('brand navigation surfaces appear only after scrolling', async ({
 test('brand format popovers move focus into their links and restore it', async ({
   page,
 }) => {
-  await page.goto('/brand');
+  await page.goto('/brand/logo');
   const trigger = page.getByRole('button', { name: 'More formats' }).first();
   await trigger.click();
   const panel = page.locator('.site-popover:popover-open');
@@ -169,7 +205,7 @@ test('brand format popovers move focus into their links and restore it', async (
 });
 
 test('logo usage is drawn and listed from the kit', async ({ page }) => {
-  await page.goto('/brand#usage');
+  await page.goto('/brand/logo#usage');
   const usage = page.locator('section[aria-labelledby="usage"]');
   // One diagram each for the tile, the bare cube, and a lockup, with an x
   // on three sides, four x squares, and the lockup's gap.
@@ -202,7 +238,7 @@ for (const succeeds of [true, false]) {
         },
       });
     }, succeeds);
-    await page.goto('/brand');
+    await page.goto('/brand/colors');
     const button = page.getByRole('button', {
       name: 'Copy Accent green hex value',
     });
@@ -247,10 +283,20 @@ for (const width of [320, 390, 1440]) {
           () => document.documentElement.scrollWidth <= innerWidth
         )
       ).toBe(true);
-      const { violations } = await new AxeBuilder({ page })
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
-        .analyze();
-      expect(violations).toEqual([]);
+      for (const path of BRAND_PATHS) {
+        await page.goto(path);
+        expect(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth
+          ),
+          `${path} fits the window`
+        ).toBe(true);
+        const { violations } = await new AxeBuilder({ page })
+          .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+          .analyze();
+        expect(violations, path).toEqual([]);
+      }
+      await page.goto('/brand');
       await page
         .getByRole('button', { name: 'Open menu for Brand', exact: true })
         .focus();
@@ -270,7 +316,7 @@ for (const width of [320, 390, 1440]) {
         .getByRole('link', { name: 'Logo' })
         .focus();
       await page.keyboard.press('Enter');
-      await expect(page).toHaveURL(/#mark$/);
+      await expect(page).toHaveURL(/\/brand\/logo$/);
     });
   }
 }
@@ -285,7 +331,7 @@ for (const deviceScaleFactor of [1, 2, 3]) {
     });
     const page = await context.newPage();
     await page.goto(
-      new URL('/brand#app-icon', testInfo.project.use.baseURL).href
+      new URL('/brand/applications#app-icon', testInfo.project.use.baseURL).href
     );
     const images = page.locator('.brand-app-icon');
     await expect(images).toHaveCount(3);
@@ -352,21 +398,20 @@ for (const width of [390, 1440]) {
       await page.emulateMedia({ colorScheme });
       await page.goto('/brand');
       await page.evaluate(() => document.fonts.ready);
-      for (const [name, hash] of [
-        ['intro', ''],
-        ['downloads', '#mark'],
-        ['colors', '#color'],
-        ['type', '#type'],
-        ['glass', '#app-icon'],
-        ['usage', '#usage'],
-        ['clear-space', '#clear-space'],
-        ['minimum-size', '#minimum-size'],
-        ['avoid', '#avoid'],
+      for (const [name, path, title] of [
+        ['intro', '', 'WillieCubed brand'],
+        ['downloads', '/logo', 'Logo'],
+        ['colors', '/colors', 'Colors'],
+        ['type', '/typography', 'Typography'],
+        ['shape', '/space-and-shape', 'Space and shape'],
+        ['glass', '/applications#app-icon', 'Applications'],
+        ['usage', '/logo#usage', 'Logo'],
+        ['clear-space', '/logo#clear-space', 'Logo'],
+        ['minimum-size', '/logo#minimum-size', 'Logo'],
+        ['avoid', '/logo#avoid', 'Logo'],
       ] as const) {
-        await page.goto(`/brand${hash}`);
-        await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-          'WillieCubed brand'
-        );
+        await page.goto(`/brand${path}`);
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
         await page.screenshot({
           path: testInfo.outputPath(`${name}-${width}-${colorScheme}.png`),
         });

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
+import { brandChapters } from '@/lib/brand/pages';
 import type { Initiative, Part } from '@/lib/initiatives/index';
 import { buildSitemap } from '@/lib/seo/sitemap';
 import { site } from '@/lib/site/identity';
@@ -72,6 +73,7 @@ test('every entry is absolute, unique, and free of ignored hints', () => {
   assert.deepEqual(urls, [
     site.origin,
     ...routedPages.map((page) => canonicalUrl(page.path)),
+    ...brandChapters.map((chapter) => canonicalUrl(chapter.path)),
     `${site.origin}/initiatives/fall-tour-2026`,
     `${site.origin}/initiatives/fall-tour-2026/part-1`,
     `${site.origin}/writings/hello`,

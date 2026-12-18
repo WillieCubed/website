@@ -9,9 +9,9 @@ import { kit } from '@/lib/brand/kit';
 export default function LogoSection() {
   return (
     <section className="brand-chapter" aria-labelledby="mark">
-      <h2 id="mark" tabIndex={-1}>
+      <h1 id="mark" tabIndex={-1}>
         Logo
-      </h2>
+      </h1>
       <p className="brand-section-note">
         It’s a little cheesy, but the cube represents me: one whole with
         multiple sides. I use it as a calling card for my projects and wherever
@@ -41,9 +41,9 @@ export default function LogoSection() {
         ))}
       </div>
       <section aria-labelledby="lockups">
-        <h3 id="lockups" className="brand-subheading">
+        <h2 id="lockups" className="brand-subheading">
           Logo with my name
-        </h3>
+        </h2>
         <p className="brand-section-note">
           The cube won’t tell everyone who I am on its own. These versions put
           my name beside it, with the spacing already worked out. Use one when

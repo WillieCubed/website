@@ -7,8 +7,8 @@ export default function ExamplesSection() {
         Examples
       </h2>
       <p className="brand-section-note">
-        Everything above, put together twice. Both pages are single files that
-        use only the tokens, so they’re safe to copy from.
+        The colors, type, and spacing, put together twice. Both pages are single
+        files that use only the tokens, so they’re safe to copy from.
       </p>
       <div className="brand-grid brand-grid-wide">
         {system.modes.map((mode) => (

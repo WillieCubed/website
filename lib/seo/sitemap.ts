@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 
+import { brandChapters } from '@/lib/brand/pages';
 import type { Initiative } from '@/lib/initiatives/index';
 import type { Project } from '@/lib/projects';
 import { routedPages } from '@/lib/site/navigation';
@@ -70,6 +71,7 @@ export function buildSitemap(input: {
   return [
     entry('/'),
     ...routedPages.map((page) => entry(page.path)),
+    ...brandChapters.map((chapter) => entry(chapter.path)),
     ...initiatives,
     ...writings,
     ...tags,

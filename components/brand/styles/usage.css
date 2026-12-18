@@ -3,7 +3,7 @@
 .brand-rule {
   margin-top: 32px;
 }
-.brand-rule > h4 {
+.brand-rule > h3 {
   margin: 0 0 8px;
   color: var(--color-ink);
   font-size: 17px;
@@ -15,7 +15,7 @@
   color: var(--color-ink);
   line-height: 1.65;
 }
-.brand-page h5:not([class*='text-']) {
+.brand-page h4:where(:not([class*='text-'])) {
   margin: 0;
   color: var(--color-ink);
   font-size: 15px;

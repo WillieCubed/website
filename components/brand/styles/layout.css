@@ -18,8 +18,13 @@
   }
 }
 
-/* Chapters sit in one column; a wide window adds a list of them that stays
-   in view. */
+/* Every brand page lists the brand pages: a row above the page on a narrow
+   window, and a column that stays in view beside it on a wide one. */
+.brand-body {
+  display: grid;
+  gap: var(--spacing-2xl);
+  min-width: 0;
+}
 .brand-sections {
   display: grid;
   gap: 96px;
@@ -30,34 +35,19 @@
     gap: 72px;
   }
 }
-.brand-nav {
-  display: none;
-}
-@media (min-width: 1200px) {
-  .brand-body {
-    display: grid;
-    grid-template-columns: 11rem minmax(0, 1fr);
-    gap: var(--spacing-3xl);
-    align-items: start;
-    /* The chapter list takes width from the lockups, so they step down. */
-    --lockup-cap: 24px;
-  }
-  .brand-nav {
-    display: block;
-    position: sticky;
-    top: 96px;
-  }
-}
 .brand-nav ul {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--spacing-xs);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .brand-nav a {
-  display: block;
-  padding: var(--spacing-sm) var(--spacing-md);
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: var(--spacing-sm) var(--spacing-lg);
   border-radius: var(--radius-lg);
   color: var(--color-muted);
   font-size: var(--text-label-large);
@@ -68,11 +58,36 @@
   background: var(--color-tray);
   color: var(--color-ink);
 }
+.brand-nav a[aria-current='page'] {
+  background: var(--color-tray);
+  color: var(--color-ink);
+}
 .brand-nav a:focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 2px;
 }
+@media (min-width: 1200px) {
+  .brand-body {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: var(--spacing-3xl);
+    align-items: start;
+    /* The page list takes width from the lockups, so they step down. */
+    --lockup-cap: 24px;
+  }
+  .brand-nav {
+    position: sticky;
+    top: 96px;
+  }
+  .brand-nav ul {
+    display: grid;
+  }
+  .brand-nav a {
+    min-height: 0;
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+}
 
+.brand-chapter > h1,
 .brand-page h2 {
   margin: 0 0 20px;
   color: var(--color-ink);
@@ -82,7 +97,13 @@
   letter-spacing: -0.025em;
   scroll-margin-top: 88px;
 }
-.brand-page h3 {
+/* A chapter's title is its page's title, so it matches the overview's. */
+.brand-chapter > h1 {
+  font-size: var(--text-display-small);
+  line-height: var(--text-display-small--line-height);
+  letter-spacing: var(--text-display-small--letter-spacing);
+}
+.brand-page h3:where(:not([class*='text-'])) {
   margin: 0;
   color: var(--color-ink);
   font-size: 15px;

@@ -110,11 +110,13 @@ type TileBody =
   | (Picture & { kind: 'shot'; alt: string; low?: boolean })
   | { kind: 'products'; products: Product[] }
   | { kind: 'atlas'; copy: string }
-  | {
-      kind: 'scene';
-      /** Custom properties the tile's scene paints with. */
+  | (Picture & {
+      /** A screenshot that fills the whole tile, edge to edge. */
+      kind: 'bleed';
+      alt: string;
+      /** Custom properties for the tile's own colors. */
       palette: Record<`--${string}`, string>;
-    };
+    });
 
 export interface Venture {
   id: string;
@@ -222,25 +224,15 @@ const CURFEW_LAUNCHED = true;
 const CURFEW_DOWNLOAD = 'https://curfew.hypertext.studio/download';
 
 /**
- * Curfew's evening palette, from curfew.hypertext.studio. The launch tile
- * paints its scene with these in both themes, as Curfew's own site does.
+ * Colors for the launch tile's head, matched to the top of Curfew's lockout
+ * screen so the tile reads the same in both themes.
  */
 const CURFEW_EVENING = {
-  '--dusk-sky': '#302940',
-  '--dusk-glow': '#704348',
-  '--dusk-sun': '#ee9157',
-  '--dusk-far': '#514361',
-  '--dusk-near': '#272039',
-  '--dusk-night': '#1b1626',
-  '--dusk-ink': '#fff3df',
+  '--dusk-night': '#272039',
   '--dusk-muted': '#e6dbd9',
-  '--dusk-action': '#ffb58e',
-  '--dusk-on-action': '#572009',
-  '--dusk-card': '#fff8f0',
-  '--dusk-card-muted': '#efe6dc',
-  '--dusk-card-ink': '#29221f',
-  '--dusk-rust': '#a83b1b',
 };
+
+const CURFEW_BLEED = picture('curfew-lockout-bleed', 1512, 928);
 
 export const ventures: Venture[] = [
   {
@@ -253,7 +245,12 @@ export const ventures: Venture[] = [
     hint: 'About Curfew',
     weight: 110,
     hidden: !CURFEW_LAUNCHED,
-    body: { kind: 'scene', palette: CURFEW_EVENING },
+    body: {
+      kind: 'bleed',
+      ...CURFEW_BLEED,
+      alt: "Curfew's full-screen lockout reading 10:47 PM, that's the day",
+      palette: CURFEW_EVENING,
+    },
     detail: {
       media: {
         kind: 'image',
@@ -348,6 +345,8 @@ export const ventures: Venture[] = [
     parent: 'Las Vegans for Better Transit',
     brand: 'lvbt',
     head: 'LVBT · Week Without Driving',
+    // The campaign ran in October; LVBT's tile still names it.
+    hidden: true,
     size: 'w2 h3',
     focuses: ['cities'],
     hint: 'See the campaign',
@@ -381,7 +380,7 @@ export const ventures: Venture[] = [
     name: 'TransitMapper',
     brand: 'lvbt',
     parent: 'Las Vegans for Better Transit',
-    size: 'w4 h3',
+    size: 'w6 h3 map',
     focuses: ['cities'],
     hint: 'See how it works',
     weight: 80,

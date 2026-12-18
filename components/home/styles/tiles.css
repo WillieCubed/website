@@ -211,6 +211,14 @@
       transform 500ms var(--ease-site),
       translate 420ms var(--ease-site);
   }
+  /* A wide tile keeps its screenshot at the size a half-width tile would
+     show it, so the whole capture fits. */
+  @media (min-width: 840px) {
+    .tile.map .shot {
+      left: 24%;
+      right: 24%;
+    }
+  }
   .tile.hit .shot {
     translate: 0 -8px;
   }

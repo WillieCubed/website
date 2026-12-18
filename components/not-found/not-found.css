@@ -9,7 +9,10 @@
   /* Trim the first and last lines' leading so the visible text sits as far
      from the top and bottom edges as from the sides. */
   text-box: trim-both cap alphabetic;
-  border: 1px solid var(--color-line);
+  /* Drawn inside the edge without taking layout space, as the webring card
+     does, so the text sits exactly 16px in and on the page's grid. */
+  outline: 1px solid var(--color-line);
+  outline-offset: -1px;
   border-radius: var(--radius-2xl);
   background: var(--color-card);
   color: var(--color-ink);

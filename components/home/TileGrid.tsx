@@ -6,6 +6,7 @@ import type {
 
 import { Constellation } from './Constellation';
 import { CountdownDays } from './Countdown';
+import { CurfewScene } from './CurfewScene';
 import { InitiativeTile } from './InitiativeTile';
 import { ProductScroller } from './ProductScroller';
 import { Tile } from './Tile';
@@ -17,6 +18,9 @@ import { Tile } from './Tile';
  * visitor scrolls near.
  */
 const EAGER_TILES = 2;
+
+/** Joins LVBT's active work as a sentence list rather than with dots. */
+const activeList = new Intl.ListFormat('en', { type: 'conjunction' });
 
 type Loading = 'eager' | 'lazy';
 
@@ -40,7 +44,7 @@ function VentureBody({ venture, loading }: VentureBodyProps) {
             <span>{body.countdown.caption}</span>
           </div>
           <p className="active">
-            <b>Active now:</b> {body.active.join(' · ')}
+            <b>Active now:</b> {activeList.format(body.active)}
           </p>
         </div>
       );
@@ -64,20 +68,8 @@ function VentureBody({ venture, loading }: VentureBodyProps) {
       );
     case 'products':
       return <ProductScroller products={body.products} loading={loading} />;
-    case 'bleed':
-      return (
-        <div className="bleed" data-media="" data-morph={venture.id}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={body.src}
-            width={body.width}
-            height={body.height}
-            alt={body.alt}
-            loading={loading}
-            decoding="async"
-          />
-        </div>
-      );
+    case 'scene':
+      return <CurfewScene picture={body} loading={loading} />;
     case 'atlas':
       return (
         <>
@@ -138,17 +130,12 @@ export function TileGrid({ tiles, playbills = {} }: TileGridProps) {
             key={tile.id}
             id={tile.id}
             name={tile.venture.name}
-            head={
-              tile.venture.head ??
-              [tile.venture.parent, tile.venture.name]
-                .filter(Boolean)
-                .join(' · ')
-            }
+            head={tile.venture.head ?? tile.venture.name}
             hint={tile.venture.hint}
             brand={tile.venture.brand}
             size={tile.size}
             palette={
-              tile.venture.body.kind === 'bleed'
+              tile.venture.body.kind === 'scene'
                 ? tile.venture.body.palette
                 : undefined
             }

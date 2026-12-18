@@ -109,7 +109,33 @@ type TileBody =
     }
   | (Picture & { kind: 'shot'; alt: string; low?: boolean })
   | { kind: 'products'; products: Product[] }
-  | { kind: 'atlas'; copy: string };
+  | { kind: 'atlas'; copy: string }
+  | {
+      kind: 'slides';
+      label: string;
+      /** A link that sits above the tile's cover, such as a download. */
+      cta: DetailLink;
+      /** Custom properties the tile's scene paints with. */
+      palette: Record<`--${string}`, string>;
+      slides: Slide[];
+    };
+
+/**
+ * What a slide shows beside its words: a screenshot, or one of the scenes the
+ * tile draws itself so it stays sharp at any size.
+ */
+export type SlideVisual =
+  | (Picture & { kind: 'image'; alt: string })
+  | { kind: 'clock' }
+  | { kind: 'warnings' }
+  | { kind: 'assistant' }
+  | { kind: 'night' };
+
+export interface Slide {
+  title: string;
+  text: string;
+  visual: SlideVisual;
+}
 
 export interface Venture {
   id: string;
@@ -209,7 +235,115 @@ export const products: Record<string, Product> = {
 
 const productList = Object.values(products);
 
+/**
+ * Curfew's launch tile sits at the top of the grid while this is true. Flip
+ * it on launch day; the product card in the studio tile stays either way.
+ */
+const CURFEW_LAUNCHED = true;
+const CURFEW_DOWNLOAD = 'https://curfew.hypertext.studio/download';
+
+/**
+ * Curfew's evening palette, from curfew.hypertext.studio. The launch tile
+ * paints its scene with these in both themes, as Curfew's own site does.
+ */
+const CURFEW_EVENING = {
+  '--dusk-sky': '#302940',
+  '--dusk-glow': '#704348',
+  '--dusk-sun': '#ee9157',
+  '--dusk-far': '#514361',
+  '--dusk-near': '#272039',
+  '--dusk-night': '#1b1626',
+  '--dusk-ink': '#fff3df',
+  '--dusk-muted': '#e6dbd9',
+  '--dusk-action': '#ffb58e',
+  '--dusk-on-action': '#572009',
+  '--dusk-card': '#fff8f0',
+  '--dusk-card-muted': '#efe6dc',
+  '--dusk-card-ink': '#29221f',
+  '--dusk-rust': '#a83b1b',
+};
+
 export const ventures: Venture[] = [
+  {
+    id: 'curfew-launch',
+    name: 'Curfew',
+    head: 'Hypertext Studio · Curfew',
+    brand: 'curfew',
+    size: 'w6 h3 full launch',
+    focuses: ['tools'],
+    hint: 'About Curfew',
+    weight: 110,
+    hidden: !CURFEW_LAUNCHED,
+    body: {
+      kind: 'slides',
+      label: 'Curfew, now on the Mac',
+      cta: { label: 'Get Curfew', href: CURFEW_DOWNLOAD },
+      palette: CURFEW_EVENING,
+      slides: [
+        {
+          title: 'Call it a day.',
+          text: 'Curfew locks your Mac when work is over. Free and open source, out now.',
+          visual: { kind: 'clock' },
+        },
+        {
+          title: 'One more thing can wait.',
+          text: 'Curfew warns you, then gives you time to save.',
+          visual: { kind: 'warnings' },
+        },
+        {
+          title: 'Then the screen locks.',
+          text: 'It stays locked until you’re due back.',
+          visual: {
+            kind: 'image',
+            ...CURFEW,
+            alt: "Curfew's full-screen lockout reading 10:47 PM, that's the day",
+          },
+        },
+        {
+          title: 'Even your AI has to ask.',
+          text: 'Claude, ChatGPT, and Codex can request more time. You decide.',
+          visual: { kind: 'assistant' },
+        },
+        {
+          title: 'Real weekends. Set once.',
+          text: 'An end time for every day, with shorter Fridays and days off.',
+          visual: { kind: 'night' },
+        },
+      ],
+    },
+    detail: {
+      media: {
+        kind: 'image',
+        ...CURFEW,
+        alt: "Curfew's full-screen lockout reading 10:47 PM, that's the day",
+      },
+      body: [
+        'Curfew is a hard stop for your workday. Set your hours, and when the day is over it counts down, then shows a full-screen lockout so you actually step away from your Mac.',
+        'It’s free and open source, and it’s the first app from Hypertext Studio.',
+      ],
+      list: [
+        {
+          title: 'Warnings you can adjust',
+          text: 'Choose how early Curfew tells you to wrap up.',
+        },
+        {
+          title: 'Room for exceptions',
+          text: 'A few short extensions each week, for work that really can’t wait.',
+        },
+        {
+          title: 'Works with your assistant',
+          text: 'An MCP server lets AI assistants read your schedule and request extensions you approve.',
+        },
+      ],
+      links: [
+        { label: 'Get Curfew for Mac', href: CURFEW_DOWNLOAD },
+        {
+          label: 'Source on GitHub',
+          href: 'https://github.com/TheHypertextStudio/curfew',
+        },
+      ],
+    },
+  },
   {
     id: 'lvbt',
     name: 'Las Vegans for Better Transit',
@@ -271,10 +405,10 @@ export const ventures: Venture[] = [
     parent: 'Las Vegans for Better Transit',
     brand: 'lvbt',
     head: 'LVBT · Week Without Driving',
-    size: 'w3 h3',
+    size: 'w3 h2',
     focuses: ['cities'],
     hint: 'See the campaign',
-    weight: 95,
+    weight: 60,
     body: {
       kind: 'shot',
       ...WEEK_WITHOUT_DRIVING,

@@ -1094,6 +1094,9 @@
 .brand-rows .brand-copy-value {
   justify-self: start;
 }
+[data-kind='easing'] + figcaption .brand-copy-value code {
+  font-size: var(--text-label-medium);
+}
 .brand-space-actions .brand-scene-button {
   white-space: nowrap;
 }

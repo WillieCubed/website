@@ -109,6 +109,13 @@ writing rules. Edit it, then run `pnpm brand:system`. That command writes:
   motion.
 - `lib/theme/tokens.ts`: colors for metadata, generated images, and plain
   route-handler pages.
+- `lib/brand/system.json`: what the brand page shows beyond the logo kit: color
+  roles, chart colors, spacing, corners, motion, the two examples, and each
+  file's size.
+
+The brand page reads in this order: logo, colors, typography, space and shape,
+examples, applications, files. Each chapter draws its specimens from the
+generated data, and every download lives once, under Files.
 
 The site's stylesheet is an output like the others, so the site cannot use a
 color the published system does not describe. `tests/unit/brand/brand-system.test.mts`

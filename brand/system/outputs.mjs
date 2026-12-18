@@ -438,6 +438,123 @@ ${scheme(1)}
 `;
 }
 
+/** The role pairs the brand page shows: a fill with the text that sits on it. */
+const ROLE_GROUPS = [
+  [
+    'Surfaces',
+    [
+      ['surface', 'on-surface'],
+      ['surface-container-lowest', 'on-surface'],
+      ['surface-container', 'on-surface'],
+      ['surface-container-high', 'on-surface-variant'],
+    ],
+  ],
+  [
+    'Accents',
+    [
+      ['primary', 'on-primary'],
+      ['primary-container', 'on-primary-container'],
+      ['secondary-container', 'on-secondary-container'],
+      ['tertiary-container', 'on-tertiary-container'],
+    ],
+  ],
+  [
+    'Status',
+    [
+      ['success-container', 'on-success-container'],
+      ['warning-container', 'on-warning-container'],
+      ['info-container', 'on-info-container'],
+      ['error-container', 'on-error-container'],
+    ],
+  ],
+];
+
+/**
+ * What the brand page renders beyond the logo kit: color roles, spacing,
+ * shape, motion, the two modes, and the system's files with their sizes.
+ */
+export function systemJson(sizes) {
+  const all = allRoles();
+  const file = (href, label, purpose) => ({
+    label,
+    href,
+    bytes: sizes[href],
+    purpose,
+  });
+  return {
+    version: VERSION,
+    roleGroups: ROLE_GROUPS.map(([name, pairs]) => ({
+      name,
+      pairs: pairs.map(([fill, text]) => ({
+        fill,
+        text,
+        light: all[fill][0],
+        dark: all[fill][1],
+        use: all[fill][2],
+      })),
+    })),
+    lines: ['outline', 'outline-variant'].map((name) => ({
+      name,
+      light: all[name][0],
+      dark: all[name][1],
+      use: all[name][2],
+    })),
+    chart: chartColors().map(([key, name, light, dark]) => ({
+      key,
+      name,
+      light,
+      dark,
+    })),
+    spacing: Object.entries(spacing.roles).map(([role, [step, use]]) => ({
+      role,
+      value: spacing.steps[step],
+      use,
+    })),
+    radius: radius.map(([name, value, use]) => ({ name, value, use })),
+    elevation,
+    motion: {
+      easing: Object.entries(motion.easing).map(([name, [value, use]]) => ({
+        name,
+        value,
+        use,
+      })),
+      duration: Object.entries(motion.duration).map(([name, [value, use]]) => ({
+        name,
+        value,
+        use,
+      })),
+    },
+    modes: Object.entries(modes).map(([key, mode]) => ({
+      key,
+      name: mode.name,
+      summary: mode.summary,
+      href: `/brand/examples/${key}.html`,
+    })),
+    files: {
+      system: [
+        file('/brand.md', 'Design system', 'Every rule on one page.'),
+        file(
+          '/brand/DESIGN.md',
+          'DESIGN.md',
+          'The same system in the DESIGN.md format.'
+        ),
+      ],
+      tokens: [
+        file(
+          '/brand/tokens/williecubed.css',
+          'CSS custom properties',
+          'Every token as a custom property, light and dark.'
+        ),
+        file(
+          '/brand/tokens/williecubed.tokens.json',
+          'Design tokens (DTCG JSON)',
+          'The same tokens in the W3C format.'
+        ),
+      ],
+    },
+  };
+}
+
 /**
  * Brand kit files, as [relative path, contents, purpose]. The logo
  * generator writes these too, so a full rebuild keeps them in the kit.

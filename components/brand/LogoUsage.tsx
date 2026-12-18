@@ -1,7 +1,7 @@
 import Image from 'next/image';
 
 import ClearSpace from '@/components/brand/ClearSpace';
-import { AssetDownloads, Downloads } from '@/components/brand/Downloads.tsx';
+import { AssetDownloads } from '@/components/brand/Downloads.tsx';
 import Icon from '@/components/icons/Icon';
 
 import { type KitUsage, kit } from '@/lib/brand/kit';
@@ -73,26 +73,25 @@ function AvoidExample({ id }: AvoidExampleProps) {
   }
 }
 /**
- * Clear space, minimum sizes, which asset to use, and what to avoid. The
- * generated kit supplies both this section and the downloadable guidelines,
- * so the page and the rules agents read use the same measurements.
+ * Clear space, minimum sizes, and what to avoid. The generated kit supplies
+ * both this section and the downloadable guidelines, so the page and the
+ * files use the same measurements.
  */
 export function LogoUsage() {
   return (
     <section aria-labelledby="usage">
       <h3 id="usage" className="brand-subheading">
-        Using the logo
+        Rules
       </h3>
       <p className="brand-section-note">
-        Anyone making something with my logo, a person or an agent working for
-        me, follows the same few rules. The numbers come straight from the
-        files, and the rules are also available below as JSON and Markdown.
+        Three rules keep the logo legible: leave room around it, don’t shrink it
+        past its minimum, and don’t alter it. The numbers come straight from the
+        files.
       </p>
 
       <LogoClearSpace />
       <LogoMinimumSizes />
       <LogoMistakes />
-      <LogoGuidelines />
     </section>
   );
 }
@@ -286,20 +285,6 @@ function LogoMistakes() {
           </li>
         ))}
       </ul>
-    </section>
-  );
-}
-
-function LogoGuidelines() {
-  const { usage } = kit;
-  return (
-    <section className="brand-rule" aria-labelledby="for-agents">
-      <h4 id="for-agents">For tools and agents</h4>
-      <p>
-        The same rules, with every file’s measurements, as structured data and
-        as plain text.
-      </p>
-      <Downloads files={usage.guidelines} showSize />
     </section>
   );
 }

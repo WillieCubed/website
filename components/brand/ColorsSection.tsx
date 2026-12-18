@@ -1,7 +1,11 @@
+import type { CSSProperties } from 'react';
+
 import CopyHex from '@/components/brand/CopyHex';
-import { Downloads } from '@/components/brand/Downloads.tsx';
 
 import { kit } from '@/lib/brand/kit';
+import { system } from '@/lib/brand/system';
+
+const pair = (light: string, dark: string) => `light-dark(${light}, ${dark})`;
 
 export default function ColorsSection() {
   return (
@@ -42,7 +46,64 @@ export default function ColorsSection() {
           </li>
         ))}
       </ul>
-      <Downloads files={kit.tokens} />
+
+      <section aria-labelledby="color-roles">
+        <h3 id="color-roles" className="brand-subheading">
+          Roles
+        </h3>
+        <p className="brand-section-note">
+          A page never picks a hex. It picks a role, and each role has a light
+          and a dark value. Every fill below is shown with the text color made
+          for it, in the scheme you’re viewing now.
+        </p>
+        {system.roleGroups.map((group) => (
+          <div key={group.name} className="brand-roles">
+            <h4>{group.name}</h4>
+            <ul>
+              {group.pairs.map((role) => (
+                <li key={role.fill}>
+                  <span
+                    className="brand-role-fill"
+                    style={
+                      {
+                        background: pair(role.light, role.dark),
+                        color: `var(--color-${role.text})`,
+                      } as CSSProperties
+                    }
+                  >
+                    Aa
+                  </span>
+                  <code>{role.fill}</code>
+                  <p>{role.use}</p>
+                  <p className="brand-role-values">
+                    <code>{role.light}</code> light · <code>{role.dark}</code>{' '}
+                    dark
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+
+      <section aria-labelledby="color-charts">
+        <h3 id="color-charts" className="brand-subheading">
+          Charts
+        </h3>
+        <p className="brand-section-note">
+          Six series colors, used in this order. Neighbors differ in lightness
+          as well as hue, so a chart never depends on hue alone.
+        </p>
+        <ul className="brand-chart-colors">
+          {system.chart.map((color) => (
+            <li key={color.key}>
+              <span style={{ background: pair(color.light, color.dark) }} />
+              <code>{color.key}</code>
+              <p>{color.name}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
     </section>
   );
 }

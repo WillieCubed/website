@@ -66,9 +66,7 @@ function VentureBody({ venture, loading }: VentureBodyProps) {
     case 'products':
       return <ProductScroller products={body.products} loading={loading} />;
     case 'slides':
-      return (
-        <SlideShow label={body.label} cta={body.cta} slides={body.slides} />
-      );
+      return <SlideShow title={body.title} slides={body.slides} />;
     case 'atlas':
       return (
         <>

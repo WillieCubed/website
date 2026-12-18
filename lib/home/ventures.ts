@@ -112,17 +112,16 @@ type TileBody =
   | { kind: 'atlas'; copy: string }
   | {
       kind: 'slides';
-      label: string;
-      /** A link that sits above the tile's cover, such as a download. */
-      cta: DetailLink;
+      /** Names the picture for screen readers. */
+      title: string;
       /** Custom properties the tile's scene paints with. */
       palette: Record<`--${string}`, string>;
       slides: Slide[];
     };
 
 /**
- * What a slide shows beside its words: a screenshot, or one of the scenes the
- * tile draws itself so it stays sharp at any size.
+ * What a slide shows: a screenshot, or one of the scenes the tile draws
+ * itself so it stays sharp at any size.
  */
 export type SlideVisual =
   | (Picture & { kind: 'image'; alt: string })
@@ -132,8 +131,8 @@ export type SlideVisual =
   | { kind: 'night' };
 
 export interface Slide {
-  title: string;
-  text: string;
+  /** What the slide shows, for screen readers and the pager. */
+  label: string;
   visual: SlideVisual;
 }
 
@@ -269,30 +268,26 @@ export const ventures: Venture[] = [
     name: 'Curfew',
     head: 'Hypertext Studio · Curfew',
     brand: 'curfew',
-    size: 'w6 h3 full launch',
+    size: 'w3 h3 launch',
     focuses: ['tools'],
     hint: 'About Curfew',
     weight: 110,
     hidden: !CURFEW_LAUNCHED,
     body: {
       kind: 'slides',
-      label: 'Curfew, now on the Mac',
-      cta: { label: 'Download for Mac', href: CURFEW_DOWNLOAD },
+      title: 'Scenes from Curfew',
       palette: CURFEW_EVENING,
       slides: [
         {
-          title: 'Curfew ends your workday at the time you set.',
-          text: 'A free, open-source Mac app from Hypertext Studio.',
+          label: 'Time left until six',
           visual: { kind: 'clock' },
         },
         {
-          title: 'Warnings come first.',
-          text: 'You get time to save your work before the day ends.',
+          label: 'A five-minute warning',
           visual: { kind: 'warnings' },
         },
         {
-          title: 'Then the screen locks.',
-          text: 'Your Mac stays locked until you’re due back.',
+          label: 'The lockout screen',
           visual: {
             kind: 'image',
             ...CURFEW,
@@ -300,13 +295,11 @@ export const ventures: Venture[] = [
           },
         },
         {
-          title: 'Assistants have to ask.',
-          text: 'Claude, ChatGPT, and Codex can request more time. You approve it or you don’t.',
+          label: 'An assistant asking for more time',
           visual: { kind: 'assistant' },
         },
         {
-          title: 'Every day keeps its own hours.',
-          text: 'Shorter Fridays and days off are part of the schedule.',
+          label: 'Night after the workday',
           visual: { kind: 'night' },
         },
       ],
@@ -405,7 +398,7 @@ export const ventures: Venture[] = [
     parent: 'Las Vegans for Better Transit',
     brand: 'lvbt',
     head: 'LVBT · Week Without Driving',
-    size: 'w3 h2',
+    size: 'w3 h3',
     focuses: ['cities'],
     hint: 'See the campaign',
     weight: 60,

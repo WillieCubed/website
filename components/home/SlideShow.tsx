@@ -13,19 +13,17 @@ import { prefersReducedMotion } from './HomeContext';
 const HOLD = 6000;
 
 interface SlideShowProps {
-  label: string;
-  cta: { label: string; href: string };
+  title: string;
   slides: Slide[];
 }
 
 /**
- * A launch tile's slides over an evening landscape whose sun sets a little
- * further with each slide. They advance on their own while the tile is out of
- * the way, hold while it is pointed at or focused, and never move for a
- * visitor who prefers reduced motion. The link and the controls sit above the
- * tile's cover link, so they work without opening the detail view.
+ * A tile picture that is a sequence of scenes over an evening landscape, the
+ * sun setting a little further with each. Scenes advance on their own while the tile is out of the way, hold while it
+ * is pointed at or focused, and never move for a visitor who prefers reduced
+ * motion. The controls sit above the tile's cover link.
  */
-export function SlideShow({ label, cta, slides }: SlideShowProps) {
+export function SlideShow({ title, slides }: SlideShowProps) {
   const hydrated = useHydrated();
   const root = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState(0);
@@ -51,47 +49,39 @@ export function SlideShow({ label, cta, slides }: SlideShowProps) {
       className="slideshow"
       role="group"
       aria-roledescription="carousel"
-      aria-label={label}
+      aria-label={title}
       data-playing={playing ? '' : undefined}
       style={{ '--dusk': current / (slides.length - 1) } as React.CSSProperties}
     >
-      <Landscape />
-      {/* Frosts whatever the sun or the hills put behind the words. */}
-      <div className="scrim" aria-hidden="true" />
-      <div
-        className="slides"
-        aria-live={playing ? 'off' : 'polite'}
-        aria-atomic="false"
-      >
-        {slides.map((slide, i) => (
-          <div
-            key={slide.title}
-            className="slide"
-            role="group"
-            aria-roledescription="slide"
-            aria-label={`${i + 1} of ${slides.length}`}
-            aria-hidden={i !== current}
-            data-current={i === current ? '' : undefined}
-            data-kind={slide.visual.kind}
-          >
-            <div className="slide-stage">
-              {slide.visual.kind === 'clock' ? (
-                <Clock live={i === current} />
-              ) : (
-                <Visual visual={slide.visual} />
-              )}
+      <div className="launch-frame">
+        <Landscape />
+        <div
+          className="slides"
+          aria-live={playing ? 'off' : 'polite'}
+          aria-atomic="false"
+        >
+          {slides.map((slide, i) => (
+            <div
+              key={slide.label}
+              className="slide"
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${slide.label}, ${i + 1} of ${slides.length}`}
+              aria-hidden={i !== current}
+              data-current={i === current ? '' : undefined}
+              data-kind={slide.visual.kind}
+            >
+              <div className="slide-stage">
+                {slide.visual.kind === 'clock' ? (
+                  <Clock live={i === current} />
+                ) : (
+                  <Visual visual={slide.visual} />
+                )}
+              </div>
             </div>
-            <div className="slide-text">
-              <h3>{slide.title}</h3>
-              <p>{slide.text}</p>
-            </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
-      <a className="site-control slide-cta" href={cta.href}>
-        {cta.label}
-        <Icon name="forward" size={20} />
-      </a>
       <div className="slide-controls">
         {!still && (
           <button
@@ -110,11 +100,11 @@ export function SlideShow({ label, cta, slides }: SlideShowProps) {
         <div className="pager" role="group" aria-label="Choose a slide">
           {slides.map((slide, i) => (
             <button
-              key={slide.title}
+              key={slide.label}
               type="button"
               className="site-control"
               disabled={!hydrated}
-              aria-label={`Slide ${i + 1}: ${slide.title}`}
+              aria-label={`Slide ${i + 1}: ${slide.label}`}
               aria-current={i === current}
               onClick={() => setCurrent(i)}
             >

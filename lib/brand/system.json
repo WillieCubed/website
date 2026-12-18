@@ -1,0 +1,311 @@
+{
+  "version": "1.0.0",
+  "roleGroups": [
+    {
+      "name": "Surfaces",
+      "pairs": [
+        {
+          "fill": "surface",
+          "text": "on-surface",
+          "light": "#f4f5ef",
+          "dark": "#111413",
+          "use": "The page background."
+        },
+        {
+          "fill": "surface-container-lowest",
+          "text": "on-surface",
+          "light": "#fbfcf9",
+          "dark": "#0b0f0e",
+          "use": "Cards on the page."
+        },
+        {
+          "fill": "surface-container",
+          "text": "on-surface",
+          "light": "#eef0e9",
+          "dark": "#1d201f",
+          "use": "Panels and sidebars."
+        },
+        {
+          "fill": "surface-container-high",
+          "text": "on-surface-variant",
+          "light": "#e7eae2",
+          "dark": "#272b29",
+          "use": "Trays, inputs, hovered rows."
+        }
+      ]
+    },
+    {
+      "name": "Accents",
+      "pairs": [
+        {
+          "fill": "primary",
+          "text": "on-primary",
+          "light": "#2f6f5e",
+          "dark": "#93d3bf",
+          "use": "Main actions, links, focus rings, the one accent on a surface."
+        },
+        {
+          "fill": "primary-container",
+          "text": "on-primary-container",
+          "light": "#c9e8db",
+          "dark": "#2f6f5e",
+          "use": "Selected states, highlighted panels, tonal buttons."
+        },
+        {
+          "fill": "secondary-container",
+          "text": "on-secondary-container",
+          "light": "#d5e7df",
+          "dark": "#374e46",
+          "use": "Chips, tags, quiet selected states."
+        },
+        {
+          "fill": "tertiary-container",
+          "text": "on-tertiary-container",
+          "light": "#f3dfd4",
+          "dark": "#72372f",
+          "use": "Warm callouts."
+        }
+      ]
+    },
+    {
+      "name": "Status",
+      "pairs": [
+        {
+          "fill": "success-container",
+          "text": "on-success-container",
+          "light": "#aff4a3",
+          "dark": "#125214",
+          "use": "Success messages and badges."
+        },
+        {
+          "fill": "warning-container",
+          "text": "on-warning-container",
+          "light": "#ffdeac",
+          "dark": "#604100",
+          "use": "Warning messages and badges."
+        },
+        {
+          "fill": "info-container",
+          "text": "on-info-container",
+          "light": "#d5e3ff",
+          "dark": "#104783",
+          "use": "Info messages and badges."
+        },
+        {
+          "fill": "error-container",
+          "text": "on-error-container",
+          "light": "#f9dedc",
+          "dark": "#93000a",
+          "use": "Error messages and banners."
+        }
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "name": "outline",
+      "light": "#7f8981",
+      "dark": "#89938e",
+      "use": "Input borders and dividers that must be seen."
+    },
+    {
+      "name": "outline-variant",
+      "light": "#dfe3da",
+      "dark": "#3f4945",
+      "use": "Hairline borders on cards and tables."
+    }
+  ],
+  "chart": [
+    {
+      "key": "chart-1",
+      "name": "green",
+      "light": "#226453",
+      "dark": "#98d9c4"
+    },
+    {
+      "key": "chart-2",
+      "name": "clay",
+      "light": "#b96e4e",
+      "dark": "#dd8c6b"
+    },
+    {
+      "key": "chart-3",
+      "name": "blue",
+      "light": "#2b5a97",
+      "dark": "#b0cdff"
+    },
+    {
+      "key": "chart-4",
+      "name": "ochre",
+      "light": "#a97814",
+      "dark": "#cd9734"
+    },
+    {
+      "key": "chart-5",
+      "name": "plum",
+      "light": "#754981",
+      "dark": "#efbafa"
+    },
+    {
+      "key": "chart-6",
+      "name": "slate",
+      "light": "#76838b",
+      "dark": "#95a3aa"
+    }
+  ],
+  "spacing": [
+    {
+      "role": "related",
+      "value": "0.25rem",
+      "use": "Closely related metadata or items in a small group."
+    },
+    {
+      "role": "inline",
+      "value": "0.5rem",
+      "use": "Icon and label, adjacent controls, label to field."
+    },
+    {
+      "role": "stack",
+      "value": "1rem",
+      "use": "Content blocks within a group."
+    },
+    {
+      "role": "group",
+      "value": "1.5rem",
+      "use": "Groups within a section."
+    },
+    {
+      "role": "section",
+      "value": "2rem",
+      "use": "Sections."
+    },
+    {
+      "role": "control-block",
+      "value": "0.5rem",
+      "use": "Control padding along the block axis."
+    },
+    {
+      "role": "control-inline",
+      "value": "1rem",
+      "use": "Control padding along the inline axis."
+    },
+    {
+      "role": "panel",
+      "value": "1.5rem",
+      "use": "Content inset within a panel or card."
+    }
+  ],
+  "radius": [
+    {
+      "name": "sm",
+      "value": "4px",
+      "use": "Links, small tags."
+    },
+    {
+      "name": "lg",
+      "value": "8px",
+      "use": "Inputs and menus."
+    },
+    {
+      "name": "xl",
+      "value": "12px",
+      "use": "Tiles and nested panels."
+    },
+    {
+      "name": "2xl",
+      "value": "16px",
+      "use": "Cards, dialogs, figures."
+    },
+    {
+      "name": "full",
+      "value": "9999px",
+      "use": "Buttons, chips, avatars, progress tracks."
+    }
+  ],
+  "elevation": "Flat. Separate surfaces with a surface-container step or a 1px outline-variant border, not shadows. A shadow appears only on something floating above the page: a menu, popover, or dialog. Translucent blur is reserved for a sticky top bar.",
+  "motion": {
+    "easing": [
+      {
+        "name": "standard",
+        "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "use": "Moving or resizing an element."
+      },
+      {
+        "name": "theme",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "use": "Light and dark scheme changes."
+      },
+      {
+        "name": "effects",
+        "value": "cubic-bezier(0.2, 0, 0, 1)",
+        "use": "Color and opacity state changes."
+      }
+    ],
+    "duration": [
+      {
+        "name": "effects",
+        "value": "160ms",
+        "use": "Hover, press, and focus feedback."
+      },
+      {
+        "name": "shape",
+        "value": "350ms",
+        "use": "A control changing shape."
+      },
+      {
+        "name": "transition",
+        "value": "420ms",
+        "use": "An element moving between places."
+      },
+      {
+        "name": "theme",
+        "value": "520ms",
+        "use": "Scheme change."
+      }
+    ]
+  },
+  "modes": [
+    {
+      "key": "reading",
+      "name": "Reading",
+      "summary": "Hypertext people read: prose, links, figures, notes.",
+      "href": "/brand/examples/reading.html"
+    },
+    {
+      "key": "interactive",
+      "name": "Interactive",
+      "summary": "Surfaces people operate: controls, data, results.",
+      "href": "/brand/examples/interactive.html"
+    }
+  ],
+  "files": {
+    "system": [
+      {
+        "label": "Design system",
+        "href": "/brand.md",
+        "bytes": 14998,
+        "purpose": "Every rule on one page."
+      },
+      {
+        "label": "DESIGN.md",
+        "href": "/brand/DESIGN.md",
+        "bytes": 21152,
+        "purpose": "The same system in the DESIGN.md format."
+      }
+    ],
+    "tokens": [
+      {
+        "label": "CSS custom properties",
+        "href": "/brand/tokens/williecubed.css",
+        "bytes": 7864,
+        "purpose": "Every token as a custom property, light and dark."
+      },
+      {
+        "label": "Design tokens (DTCG JSON)",
+        "href": "/brand/tokens/williecubed.tokens.json",
+        "bytes": 25750,
+        "purpose": "The same tokens in the W3C format."
+      }
+    ]
+  }
+}

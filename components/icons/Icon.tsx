@@ -53,9 +53,11 @@ const STROKE = {
   moon: 'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z',
   contrast: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 2v20',
   terminal: 'm4 17 6-6-6-6m8 14h8',
+  pause: 'M8 5v14M16 5v14',
 } as const;
 
 const FILL = {
+  play: 'M8 5.14v13.72a1 1 0 0 0 1.52.85l10.86-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14',
   // Material Rounded glyphs from @mui/icons-material, inlined so the
   // homepage does not pull the SvgIcon runtime into its bundle.
   outward:

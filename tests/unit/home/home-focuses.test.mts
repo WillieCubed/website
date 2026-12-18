@@ -39,8 +39,8 @@ test('a hidden tile does not make its focus live', () => {
   assert.deepEqual(byFocus.helpers, []);
   assert.deepEqual(byFocus.cities, [
     'lvbt',
-    'week-without-driving',
     'transitmapper',
+    'week-without-driving',
   ]);
 });
 

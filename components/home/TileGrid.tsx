@@ -8,6 +8,7 @@ import { Constellation } from './Constellation';
 import { CountdownDays } from './Countdown';
 import { InitiativeTile } from './InitiativeTile';
 import { ProductScroller } from './ProductScroller';
+import { SlideShow } from './SlideShow';
 import { Tile } from './Tile';
 
 /**
@@ -64,6 +65,10 @@ function VentureBody({ venture, loading }: VentureBodyProps) {
       );
     case 'products':
       return <ProductScroller products={body.products} loading={loading} />;
+    case 'slides':
+      return (
+        <SlideShow label={body.label} cta={body.cta} slides={body.slides} />
+      );
     case 'atlas':
       return (
         <>
@@ -133,6 +138,11 @@ export function TileGrid({ tiles, playbills = {} }: TileGridProps) {
             hint={tile.venture.hint}
             brand={tile.venture.brand}
             size={tile.size}
+            palette={
+              tile.venture.body.kind === 'slides'
+                ? tile.venture.body.palette
+                : undefined
+            }
           >
             <VentureBody venture={tile.venture} loading={loading} />
           </Tile>

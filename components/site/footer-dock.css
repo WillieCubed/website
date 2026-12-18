@@ -537,11 +537,9 @@
     align-items: center;
     gap: var(--spacing-xs) 0;
     width: 100%;
-    padding-inline: var(--footer-content-pad) var(--spacing-md);
   }
   .site-webrings__label {
     flex-shrink: 0;
-    padding: 0;
   }
   .site-webrings__controls {
     flex: 0 0 auto;
@@ -551,19 +549,23 @@
     gap: var(--spacing-xs);
   }
 }
-/* Full targets need the frame width on the narrowest phone columns. */
+/* Full targets need the whole row on the narrowest phone columns. The group
+   keeps the row's edges and gives up its own inset instead. Where six
+   targets still do not fit on one line, it reaches past the row only by the
+   shortfall, never past the frame. */
 @media (max-width: 359px) {
   .site-footer {
     --footer-text-edge: calc(var(--spacing-xl) - var(--spacing-xs));
   }
   .site-webrings {
-    width: calc(100% + 2 * var(--footer-panel-edge));
-    margin-inline: calc(-1 * var(--footer-panel-edge));
+    --ring-bleed: clamp(
+      0px,
+      (6 * 44px + 2 * var(--spacing-xs) - 100%) / 2,
+      var(--footer-panel-edge)
+    );
+    width: calc(100% + 2 * var(--ring-bleed));
+    margin-inline: calc(-1 * var(--ring-bleed));
     padding-inline: var(--spacing-xs);
-  }
-  .site-webrings__label {
-    padding: 0;
-    margin-inline-start: calc(var(--footer-text-edge) - var(--spacing-xs));
   }
   .site-webrings__controls {
     margin-inline: auto;

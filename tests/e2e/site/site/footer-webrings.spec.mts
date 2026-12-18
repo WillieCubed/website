@@ -42,26 +42,23 @@ function expectUsableTargets(targets: TargetBounds[], panel: TargetBounds) {
 }
 
 type MobileRingLayout = Record<
-  | 'rings'
-  | 'row'
-  | 'pages'
-  | 'footer'
-  | 'label'
-  | 'panel'
-  | 'firstArrow'
-  | 'firstPage',
+  'rings' | 'row' | 'pages' | 'footer' | 'label' | 'panel' | 'firstArrow',
   TargetBounds
 > & { targets: TargetBounds[] };
 
-function expectMobileRingLayout(bounds: MobileRingLayout, width: number) {
+function expectMobileRingLayout(bounds: MobileRingLayout) {
   expect(bounds.rings.top).toBeGreaterThan(bounds.row.bottom);
   expect(bounds.row.top).toBeGreaterThan(bounds.pages.bottom);
-  if (width >= 360) {
+  // The outlined group shares the row's edges wherever six full targets fit
+  // inside them; narrower columns reach past the row only by the shortfall.
+  const ringsFit = bounds.row.width >= 6 * 44 + 8;
+  if (ringsFit) {
     expect(bounds.rings.left).toBeCloseTo(bounds.row.left, 0);
     expect(bounds.rings.width).toBeCloseTo(bounds.row.width, 0);
   } else {
     expect(bounds.rings.left).toBeGreaterThanOrEqual(bounds.footer.left);
     expect(bounds.rings.right).toBeLessThanOrEqual(bounds.footer.right);
+    expect(bounds.rings.width).toBeCloseTo(6 * 44 + 8, 0);
   }
   const sharedRow = bounds.label.bottom > bounds.panel.top;
   if (sharedRow) {
@@ -72,7 +69,8 @@ function expectMobileRingLayout(bounds: MobileRingLayout, width: number) {
   } else {
     expect(bounds.label.bottom).toBeLessThanOrEqual(bounds.panel.top);
   }
-  expect(bounds.label.left).toBeCloseTo(bounds.firstPage.left, 0);
+  // The label sits inside the outline rather than on it.
+  expect(bounds.label.left - bounds.rings.left).toBeGreaterThanOrEqual(4);
   expectUsableTargets(bounds.targets, bounds.panel);
   expect(bounds.panel.left).toBeGreaterThanOrEqual(bounds.footer.left + 6);
   expect(bounds.panel.right).toBeLessThanOrEqual(bounds.footer.right - 6);
@@ -293,7 +291,6 @@ test('the restored ring group contains full touch targets at every width', async
         viewport: box('body'),
         name: box('.site-footer__lockup'),
         pages: box('.site-footer__pages'),
-        firstPage: box('.site-footer__pages a'),
         rings: box('.site-webrings'),
         label: box('.site-webrings__label'),
         firstArrow: box('.site-webring__direction svg'),
@@ -315,7 +312,7 @@ test('the restored ring group contains full touch targets at every width', async
     expect(painted.left).toBeCloseTo(bounds.viewport.left + inset, 0);
     expect(painted.right).toBeCloseTo(bounds.viewport.right - inset, 0);
     expect(bounds.ringsLast).toBe(true);
-    if (width < 600) expectMobileRingLayout(bounds, width);
+    if (width < 600) expectMobileRingLayout(bounds);
     if (width >= 840) {
       expect(bounds.rings.left).toBeGreaterThan(bounds.pages.right);
       expect(bounds.rings.top).toBeLessThan(bounds.pages.bottom);

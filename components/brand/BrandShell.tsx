@@ -1,6 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
 
-import SiteLink from '@/components/link/SiteLink';
 import JsonLd from '@/components/seo/JsonLd';
 import TopBar from '@/components/site/TopBar';
 
@@ -9,7 +8,6 @@ import {
   type BrandPage,
   brandChapters,
   brandOverview,
-  brandPages,
 } from '@/lib/brand/pages';
 import {
   breadcrumbLd,
@@ -42,8 +40,8 @@ interface BrandShellProps {
 }
 
 /**
- * The frame every brand page shares: the top bar's trail, the list of brand
- * pages, and the page's own chapters beside it.
+ * The frame every brand page shares: the top bar's trail and menu of brand
+ * pages, and a list of the page's own sections beside its content.
  */
 export default function BrandShell({ page, intro, children }: BrandShellProps) {
   const overview = page.path === brandOverview.path;
@@ -97,17 +95,11 @@ export default function BrandShell({ page, intro, children }: BrandShellProps) {
       >
         {intro}
         <div className="brand-body">
-          <nav className="brand-nav" aria-label="Brand pages">
+          <nav className="brand-nav" aria-label="On this page">
             <ul>
-              {brandPages.map((item) => (
-                <li key={item.path}>
-                  <SiteLink
-                    href={item.path}
-                    preview={false}
-                    aria-current={item.path === page.path ? 'page' : undefined}
-                  >
-                    {item.label}
-                  </SiteLink>
+              {page.sections.map((item) => (
+                <li key={item.id}>
+                  <a href={`#${item.id}`}>{item.label}</a>
                 </li>
               ))}
             </ul>

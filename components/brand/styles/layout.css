@@ -36,24 +36,14 @@
     gap: 72px;
   }
 }
-/* One row that scrolls sideways when the window is narrower than the list. */
+/* The page list shows only where there is room for a side column. Narrower
+   windows switch pages from the menu in the top bar. */
 .brand-nav {
-  min-width: 0;
+  display: none;
 }
 .brand-nav ul {
-  display: flex;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
+  display: grid;
   gap: var(--spacing-xs);
-  /* The row fades out where it runs past the window, and its last link can
-     scroll clear of the fade. */
-  padding-inline-end: var(--spacing-2xl);
-  mask-image: linear-gradient(
-    to right,
-    var(--color-scrim) calc(100% - var(--spacing-2xl)),
-    transparent
-  );
   margin: 0;
   padding: 0;
   list-style: none;
@@ -61,10 +51,7 @@
 .brand-nav a {
   display: flex;
   align-items: center;
-  flex: none;
-  min-height: 48px;
-  padding: var(--spacing-sm) var(--spacing-lg);
-  white-space: nowrap;
+  padding: var(--spacing-sm) var(--spacing-md);
   border-radius: var(--radius-lg);
   color: var(--color-muted);
   font-size: var(--text-label-large);
@@ -92,18 +79,9 @@
     --lockup-cap: 24px;
   }
   .brand-nav {
+    display: block;
     position: sticky;
     top: 96px;
-  }
-  .brand-nav ul {
-    display: grid;
-    overflow: visible;
-    padding-inline-end: 0;
-    mask-image: none;
-  }
-  .brand-nav a {
-    min-height: 0;
-    padding: var(--spacing-sm) var(--spacing-md);
   }
 }
 

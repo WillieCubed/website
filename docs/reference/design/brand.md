@@ -113,12 +113,16 @@ writing rules. Edit it, then run `pnpm brand:system`. That command writes:
   roles, chart colors, spacing, corners, motion, the two examples, and each
   file's size.
 
-The brand has six pages, listed in `lib/brand/pages.ts`. `/brand` is the
-overview: the kit download, the two examples, and every file once, under
-Files. Brand mark, colors, typography, space and shape, and platform adaptation each have a
-page under `/brand/`. `components/brand/BrandShell.tsx` gives all six the same
-top bar and page list. Each chapter draws its specimens from the generated
-data.
+The brand has eight pages, listed in `lib/brand/pages.ts` with the sections of
+each. `/brand` is the overview: the kit download, the two examples, and every
+file once, under Files. Brand mark, colors, typography, spacing, shape, motion,
+and platform adaptation each have a page under `/brand/`.
+`components/brand/BrandShell.tsx` gives all eight the same top bar, whose menu
+moves between pages, and a side list of the current page's sections on wide
+windows. Every section heading is a
+[`SectionHeading`](../../../components/brand/SectionHeading.tsx), which links
+to itself and copies its address. Each chapter draws its specimens from the
+generated data.
 
 The site's stylesheet is an output like the others, so the site cannot use a
 color the published system does not describe. `tests/unit/brand/brand-system.test.mts`

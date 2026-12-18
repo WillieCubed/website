@@ -56,11 +56,11 @@ for (const width of [320, 390, 1440]) {
     const brandLinks = brandMenu
       .getByRole('navigation', { name: 'Brand destinations' })
       .getByRole('link');
-    await expect(brandLinks).toHaveCount(6);
+    await expect(brandLinks).toHaveCount(8);
     await expect(brandMenu.getByRole('heading')).toHaveCount(0);
     await expect(brandLinks.nth(0)).toHaveAttribute('href', '/brand');
     await expect(brandLinks.nth(1)).toHaveAttribute('href', '/brand/mark');
-    await expect(brandLinks.nth(5)).toHaveAttribute('href', '/brand/platforms');
+    await expect(brandLinks.nth(7)).toHaveAttribute('href', '/brand/platforms');
     await expect(
       brandMenu.getByRole('link', { name: 'Initiatives' })
     ).toHaveCount(0);

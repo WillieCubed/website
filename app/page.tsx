@@ -1,6 +1,6 @@
 import type { Metadata } from 'next/types';
 
-import { CountdownDays } from '@/components/home/Countdown';
+import { SessionCount } from '@/components/home/Countdown';
 import { HomeShell } from '@/components/home/HomeShell';
 import { Rail } from '@/components/home/Rail';
 import { TileGrid } from '@/components/home/TileGrid';
@@ -14,11 +14,7 @@ import { type BrandSchemes, allBrandVars } from '@/lib/brand/scheme';
 import { detailMetadata } from '@/lib/home/detail-metadata';
 import { focusEntries, getFeaturedTiles } from '@/lib/home/featured';
 import { focuses, iconPicture, tilesByFocus } from '@/lib/home/focuses';
-import {
-  LVBT_DEADLINE,
-  type TileEntry,
-  getHomeTiles,
-} from '@/lib/home/ventures';
+import { type TileEntry, getHomeTiles } from '@/lib/home/ventures';
 import { getFeaturedInitiatives } from '@/lib/initiatives/index';
 import { homeGraph } from '@/lib/seo/jsonld';
 import { pageMetadata } from '@/lib/seo/metadata';
@@ -104,7 +100,7 @@ export default async function HomePage({ searchParams }: PageProps<'/'>) {
       <HomeShell
         initialDetail={initialDetail}
         brands={brands}
-        detailCountdown={<CountdownDays deadline={LVBT_DEADLINE} />}
+        detailCountdown={<SessionCount id="lvbt" />}
         extraEntries={focusEntries(featuredTiles)}
       >
         <Rail focuses={focusItems} />

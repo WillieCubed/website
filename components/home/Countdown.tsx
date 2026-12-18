@@ -1,37 +1,30 @@
 import { connection } from 'next/server';
 
+import { daysUntil, sessionCountdown } from '@/lib/home/legislature';
+
 import { CountUp } from './CountUp';
 
-// Midnight Pacific on the deadline, so the count matches Nevada's calendar.
-const daysUntil = (date: string) =>
-  Math.max(
-    0,
-    Math.ceil(
-      (new Date(`${date}T00:00:00-08:00`).getTime() - Date.now()) / 86400000
-    )
-  );
-
-interface DaysProps {
-  deadline: string;
+interface SessionCountProps {
+  /** The venture whose number morphs between the tile and its detail. */
+  id: string;
   animate?: boolean;
 }
 
-async function Days({ deadline, animate }: DaysProps) {
+/**
+ * The days left until the Nevada Legislature's next session opens, or until
+ * the current one ends, with a caption saying which.
+ */
+export async function SessionCount({ id, animate = false }: SessionCountProps) {
   // Reading the clock makes this a per-request hole in the static shell,
-  // so the number is right on every visit instead of frozen at build time.
+  // so the number and its phase are right on every visit.
   await connection();
-  return <CountUp end={daysUntil(deadline)} animate={animate} />;
-}
-
-/** Compute the current value on the server, before exposing the page. */
-interface CountdownDaysProps {
-  deadline: string;
-  animate?: boolean;
-}
-
-export async function CountdownDays({
-  deadline,
-  animate = false,
-}: CountdownDaysProps) {
-  return <Days deadline={deadline} animate={animate} />;
+  const { deadline, caption } = sessionCountdown();
+  return (
+    <>
+      <b data-morph={id}>
+        <CountUp end={daysUntil(deadline)} animate={animate} />
+      </b>
+      <span>{caption}</span>
+    </>
+  );
 }

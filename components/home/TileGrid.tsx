@@ -5,7 +5,7 @@ import type {
 } from '@/lib/home/ventures';
 
 import { Constellation } from './Constellation';
-import { CountdownDays } from './Countdown';
+import { SessionCount } from './Countdown';
 import { CurfewScene } from './CurfewScene';
 import { InitiativeTile } from './InitiativeTile';
 import { ProductScroller } from './ProductScroller';
@@ -18,9 +18,6 @@ import { Tile } from './Tile';
  * visitor scrolls near.
  */
 const EAGER_TILES = 2;
-
-/** Joins LVBT's active work as a sentence list rather than with dots. */
-const activeList = new Intl.ListFormat('en', { type: 'conjunction' });
 
 type Loading = 'eager' | 'lazy';
 
@@ -38,14 +35,8 @@ function VentureBody({ venture, loading }: VentureBodyProps) {
           <h3>{body.title}</h3>
           <p>{body.tagline}</p>
           <div className="count" data-media="">
-            <b data-morph={venture.id}>
-              <CountdownDays deadline={body.countdown.deadline} animate />
-            </b>
-            <span>{body.countdown.caption}</span>
+            <SessionCount id={venture.id} animate />
           </div>
-          <p className="active">
-            <b>Active now:</b> {activeList.format(body.active)}
-          </p>
         </div>
       );
     case 'shot':

@@ -141,7 +141,14 @@ function SocialApplications() {
                     ?.files ?? []
                 )
                   .filter((file) => file.name.startsWith(asset.prefix))
-                  .map((file) => ({ ...file, label: file.name }))}
+                  .map((file) => ({
+                    ...file,
+                    label: file.name
+                      .replace(/^avatar-(\d+)\.png$/, 'PNG $1')
+                      .replace(/^og-image\.(\w+)$/, (_, type: string) =>
+                        type.toUpperCase()
+                      ),
+                  }))}
               />
             </figcaption>
           </figure>

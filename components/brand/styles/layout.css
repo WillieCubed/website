@@ -22,6 +22,7 @@
    window, and a column that stays in view beside it on a wide one. */
 .brand-body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--spacing-2xl);
   min-width: 0;
 }
@@ -35,10 +36,24 @@
     gap: 72px;
   }
 }
+/* One row that scrolls sideways when the window is narrower than the list. */
+.brand-nav {
+  min-width: 0;
+}
 .brand-nav ul {
   display: flex;
-  flex-wrap: wrap;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
   gap: var(--spacing-xs);
+  /* The row fades out where it runs past the window, and its last link can
+     scroll clear of the fade. */
+  padding-inline-end: var(--spacing-2xl);
+  mask-image: linear-gradient(
+    to right,
+    #000 calc(100% - var(--spacing-2xl)),
+    transparent
+  );
   margin: 0;
   padding: 0;
   list-style: none;
@@ -46,8 +61,10 @@
 .brand-nav a {
   display: flex;
   align-items: center;
+  flex: none;
   min-height: 48px;
   padding: var(--spacing-sm) var(--spacing-lg);
+  white-space: nowrap;
   border-radius: var(--radius-lg);
   color: var(--color-muted);
   font-size: var(--text-label-large);
@@ -80,6 +97,9 @@
   }
   .brand-nav ul {
     display: grid;
+    overflow: visible;
+    padding-inline-end: 0;
+    mask-image: none;
   }
   .brand-nav a {
     min-height: 0;
@@ -234,7 +254,8 @@
 .brand-page :is(.brand-asset, .brand-files) .brand-downloads a {
   --control-fill: var(--color-card);
   --control-ink: var(--color-ink);
-  --control-rest-radius: 12px;
+  --control-rest-radius: 24px;
+  --control-border: 1px solid var(--color-outline-variant);
   gap: var(--spacing-inline);
   padding: var(--spacing-md) 20px;
   font-size: 13px;

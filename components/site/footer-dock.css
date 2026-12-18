@@ -377,6 +377,12 @@
     (var(--footer-link-width) - var(--footer-profile-icon-size)) / 2
   );
 }
+/* The cube's button padding and border hang outside the text line, so the
+   cube itself starts where the tagline and page links start. The homepage
+   dock keeps the cube in its seat until the row has closed. */
+.site-footer .site-footer__mark-button {
+  margin-inline-start: calc(-1 * (var(--spacing-sm) + 1px) * var(--dock, 1));
+}
 .site-footer__inner {
   width: calc(100% - 2 * var(--sheet-side, 0px));
   max-width: var(--page-frame-max);
@@ -536,8 +542,12 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--spacing-xs) 0;
-    width: 100%;
-    padding-inline: var(--footer-content-pad) var(--spacing-md);
+    width: calc(100% + var(--footer-row-hang, 0px));
+    margin-inline-start: calc(-1 * var(--footer-row-hang, 0px));
+    padding-inline: calc(
+        var(--footer-content-pad) + var(--footer-row-hang, 0px)
+      )
+      var(--spacing-md);
   }
   .site-webrings__label {
     flex-shrink: 0;
@@ -667,6 +677,22 @@
       0px,
       calc(var(--footer-content-pad) - var(--footer-link-inset))
     );
+  }
+  /* When the text line sits on the panel edge there is no padding left to
+     absorb the hang, so the row itself reaches past the line instead. The
+     row stays the scroll boundary, so focus rings remain inside it. The
+     phone's webring card reaches out by the same amount. */
+  .site-footer__row,
+  .site-webrings {
+    --footer-row-hang: max(
+      0px,
+      calc(
+        var(--footer-link-inset) * var(--dock, 1) - var(--footer-content-pad)
+      )
+    );
+  }
+  .site-footer__row {
+    margin-inline-start: calc(-1 * var(--footer-row-hang));
   }
   .site-footer[data-dock] .site-footer__profiles {
     --profile-icons: 1;

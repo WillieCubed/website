@@ -115,7 +115,7 @@ writing rules. Edit it, then run `pnpm brand:system`. That command writes:
 
 The brand has six pages, listed in `lib/brand/pages.ts`. `/brand` is the
 overview: the kit download, the two examples, and every file once, under
-Files. Logo, colors, typography, space and shape, and applications each have a
+Files. Brand mark, colors, typography, space and shape, and platform adaptation each have a
 page under `/brand/`. `components/brand/BrandShell.tsx` gives all six the same
 top bar and page list. Each chapter draws its specimens from the generated
 data.

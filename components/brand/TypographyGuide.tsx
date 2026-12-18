@@ -1,8 +1,8 @@
 import { typeFamilies, typeScale } from '@/brand/type-scale.mjs';
 import type { CSSProperties } from 'react';
 
-import CopyValue from '@/components/brand/CopyValue';
-import ReferenceTable from '@/components/brand/ReferenceTable';
+import { ChapterOverview } from '@/components/brand/Chapter';
+import DataTable from '@/components/brand/DataTable';
 import SiteLink from '@/components/link/SiteLink';
 
 type TypeRole = (typeof typeScale)[number];
@@ -21,12 +21,21 @@ function roleStyle(role: TypeRole): CSSProperties {
 export default function TypographyGuide() {
   return (
     <>
-      <p className="brand-section-note">
-        Atkinson Hyperlegible Next carries the reading, from a brief opening
-        statement to a long article. I use Mono selectively for compact
-        metadata, captions, and code. The type roles set hierarchy and purpose;
-        a label token doesn’t require Mono.
-      </p>
+      <ChapterOverview chapter="type">
+        <p className="brand-section-note">
+          Type has to be easy to read first and recognizable second. Atkinson
+          Hyperlegible Next was drawn for legibility, with letters that stay
+          distinct for low-vision readers, and it still has enough character to
+          feel like mine.
+        </p>
+        <p className="brand-section-note">
+          One family carries almost everything, from a short opening statement
+          to a long article, so pages feel calm. Mono appears only for compact
+          metadata, captions, and code. The roles follow Material Design 3’s
+          type scale, so hierarchy comes from picking a role by what the text
+          does, not from inventing sizes.
+        </p>
+      </ChapterOverview>
 
       <TypefaceGuidance />
       <TypeRoleCatalog />
@@ -208,19 +217,33 @@ function TypeReference() {
         Reference
       </h2>
       <p className="brand-type-guidance">
-        Every role’s values in one table. Select a class name to copy it.
+        Every role’s exact values. Search, filter by family, or sort a column.
+        Select a class name to copy it.
       </p>
-      <ReferenceTable
+      <DataTable
         caption="Type role values"
-        columns={['Role', 'Size', 'Line height', 'Weight', 'Tracking', 'Use']}
-        rows={typeScale.map((role) => [
-          <CopyValue key="name" value={`text-${role.name}`} />,
-          `${role.size}px`,
-          `${role.lineHeight}px`,
-          role.weight,
-          role.letterSpacing,
-          role.use,
-        ])}
+        noun="roles"
+        columns={[
+          { key: 'role', label: 'Class', kind: 'copy' },
+          { key: 'size', label: 'Size', numeric: true },
+          { key: 'lineHeight', label: 'Line height', numeric: true },
+          { key: 'weight', label: 'Weight', numeric: true },
+          { key: 'tracking', label: 'Tracking', numeric: true },
+          { key: 'use', label: 'Use', prose: true },
+        ]}
+        rows={typeScale.map((role) => ({
+          group: typeFamilies.find((family) =>
+            role.name.startsWith(family.name.toLowerCase())
+          )?.name,
+          values: {
+            role: `text-${role.name}`,
+            size: `${role.size}px`,
+            lineHeight: `${role.lineHeight}px`,
+            weight: role.weight,
+            tracking: role.letterSpacing,
+            use: role.use,
+          },
+        }))}
       />
     </section>
   );

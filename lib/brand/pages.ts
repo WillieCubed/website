@@ -24,11 +24,11 @@ export const brandOverview: BrandPage = {
 /** The chapters under /brand, in reading order: identity, system, use. */
 export const brandChapters = [
   {
-    path: '/brand/logo',
-    label: 'Logo',
-    title: 'Brand logo',
+    path: '/brand/mark',
+    label: 'Brand mark',
+    title: 'Brand mark',
     description:
-      'The WillieCubed cube and its lockups to download, with clear space, minimum sizes, and what to avoid.',
+      'The WillieCubed cube, Willie’s logo, and its lockups to download, with clear space, minimum sizes, and what to avoid.',
     summary:
       'Cube, wordmark, and name lockups in SVG and PNG, with clear space and minimum sizes.',
   },
@@ -59,13 +59,13 @@ export const brandChapters = [
       'Eight spacing roles from 4px to 32px, five corner radii, and four motion durations.',
   },
   {
-    path: '/brand/applications',
-    label: 'Applications',
-    title: 'Brand applications',
+    path: '/brand/platforms',
+    label: 'Platform adaptation',
+    title: 'Brand platform adaptation',
     description:
-      'Browser icons, social cards, and app icons made from the WillieCubed cube.',
+      'How the WillieCubed cube and colors adapt to browsers, Home Screens, link previews, and app icons.',
     summary:
-      'Favicon, avatar, link preview, and app icons for Apple and Android.',
+      'Rules for tab icons, Home Screen icons, browser color, link previews, and app icons, with every file.',
   },
 ] as const satisfies readonly BrandPage[];
 

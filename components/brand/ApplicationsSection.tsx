@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import type { CSSProperties } from 'react';
 
+import { ChapterOverview, Principles } from '@/components/brand/Chapter';
 import {
   Downloads,
   PlatformFiles,
@@ -9,17 +10,59 @@ import {
 
 import { iosIconMask, kit } from '@/lib/brand/kit';
 
+const PLATFORM_RULES = [
+  {
+    title: 'A small icon',
+    text: 'Tabs and bookmarks show the mark at 16px. Use the small cut, whose faces sit further apart, at 48px and under.',
+  },
+  {
+    title: 'A Home Screen icon',
+    text: 'Anything that can be saved to a Home Screen ships an opaque square icon with the artwork inside the safe area, because the device crops it to its own shape.',
+  },
+  {
+    title: 'Browser color',
+    text: 'Set the theme color to the page surface, once for light and once for dark, so Safari and Chrome blend their own bars into the page. It is never pure white or black.',
+  },
+  {
+    title: 'An app icon in layers',
+    text: 'Give the platform separate layers: foreground, background, and one color. Apple lights them as glass and Android themes them.',
+  },
+  {
+    title: 'A link preview with a name',
+    text: 'A shared link shows the name and what the thing is. The cube alone doesn’t tell a stranger whose it is.',
+  },
+  {
+    title: 'A version for each appearance',
+    text: 'Where a platform offers light, dark, and tinted icons, supply all of them. A light icon left on a dark Home Screen looks out of place.',
+  },
+];
+
 export default function ApplicationsSection() {
   return (
     <section className="brand-chapter" aria-labelledby="in-use">
       <h1 id="in-use" tabIndex={-1}>
-        Applications
+        Platform adaptation
       </h1>
-      <p className="brand-section-note">
-        I use the cube as a calling card, but I can’t give every platform the
-        exact same file. A browser tab has a few pixels to work with; an app
-        icon has room for a different treatment.
-      </p>
+      <ChapterOverview chapter="platform">
+        <p className="brand-section-note">
+          Every platform shows a brand differently. A browser tab has 16 pixels,
+          a Home Screen crops to its own shape, and a link preview has room for
+          a name. The goal is the same on all of them: you recognize the cube
+          and know whose thing you opened.
+        </p>
+        <p className="brand-section-note">
+          So I adapt the artwork and the colors to each platform’s rules instead
+          of forcing one file everywhere. This applies to anything I build, not
+          only this site. The rules come first, and the files for each platform
+          follow as reference.
+        </p>
+      </ChapterOverview>
+      <section aria-labelledby="platform-rules">
+        <h2 id="platform-rules" className="brand-subheading">
+          What every project needs
+        </h2>
+        <Principles items={PLATFORM_RULES} />
+      </section>
       <BrowserApplications />
       <SocialApplications />
       <AppleAppIcons />

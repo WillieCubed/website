@@ -111,30 +111,10 @@ type TileBody =
   | { kind: 'products'; products: Product[] }
   | { kind: 'atlas'; copy: string }
   | {
-      kind: 'slides';
-      /** Names the picture for screen readers. */
-      title: string;
+      kind: 'scene';
       /** Custom properties the tile's scene paints with. */
       palette: Record<`--${string}`, string>;
-      slides: Slide[];
     };
-
-/**
- * What a slide shows: a screenshot, or one of the scenes the tile draws
- * itself so it stays sharp at any size.
- */
-export type SlideVisual =
-  | (Picture & { kind: 'image'; alt: string })
-  | { kind: 'clock' }
-  | { kind: 'warnings' }
-  | { kind: 'assistant' }
-  | { kind: 'night' };
-
-export interface Slide {
-  /** What the slide shows, for screen readers and the pager. */
-  label: string;
-  visual: SlideVisual;
-}
 
 export interface Venture {
   id: string;
@@ -273,37 +253,7 @@ export const ventures: Venture[] = [
     hint: 'About Curfew',
     weight: 110,
     hidden: !CURFEW_LAUNCHED,
-    body: {
-      kind: 'slides',
-      title: 'Scenes from Curfew',
-      palette: CURFEW_EVENING,
-      slides: [
-        {
-          label: 'Time left until six',
-          visual: { kind: 'clock' },
-        },
-        {
-          label: 'A five-minute warning',
-          visual: { kind: 'warnings' },
-        },
-        {
-          label: 'The lockout screen',
-          visual: {
-            kind: 'image',
-            ...CURFEW,
-            alt: "Curfew's full-screen lockout reading 10:47 PM, that's the day",
-          },
-        },
-        {
-          label: 'An assistant asking for more time',
-          visual: { kind: 'assistant' },
-        },
-        {
-          label: 'Night after the workday',
-          visual: { kind: 'night' },
-        },
-      ],
-    },
+    body: { kind: 'scene', palette: CURFEW_EVENING },
     detail: {
       media: {
         kind: 'image',
@@ -398,7 +348,7 @@ export const ventures: Venture[] = [
     parent: 'Las Vegans for Better Transit',
     brand: 'lvbt',
     head: 'LVBT · Week Without Driving',
-    size: 'w3 h3',
+    size: 'w2 h3',
     focuses: ['cities'],
     hint: 'See the campaign',
     weight: 60,
@@ -431,7 +381,7 @@ export const ventures: Venture[] = [
     name: 'TransitMapper',
     brand: 'lvbt',
     parent: 'Las Vegans for Better Transit',
-    size: 'w3 h3',
+    size: 'w4 h3',
     focuses: ['cities'],
     hint: 'See how it works',
     weight: 80,

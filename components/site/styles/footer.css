@@ -133,8 +133,6 @@ body:has(header[data-column='reading'])
   gap: 12px;
 }
 .site-footer__mark {
-  /* Lets the faces travel past the cube's own box as they assemble. */
-  overflow: visible;
   height: 1.3em;
   width: auto;
   aspect-ratio: var(--mark-aspect);
@@ -202,68 +200,6 @@ body:has(header[data-column='reading'])
   path:nth-of-type(3) {
   fill: var(--color-brand-cube-right);
   stroke: var(--color-brand-cube-right);
-}
-/* On the first page of a visit, the cube's three faces fly in from where
-   they'd sit in an exploded view, in their brand colors, and settle into
-   the ink. The root flag is set before first paint, once per tab. */
-@media (prefers-reduced-motion: no-preference) {
-  [data-cube-entrance] .site-footer__mark path {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation-duration: 620ms;
-    animation-timing-function: cubic-bezier(0.22, 0.68, 0, 1.12);
-    animation-fill-mode: both;
-  }
-  [data-cube-entrance] .site-footer__mark path:nth-of-type(1) {
-    --cube-face: var(--color-brand-cube-top);
-    animation-name: site-footer-cube-top;
-  }
-  [data-cube-entrance] .site-footer__mark path:nth-of-type(2) {
-    --cube-face: var(--color-brand-cube-left);
-    animation-name: site-footer-cube-left;
-    animation-delay: 110ms;
-  }
-  [data-cube-entrance] .site-footer__mark path:nth-of-type(3) {
-    --cube-face: var(--color-brand-cube-right);
-    animation-name: site-footer-cube-right;
-    animation-delay: 220ms;
-  }
-}
-@keyframes site-footer-cube-top {
-  from {
-    opacity: 0;
-    translate: 0 -90%;
-    fill: var(--cube-face);
-    stroke: var(--cube-face);
-  }
-  55% {
-    fill: var(--cube-face);
-    stroke: var(--cube-face);
-  }
-}
-@keyframes site-footer-cube-left {
-  from {
-    opacity: 0;
-    translate: -70% 40%;
-    fill: var(--cube-face);
-    stroke: var(--cube-face);
-  }
-  55% {
-    fill: var(--cube-face);
-    stroke: var(--cube-face);
-  }
-}
-@keyframes site-footer-cube-right {
-  from {
-    opacity: 0;
-    translate: 70% 40%;
-    fill: var(--cube-face);
-    stroke: var(--cube-face);
-  }
-  55% {
-    fill: var(--cube-face);
-    stroke: var(--cube-face);
-  }
 }
 .site-footer__wordmark {
   clip-path: inset(0 100% 0 0);

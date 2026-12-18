@@ -34,6 +34,19 @@
   margin-inline: auto;
   padding-inline: var(--page-frame-gutter);
 }
+/* Wide windows give the frame a roomier gutter, so cards and quotes can
+   reach past the text line and still clear the lifted sheet's edge. */
+@media (min-width: 840px) {
+  :root,
+  .site-frame {
+    --page-frame-gutter: var(--spacing-2xl);
+  }
+  /* The homepage's shell keeps its own grid. */
+  :root[data-page-column='home'],
+  :root:not([data-page-column]):has(.home) {
+    --page-frame-gutter: var(--spacing-lg);
+  }
+}
 @media (min-width: 1200px) {
   :root[data-page-column='reading'],
   :root:not([data-page-column]):has(header[data-column='reading']),

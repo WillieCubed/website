@@ -1,6 +1,6 @@
 /* On a phone the log's edges sit on the text line, like the button below
-   it, so the page's 16px gutter stays clear on every side. Where the window
-   is wider than the content column, the log reaches past the line by its
+   it, so the page's 16px gutter stays clear on every side. Where the frame's
+   gutter widens on larger windows, the log reaches past the line by its
    own padding so its text starts on the page's grid, under the heading.
    Padding is even all round either way. */
 .request-log {
@@ -24,7 +24,7 @@
     font-size: 13px;
   }
 }
-@media (min-width: 900px) {
+@media (min-width: 840px) {
   .request-log {
     margin-inline: calc(-1 * var(--spacing-md));
     padding: var(--spacing-md);

@@ -39,16 +39,50 @@ function BrowserApplications() {
         make out the cube at 16px. If you save the site to your Home Screen,
         your device uses one of the larger versions.
       </p>
-      <div className="brand-browser-example">
-        <Image
-          src="/brand/web/favicon.svg"
-          alt=""
-          aria-hidden="true"
-          width={16}
-          height={16}
-        />
-        <span>Willie Chalmers III</span>
-        <span aria-hidden="true">×</span>
+      <div className="brand-grid brand-grid-wide">
+        <figure className="brand-asset">
+          <div className="brand-preview brand-use-preview">
+            <div className="brand-browser-example" aria-hidden="true">
+              <div className="brand-browser-tab">
+                <Image
+                  src="/brand/web/favicon.svg"
+                  alt=""
+                  aria-hidden="true"
+                  width={16}
+                  height={16}
+                />
+                <span>Willie Chalmers III</span>
+                <span>×</span>
+              </div>
+              <div className="brand-browser-bar">
+                <span>willie.page</span>
+              </div>
+            </div>
+          </div>
+          <figcaption>
+            <h3>Browser tab</h3>
+            <p>The icon at 16px, beside the page title.</p>
+          </figcaption>
+        </figure>
+        <figure className="brand-asset">
+          <div className="brand-preview brand-use-preview">
+            <div className="brand-home-example" aria-hidden="true">
+              <Image
+                src="/brand/web/apple-touch-icon.png"
+                alt=""
+                aria-hidden="true"
+                width={180}
+                height={180}
+                sizes="64px"
+              />
+              <span>Willie</span>
+            </div>
+          </div>
+          <figcaption>
+            <h3>Home Screen</h3>
+            <p>The larger icon a phone shows once the site is saved.</p>
+          </figcaption>
+        </figure>
       </div>
       <PlatformFiles title="Web and PWA" />
     </section>
@@ -183,21 +217,28 @@ function AndroidAppIcons() {
         the cube for either crop, and the separate monochrome layer lets it
         follow your phone’s icon theme.
       </p>
-      <div className="brand-android-examples">
-        <Image
-          src="/brand/android/play-store-512.png"
-          alt="Cube with a circular launcher crop"
-          width={512}
-          height={512}
-          sizes="120px"
-        />
-        <Image
-          src="/brand/android/play-store-512.png"
-          alt="Cube with a rounded-square launcher crop"
-          width={512}
-          height={512}
-          sizes="120px"
-        />
+      <div className="brand-grid brand-grid-wide">
+        {[
+          { title: 'Circle', crop: 'circular', shape: 'circle' },
+          { title: 'Rounded square', crop: 'rounded-square', shape: 'square' },
+        ].map(({ title, crop, shape }) => (
+          <figure className="brand-asset" key={title}>
+            <div className="brand-preview brand-use-preview">
+              <Image
+                className="brand-android-icon"
+                data-shape={shape}
+                src="/brand/android/play-store-512.png"
+                alt={`Cube with a ${crop} launcher crop`}
+                width={512}
+                height={512}
+                sizes="120px"
+              />
+            </div>
+            <figcaption>
+              <h3>{title}</h3>
+            </figcaption>
+          </figure>
+        ))}
       </div>
       <PlatformFiles title="Android" />
     </section>

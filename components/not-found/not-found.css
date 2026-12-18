@@ -1,5 +1,8 @@
-/* The log's edges sit on the text line, like the button below it, so the
-   page's 16px gutter stays clear on every side. Padding is even all round. */
+/* On a phone the log's edges sit on the text line, like the button below
+   it, so the page's 16px gutter stays clear on every side. Where the window
+   is wider than the content column, the log reaches past the line by its
+   own padding so its text starts on the page's grid, under the heading.
+   Padding is even all round either way. */
 .request-log {
   margin: 0;
   padding: var(--spacing-lg);
@@ -19,6 +22,12 @@
 @media (max-width: 599px) {
   .request-log {
     font-size: 13px;
+  }
+}
+@media (min-width: 900px) {
+  .request-log {
+    margin-inline: calc(-1 * var(--spacing-md));
+    padding: var(--spacing-md);
   }
 }
 /* Hanging indents keep a wrapped line under its own start on a phone:

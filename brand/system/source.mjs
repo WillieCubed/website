@@ -278,7 +278,7 @@ export const components = [
   ],
   [
     'Table',
-    'No outer border on the page; header row in label-medium, on-surface-variant; 1px outline-variant row dividers; numbers right-aligned with tabular figures; hovered row surface-container-high.',
+    'Sits on surface-container-lowest with a 16px radius and no outer border; header row in label-medium, on-surface-variant; 1px outline-variant row dividers; numbers right-aligned with tabular figures; hovered row surface-container-high. A title and a row count sit above it, then a search field and a segmented button that filters by group. Column headers sort on press and show the direction. Split a long table by its groups, never by length. On a narrow window it scrolls sideways inside its own frame. Any value that gets pasted elsewhere copies on press and shows a copy icon.',
   ],
   [
     'Tabs',

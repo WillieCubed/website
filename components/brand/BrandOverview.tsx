@@ -13,7 +13,7 @@ const NAME_LOCKUP = kit.lockups.find(
 
 /** Each chapter's card shows the thing itself, drawn from the kit. */
 const SPECIMENS: Record<BrandChapterPath, ReactNode> = {
-  '/brand/logo': NAME_LOCKUP && (
+  '/brand/mark': NAME_LOCKUP && (
     <Image
       className="brand-overview-lockup"
       src={NAME_LOCKUP.preview}
@@ -43,7 +43,7 @@ const SPECIMENS: Record<BrandChapterPath, ReactNode> = {
       ))}
     </div>
   ),
-  '/brand/applications': (
+  '/brand/platforms': (
     <div
       className="brand-overview-icons"
       style={{ '--ios-mask': iosIconMask() } as CSSProperties}

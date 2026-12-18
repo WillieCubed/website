@@ -6,18 +6,18 @@ import kit from '../../../../lib/brand/kit.json' with { type: 'json' };
 /** The brand's pages: the overview, then its five chapters. */
 const BRAND_PATHS = [
   '/brand',
-  '/brand/logo',
+  '/brand/mark',
   '/brand/colors',
   '/brand/typography',
   '/brand/space-and-shape',
-  '/brand/applications',
+  '/brand/platforms',
 ];
 
 test('brand actions keep separate focus and press states with usable targets', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/brand/logo');
+  await page.goto('/brand/mark');
   const action = page
     .getByRole('button', { name: 'More formats', exact: true })
     .first();
@@ -58,9 +58,21 @@ test('typography guide shows composition and the complete role catalog', async (
     guide.getByRole('heading', { name: 'Type roles' })
   ).toBeVisible();
   await expect(guide.locator('[data-type-role]')).toHaveCount(15);
+  const roles = guide.getByRole('table', { name: 'Type role values' });
+  await expect(roles.locator('tbody tr')).toHaveCount(15);
+  await guide.getByRole('button', { name: 'Body', exact: true }).click();
+  await expect(roles.locator('tbody tr')).toHaveCount(3);
+  await guide.getByRole('searchbox').fill('small');
+  await expect(roles.locator('tbody tr')).toHaveCount(1);
+  await guide.getByRole('searchbox').fill('');
+  await guide.getByRole('button', { name: 'All', exact: true }).click();
+  await roles.getByRole('button', { name: 'Size', exact: true }).click();
+  await expect(roles.locator('tbody tr').first()).toContainText(
+    'text-label-small'
+  );
   await expect(
-    guide.getByRole('table', { name: 'Type role values' }).locator('tbody tr')
-  ).toHaveCount(15);
+    roles.getByRole('columnheader', { name: 'Size' })
+  ).toHaveAttribute('aria-sort', 'ascending');
   await expect(
     guide.locator('[data-type-role="display-large"] .brand-role-sample')
   ).toHaveCSS('font-size', '57px');
@@ -112,14 +124,16 @@ test('brand downloads, navigation, and disclosures work', async ({ page }) => {
   ).toHaveCount(BRAND_PATHS.length);
   await page
     .getByRole('navigation', { name: 'Brand destinations' })
-    .getByRole('link', { name: 'Logo', exact: true })
+    .getByRole('link', { name: 'Brand mark', exact: true })
     .click();
-  await expect(page).toHaveURL(/\/brand\/logo$/);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Logo');
+  await expect(page).toHaveURL(/\/brand\/mark$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Brand mark'
+  );
   await expect(
     page
       .getByRole('navigation', { name: 'Brand pages' })
-      .getByRole('link', { name: 'Logo', exact: true })
+      .getByRole('link', { name: 'Brand mark', exact: true })
   ).toHaveAttribute('aria-current', 'page');
 
   const mark = page.locator('figure').filter({
@@ -139,10 +153,10 @@ test('brand downloads, navigation, and disclosures work', async ({ page }) => {
     mark.getByRole('link', { name: 'PNG 2048', exact: true })
   ).toBeVisible();
   await page
-    .getByRole('button', { name: 'Open menu for Logo', exact: true })
+    .getByRole('button', { name: 'Open menu for Brand mark', exact: true })
     .click();
   await page
-    .getByRole('navigation', { name: 'Logo destinations' })
+    .getByRole('navigation', { name: 'Brand mark destinations' })
     .getByRole('link', { name: 'Colors', exact: true })
     .click();
   await expect(page).toHaveURL(/\/brand\/colors$/);
@@ -158,7 +172,7 @@ test('brand downloads, navigation, and disclosures work', async ({ page }) => {
     page.getByRole('button', { name: 'Open menu for Colors', exact: true })
   ).toBeFocused();
 
-  await page.goto('/brand/applications');
+  await page.goto('/brand/platforms');
 
   const platform = page.locator('.brand-platform').filter({
     has: page.locator('summary[aria-label="Web and PWA: browse files"]'),
@@ -201,7 +215,7 @@ test('brand navigation surfaces appear only after scrolling', async ({
 test('brand format popovers move focus into their links and restore it', async ({
   page,
 }) => {
-  await page.goto('/brand/logo');
+  await page.goto('/brand/mark');
   const trigger = page.getByRole('button', { name: 'More formats' }).first();
   await trigger.click();
   const panel = page.locator('.site-popover:popover-open');
@@ -212,7 +226,7 @@ test('brand format popovers move focus into their links and restore it', async (
 });
 
 test('logo usage is drawn and listed from the kit', async ({ page }) => {
-  await page.goto('/brand/logo#usage');
+  await page.goto('/brand/mark#usage');
   const usage = page.locator('section[aria-labelledby="usage"]');
   // One diagram each for the tile, the bare cube, and a lockup, with an x
   // on three sides, four x squares, and the lockup's gap.
@@ -320,10 +334,10 @@ for (const width of [320, 390, 1440]) {
       expect(openPicker.violations).toEqual([]);
       await page
         .getByRole('navigation', { name: 'Brand destinations' })
-        .getByRole('link', { name: 'Logo' })
+        .getByRole('link', { name: 'Brand mark' })
         .focus();
       await page.keyboard.press('Enter');
-      await expect(page).toHaveURL(/\/brand\/logo$/);
+      await expect(page).toHaveURL(/\/brand\/mark$/);
     });
   }
 }
@@ -338,7 +352,7 @@ for (const deviceScaleFactor of [1, 2, 3]) {
     });
     const page = await context.newPage();
     await page.goto(
-      new URL('/brand/applications#app-icon', testInfo.project.use.baseURL).href
+      new URL('/brand/platforms#app-icon', testInfo.project.use.baseURL).href
     );
     const images = page.locator('.brand-app-icon');
     await expect(images).toHaveCount(3);
@@ -407,15 +421,15 @@ for (const width of [390, 1440]) {
       await page.evaluate(() => document.fonts.ready);
       for (const [name, path, title] of [
         ['intro', '', 'WillieCubed brand'],
-        ['downloads', '/logo', 'Logo'],
+        ['downloads', '/mark', 'Brand mark'],
         ['colors', '/colors', 'Colors'],
         ['type', '/typography', 'Typography'],
         ['shape', '/space-and-shape', 'Space and shape'],
-        ['glass', '/applications#app-icon', 'Applications'],
-        ['usage', '/logo#usage', 'Logo'],
-        ['clear-space', '/logo#clear-space', 'Logo'],
-        ['minimum-size', '/logo#minimum-size', 'Logo'],
-        ['avoid', '/logo#avoid', 'Logo'],
+        ['glass', '/platforms#app-icon', 'Platform adaptation'],
+        ['usage', '/mark#usage', 'Brand mark'],
+        ['clear-space', '/mark#clear-space', 'Brand mark'],
+        ['minimum-size', '/mark#minimum-size', 'Brand mark'],
+        ['avoid', '/mark#avoid', 'Brand mark'],
       ] as const) {
         await page.goto(`/brand${path}`);
         await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);

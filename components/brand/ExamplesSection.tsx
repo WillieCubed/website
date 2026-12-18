@@ -1,11 +1,13 @@
+import SectionHeading from '@/components/brand/SectionHeading';
+
 import { system } from '@/lib/brand/system';
 
 export default function ExamplesSection() {
   return (
     <section className="brand-chapter" aria-labelledby="examples">
-      <h2 id="examples" tabIndex={-1}>
+      <SectionHeading id="examples" level="page">
         Examples
-      </h2>
+      </SectionHeading>
       <p className="brand-section-note">
         The colors, type, and spacing, put together twice. Both pages are single
         files that use only the tokens, so they’re safe to copy from.

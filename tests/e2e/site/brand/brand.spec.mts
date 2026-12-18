@@ -3,13 +3,15 @@ import { expect, test } from '@playwright/test';
 
 import kit from '../../../../lib/brand/kit.json' with { type: 'json' };
 
-/** The brand's pages: the overview, then its five chapters. */
+/** The brand's pages: the overview, then its seven chapters. */
 const BRAND_PATHS = [
   '/brand',
   '/brand/mark',
   '/brand/colors',
   '/brand/typography',
-  '/brand/space-and-shape',
+  '/brand/spacing',
+  '/brand/shape',
+  '/brand/motion',
   '/brand/platforms',
 ];
 
@@ -109,11 +111,11 @@ test('brand downloads, navigation, and disclosures work', async ({ page }) => {
   await expect(cards).toHaveCount(BRAND_PATHS.length - 1);
   for (const [index, path] of BRAND_PATHS.slice(1).entries())
     await expect(cards.nth(index)).toHaveAttribute('href', path);
-  const pages = page.getByRole('navigation', { name: 'Brand pages' });
-  await expect(pages.getByRole('link')).toHaveCount(BRAND_PATHS.length);
-  await expect(
-    pages.getByRole('link', { name: 'Overview', exact: true })
-  ).toHaveAttribute('aria-current', 'page');
+  // The side list names the page's own sections, and shows only on wide
+  // windows. The top bar's menu moves between pages at every width.
+  const wide = (page.viewportSize()?.width ?? 0) >= 1200;
+  const sections = page.getByRole('navigation', { name: 'On this page' });
+  await expect(sections.getByRole('link')).toHaveCount(wide ? 2 : 0);
   await page
     .getByRole('button', { name: 'Open menu for Brand', exact: true })
     .click();
@@ -130,11 +132,10 @@ test('brand downloads, navigation, and disclosures work', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'Brand mark'
   );
-  await expect(
-    page
-      .getByRole('navigation', { name: 'Brand pages' })
-      .getByRole('link', { name: 'Brand mark', exact: true })
-  ).toHaveAttribute('aria-current', 'page');
+  if (wide) {
+    await sections.getByRole('link', { name: 'Rules', exact: true }).click();
+    await expect(page).toHaveURL(/\/brand\/mark#usage$/);
+  }
 
   const mark = page.locator('figure').filter({
     has: page.getByRole('heading', { name: 'The cube', exact: true }),
@@ -424,7 +425,9 @@ for (const width of [390, 1440]) {
         ['downloads', '/mark', 'Brand mark'],
         ['colors', '/colors', 'Colors'],
         ['type', '/typography', 'Typography'],
-        ['shape', '/space-and-shape', 'Space and shape'],
+        ['spacing', '/spacing', 'Spacing'],
+        ['shape', '/shape', 'Shape'],
+        ['motion', '/motion', 'Motion'],
         ['glass', '/platforms#app-icon', 'Platform adaptation'],
         ['usage', '/mark#usage', 'Brand mark'],
         ['clear-space', '/mark#clear-space', 'Brand mark'],
@@ -440,3 +443,52 @@ for (const width of [390, 1440]) {
     });
   }
 }
+
+test('every section is listed, links to itself, and copies its address', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  for (const path of BRAND_PATHS.slice(1)) {
+    await page.goto(path);
+    const listed = await page
+      .getByRole('navigation', { name: 'On this page' })
+      .getByRole('link')
+      .evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+    const headings = await page
+      .locator('h2.brand-heading')
+      .evaluateAll((items) => items.map((item) => `#${item.id}`));
+    expect(listed, path).toEqual(headings);
+  }
+  await page.goto('/brand/motion');
+  await page
+    .getByRole('link', { name: 'Durations', exact: true })
+    .last()
+    .click();
+  await expect(page).toHaveURL(/\/brand\/motion#motion-durations$/);
+  await expect(page.locator('#motion-durations [role="status"]')).toHaveText(
+    'Link copied'
+  );
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(
+    /\/brand\/motion#motion-durations$/
+  );
+});
+
+test('motion examples stay still until played', async ({ page }) => {
+  await page.goto('/brand/motion');
+  const stage = page.locator('.brand-motion-stage[data-kind="transition"]');
+  await expect(stage).not.toHaveAttribute('data-on');
+  await page
+    .getByRole('button', { name: 'Play Transition', exact: true })
+    .click();
+  await expect(stage).toHaveAttribute('data-on', 'true');
+  const days = page.getByRole('group', { name: 'Service day' });
+  await days.getByRole('button', { name: 'Sunday', exact: true }).click();
+  await expect(
+    days.getByRole('button', { name: 'Sunday', exact: true })
+  ).toHaveAttribute('aria-pressed', 'true');
+  const alerts = page.getByRole('switch', { name: 'Delay alerts' });
+  await alerts.click();
+  await expect(alerts).toHaveAttribute('aria-checked', 'true');
+});

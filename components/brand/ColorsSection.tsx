@@ -1,4 +1,4 @@
-import { ChapterOverview } from '@/components/brand/Chapter';
+import { ChapterOverview, Rules } from '@/components/brand/Chapter';
 import {
   ColorCharts,
   ColorPalette,
@@ -13,6 +13,21 @@ import {
   ColorSurfaces,
 } from '@/components/brand/ColorUsage';
 
+const BASIS = [
+  {
+    title: 'Foundation',
+    text: 'Material Design 3’s color roles.',
+  },
+  {
+    title: 'Additions',
+    text: 'Status colors, six chart colors, and the three faces of the cube.',
+  },
+  {
+    title: 'Used for',
+    text: 'Apps and pages I build, the ones agents build on my behalf, and print such as posters and publications.',
+  },
+];
+
 export default function ColorsSection() {
   return (
     <section className="brand-chapter" aria-labelledby="color">
@@ -21,23 +36,16 @@ export default function ColorsSection() {
       </h1>
       <ChapterOverview chapter="color">
         <p className="brand-section-note">
-          Color is how my work expresses itself. The palette has three jobs at
-          once: read as me, feel playful, and stay useful. So the colors are fun
-          while still being moderately professional, and you should be able to
-          tell a thing is mine before you see a logo on it.
+          Color identifies my work before a logo appears. It is meant to be
+          playful and still do a job.
         </p>
         <p className="brand-section-note">
-          The system builds on Material Design 3’s color roles and adds my own:
-          status colors, chart colors, and the faces of the cube. A role names a
-          job, like the page, a card, or the main action, and every role has a
-          light and a dark value.
+          Every color is assigned by role. A role names a job, such as the page,
+          a card, or the main action, and carries a light and a dark value. A
+          layout built from roles works in both schemes without anyone choosing
+          a hex.
         </p>
-        <p className="brand-section-note">
-          Roles matter because I don’t build everything myself. Agents build
-          apps and pages on my behalf, and the same colors go on posters and
-          publications. Pick a role for the job it does and the result looks
-          right by default, in light and in dark, without choosing a single hex.
-        </p>
+        <Rules items={BASIS} />
       </ChapterOverview>
 
       <ColorGuidelines />

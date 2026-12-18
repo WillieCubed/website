@@ -36,12 +36,29 @@ const SPECIMENS: Record<BrandChapterPath, ReactNode> = {
       <span className="font-mono">Aa</span>
     </p>
   ),
-  '/brand/space-and-shape': (
+  '/brand/spacing': (
+    <div className="brand-overview-spacing">
+      {system.spacing.slice(0, 5).map((step) => (
+        <span key={step.role} style={{ inlineSize: step.value }} />
+      ))}
+    </div>
+  ),
+  '/brand/shape': (
     <div className="brand-overview-shapes">
       {system.radius.map((radius) => (
         <span key={radius.name} style={{ borderRadius: radius.value }} />
       ))}
     </div>
+  ),
+  '/brand/motion': (
+    <svg
+      className="brand-overview-motion"
+      viewBox="-4 -4 108 108"
+      aria-hidden="true"
+    >
+      <path d="M0 0V100H100" />
+      <path d="M0 100C20 20 20 0 100 0" />
+    </svg>
   ),
   '/brand/platforms': (
     <div

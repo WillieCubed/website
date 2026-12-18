@@ -4,6 +4,7 @@ export const imageDimensions: Record<
   { width: number; height: number }
 > = {
   '/apple-touch-icon.png': { width: 180, height: 180 },
+  '/assets/brand/browser-tab.png': { width: 1120, height: 560 },
   '/assets/headshot.jpg': { width: 1157, height: 1157 },
   '/assets/home/curfew-lockout.webp': { width: 1544, height: 960 },
   '/assets/home/curfew-today.webp': { width: 1080, height: 532 },

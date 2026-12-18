@@ -4,6 +4,7 @@ import type { CSSProperties } from 'react';
 import { ChapterOverview } from '@/components/brand/Chapter';
 import { AssetDownloads } from '@/components/brand/Downloads.tsx';
 import { LogoUsage } from '@/components/brand/LogoUsage.tsx';
+import SectionHeading from '@/components/brand/SectionHeading';
 
 import { kit } from '@/lib/brand/kit';
 
@@ -15,22 +16,19 @@ export default function LogoSection() {
       </h1>
       <ChapterOverview chapter="mark">
         <p className="brand-section-note">
-          The cube is my brand mark and, in practice, my logo. Its job is to
-          represent me wherever I show up. Sometimes that’s obvious, like an app
-          icon or the opening of a talk. Sometimes it’s subtle, like a corner of
-          a poster or a browser tab.
+          The cube is my brand mark and, in practice, my logo. It marks my work
+          in any context, large or small.
         </p>
         <p className="brand-section-note">
-          It’s a little cheesy, but the cube is me: one whole with several
-          sides. Everything on this page exists so it stays recognizable at any
-          size and on any background. That’s why there are a few fixed versions,
-          a rule for the room around it, and a minimum size.
+          It appears at full size on an app icon or the first slide of a talk,
+          and at 16 pixels in a browser tab or the corner of a poster. It has to
+          be recognizable at both extremes, on light and on dark backgrounds.
+          That is why there is a fixed set of versions, a clear space rule, and
+          a minimum size.
         </p>
       </ChapterOverview>
       <section aria-labelledby="cube">
-        <h2 id="cube" className="brand-subheading">
-          The cube
-        </h2>
+        <SectionHeading id="cube">The cube</SectionHeading>
         <div className="brand-grid">
           {kit.marks.map((mark) => (
             <figure
@@ -56,13 +54,12 @@ export default function LogoSection() {
         </div>
       </section>
       <section aria-labelledby="lockups">
-        <h2 id="lockups" className="brand-subheading">
-          The logo with my name
-        </h2>
+        <SectionHeading id="lockups">Wordmark and lockups</SectionHeading>
         <p className="brand-section-note">
-          The cube won’t tell everyone who I am on its own. These versions put
-          my name beside it, with the spacing already worked out. Use one when
-          you’re introducing me rather than just identifying one of my projects.
+          A lockup sets the cube beside a name at fixed spacing. Use one where
+          the audience may not know the cube, such as an introduction or a title
+          slide. The wordmark is the name alone, for places where the cube
+          already appears nearby.
         </p>
         <div className="brand-grid brand-grid-wide">
           {kit.lockups.map((lockup) => (

@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react';
 
 import { ChapterOverview } from '@/components/brand/Chapter';
 import DataTable from '@/components/brand/DataTable';
+import SectionHeading from '@/components/brand/SectionHeading';
 import SiteLink from '@/components/link/SiteLink';
 
 type TypeRole = (typeof typeScale)[number];
@@ -23,17 +24,15 @@ export default function TypographyGuide() {
     <>
       <ChapterOverview chapter="type">
         <p className="brand-section-note">
-          Type has to be easy to read first and recognizable second. Atkinson
-          Hyperlegible Next was drawn for legibility, with letters that stay
-          distinct for low-vision readers, and it still has enough character to
-          feel like mine.
+          Type is chosen to be easy to read first and recognizable second.
         </p>
         <p className="brand-section-note">
-          One family carries almost everything, from a short opening statement
-          to a long article, so pages feel calm. Mono appears only for compact
-          metadata, captions, and code. The roles follow Material Design 3’s
-          type scale, so hierarchy comes from picking a role by what the text
-          does, not from inventing sizes.
+          Atkinson Hyperlegible Next was drawn for legibility, with letters that
+          stay distinct for low-vision readers. One family sets almost
+          everything, from a short opening statement to a long article, and Mono
+          appears only for compact metadata, captions, and code. The roles
+          follow Material Design 3’s type scale, so hierarchy comes from
+          choosing a role by what the text does.
         </p>
       </ChapterOverview>
 
@@ -48,9 +47,7 @@ export default function TypographyGuide() {
 function PageCompositionExamples() {
   return (
     <section className="brand-type-section" aria-labelledby="type-compose">
-      <h2 id="type-compose" className="brand-subheading">
-        Composing a page
-      </h2>
+      <SectionHeading id="type-compose">Composing a page</SectionHeading>
       <p className="brand-type-guidance">
         Start with the content’s place in the page. Use a headline for a reading
         page title, then an optional body-large subtitle that adds context
@@ -131,9 +128,7 @@ function PageCompositionExamples() {
 function TypefaceGuidance() {
   return (
     <section className="brand-type-section" aria-labelledby="type-faces">
-      <h2 id="type-faces" className="brand-subheading">
-        The two faces
-      </h2>
+      <SectionHeading id="type-faces">The two faces</SectionHeading>
       <div className="brand-type-faces">
         <div className="brand-type-face">
           <p className="brand-type-face-sample">Atkinson Hyperlegible Next</p>
@@ -159,9 +154,7 @@ function TypefaceGuidance() {
 function TypeRoleCatalog() {
   return (
     <section className="brand-type-section" aria-labelledby="type-roles">
-      <h2 id="type-roles" className="brand-subheading">
-        Type roles
-      </h2>
+      <SectionHeading id="type-roles">Type roles</SectionHeading>
       <p className="brand-type-guidance">
         These are the site’s adapted Material 3 roles, shown at their actual
         sizes. Pick a role by what the text does, then choose the appropriate
@@ -213,9 +206,7 @@ function TypeRoleCatalog() {
 function TypeReference() {
   return (
     <section className="brand-type-section" aria-labelledby="type-reference">
-      <h2 id="type-reference" className="brand-subheading">
-        Reference
-      </h2>
+      <SectionHeading id="type-reference">Reference</SectionHeading>
       <p className="brand-type-guidance">
         Every role’s exact values. Search, filter by family, or sort a column.
         Select a class name to copy it.

@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 
 import CopyHex from '@/components/brand/CopyHex';
 import DataTable from '@/components/brand/DataTable';
+import SectionHeading from '@/components/brand/SectionHeading';
 
 import { kit } from '@/lib/brand/kit';
 import { system } from '@/lib/brand/system';
@@ -11,9 +12,7 @@ const pair = (light: string, dark: string) => `light-dark(${light}, ${dark})`;
 export function ColorPalette() {
   return (
     <section aria-labelledby="color-palette">
-      <h2 id="color-palette" className="brand-subheading">
-        Palette
-      </h2>
+      <SectionHeading id="color-palette">Palette</SectionHeading>
       <ul className="brand-swatches">
         {kit.colors.map((color) => (
           <li key={color.key} className="brand-swatch">
@@ -34,9 +33,7 @@ export function ColorPalette() {
 export function ColorRoles() {
   return (
     <section aria-labelledby="color-roles">
-      <h2 id="color-roles" className="brand-subheading">
-        Roles
-      </h2>
+      <SectionHeading id="color-roles">Roles</SectionHeading>
       <p className="brand-section-note">
         A page never picks a hex. It picks a role, and each role has a light and
         a dark value. Every fill below is shown with the text color made for it,
@@ -74,9 +71,7 @@ export function ColorRoles() {
 export function ColorCharts() {
   return (
     <section aria-labelledby="color-charts">
-      <h2 id="color-charts" className="brand-subheading">
-        Charts
-      </h2>
+      <SectionHeading id="color-charts">Charts</SectionHeading>
       <p className="brand-section-note">
         Six series colors, used in this order. Neighbors differ in lightness as
         well as hue, so a chart never depends on hue alone.
@@ -97,9 +92,7 @@ export function ColorCharts() {
 export function ColorReference() {
   return (
     <section aria-labelledby="color-reference">
-      <h2 id="color-reference" className="brand-subheading">
-        Reference
-      </h2>
+      <SectionHeading id="color-reference">Reference</SectionHeading>
       <p className="brand-section-note">
         Every exact value. Search, filter by group, or sort a column. Select a
         value to copy it.

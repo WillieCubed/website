@@ -2,6 +2,7 @@ import Image from 'next/image';
 
 import ClearSpace from '@/components/brand/ClearSpace';
 import { AssetDownloads } from '@/components/brand/Downloads.tsx';
+import SectionHeading from '@/components/brand/SectionHeading';
 import Icon from '@/components/icons/Icon';
 
 import { type KitUsage, kit } from '@/lib/brand/kit';
@@ -79,9 +80,7 @@ function AvoidExample({ id }: AvoidExampleProps) {
 export function LogoUsage() {
   return (
     <section aria-labelledby="usage">
-      <h2 id="usage" className="brand-subheading">
-        Rules
-      </h2>
+      <SectionHeading id="usage">Rules</SectionHeading>
       <p className="brand-section-note">
         Three rules keep the logo legible: leave room around it, don’t shrink it
         past its minimum, and don’t alter it. The numbers come straight from the
@@ -106,7 +105,7 @@ function LogoClearSpace() {
         <em>x</em> is a quarter of the cube’s height. Keep at least <em>x</em>{' '}
         of empty space on every side of the logo. In each drawing the green band
         is that space, and the four squares show <em>x</em> stacked against the
-        cube. In a lockup, <em>x</em> is also the gap between the cube and my
+        cube. In a lockup, <em>x</em> is also the gap between the cube and the
         name. Every file ends where its drawing ends, so the space starts at the
         file’s edge.
       </p>
@@ -166,8 +165,9 @@ function LogoMinimumSizes() {
     <section className="brand-rule" aria-labelledby="minimum-size">
       <h3 id="minimum-size">Minimum size</h3>
       <p>
-        Sizes measure the logo’s height. At {usage.smallMaxPx}px or smaller, I
-        switch to a version with wider gaps so the faces don’t blur together.
+        Sizes measure the logo’s height. At {usage.smallMaxPx}px or smaller, use
+        the small version, which has wider gaps so the faces don’t blur
+        together.
       </p>
       <dl className="brand-min-sizes">
         {SIZE_GROUPS.map(({ label, kind }) => {

@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 
+import SectionHeading from '@/components/brand/SectionHeading';
+
 interface ChapterOverviewProps {
   /** The chapter's key, which prefixes the section's id. */
   chapter: string;
@@ -14,9 +16,7 @@ export function ChapterOverview({ chapter, children }: ChapterOverviewProps) {
   const id = `${chapter}-overview`;
   return (
     <section className="brand-chapter-overview" aria-labelledby={id}>
-      <h2 id={id} className="brand-subheading">
-        Overview
-      </h2>
+      <SectionHeading id={id}>Overview</SectionHeading>
       {children}
     </section>
   );
@@ -45,5 +45,23 @@ export function Principles({ items }: PrinciplesProps) {
         </li>
       ))}
     </ul>
+  );
+}
+
+interface RulesProps {
+  items: Principle[];
+}
+
+/** Rules as a plain list: each rule's name beside its explanation. */
+export function Rules({ items }: RulesProps) {
+  return (
+    <dl className="brand-rules">
+      {items.map((item) => (
+        <div key={item.title}>
+          <dt>{item.title}</dt>
+          <dd>{item.text}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }

@@ -1,4 +1,5 @@
 import { Downloads } from '@/components/brand/Downloads.tsx';
+import SectionHeading from '@/components/brand/SectionHeading';
 
 import { kit } from '@/lib/brand/kit';
 import { system } from '@/lib/brand/system';
@@ -33,9 +34,9 @@ const GROUPS = [
 export default function FilesSection() {
   return (
     <section className="brand-chapter" aria-labelledby="files">
-      <h2 id="files" tabIndex={-1}>
+      <SectionHeading id="files" level="page">
         Files
-      </h2>
+      </SectionHeading>
       <p className="brand-section-note">
         The whole brand comes from one source, and these are its files.
       </p>

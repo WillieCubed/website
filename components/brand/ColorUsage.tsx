@@ -1,27 +1,11 @@
 import Image from 'next/image';
-import type { CSSProperties } from 'react';
 
 import { Principles } from '@/components/brand/Chapter';
+import SectionHeading from '@/components/brand/SectionHeading';
+import { sceneColors } from '@/components/brand/scene';
 
 import { kitColor } from '@/lib/brand/kit';
 import { system } from '@/lib/brand/system';
-
-/**
- * Every role's value in one scheme, as custom properties. The site's own
- * tokens follow the page's scheme, so a specimen that shows light and dark
- * side by side carries its values with it.
- */
-function sceneColors(scheme: 'light' | 'dark'): CSSProperties {
-  return {
-    colorScheme: scheme,
-    ...Object.fromEntries(
-      Object.entries(system.schemes[scheme]).map(([role, value]) => [
-        `--scene-${role}`,
-        value,
-      ])
-    ),
-  };
-}
 
 const SHARES = [
   { name: 'Paper', token: 'surface', share: 58 },
@@ -104,9 +88,7 @@ const SCENES = [
 export function ColorInPractice() {
   return (
     <section aria-labelledby="color-use">
-      <h2 id="color-use" className="brand-subheading">
-        In practice
-      </h2>
+      <SectionHeading id="color-use">In practice</SectionHeading>
       <p className="brand-section-note">
         Most of a page is paper and ink. Green is the one accent, and it marks
         the action or link that matters most. Tray and mint sit behind things.
@@ -177,9 +159,7 @@ const GUIDELINES = [
 export function ColorGuidelines() {
   return (
     <section aria-labelledby="color-guidelines">
-      <h2 id="color-guidelines" className="brand-subheading">
-        Guidelines
-      </h2>
+      <SectionHeading id="color-guidelines">Guidelines</SectionHeading>
       <Principles items={GUIDELINES} />
     </section>
   );
@@ -241,9 +221,9 @@ function SurfaceStack() {
 export function ColorSurfaces() {
   return (
     <section aria-labelledby="color-surfaces">
-      <h2 id="color-surfaces" className="brand-subheading">
+      <SectionHeading id="color-surfaces">
         Surfaces and containers
-      </h2>
+      </SectionHeading>
       <p className="brand-section-note">
         A view is built from four surfaces. They nest in this order, and the
         difference in tone does the separating.
@@ -266,6 +246,10 @@ export function ColorSurfaces() {
         </figcaption>
       </figure>
       <Principles items={SURFACE_RULES} />
+      <div className="brand-rule">
+        <h3>Depth</h3>
+        <p>{system.elevation}</p>
+      </div>
     </section>
   );
 }
@@ -289,9 +273,7 @@ const CONTENT_EXAMPLES = [
 export function ColorContent() {
   return (
     <section aria-labelledby="color-content">
-      <h2 id="color-content" className="brand-subheading">
-        Content as color
-      </h2>
+      <SectionHeading id="color-content">Content as color</SectionHeading>
       <p className="brand-section-note">
         Photos, covers, maps, and artwork bring their own color, and that color
         is the point. Give them the room, run them to the edges where it fits,
@@ -366,9 +348,7 @@ const POSTERS = [
 export function ColorGraphics() {
   return (
     <section aria-labelledby="color-graphics">
-      <h2 id="color-graphics" className="brand-subheading">
-        Graphic style
-      </h2>
+      <SectionHeading id="color-graphics">Graphic style</SectionHeading>
       <p className="brand-section-note">
         The same colors work off the screen. On a poster, a cover, or a slide,
         one palette color fills the whole sheet, the type is large, and the cube

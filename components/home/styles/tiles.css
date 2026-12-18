@@ -166,6 +166,8 @@
     margin: 8px 0 0;
     max-width: 44ch;
     color: var(--color-muted);
+    /* No single word stranded on the last line. */
+    text-wrap: pretty;
   }
   .count {
     display: flex;
@@ -182,6 +184,7 @@
     max-width: 26ch;
     color: var(--color-muted);
     font-size: var(--text-body-small);
+    text-wrap: pretty;
     line-height: 1.3;
   }
 

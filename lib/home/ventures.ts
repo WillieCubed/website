@@ -277,22 +277,22 @@ export const ventures: Venture[] = [
     body: {
       kind: 'slides',
       label: 'Curfew, now on the Mac',
-      cta: { label: 'Get Curfew', href: CURFEW_DOWNLOAD },
+      cta: { label: 'Download for Mac', href: CURFEW_DOWNLOAD },
       palette: CURFEW_EVENING,
       slides: [
         {
-          title: 'Call it a day.',
-          text: 'Curfew locks your Mac when work is over. Free and open source, out now.',
+          title: 'Curfew ends your workday at the time you set.',
+          text: 'A free, open-source Mac app from Hypertext Studio.',
           visual: { kind: 'clock' },
         },
         {
-          title: 'One more thing can wait.',
-          text: 'Curfew warns you, then gives you time to save.',
+          title: 'Warnings come first.',
+          text: 'You get time to save your work before the day ends.',
           visual: { kind: 'warnings' },
         },
         {
           title: 'Then the screen locks.',
-          text: 'It stays locked until you’re due back.',
+          text: 'Your Mac stays locked until you’re due back.',
           visual: {
             kind: 'image',
             ...CURFEW,
@@ -300,13 +300,13 @@ export const ventures: Venture[] = [
           },
         },
         {
-          title: 'Even your AI has to ask.',
-          text: 'Claude, ChatGPT, and Codex can request more time. You decide.',
+          title: 'Assistants have to ask.',
+          text: 'Claude, ChatGPT, and Codex can request more time. You approve it or you don’t.',
           visual: { kind: 'assistant' },
         },
         {
-          title: 'Real weekends. Set once.',
-          text: 'An end time for every day, with shorter Fridays and days off.',
+          title: 'Every day keeps its own hours.',
+          text: 'Shorter Fridays and days off are part of the schedule.',
           visual: { kind: 'night' },
         },
       ],
@@ -336,7 +336,7 @@ export const ventures: Venture[] = [
         },
       ],
       links: [
-        { label: 'Get Curfew for Mac', href: CURFEW_DOWNLOAD },
+        { label: 'Download for Mac', href: CURFEW_DOWNLOAD },
         {
           label: 'Source on GitHub',
           href: 'https://github.com/TheHypertextStudio/curfew',

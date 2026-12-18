@@ -279,28 +279,21 @@
 }
 .brand-swatch h3,
 .brand-swatch p,
-.brand-swatch dl {
+.brand-swatch .brand-copy {
   margin-inline: 16px;
 }
 .brand-page .brand-swatch h3 {
   margin-block: 12px 0;
+  font-size: var(--text-title-medium);
+}
+.brand-swatch .brand-copy code {
+  color: var(--color-ink);
+  font-size: var(--text-body-medium);
 }
 .brand-swatch p {
-  margin-block: var(--spacing-xs) var(--spacing-md);
+  margin-block: 0;
   color: var(--color-muted);
   font-size: 13px;
-}
-.brand-swatch dl {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: var(--spacing-related) var(--spacing-inline);
-  margin-block: 0;
-  color: var(--color-ink);
-  font-size: var(--text-label-medium);
-}
-.brand-swatch dt {
-  color: var(--color-muted);
-  font-family: var(--font-mono);
 }
 .brand-swatch code,
 .brand-files code {

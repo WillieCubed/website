@@ -1,6 +1,7 @@
 import { typeFamilies, typeScale } from '@/brand/type-scale.mjs';
 import type { CSSProperties } from 'react';
 
+import ReferenceTable from '@/components/brand/ReferenceTable';
 import SiteLink from '@/components/link/SiteLink';
 
 type TypeRole = (typeof typeScale)[number];
@@ -29,6 +30,7 @@ export default function TypographyGuide() {
       <TypefaceGuidance />
       <TypeRoleCatalog />
       <PageCompositionExamples />
+      <TypeReference />
     </>
   );
 }
@@ -184,8 +186,8 @@ function TypeRoleCatalog() {
                         {role.sample}
                       </p>
                       <p className="brand-type-role-spec">
-                        {role.size}px / {role.lineHeight}px · {role.weight} ·{' '}
-                        {role.letterSpacing} tracking
+                        {role.size}px / {role.lineHeight}px, weight{' '}
+                        {role.weight}, {role.letterSpacing} tracking
                       </p>
                     </div>
                   </div>
@@ -194,6 +196,33 @@ function TypeRoleCatalog() {
           </div>
         ))}
       </div>
+    </section>
+  );
+}
+
+function TypeReference() {
+  return (
+    <section className="brand-type-section" aria-labelledby="type-reference">
+      <h2 id="type-reference" className="brand-subheading">
+        Reference
+      </h2>
+      <p className="brand-type-guidance">
+        Every role’s values in one table. Each role is a class,{' '}
+        <code>text-</code> and its name, and a set of tokens under the same
+        name.
+      </p>
+      <ReferenceTable
+        caption="Type role values"
+        columns={['Role', 'Size', 'Line height', 'Weight', 'Tracking', 'Use']}
+        rows={typeScale.map((role) => [
+          <code key="name">{role.name}</code>,
+          `${role.size}px`,
+          `${role.lineHeight}px`,
+          role.weight,
+          role.letterSpacing,
+          role.use,
+        ])}
+      />
     </section>
   );
 }

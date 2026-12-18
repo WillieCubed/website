@@ -40,16 +40,6 @@
 .brand-copy [role='status']:empty {
   display: none;
 }
-.brand-swatch dl {
-  align-items: baseline;
-}
-.brand-swatch dd {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.brand-swatch dd:not(:first-of-type) {
-  color: var(--color-muted);
-}
 .brand-type-faces {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));

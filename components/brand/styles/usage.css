@@ -70,8 +70,21 @@
   position: absolute;
   translate: -50% -50%;
   color: var(--brand-ink);
-  font: italic 12px/1 var(--font-mono);
+  font: italic 600 13px/1 var(--font-mono);
   pointer-events: none;
+}
+/* A measured x sits beside its line rather than on it. */
+.brand-clear-space > span[data-side='upright'] {
+  translate: 8px -50%;
+}
+.brand-clear-space > span[data-side='level'] {
+  translate: -50% calc(-100% - 6px);
+}
+.brand-clear-space-measure {
+  fill: none;
+  stroke: var(--brand-ink);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
 }
 /* A lockup keeps a readable band on a phone by scrolling in its card, like
    the lockup previews above, instead of shrinking. */

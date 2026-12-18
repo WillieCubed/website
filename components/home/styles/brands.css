@@ -14,8 +14,6 @@
   .body p,
   .count b,
   .count > span,
-  .active,
-  .active b,
   .hint i,
   .product-text b,
   .product-text em {
@@ -28,18 +26,14 @@
   .tile[data-branded]:is(.hover, .hit) {
     background: var(--b-surface-container-high);
   }
-  .tile[data-branded]:is(.hover, .hit)
-    :is(.head, .body p, .count > span, .active) {
+  .tile[data-branded]:is(.hover, .hit) :is(.head, .body p, .count > span) {
     color: var(--b-on-surface-variant);
   }
-  .tile[data-branded]:is(.hover, .hit) :is(.body h3, .active b) {
+  .tile[data-branded]:is(.hover, .hit) .body h3 {
     color: var(--b-on-surface);
   }
   .tile[data-branded]:is(.hover, .hit) :is(.count b, .hint i, .hint span) {
     color: var(--b-primary);
-  }
-  .tile[data-branded]:is(.hover, .hit) .active {
-    border-color: var(--b-outline-variant);
   }
   .tile[data-branded]:is(.hover, .hit) .shot {
     box-shadow:

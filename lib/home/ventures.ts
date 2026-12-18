@@ -47,11 +47,6 @@ const DOCKET = picture('docket-app', 1600, 928);
 const CURFEW = picture('curfew-lockout', 1544, 960);
 const LOVELACE_ADA = picture('lovelace-ada', 1350, 580);
 
-/** The LVBT countdown. The 2027 session opens on this date. */
-export const LVBT_DEADLINE = '2027-02-01';
-const LVBT_DEADLINE_CAPTION =
-  'days until the 2027 session decides whether fifteen bus routes survive';
-
 interface DetailLink {
   label: string;
   href: string;
@@ -65,7 +60,8 @@ interface DetailListItem {
 }
 
 export type DetailMedia =
-  | { kind: 'countdown'; deadline: string; caption: string }
+  /** Days until the Legislature's session opens, or until it ends. */
+  | { kind: 'countdown' }
   | (Picture & {
       kind: 'image';
       alt: string;
@@ -104,8 +100,6 @@ type TileBody =
       kind: 'lead';
       title: string;
       tagline: string;
-      countdown: { deadline: string; caption: string };
-      active: string[];
     }
   | (Picture & { kind: 'shot'; alt: string; low?: boolean })
   | { kind: 'products'; products: Product[] }
@@ -302,15 +296,9 @@ export const ventures: Venture[] = [
       kind: 'lead',
       title: 'Las Vegans for Better Transit',
       tagline: 'Building the public transit movement Las Vegas has never had.',
-      countdown: { deadline: LVBT_DEADLINE, caption: LVBT_DEADLINE_CAPTION },
-      active: ['Week Without Driving'],
     },
     detail: {
-      media: {
-        kind: 'countdown',
-        deadline: LVBT_DEADLINE,
-        caption: LVBT_DEADLINE_CAPTION,
-      },
+      media: { kind: 'countdown' },
       body: [
         'Las Vegans for Better Transit is a nonprofit that organizes riders and neighbors into a constituency the Legislature has to answer to.',
       ],

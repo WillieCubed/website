@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 
+import CopyValue from '@/components/brand/CopyValue';
+
 interface ReferenceTableProps {
   /** Names the table for assistive technology and labels it on the page. */
   caption: string;
@@ -64,7 +66,7 @@ export function HexCell({ value }: HexCellProps) {
   return (
     <span className="brand-table-hex">
       <span style={{ backgroundColor: value }} aria-hidden="true" />
-      <code>{value}</code>
+      <CopyValue value={value} />
     </span>
   );
 }

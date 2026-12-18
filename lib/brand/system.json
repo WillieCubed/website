@@ -7,6 +7,7 @@
         {
           "fill": "surface",
           "text": "on-surface",
+          "label": "Page",
           "light": "#f4f5ef",
           "dark": "#111413",
           "use": "The page background."
@@ -14,6 +15,7 @@
         {
           "fill": "surface-container-lowest",
           "text": "on-surface",
+          "label": "Card",
           "light": "#fbfcf9",
           "dark": "#0b0f0e",
           "use": "Cards on the page."
@@ -21,6 +23,7 @@
         {
           "fill": "surface-container",
           "text": "on-surface",
+          "label": "Panel",
           "light": "#eef0e9",
           "dark": "#1d201f",
           "use": "Panels and sidebars."
@@ -28,6 +31,7 @@
         {
           "fill": "surface-container-high",
           "text": "on-surface-variant",
+          "label": "Tray",
           "light": "#e7eae2",
           "dark": "#272b29",
           "use": "Trays, inputs, hovered rows."
@@ -40,6 +44,7 @@
         {
           "fill": "primary",
           "text": "on-primary",
+          "label": "Accent",
           "light": "#2f6f5e",
           "dark": "#93d3bf",
           "use": "Main actions, links, focus rings, the one accent on a surface."
@@ -47,6 +52,7 @@
         {
           "fill": "primary-container",
           "text": "on-primary-container",
+          "label": "Selected",
           "light": "#c9e8db",
           "dark": "#2f6f5e",
           "use": "Selected states, highlighted panels, tonal buttons."
@@ -54,6 +60,7 @@
         {
           "fill": "secondary-container",
           "text": "on-secondary-container",
+          "label": "Chip",
           "light": "#d5e7df",
           "dark": "#374e46",
           "use": "Chips, tags, quiet selected states."
@@ -61,6 +68,7 @@
         {
           "fill": "tertiary-container",
           "text": "on-tertiary-container",
+          "label": "Warm callout",
           "light": "#f3dfd4",
           "dark": "#72372f",
           "use": "Warm callouts."
@@ -73,6 +81,7 @@
         {
           "fill": "success-container",
           "text": "on-success-container",
+          "label": "Success",
           "light": "#aff4a3",
           "dark": "#125214",
           "use": "Success messages and badges."
@@ -80,6 +89,7 @@
         {
           "fill": "warning-container",
           "text": "on-warning-container",
+          "label": "Warning",
           "light": "#ffdeac",
           "dark": "#604100",
           "use": "Warning messages and badges."
@@ -87,6 +97,7 @@
         {
           "fill": "info-container",
           "text": "on-info-container",
+          "label": "Info",
           "light": "#d5e3ff",
           "dark": "#104783",
           "use": "Info messages and badges."
@@ -94,6 +105,7 @@
         {
           "fill": "error-container",
           "text": "on-error-container",
+          "label": "Error",
           "light": "#f9dedc",
           "dark": "#93000a",
           "use": "Error messages and banners."
@@ -104,51 +116,163 @@
   "lines": [
     {
       "name": "outline",
+      "label": "Border",
       "light": "#7f8981",
       "dark": "#89938e",
       "use": "Input borders and dividers that must be seen."
     },
     {
       "name": "outline-variant",
+      "label": "Hairline",
       "light": "#dfe3da",
       "dark": "#3f4945",
       "use": "Hairline borders on cards and tables."
     }
   ],
+  "schemes": {
+    "light": {
+      "primary": "#2f6f5e",
+      "on-primary": "#ffffff",
+      "primary-container": "#c9e8db",
+      "on-primary-container": "#0f2b23",
+      "secondary": "#4c635b",
+      "on-secondary": "#ffffff",
+      "secondary-container": "#d5e7df",
+      "on-secondary-container": "#263d35",
+      "tertiary": "#a05a3c",
+      "on-tertiary": "#ffffff",
+      "tertiary-container": "#f3dfd4",
+      "on-tertiary-container": "#3b1e12",
+      "surface": "#f4f5ef",
+      "surface-dim": "#e1e3dc",
+      "surface-bright": "#fbfcf9",
+      "surface-container-lowest": "#fbfcf9",
+      "surface-container-low": "#f4f5ef",
+      "surface-container": "#eef0e9",
+      "surface-container-high": "#e7eae2",
+      "surface-container-highest": "#dfe3da",
+      "on-surface": "#1c231e",
+      "on-surface-variant": "#5c665e",
+      "outline": "#7f8981",
+      "outline-variant": "#dfe3da",
+      "error": "#b3261e",
+      "on-error": "#ffffff",
+      "error-container": "#f9dedc",
+      "on-error-container": "#410e0b",
+      "success": "#2d6b2a",
+      "on-success": "#ffffff",
+      "success-container": "#aff4a3",
+      "on-success-container": "#002202",
+      "warning": "#7e5700",
+      "on-warning": "#ffffff",
+      "warning-container": "#ffdeac",
+      "on-warning-container": "#281900",
+      "info": "#315f9c",
+      "on-info": "#ffffff",
+      "info-container": "#d5e3ff",
+      "on-info-container": "#001b3b",
+      "chart-1": "#226453",
+      "chart-2": "#b96e4e",
+      "chart-3": "#2b5a97",
+      "chart-4": "#a97814",
+      "chart-5": "#754981",
+      "chart-6": "#76838b",
+      "brand-cube-top": "#8fd1b8",
+      "brand-cube-left": "#2f6f5e",
+      "brand-cube-right": "#1c231e"
+    },
+    "dark": {
+      "primary": "#93d3bf",
+      "on-primary": "#00382c",
+      "primary-container": "#2f6f5e",
+      "on-primary-container": "#aeefda",
+      "secondary": "#b3ccc2",
+      "on-secondary": "#1e352e",
+      "secondary-container": "#374e46",
+      "on-secondary-container": "#d0e8de",
+      "tertiary": "#ffb4a8",
+      "on-tertiary": "#53211a",
+      "tertiary-container": "#72372f",
+      "on-tertiary-container": "#ffd9d2",
+      "surface": "#111413",
+      "surface-dim": "#111413",
+      "surface-bright": "#363a38",
+      "surface-container-lowest": "#0b0f0e",
+      "surface-container-low": "#191c1b",
+      "surface-container": "#1d201f",
+      "surface-container-high": "#272b29",
+      "surface-container-highest": "#323534",
+      "on-surface": "#e1e3e0",
+      "on-surface-variant": "#bfc9c4",
+      "outline": "#89938e",
+      "outline-variant": "#3f4945",
+      "error": "#ffb4ab",
+      "on-error": "#690005",
+      "error-container": "#93000a",
+      "on-error-container": "#ffdad6",
+      "success": "#94d789",
+      "on-success": "#003a06",
+      "success-container": "#125214",
+      "on-success-container": "#aff4a3",
+      "warning": "#f7bd56",
+      "on-warning": "#432c00",
+      "warning-container": "#604100",
+      "on-warning-container": "#ffdeac",
+      "info": "#a7c8ff",
+      "on-info": "#003060",
+      "info-container": "#104783",
+      "on-info-container": "#d5e3ff",
+      "chart-1": "#98d9c4",
+      "chart-2": "#dd8c6b",
+      "chart-3": "#b0cdff",
+      "chart-4": "#cd9734",
+      "chart-5": "#efbafa",
+      "chart-6": "#95a3aa",
+      "brand-cube-top": "#f4f5ef",
+      "brand-cube-left": "#8fd1b8",
+      "brand-cube-right": "#2f6f5e"
+    }
+  },
   "chart": [
     {
       "key": "chart-1",
       "name": "green",
+      "label": "Green",
       "light": "#226453",
       "dark": "#98d9c4"
     },
     {
       "key": "chart-2",
       "name": "clay",
+      "label": "Clay",
       "light": "#b96e4e",
       "dark": "#dd8c6b"
     },
     {
       "key": "chart-3",
       "name": "blue",
+      "label": "Blue",
       "light": "#2b5a97",
       "dark": "#b0cdff"
     },
     {
       "key": "chart-4",
       "name": "ochre",
+      "label": "Ochre",
       "light": "#a97814",
       "dark": "#cd9734"
     },
     {
       "key": "chart-5",
       "name": "plum",
+      "label": "Plum",
       "light": "#754981",
       "dark": "#efbafa"
     },
     {
       "key": "chart-6",
       "name": "slate",
+      "label": "Slate",
       "light": "#76838b",
       "dark": "#95a3aa"
     }

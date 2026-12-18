@@ -6,7 +6,7 @@ export const imageDimensions: Record<
   '/apple-touch-icon.png': { width: 180, height: 180 },
   '/assets/headshot.jpg': { width: 1157, height: 1157 },
   '/assets/home/curfew-lockout.webp': { width: 1544, height: 960 },
-  '/assets/home/curfew-schedule.webp': { width: 1080, height: 720 },
+  '/assets/home/curfew-today.webp': { width: 1080, height: 532 },
   '/assets/home/docket-app.webp': { width: 1600, height: 928 },
   '/assets/home/icon-atlas.webp': { width: 96, height: 96 },
   '/assets/home/icon-diaries.webp': { width: 96, height: 96 },

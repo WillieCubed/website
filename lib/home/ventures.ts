@@ -111,8 +111,8 @@ type TileBody =
   | { kind: 'products'; products: Product[] }
   | { kind: 'atlas'; copy: string }
   | (Picture & {
-      /** A screenshot that fills the whole tile, edge to edge. */
-      kind: 'bleed';
+      /** A screenshot set into a landscape that fills the whole tile. */
+      kind: 'scene';
       alt: string;
       /** Custom properties for the tile's own colors. */
       palette: Record<`--${string}`, string>;
@@ -121,7 +121,7 @@ type TileBody =
 export interface Venture {
   id: string;
   name: string;
-  /** The tile label when it is not simply `parent · name`. */
+  /** The tile label when it is not simply the name. */
   head?: string;
   brand: BrandKey;
   /**
@@ -152,7 +152,7 @@ export const products: Record<string, Product> = {
     brand: 'logdate',
     parent: 'Hypertext Studio',
     focuses: ['tools'],
-    platform: 'iOS · Android',
+    platform: 'iOS and Android',
     copy: 'A lifelog and social journal',
     image: LOGDATE,
     detail: {
@@ -217,28 +217,33 @@ export const products: Record<string, Product> = {
 const productList = Object.values(products);
 
 /**
- * Curfew's launch tile sits at the top of the grid while this is true. Flip
- * it on launch day; the product card in the studio tile stays either way.
+ * Curfew's launch tile sits at the top of the grid while this is true, and
+ * the studio tile leaves out its own Curfew card so it isn't shown twice.
  */
 const CURFEW_LAUNCHED = true;
 const CURFEW_DOWNLOAD = 'https://curfew.hypertext.studio/download';
 
 /**
- * Colors for the launch tile's head, matched to the top of Curfew's lockout
- * screen so the tile reads the same in both themes.
+ * Curfew's evening colors, from its website's hero. The launch tile paints
+ * its landscape with these in both themes, as Curfew's own site does.
  */
 const CURFEW_EVENING = {
-  '--dusk-night': '#272039',
-  '--dusk-muted': '#e6dbd9',
+  '--dusk-sky': '#faf6ed',
+  '--dusk-glow': '#f9efe3',
+  '--dusk-sun': '#e88a56',
+  '--dusk-far': '#ad9cbc',
+  '--dusk-near': '#e6deed',
+  '--dusk-ink': '#29221f',
+  '--dusk-muted': '#5b5150',
 };
 
-const CURFEW_BLEED = picture('curfew-lockout-bleed', 1512, 928);
+/** Curfew's schedule window, as its website shows the current app. */
+const CURFEW_SCHEDULE = picture('curfew-schedule', 1080, 720);
 
 export const ventures: Venture[] = [
   {
     id: 'curfew-launch',
     name: 'Curfew',
-    head: 'Hypertext Studio · Curfew',
     brand: 'curfew',
     size: 'w3 h3 launch',
     focuses: ['tools'],
@@ -246,9 +251,9 @@ export const ventures: Venture[] = [
     weight: 110,
     hidden: !CURFEW_LAUNCHED,
     body: {
-      kind: 'bleed',
-      ...CURFEW_BLEED,
-      alt: "Curfew's full-screen lockout reading 10:47 PM, that's the day",
+      kind: 'scene',
+      ...CURFEW_SCHEDULE,
+      alt: 'Curfew’s weekly schedule, with work ending at 6:00 PM each day',
       palette: CURFEW_EVENING,
     },
     detail: {
@@ -344,7 +349,7 @@ export const ventures: Venture[] = [
     name: 'Week Without Driving - Las Vegas',
     parent: 'Las Vegans for Better Transit',
     brand: 'lvbt',
-    head: 'LVBT · Week Without Driving',
+    head: 'Week Without Driving',
     // The campaign ran in October; LVBT's tile still names it.
     hidden: true,
     size: 'w2 h3',
@@ -420,7 +425,12 @@ export const ventures: Venture[] = [
     focuses: ['tools'],
     hint: 'About the studio',
     weight: 75,
-    body: { kind: 'products', products: productList },
+    body: {
+      kind: 'products',
+      products: productList.filter(
+        (p) => !(CURFEW_LAUNCHED && p.id === 'curfew')
+      ),
+    },
     detail: {
       media: {
         kind: 'stack',
@@ -445,7 +455,7 @@ export const ventures: Venture[] = [
   {
     id: 'rtc',
     name: 'Reasonable Tech Company',
-    head: 'Reasonable Tech Company · Project Lovelace',
+    head: 'Project Lovelace',
     brand: 'lovelace',
     // Fills the row it shared with Atlas; back to `w4 h3` when Atlas returns.
     size: 'w6 h3 full',

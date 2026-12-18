@@ -37,11 +37,7 @@ test('a hidden tile does not make its focus live', () => {
   const byFocus = tilesByFocus(tiles);
   // Atlas is the only work on the helpers focus, and it is hidden.
   assert.deepEqual(byFocus.helpers, []);
-  assert.deepEqual(byFocus.cities, [
-    'lvbt',
-    'transitmapper',
-    'week-without-driving',
-  ]);
+  assert.deepEqual(byFocus.cities, ['lvbt', 'transitmapper']);
 });
 
 test('a tile can serve no focus', () => {

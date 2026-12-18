@@ -6,7 +6,6 @@ import type {
 
 import { Constellation } from './Constellation';
 import { CountdownDays } from './Countdown';
-import { CurfewScene } from './CurfewScene';
 import { InitiativeTile } from './InitiativeTile';
 import { ProductScroller } from './ProductScroller';
 import { Tile } from './Tile';
@@ -65,8 +64,20 @@ function VentureBody({ venture, loading }: VentureBodyProps) {
       );
     case 'products':
       return <ProductScroller products={body.products} loading={loading} />;
-    case 'scene':
-      return <CurfewScene />;
+    case 'bleed':
+      return (
+        <div className="bleed" data-media="" data-morph={venture.id}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={body.src}
+            width={body.width}
+            height={body.height}
+            alt={body.alt}
+            loading={loading}
+            decoding="async"
+          />
+        </div>
+      );
     case 'atlas':
       return (
         <>
@@ -137,7 +148,7 @@ export function TileGrid({ tiles, playbills = {} }: TileGridProps) {
             brand={tile.venture.brand}
             size={tile.size}
             palette={
-              tile.venture.body.kind === 'scene'
+              tile.venture.body.kind === 'bleed'
                 ? tile.venture.body.palette
                 : undefined
             }

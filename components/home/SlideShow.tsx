@@ -74,14 +74,14 @@ export function SlideShow({ label, cta, slides }: SlideShowProps) {
             data-current={i === current ? '' : undefined}
             data-kind={slide.visual.kind}
           >
-            {slide.visual.kind !== 'clock' && (
-              <div className="slide-stage">
+            <div className="slide-stage">
+              {slide.visual.kind === 'clock' ? (
+                <Clock live={i === current} />
+              ) : (
                 <Visual visual={slide.visual} />
-              </div>
-            )}
+              )}
+            </div>
             <div className="slide-text">
-              {/* The clock is the first slide's headline. */}
-              {slide.visual.kind === 'clock' && <Clock live={i === current} />}
               <h3>{slide.title}</h3>
               <p>{slide.text}</p>
             </div>
@@ -160,7 +160,10 @@ function useTileHeld(root: React.RefObject<HTMLElement | null>): boolean {
   return pointed || focused;
 }
 
-/** The sky, the setting sun, and two ridges of hills. Decoration only. */
+/**
+ * The sky, the setting sun, and two ridges of hills. Decoration only. While a
+ * mouse is over the tile, the sun and each ridge drift at their own depth.
+ */
 function Landscape() {
   return (
     <div className="landscape" aria-hidden="true">
@@ -168,11 +171,11 @@ function Landscape() {
       <svg viewBox="0 0 1200 400" preserveAspectRatio="none">
         <path
           className="far"
-          d="M0 250C140 222 260 238 400 226S640 196 780 214 1040 236 1200 206V400H0Z"
+          d="M-60 254C140 222 260 238 400 226S640 196 780 214 1040 236 1260 204V400H-60Z"
         />
         <path
           className="near"
-          d="M0 312C180 282 330 300 500 290S800 262 960 280 1120 300 1200 290V400H0Z"
+          d="M-60 316C180 282 330 300 500 290S800 262 960 280 1120 300 1260 288V400H-60Z"
         />
       </svg>
     </div>
@@ -212,7 +215,7 @@ function Clock({ live }: ClockProps) {
 
   if (!now) {
     return (
-      <p className="clock">
+      <p className="scene clock">
         <b>6:00 PM</b>
       </p>
     );
@@ -226,7 +229,7 @@ function Clock({ live }: ClockProps) {
     const h = Math.floor(left / 3600);
     const m = Math.floor((left % 3600) / 60);
     return (
-      <p className="clock">
+      <p className="scene clock">
         <b>
           {h}:{pad(m)}:{pad(left % 60)}
         </b>
@@ -243,7 +246,7 @@ function Clock({ live }: ClockProps) {
     minute: '2-digit',
   });
   return (
-    <p className="clock">
+    <p className="scene clock">
       <b>{time}</b>
       <span>
         {hours < 1

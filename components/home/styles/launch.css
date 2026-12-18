@@ -56,7 +56,13 @@
     box-shadow: 0 0 90px 10px
       color-mix(in srgb, var(--dusk-sun) 40%, transparent);
     translate: -50% 0;
-    transition: top 1400ms var(--ease-site);
+    transform: translate(
+      calc(var(--px, 0) * -22px),
+      calc(var(--py, 0) * -10px)
+    );
+    transition:
+      top 1400ms var(--ease-site),
+      transform 600ms var(--ease-site);
   }
   .landscape svg {
     position: absolute;
@@ -64,11 +70,19 @@
     width: 100%;
     height: 58%;
   }
+  /* Depths follow the ratios on Curfew's own site: the sun moves most and
+     the near ridge barely moves. */
+  .landscape .far,
+  .landscape .near {
+    transition: transform 600ms var(--ease-site);
+  }
   .landscape .far {
     fill: var(--dusk-far);
+    transform: translate(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -4px));
   }
   .landscape .near {
     fill: var(--dusk-near);
+    transform: translate(calc(var(--px, 0) * -5px), calc(var(--py, 0) * -2px));
   }
 
   /* A feathered frost and tint behind the words and the button, so they
@@ -121,7 +135,7 @@
     margin: 0;
     color: var(--dusk-ink);
     font:
-      400 clamp(32px, 3.4vw, 52px) / 1 'Curfew Display',
+      400 clamp(28px, 2.9vw, 44px) / 1.04 'Curfew Display',
       Georgia,
       serif;
     letter-spacing: -0.01em;
@@ -133,25 +147,32 @@
     color: var(--dusk-muted);
     text-wrap: pretty;
   }
-  .slide-text p.clock {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    column-gap: 12px;
-    max-width: none;
-    margin: 0 0 var(--spacing-sm);
+  /* The clock stands on the ridge like every slide's object, on frosted
+     glass so it reads over the sun. */
+  .clock {
+    display: grid;
+    justify-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-lg) var(--spacing-xl);
+    border: 1px solid color-mix(in srgb, var(--dusk-ink) 18%, transparent);
+    border-radius: var(--radius-xl);
+    background: color-mix(in srgb, var(--dusk-near) 38%, transparent);
+    backdrop-filter: blur(18px) saturate(1.2);
+    box-shadow: 0 24px 50px -20px rgb(0 0 0 / 60%);
+    text-align: center;
   }
   /* The lockout screen's clock is the Mac's system face, so this one is too. */
   .clock b {
     color: var(--dusk-ink);
     font:
-      600 clamp(56px, 6.6vw, 100px) / 0.95 -apple-system,
+      600 clamp(48px, 5.4vw, 84px) / 1 -apple-system,
       BlinkMacSystemFont,
       'SF Pro Display',
       system-ui,
       sans-serif;
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
   .clock span {
     color: var(--dusk-muted);
@@ -314,7 +335,7 @@
   /* Compact and medium: a taller frame, the object above the words. */
   @media (max-width: 839px) {
     .tile.launch {
-      aspect-ratio: 3 / 4;
+      aspect-ratio: 5 / 7;
     }
     .landscape svg {
       height: 62%;
@@ -346,14 +367,17 @@
       translate: -50% 0;
     }
     .slide-text h3 {
-      font-size: 34px;
+      font-size: 30px;
+    }
+    .clock {
+      padding: var(--spacing-md) var(--spacing-lg);
     }
     .clock b {
-      font-size: 64px;
+      font-size: 40px;
     }
     .slide-stage {
       left: var(--spacing-lg);
-      bottom: 60%;
+      bottom: 62%;
     }
     .scene,
     .notice,

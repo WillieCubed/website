@@ -9,7 +9,7 @@
   /* Every lockup preview shows its label at this cap height. */
   --lockup-cap: 24px;
   display: grid;
-  gap: 72px;
+  gap: 56px;
   padding-top: 32px;
 }
 @media (min-width: 600px) {
@@ -17,19 +17,70 @@
     --lockup-cap: 30px;
   }
 }
+
+/* Chapters sit in one column; a wide window adds a list of them that stays
+   in view. */
+.brand-sections {
+  display: grid;
+  gap: 96px;
+  min-width: 0;
+}
 @media (max-width: 599px) {
-  .brand-page {
-    gap: 56px;
+  .brand-sections {
+    gap: 72px;
   }
+}
+.brand-nav {
+  display: none;
+}
+@media (min-width: 1200px) {
+  .brand-body {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: var(--spacing-3xl);
+    align-items: start;
+    /* The chapter list takes width from the lockups, so they step down. */
+    --lockup-cap: 24px;
+  }
+  .brand-nav {
+    display: block;
+    position: sticky;
+    top: 96px;
+  }
+}
+.brand-nav ul {
+  display: grid;
+  gap: var(--spacing-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.brand-nav a {
+  display: block;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-lg);
+  color: var(--color-muted);
+  font-size: var(--text-label-large);
+  font-weight: 600;
+  text-decoration: none;
+}
+.brand-nav a:hover {
+  background: var(--color-tray);
+  color: var(--color-ink);
+}
+.brand-nav a:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 .brand-page h2 {
   margin: 0 0 20px;
   color: var(--color-ink);
-  font-size: var(--text-title-large);
-  line-height: var(--text-title-large--line-height);
+  font-size: var(--text-headline-medium);
+  line-height: var(--text-headline-medium--line-height);
   font-weight: 600;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.025em;
+  scroll-margin-top: 88px;
 }
 .brand-page h3 {
   margin: 0;
@@ -159,7 +210,7 @@
   max-width: 100%;
   overflow-x: auto;
 }
-.brand-page .brand-asset .brand-downloads a {
+.brand-page :is(.brand-asset, .brand-files) .brand-downloads a {
   --control-fill: var(--color-card);
   --control-ink: var(--color-ink);
   --control-rest-radius: 12px;
@@ -180,6 +231,7 @@
   margin-top: 16px;
 }
 .brand-intro .brand-downloads a {
+  gap: var(--spacing-inline);
   padding: var(--spacing-md) 20px;
   --control-fill: var(--color-accent);
   --control-ink: var(--color-on-primary);

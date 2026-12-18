@@ -39,7 +39,7 @@ test('typography guide shows composition and the complete role catalog', async (
   await page.goto('/brand#type');
   const guide = page.locator('section[aria-labelledby="type"]');
   await expect(
-    guide.getByRole('heading', { name: 'How I compose a page' })
+    guide.getByRole('heading', { name: 'Composing a page' })
   ).toBeVisible();
   await expect(guide.getByText('Subtitle, when it helps')).toBeVisible();
   await expect(
@@ -79,7 +79,7 @@ test('brand downloads, navigation, and disclosures work', async ({ page }) => {
     page
       .getByRole('navigation', { name: 'Brand destinations' })
       .getByRole('link')
-  ).toHaveCount(5);
+  ).toHaveCount(8);
 
   const mark = page.locator('figure').filter({
     has: page.getByRole('heading', { name: 'The cube', exact: true }),

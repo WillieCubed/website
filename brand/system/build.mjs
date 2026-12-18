@@ -12,7 +12,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as prettier from 'prettier';
 
-import { applyCssRegions, brandFiles, brief, themeTs } from './outputs.mjs';
+import {
+  applyCssRegions,
+  brandFiles,
+  brief,
+  systemJson,
+  themeTs,
+} from './outputs.mjs';
 
 const ROOT = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -81,13 +87,27 @@ export async function plannedFiles() {
   const formatted = await Promise.all(
     files.map(async ([rel, data]) => [rel, await format(rel, data)])
   );
-  return [
+  const all = [
     ...formatted,
     ...(await formattedBrandFiles()).map(([rel, data]) => [
       `public/brand/${rel}`,
       data,
     ]),
   ];
+  const sizes = Object.fromEntries(
+    all
+      .filter(([rel]) => rel.startsWith('public/'))
+      .map(([rel, data]) => [
+        `/${rel.slice('public/'.length)}`,
+        Buffer.byteLength(data),
+      ])
+  );
+  const system = 'lib/brand/system.json';
+  all.push([
+    system,
+    await format(system, JSON.stringify(systemJson(sizes), null, 2) + '\n'),
+  ]);
+  return all;
 }
 
 function syncKitBytes(files) {

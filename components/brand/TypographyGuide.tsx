@@ -26,9 +26,9 @@ export default function TypographyGuide() {
         a label token doesn’t require Mono.
       </p>
 
-      <PageCompositionExamples />
       <TypefaceGuidance />
       <TypeRoleCatalog />
+      <PageCompositionExamples />
     </>
   );
 }
@@ -37,7 +37,7 @@ function PageCompositionExamples() {
   return (
     <section className="brand-type-section" aria-labelledby="type-compose">
       <h3 id="type-compose" className="brand-subheading">
-        How I compose a page
+        Composing a page
       </h3>
       <p className="brand-type-guidance">
         Start with the content’s place in the page. Use a headline for a reading

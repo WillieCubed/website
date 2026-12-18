@@ -1,28 +1,29 @@
-/* Curfew's launch tile. It borrows Curfew's own evening palette and display
-   face so the launch reads as Curfew's, inside Willie's grid. */
-@font-face {
-  font-family: 'Curfew Display';
-  src: url('/fonts/Calistoga-Latin.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-
+/* Curfew's launch tile: a regular tile whose picture is Curfew's evening
+   scene, framed the way other tiles frame a screenshot. */
 .home {
-  /* The --dusk-* colors arrive inline with the tile's venture record, so the
-     evening scene stays Curfew's in both themes. */
-  .tile.launch,
-  .tile.launch[data-branded]:is(.hover, .hit) {
-    background: var(--dusk-near);
-    color: var(--dusk-ink);
-  }
-  .tile.launch .head,
-  .tile.launch[data-branded]:is(.hover, .hit) .head {
-    color: var(--dusk-muted);
-  }
-
+  /* The scene's --dusk-* colors arrive inline with the tile's venture
+     record, so it stays Curfew's evening in both themes. */
   .slideshow {
     position: absolute;
     inset: 0;
+  }
+  .launch-frame {
+    position: absolute;
+    left: 7%;
+    right: 7%;
+    top: 15%;
+    bottom: 64px;
+    overflow: hidden;
+    border-radius: 9px;
+    background: var(--dusk-near);
+    color: var(--dusk-ink);
+    box-shadow:
+      0 1px 0 color-mix(in srgb, var(--color-scrim) 5%, transparent),
+      0 18px 40px -22px color-mix(in srgb, var(--color-scrim) 50%, transparent);
+    transition: translate 420ms var(--ease-site);
+  }
+  .tile.hit .launch-frame {
+    translate: 0 -8px;
   }
 
   /* The sun drops and the sky darkens a step with each slide. */
@@ -47,19 +48,16 @@
   }
   .landscape .sun {
     position: absolute;
-    left: 82%;
-    top: calc(30% + var(--dusk, 0) * 44%);
-    width: clamp(120px, 16vw, 220px);
+    left: 76%;
+    top: calc(26% + var(--dusk, 0) * 40%);
+    width: 30%;
     aspect-ratio: 1;
     border-radius: 50%;
     background: var(--dusk-sun);
-    box-shadow: 0 0 90px 10px
+    box-shadow: 0 0 60px 6px
       color-mix(in srgb, var(--dusk-sun) 40%, transparent);
     translate: -50% 0;
-    transform: translate(
-      calc(var(--px, 0) * -22px),
-      calc(var(--py, 0) * -10px)
-    );
+    transform: translate(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -8px));
     transition:
       top 1400ms var(--ease-site),
       transform 600ms var(--ease-site);
@@ -68,7 +66,7 @@
     position: absolute;
     inset: auto 0 0;
     width: 100%;
-    height: 58%;
+    height: 44%;
   }
   /* Depths follow the ratios on Curfew's own site: the sun moves most and
      the near ridge barely moves. */
@@ -78,33 +76,13 @@
   }
   .landscape .far {
     fill: var(--dusk-far);
-    transform: translate(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -4px));
+    transform: translate(calc(var(--px, 0) * -9px), calc(var(--py, 0) * -3px));
   }
   .landscape .near {
     fill: var(--dusk-near);
-    transform: translate(calc(var(--px, 0) * -5px), calc(var(--py, 0) * -2px));
+    transform: translate(calc(var(--px, 0) * -3px), calc(var(--py, 0) * -1px));
   }
 
-  /* A feathered frost and tint behind the words and the button, so they
-     keep their contrast whatever passes behind them. */
-  .scrim {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 66%;
-    height: 84%;
-    background: linear-gradient(
-      to top,
-      color-mix(in srgb, var(--dusk-near) 70%, transparent),
-      color-mix(in srgb, var(--dusk-near) 25%, transparent)
-    );
-    backdrop-filter: blur(22px) saturate(1.1);
-    mask-image: radial-gradient(
-      ellipse 100% 100% at 0% 100%,
-      black 55%,
-      transparent 100%
-    );
-  }
   .slides {
     position: absolute;
     inset: 0;
@@ -124,48 +102,56 @@
     transition: opacity 520ms var(--ease-site);
   }
 
-  /* One statement, bottom left, above the button. */
-  .slide-text {
+  /* Each slide's one object stands on the ridge. */
+  .slide-stage {
     position: absolute;
-    left: var(--spacing-lg);
-    bottom: 96px;
-    width: min(52%, 560px);
+    inset: var(--spacing-lg) var(--spacing-lg) 30%;
+    display: grid;
+    place-items: end center;
   }
-  .slide-text h3 {
+  .scene {
     margin: 0;
-    color: var(--dusk-ink);
-    font:
-      400 clamp(28px, 2.9vw, 44px) / 1.04 'Curfew Display',
-      Georgia,
-      serif;
-    letter-spacing: -0.01em;
-    text-wrap: balance;
+    font-size: var(--text-body-small);
+    opacity: 0;
+    translate: 0 12px;
+    transition:
+      opacity 480ms var(--ease-site) 120ms,
+      translate 640ms var(--ease-site) 120ms;
   }
-  .slide-text p {
-    margin: var(--spacing-md) 0 0;
-    max-width: 44ch;
-    color: var(--dusk-muted);
-    text-wrap: pretty;
+  .slide[data-current] .scene {
+    opacity: 1;
+    translate: 0 0;
   }
-  /* The clock stands on the ridge like every slide's object, on frosted
-     glass so it reads over the sun. */
+  .slide-shot {
+    width: auto;
+    max-width: 88%;
+    max-height: 100%;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 18px 40px -18px rgb(0 0 0 / 70%);
+    translate: 0 12px;
+    transition: translate 640ms var(--ease-site) 120ms;
+  }
+  .slide[data-current] .slide-shot {
+    translate: 0 0;
+  }
+
+  /* The lockout screen's clock is the Mac's system face, so this one is
+     too, on frosted glass so it reads over the sun. */
   .clock {
     display: grid;
     justify-items: center;
     gap: var(--spacing-xs);
-    padding: var(--spacing-lg) var(--spacing-xl);
+    padding: var(--spacing-md) var(--spacing-lg);
     border: 1px solid color-mix(in srgb, var(--dusk-ink) 18%, transparent);
-    border-radius: var(--radius-xl);
+    border-radius: var(--radius-lg);
     background: color-mix(in srgb, var(--dusk-near) 38%, transparent);
     backdrop-filter: blur(18px) saturate(1.2);
-    box-shadow: 0 24px 50px -20px rgb(0 0 0 / 60%);
     text-align: center;
   }
-  /* The lockout screen's clock is the Mac's system face, so this one is too. */
   .clock b {
     color: var(--dusk-ink);
     font:
-      600 clamp(48px, 5.4vw, 84px) / 1 -apple-system,
+      600 clamp(32px, 3.2vw, 52px) / 1 -apple-system,
       BlinkMacSystemFont,
       'SF Pro Display',
       system-ui,
@@ -177,56 +163,15 @@
   .clock span {
     color: var(--dusk-muted);
   }
-  .slide-text > * {
-    translate: 0 10px;
-    transition: translate 620ms var(--ease-site);
-  }
-  .slide[data-current] .slide-text > * {
-    translate: 0 0;
-  }
 
-  /* The slide's one object stands on the far ridge, right of the words. */
-  .slide-stage {
-    position: absolute;
-    top: 44px;
-    right: var(--spacing-lg);
-    bottom: 34%;
-    left: 56%;
-    display: grid;
-    place-items: end center;
-  }
-  .scene {
-    margin: 0;
-    font-size: var(--text-body-small);
-    opacity: 0;
-    translate: 0 16px;
-    transition:
-      opacity 480ms var(--ease-site) 120ms,
-      translate 640ms var(--ease-site) 120ms;
-  }
-  .slide[data-current] .scene {
-    opacity: 1;
-    translate: 0 0;
-  }
-  .slide-shot {
-    width: min(100%, 360px);
-    height: auto;
-    border-radius: var(--radius-lg);
-    box-shadow: 0 24px 50px -20px rgb(0 0 0 / 70%);
-    translate: 0 16px;
-    transition: translate 640ms var(--ease-site) 120ms;
-  }
-  .slide[data-current] .slide-shot {
-    translate: 0 0;
-  }
   .notice,
   .request {
-    width: min(100%, 320px);
-    padding: 12px 16px;
-    border-radius: 14px;
+    width: min(100%, 300px);
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-radius: var(--radius-lg);
     background: var(--dusk-card);
     color: var(--dusk-card-ink);
-    box-shadow: 0 24px 50px -20px rgb(0 0 0 / 70%);
+    box-shadow: 0 18px 40px -18px rgb(0 0 0 / 70%);
   }
   .notice {
     display: grid;
@@ -243,14 +188,13 @@
   .request .choices {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-top: 12px;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-md);
   }
   .request .choices span {
-    padding: var(--spacing-sm) 0;
-    border-radius: var(--radius-lg);
+    padding: var(--spacing-xs) 0;
+    border-radius: var(--radius-sm);
     background: var(--dusk-card-muted);
-    font-size: 13px;
     font-weight: 600;
     text-align: center;
   }
@@ -264,34 +208,18 @@
     fill: var(--dusk-ink);
   }
 
-  /* The button stays put while slides change under it. */
-  .slide-cta {
-    --control-fill: var(--dusk-action);
-    --control-ink: var(--dusk-on-action);
-    position: absolute;
-    left: var(--spacing-lg);
-    bottom: var(--spacing-lg);
-    z-index: 3;
-    display: inline-flex;
-    align-items: center;
-    gap: var(--spacing-sm);
-    min-height: 56px;
-    padding: 0 24px 0 28px;
-    border-radius: 28px;
-    font-size: var(--text-body-large);
-    font-weight: 700;
-    text-decoration: none;
-  }
+  /* Pause and the slide dots sit under the picture in the tile's own ink. */
   .slide-controls {
     position: absolute;
-    right: calc(var(--spacing-lg) - 12px);
-    bottom: calc(var(--spacing-lg) + 4px);
+    left: 50%;
+    bottom: var(--spacing-sm);
     z-index: 3;
     display: flex;
     align-items: center;
+    translate: -50% 0;
   }
   .slide-pause {
-    --control-ink: var(--dusk-muted);
+    --control-ink: var(--color-muted);
     display: grid;
     place-items: center;
     width: 48px;
@@ -305,17 +233,11 @@
     padding: 0;
   }
   .slideshow .pager button {
-    --control-ink: var(--dusk-ink);
     width: 32px;
     min-width: 32px;
   }
-  .slideshow .pager button::after,
   .slideshow[data-playing] .pager button[aria-current='true']::after {
-    background: color-mix(in srgb, var(--dusk-ink) 30%, transparent);
-  }
-  .slideshow .pager button[aria-current='true']::after,
-  .tile[data-branded] .slideshow .pager button[aria-current='true']::after {
-    background: var(--dusk-ink);
+    background: color-mix(in srgb, var(--color-ink) 22%, transparent);
   }
   /* While the slides play, the current dot fills over the slide's hold. */
   .slide-timer {
@@ -327,105 +249,14 @@
     height: 8px;
     translate: -50% -50%;
     border-radius: var(--radius-sm);
-    background: var(--dusk-ink);
+    background: var(--b-primary, var(--color-ink));
     transform-origin: left;
     animation: slide-timer 6000ms linear forwards;
   }
 
-  /* Compact and medium: a taller frame, the object above the words. */
   @media (max-width: 839px) {
-    .tile.launch {
-      aspect-ratio: 5 / 7;
-    }
-    .landscape svg {
-      height: 62%;
-    }
-    .landscape .sun {
-      left: 78%;
-      top: calc(10% + var(--dusk, 0) * 36%);
-      width: 26%;
-    }
-    .slide-text {
-      right: var(--spacing-lg);
-      bottom: 132px;
-      width: auto;
-    }
-    .scrim {
-      width: 100%;
-      height: 66%;
-      mask-image: linear-gradient(to top, black 70%, transparent);
-    }
-    .slide-cta {
-      right: var(--spacing-lg);
-      bottom: 60px;
-      justify-content: center;
-    }
-    .slide-controls {
-      right: auto;
-      left: 50%;
-      bottom: 4px;
-      translate: -50% 0;
-    }
-    .slide-text h3 {
-      font-size: 30px;
-    }
-    .clock {
-      padding: var(--spacing-md) var(--spacing-lg);
-    }
-    .clock b {
-      font-size: 40px;
-    }
-    .slide-stage {
-      left: var(--spacing-lg);
-      bottom: 62%;
-    }
-    .scene,
-    .notice,
-    .request {
-      font-size: 13px;
-    }
-    .slide-shot {
-      width: auto;
-      max-width: 86%;
-      max-height: 100%;
-    }
-  }
-  @media (min-width: 600px) and (max-width: 839px) {
-    .tile.launch {
-      aspect-ratio: 16 / 10;
-    }
-    .slide-stage {
-      left: 56%;
-      bottom: 34%;
-    }
-    .slide-text {
-      right: auto;
-      bottom: 96px;
-      width: 52%;
-    }
-    .scrim {
-      width: 66%;
-      height: 84%;
-      mask-image: radial-gradient(
-        ellipse 100% 100% at 0% 100%,
-        black 55%,
-        transparent 100%
-      );
-    }
-    .slide-cta {
-      right: auto;
-      bottom: var(--spacing-lg);
-    }
-    .slide-controls {
-      right: calc(var(--spacing-lg) - 12px);
-      left: auto;
-      bottom: calc(var(--spacing-lg) + 4px);
-      translate: none;
-    }
-  }
-  @media (min-width: 840px) and (max-width: 1199px) {
-    .tile.launch {
-      min-height: 420px;
+    .launch-frame {
+      top: 44px;
     }
   }
 }

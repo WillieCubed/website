@@ -303,11 +303,7 @@ export const ventures: Venture[] = [
       title: 'Las Vegans for Better Transit',
       tagline: 'Building the public transit movement Las Vegas has never had.',
       countdown: { deadline: LVBT_DEADLINE, caption: LVBT_DEADLINE_CAPTION },
-      active: [
-        'Week Without Driving',
-        'State legislator outreach',
-        'Urbanism Book Club',
-      ],
+      active: ['Week Without Driving'],
     },
     detail: {
       media: {

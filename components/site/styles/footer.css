@@ -133,6 +133,8 @@ body:has(header[data-column='reading'])
   gap: 12px;
 }
 .site-footer__mark {
+  /* Lets the faces travel past the cube's own box as they assemble. */
+  overflow: visible;
   height: 1.3em;
   width: auto;
   aspect-ratio: var(--mark-aspect);

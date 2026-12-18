@@ -1,9 +1,11 @@
-/* The log reaches past the text column by its own padding, so its text
-   starts on the same line as the heading above it. The reach stays inside
-   the page frame's 16px gutter so the sheet edge never clips the border. */
+/* The log's edges sit on the text line, like the button below it, so the
+   page's 16px gutter stays clear on every side. Padding is even all round. */
 .request-log {
-  margin: 0 calc(-1 * var(--spacing-md));
-  padding: 20px var(--spacing-md);
+  margin: 0;
+  padding: var(--spacing-lg);
+  /* Trim the first and last lines' leading so the visible text sits as far
+     from the top and bottom edges as from the sides. */
+  text-box: trim-both cap alphabetic;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-2xl);
   background: var(--color-card);
@@ -16,7 +18,6 @@
 }
 @media (max-width: 599px) {
   .request-log {
-    padding-block: 16px;
     font-size: 13px;
   }
 }

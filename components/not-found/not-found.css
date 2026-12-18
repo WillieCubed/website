@@ -1,8 +1,9 @@
 /* The log reaches past the text column by its own padding, so its text
-   starts on the same line as the heading above it. */
+   starts on the same line as the heading above it. The reach stays inside
+   the page frame's 16px gutter so the sheet edge never clips the border. */
 .request-log {
-  margin: 0 -20px;
-  padding: 20px;
+  margin: 0 calc(-1 * var(--spacing-md));
+  padding: 20px var(--spacing-md);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-2xl);
   background: var(--color-card);
@@ -15,8 +16,7 @@
 }
 @media (max-width: 599px) {
   .request-log {
-    margin: 0 -12px;
-    padding: 16px 12px;
+    padding-block: 16px;
     font-size: 13px;
   }
 }

@@ -85,7 +85,9 @@ primary content (`site-frame`), footer, and sheet all use the active page's fram
 The existing top-bar registration supplies that frame across client navigation;
 CSS supplies the first paint and no-JavaScript fallback. The homepage retains
 its wider work layout, content pages use 840px, reading pages use 768px, and
-wide pages use 1200px.
+wide pages use 1200px. The frame's gutter is 16px below 840px and 32px from
+840px, so cards that reach past the text line still clear the lifted sheet's
+edge. The homepage keeps 16px, and reading pages drop it to 0 from 1200px.
 
 The homepage and Status page request the compact contact dock. Other footers
 retain normal document flow. The contact/status/Feeds row has 40px of space above it, with the

@@ -75,6 +75,7 @@
     "@tiptap/pm": "^3.31.4",
     "@tiptap/react": "^3.31.4",
     "@tiptap/starter-kit": "^3.31.4",
+    "@xyflow/react": "13.1.0",
     "clsx": "^2.1.1",
     "file-type": "^22.1.1",
     "gray-matter": "^4.0.3",

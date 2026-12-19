@@ -144,7 +144,11 @@ scrolls. Its color change uses the effects duration and easing.
 
 The Colors page draws the path from a component to its color roles to each
 role's light and dark value with
-[`ColorGraph`](../../../components/brand/ColorGraph.tsx). The roles of each
+[`ColorGraph`](../../../components/brand/ColorGraph.tsx). It lays out the
+nodes and [`ColorFlow`](../../../components/brand/ColorFlow.tsx) draws them
+with [xyflow](https://reactflow.dev), loaded only when the graph is shown and
+with panning, zooming, dragging, and selection turned off. A narrow window
+shows the selected component's branch as a tree. The roles of each
 component are `componentRoles` in `brand/system/source.mjs`. The two outline
 roles are called Outline and Outline variant, and are used for dividers and
 borders.

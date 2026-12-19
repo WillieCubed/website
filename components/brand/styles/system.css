@@ -1016,8 +1016,8 @@ button.brand-flow-box:focus-visible {
   color: var(--color-on-primary-container);
 }
 .brand-flow-box .brand-copy-value {
-  flex: 1;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: var(--spacing-sm);
   min-height: 0;
   height: 100%;
   margin: 0;

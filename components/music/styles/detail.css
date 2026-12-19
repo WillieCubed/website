@@ -262,7 +262,7 @@ html:has(dialog.music-detail[open], dialog.music-review[open]) {
   border-radius: inherit;
   color: var(--color-on-surface);
   text-decoration: none;
-  transition: background-color 120ms var(--music-effects);
+  transition: var(--interaction-transition);
 }
 .music-track-copy {
   min-width: 0;

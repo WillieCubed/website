@@ -171,6 +171,9 @@
 .brand-size {
   color: var(--color-muted);
   font: 400 11px/1 var(--font-mono);
+  transition:
+    color var(--control-effects-duration) var(--control-effects-ease),
+    opacity var(--control-effects-duration) var(--control-effects-ease);
 }
 .brand-downloads a:hover .brand-size {
   color: inherit;
@@ -258,10 +261,15 @@
   gap: 12px;
   color: var(--color-ink);
 }
+.brand-files code {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: var(--interaction-transition);
+}
 .brand-files a:hover code {
   color: var(--color-accent);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-color: currentColor;
 }
 .brand-files code {
   overflow-wrap: anywhere;

@@ -1,6 +1,8 @@
 @media (min-width: 840px) {
-  .studio-insertion-row > button:is(:hover, :focus-visible) .studio-add-label {
+  .studio-insertion-row > button .studio-add-label {
     display: block;
+    opacity: 0;
+    visibility: hidden;
     position: absolute;
     left: 0;
     bottom: calc(100% + var(--spacing-sm));
@@ -10,6 +12,17 @@
     color: var(--color-surface);
     white-space: nowrap;
     pointer-events: none;
+  }
+  .studio-insertion-row > button:is(:hover, :focus-visible) .studio-add-label {
+    opacity: 1;
+    visibility: visible;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .studio-insertion-row > button .studio-add-label {
+      transition:
+        opacity var(--control-effects-duration) var(--control-effects-ease),
+        visibility var(--control-effects-duration) var(--control-effects-ease);
+    }
   }
 }
 .studio-editor-context {

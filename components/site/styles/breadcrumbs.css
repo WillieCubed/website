@@ -5,7 +5,7 @@
   padding: 12px;
   border-radius: var(--radius-lg);
   color: var(--color-ink);
-  transition: background-color 160ms var(--ease-site);
+  transition: var(--interaction-transition);
 }
 .site-breadcrumbs {
   --home-crumb-padding-x: 8px;
@@ -125,9 +125,20 @@ header[data-folded]:not([data-folded='0']) .site-breadcrumbs__crumb--collapsed {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.site-breadcrumb,
+.site-breadcrumb-menu {
+  /* The trigger pill and each menu item share one padding and radius, so
+     an item is never taller than the pill it opened from and its text
+     lines up with the trigger's label. */
+  --breadcrumb-item-padding: var(--spacing-inline);
+  --breadcrumb-item-radius: var(--control-pressed-radius-small);
+}
+.site-breadcrumb-menu {
+  --popover-item-radius: var(--breadcrumb-item-radius);
+}
 .site-breadcrumb.site-control {
   --control-ink: var(--color-ink);
-  --control-rest-radius: 8px;
+  --control-rest-radius: var(--breadcrumb-item-radius);
   --control-focus-offset: calc(-1 * var(--control-focus-width));
   gap: var(--spacing-inline);
   font: inherit;
@@ -136,7 +147,7 @@ header[data-folded]:not([data-folded='0']) .site-breadcrumbs__crumb--collapsed {
 .site-breadcrumb.site-control > .site-control__surface {
   flex-shrink: 1;
   min-width: 0;
-  padding: var(--spacing-inline);
+  padding: var(--breadcrumb-item-padding);
   border: 0;
 }
 .site-breadcrumb-menu-trigger[aria-expanded='true'] {
@@ -169,12 +180,12 @@ header[data-folded]:not([data-folded='0']) .site-breadcrumbs__crumb--collapsed {
 .site-breadcrumb-menu__link {
   display: flex;
   align-items: center;
-  min-height: 48px;
-  padding: 8px var(--spacing-md);
+  min-height: 0;
+  padding: var(--breadcrumb-item-padding);
   text-decoration: none;
 }
 .site-breadcrumb-menu__link:not(.site-control) {
-  border-radius: 10px;
+  border-radius: var(--breadcrumb-item-radius);
   color: var(--color-ink);
 }
 .site-breadcrumb-menu__link:not(.site-control)[aria-current='page'] {
@@ -270,7 +281,7 @@ header[data-column] .site-breadcrumb:not(.site-control)::before {
   border-radius: inherit;
   content: '';
   pointer-events: none;
-  transition: background-color 160ms var(--ease-site);
+  transition: var(--interaction-transition);
 }
 @media (hover: hover) {
   header[data-column] .site-breadcrumb:not(.site-control):hover {
@@ -325,7 +336,7 @@ html[data-site-mode='preview'] .site-private-indicator + .site-topbar-search {
 
 .site-breadcrumb-menu__link.site-control {
   --control-ink: var(--color-ink);
-  --control-rest-radius: 10px;
+  --control-rest-radius: var(--breadcrumb-item-radius);
   justify-content: flex-start;
   width: 100%;
   font: inherit;

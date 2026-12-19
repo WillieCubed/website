@@ -43,10 +43,8 @@
   background: var(--color-card);
   color: var(--color-ink);
   transition:
-    background-color 260ms var(--ease-site),
-    color 260ms var(--ease-site),
-    box-shadow 260ms var(--ease-site),
-    translate 260ms var(--ease-site);
+    var(--interaction-transition),
+    translate var(--control-effects-duration) var(--control-effects-ease);
 }
 .projects-card:focus-visible {
   outline: var(--control-focus-width) solid

@@ -43,9 +43,7 @@
   border-radius: calc(var(--control-target-small) / 2);
   white-space: nowrap;
   cursor: pointer;
-  transition:
-    background-color var(--control-effects-duration) var(--control-effects-ease),
-    color var(--control-effects-duration) var(--control-effects-ease);
+  transition: var(--interaction-transition);
 }
 .site-footer .microstatus:hover {
   color: var(--color-ink);

@@ -16,6 +16,14 @@
   --control-effects-ease: cubic-bezier(0.2, 0, 0, 1);
   --control-shape-duration: 350ms;
   --control-shape-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --interaction-transition:
+    color var(--control-effects-duration) var(--control-effects-ease),
+    background-color var(--control-effects-duration) var(--control-effects-ease),
+    border-color var(--control-effects-duration) var(--control-effects-ease),
+    box-shadow var(--control-effects-duration) var(--control-effects-ease),
+    text-decoration-color var(--control-effects-duration)
+      var(--control-effects-ease),
+    outline-color var(--control-effects-duration) var(--control-effects-ease);
 }
 @supports (transition-timing-function: linear(0, 1)) {
   :root {
@@ -48,9 +56,19 @@
   :where(a) {
     border-radius: var(--radius-sm);
   }
-  :where(a, button, summary):focus-visible {
-    outline: var(--control-focus-width) solid var(--color-primary);
+  /* The ring rests transparent so it fades in with the rest of the state
+     change instead of appearing. */
+  :where(a, button, summary, [role='button']) {
+    outline: var(--control-focus-width) solid transparent;
     outline-offset: var(--control-focus-offset);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :where(a, button, summary, [role='button']) {
+      transition: var(--interaction-transition);
+    }
+  }
+  :where(a, button, summary, [role='button']):focus-visible {
+    outline-color: var(--color-primary);
   }
 }
 @layer components {
@@ -74,8 +92,7 @@
   outline-offset: var(--control-focus-offset);
   cursor: pointer;
   transition:
-    background-color var(--control-effects-duration) var(--control-effects-ease),
-    color var(--control-effects-duration) var(--control-effects-ease),
+    var(--interaction-transition),
     border-radius var(--control-shape-duration) var(--control-shape-ease);
 }
 .site-control[data-control-size='extra-small'] {
@@ -104,8 +121,7 @@
   border-radius: inherit;
   color: inherit;
   pointer-events: none;
-  transition: background-color var(--control-effects-duration)
-    var(--control-effects-ease);
+  transition: var(--interaction-transition);
 }
 .site-control:is(:disabled, [aria-disabled='true']) > .site-control__surface {
   border-color: var(--control-disabled-border, transparent);

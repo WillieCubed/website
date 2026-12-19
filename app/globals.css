@@ -337,9 +337,7 @@ h4 {
     transparent
   );
   text-underline-offset: 0.18em;
-  transition:
-    text-decoration-color 180ms var(--ease-site),
-    color 180ms var(--ease-site);
+  transition: var(--interaction-transition);
   &:hover,
   &:focus-visible {
     text-decoration-color: var(--color-accent);

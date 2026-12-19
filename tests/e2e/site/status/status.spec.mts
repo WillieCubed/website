@@ -213,6 +213,11 @@ test('footer status adapts without overlapping compact targets even with a long 
           const [profiles, status, feeds] = controls.map((e) =>
             e.getBoundingClientRect()
           );
+          // Wide footers place the webring toolbar between status and Feeds.
+          const rings = row
+            .querySelector('.site-webrings[data-placement="inline"]')
+            ?.getBoundingClientRect();
+          const beforeFeeds = rings && rings.width > 0 ? rings : status;
           // Overflowed profile links remain inside their scrolling viewport.
           const lastContact = profiles.right;
           return (
@@ -223,7 +228,7 @@ test('footer status adapts without overlapping compact targets even with a long 
             Math.abs(
               status.y + status.height / 2 - feeds.y - feeds.height / 2
             ) < 1 &&
-            Math.abs(feeds.x - status.right - 4) < 1 &&
+            Math.abs(feeds.x - beforeFeeds.right - 4) < 1 &&
             document.documentElement.scrollWidth <= innerWidth
           );
         })

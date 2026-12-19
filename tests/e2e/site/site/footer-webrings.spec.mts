@@ -58,13 +58,8 @@ type MobileRingLayout = Record<
 function expectMobileRingLayout(bounds: MobileRingLayout, width: number) {
   expect(bounds.rings.top).toBeGreaterThan(bounds.row.bottom);
   expect(bounds.row.top).toBeGreaterThan(bounds.pages.bottom);
-  if (width >= 360) {
-    expect(bounds.rings.left).toBeCloseTo(bounds.row.left, 0);
-    expect(bounds.rings.width).toBeCloseTo(bounds.row.width, 0);
-  } else {
-    expect(bounds.rings.left).toBeGreaterThanOrEqual(bounds.footer.left);
-    expect(bounds.rings.right).toBeLessThanOrEqual(bounds.footer.right);
-  }
+  expect(bounds.rings.left).toBeGreaterThanOrEqual(bounds.footer.left);
+  expect(bounds.rings.right).toBeLessThanOrEqual(bounds.footer.right);
   // The label shares the toolbar's single row and starts on the text line;
   // the narrowest columns name the group for assistive technology only.
   if (bounds.label.width > 1) {
@@ -311,6 +306,7 @@ test('the restored ring group contains full touch targets at every width', async
         firstArrow: box('.site-webring__direction svg'),
         panel: box('.site-webrings__controls'),
         row: box('.site-footer__row'),
+        feeds: box('.feeds-button'),
         targets: [...document.querySelectorAll('.site-webring__link')].map(
           (e) => e.getBoundingClientRect().toJSON()
         ),
@@ -328,10 +324,12 @@ test('the restored ring group contains full touch targets at every width', async
     expect(painted.right).toBeCloseTo(bounds.viewport.right - inset, 0);
     expect(bounds.ringsLast).toBe(true);
     if (width < 600) expectMobileRingLayout(bounds, width);
-    // Wider footers anchor the toolbar under status and Feeds.
+    // Painted containers end where the lifted sheet above ends: the
+    // toolbar sits under status and Feeds, and on phones spans the sheet.
     expect(bounds.rings.top).toBeGreaterThan(bounds.row.bottom);
-    if (width >= 600)
-      expect(bounds.rings.right).toBeCloseTo(bounds.row.right, 0);
+    expect(bounds.feeds.right).toBeCloseTo(painted.right, 0);
+    expect(bounds.rings.right).toBeCloseTo(painted.right, 0);
+    if (width < 600) expect(bounds.rings.left).toBeCloseTo(painted.left, 0);
     expectUsableTargets(bounds.targets, bounds.panel);
     await expectFooterTouchTargets(page, bounds.footer, width);
 

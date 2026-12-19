@@ -130,8 +130,10 @@ while remaining below [Material's recommended 48dp target](https://support.googl
 the webring segments are the exception and meet
 [WCAG's minimum target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
 so the toolbar stays on one row. Keep targets separate and their full padding
-clickable. Painted containers in the footer share the end edge of the
-container above them: the toolbar's pill ends where Feeds ends, and its segments
+clickable. Painted containers in the footer share the edges of the
+lifted sheet above them: status, Feeds and the toolbar's pill end where the
+sheet ends, and on phones the pill spans the sheet's width. A full-bleed sheet
+has no side edges, so they stay on the text line. The toolbar's segments
 sit the same distance from every edge of the pill so the end corners stay
 concentric. Below 360px the label is announced but not shown; the toolbar and
 the contact/status/Feeds row must not stack.

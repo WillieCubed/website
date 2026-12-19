@@ -1,5 +1,5 @@
 import PaletteTrigger from '@/components/search/palette/PaletteTrigger';
-import SharedTitle from '@/components/site/SharedTitle';
+import SiteNameTitle from '@/components/site/SiteNameTitle';
 
 import { site } from '@/lib/site/identity';
 
@@ -34,9 +34,9 @@ export function Rail({ focuses }: RailProps) {
               href={`${site.origin}/`}
               data-footer-anchor
             >
-              <SharedTitle id="site-name" size="large">
-                <b>{site.author.name}</b>
-              </SharedTitle>
+              <SiteNameTitle size="large">
+                <b data-site-name>{site.author.name}</b>
+              </SiteNameTitle>
             </a>{' '}
             builds software and systems for people.
           </h1>

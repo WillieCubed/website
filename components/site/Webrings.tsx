@@ -23,8 +23,17 @@ const RINGS = [
   },
 ];
 
-/** Direct navigation on every input; names also appear on hover and focus. */
-export default function Webrings() {
+/**
+ * Direct navigation on every input; names also appear on hover and focus.
+ * The footer renders one toolbar under the contact row and one inside it,
+ * and its layout shows whichever fits.
+ */
+interface WebringsProps {
+  /** Where the footer shows this toolbar: inside the contact row or under it. */
+  placement: 'inline' | 'stacked';
+}
+
+export default function Webrings({ placement }: WebringsProps) {
   const labelId = useId();
   const tooltipId = useId();
   const group = useRef<HTMLElement>(null);
@@ -142,7 +151,12 @@ export default function Webrings() {
   }, []);
 
   return (
-    <section ref={group} className="site-webrings" aria-labelledby={labelId}>
+    <section
+      ref={group}
+      className="site-webrings"
+      data-placement={placement}
+      aria-labelledby={labelId}
+    >
       <h2 className="site-webrings__label" id={labelId}>
         Webrings
       </h2>

@@ -192,10 +192,11 @@ export default function SiteFooter() {
             <Suspense fallback={null}>
               <LiveStatus />
             </Suspense>
+            <Webrings placement="inline" />
             {!isPrivatePreview() && <FeedsButton />}
           </div>
         </div>
-        <Webrings />
+        <Webrings placement="stacked" />
       </div>
     </FooterFrame>
   );

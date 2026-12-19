@@ -43,9 +43,9 @@ for (const width of [320, 390, 1440]) {
         await page.evaluate(() =>
           window.scrollTo(0, document.documentElement.scrollHeight)
         );
-        await expect(page.locator('.site-webrings')).not.toHaveAttribute(
-          'inert'
-        );
+        await expect(
+          page.locator('.site-webrings:visible')
+        ).not.toHaveAttribute('inert');
       }
       // Width changes can reflow the sheet after native scrollIntoView.
       // Settle at the current document end before measuring focus stability.

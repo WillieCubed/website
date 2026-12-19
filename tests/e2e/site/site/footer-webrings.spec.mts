@@ -26,7 +26,9 @@ type TargetBounds = Pick<
 
 function expectUsableTargets(targets: TargetBounds[], panel: TargetBounds) {
   for (const [index, target] of targets.entries()) {
-    expect(target.width).toBe(44);
+    // Connected extra-small segments: 32px arrows and a 44px directory, each
+    // 44px tall, so every target clears WCAG 2.5.8's 24px minimum.
+    expect([32, 44]).toContain(target.width);
     expect(target.height).toBe(44);
     expect(target.left).toBeGreaterThanOrEqual(panel.left);
     expect(target.right).toBeLessThanOrEqual(panel.right);
@@ -63,16 +65,18 @@ function expectMobileRingLayout(bounds: MobileRingLayout, width: number) {
     expect(bounds.rings.left).toBeGreaterThanOrEqual(bounds.footer.left);
     expect(bounds.rings.right).toBeLessThanOrEqual(bounds.footer.right);
   }
-  const sharedRow = bounds.label.bottom > bounds.panel.top;
-  if (sharedRow) {
+  // The label shares the toolbar's single row and starts on the text line;
+  // the narrowest columns name the group for assistive technology only.
+  if (bounds.label.width > 1) {
+    expect(bounds.label.bottom).toBeGreaterThan(bounds.panel.top);
     expect(bounds.label.right).toBeLessThanOrEqual(bounds.panel.left);
     expect(bounds.firstArrow.left - bounds.label.right).toBeGreaterThanOrEqual(
       6
     );
+    expect(bounds.label.left).toBeCloseTo(bounds.firstPage.left, 0);
   } else {
-    expect(bounds.label.bottom).toBeLessThanOrEqual(bounds.panel.top);
+    expect(width).toBeLessThan(360);
   }
-  expect(bounds.label.left).toBeCloseTo(bounds.firstPage.left, 0);
   expectUsableTargets(bounds.targets, bounds.panel);
   expect(bounds.panel.left).toBeGreaterThanOrEqual(bounds.footer.left + 6);
   expect(bounds.panel.right).toBeLessThanOrEqual(bounds.footer.right - 6);
@@ -105,6 +109,12 @@ async function expectFooterTouchTargets(
       return {
         label: link.getAttribute('aria-label') ?? link.textContent,
         minimum: link.classList.contains('feeds-button') ? 48 : 44,
+        // Connected webring arrows trade width for a single-row toolbar.
+        minimumWidth: link.classList.contains('feeds-button')
+          ? 48
+          : link.classList.contains('site-webring__direction')
+            ? 32
+            : 44,
         bounds: r.toJSON(),
         edgeHits: [
           [r.left + 2, r.top + r.height / 2],
@@ -115,7 +125,9 @@ async function expectFooterTouchTargets(
       };
     });
     const message = `${width}px ${target.label}`;
-    expect(target.bounds.width, message).toBeGreaterThanOrEqual(target.minimum);
+    expect(target.bounds.width, message).toBeGreaterThanOrEqual(
+      target.minimumWidth
+    );
     expect(target.bounds.height, message).toBeGreaterThanOrEqual(
       target.minimum
     );
@@ -316,21 +328,14 @@ test('the restored ring group contains full touch targets at every width', async
     expect(painted.right).toBeCloseTo(bounds.viewport.right - inset, 0);
     expect(bounds.ringsLast).toBe(true);
     if (width < 600) expectMobileRingLayout(bounds, width);
-    if (width >= 840) {
-      expect(bounds.rings.left).toBeGreaterThan(bounds.pages.right);
-      expect(bounds.rings.top).toBeLessThan(bounds.pages.bottom);
-      expect(bounds.rings.bottom).toBeLessThan(bounds.row.top);
-    }
+    // Wider footers anchor the toolbar under status and Feeds.
+    expect(bounds.rings.top).toBeGreaterThan(bounds.row.bottom);
+    if (width >= 600)
+      expect(bounds.rings.right).toBeCloseTo(bounds.row.right, 0);
     expectUsableTargets(bounds.targets, bounds.panel);
     await expectFooterTouchTargets(page, bounds.footer, width);
 
-    for (let i = 0; i < bounds.targets.length; i += 3) {
-      expect(
-        new Set(bounds.targets.slice(i, i + 3).map((target) => target.top)).size
-      ).toBe(1);
-    }
-    if (width < 600)
-      expect(new Set(bounds.targets.map((target) => target.top)).size).toBe(1);
+    expect(new Set(bounds.targets.map((target) => target.top)).size).toBe(1);
   }
 });
 
@@ -617,7 +622,7 @@ test('both rings remain usable without JavaScript', async ({
 });
 
 for (const width of [390, 1440]) {
-  test(`webrings retain their outlined group and tonal centers at ${width}px`, async ({
+  test(`webrings form a quiet toolbar with tonal centers at ${width}px`, async ({
     page,
   }, testInfo) => {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 1000 });
@@ -631,23 +636,18 @@ for (const width of [390, 1440]) {
     const visual = (await surface.boundingBox())!;
     expect(box.width).toBe(44);
     expect(box.height).toBe(44);
-    expect(visual.width).toBe(32);
+    expect(visual.width).toBe(44);
     expect(visual.height).toBe(32);
-    await expect(page.locator('.site-webrings')).toHaveCSS(
-      'outline-width',
-      '1px'
-    );
-    await expect(page.locator('.site-webrings')).toHaveCSS(
-      'outline-style',
-      'solid'
-    );
     const frame = page.locator('.site-webrings');
+    await expect(frame).toHaveCSS('outline-style', 'none');
     expect(
-      await frame.evaluate((element) => getComputedStyle(element).outlineColor)
+      await frame.evaluate(
+        (element) => getComputedStyle(element).backgroundColor
+      )
     ).toBe(
       await frame.evaluate((element) => {
         const probe = document.createElement('span');
-        probe.style.color = 'var(--color-outline)';
+        probe.style.color = 'var(--color-surface-container)';
         element.append(probe);
         const color = getComputedStyle(probe).color;
         probe.remove();

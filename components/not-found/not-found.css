@@ -1,9 +1,18 @@
-/* The log reaches past the text column by its own padding, so its text
-   starts on the same line as the heading above it. */
+/* On a phone the log's edges sit on the text line, like the button below
+   it, so the page's 16px gutter stays clear on every side. Where the frame's
+   gutter widens on larger windows, the log reaches past the line by its
+   own padding so its text starts on the page's grid, under the heading.
+   Padding is even all round either way. */
 .request-log {
-  margin: 0 -20px;
-  padding: 20px;
-  border: 1px solid var(--color-line);
+  margin: 0;
+  padding: var(--spacing-lg);
+  /* Trim the first and last lines' leading so the visible text sits as far
+     from the top and bottom edges as from the sides. */
+  text-box: trim-both cap alphabetic;
+  /* Drawn inside the edge without taking layout space, as the webring card
+     does, so the text sits exactly 16px in and on the page's grid. */
+  outline: 1px solid var(--color-line);
+  outline-offset: -1px;
   border-radius: var(--radius-2xl);
   background: var(--color-card);
   color: var(--color-ink);
@@ -15,9 +24,12 @@
 }
 @media (max-width: 599px) {
   .request-log {
-    margin: 0 -12px;
-    padding: 16px 12px;
     font-size: 13px;
+  }
+}
+@media (min-width: 840px) {
+  .request-log {
+    margin-inline: calc(-1 * var(--spacing-lg));
   }
 }
 /* Hanging indents keep a wrapped line under its own start on a phone:
@@ -52,8 +64,10 @@
 .request-log__cursor {
   display: inline-block;
   width: 0.6em;
-  height: 1.1em;
-  vertical-align: text-bottom;
+  /* Cap height on the baseline, so the trimmed last line ends at the
+     cursor's foot and the bottom gap matches the top and sides. */
+  height: 1cap;
+  vertical-align: baseline;
   background: var(--color-ink);
   animation: request-log-blink 1.1s steps(1) 4;
 }

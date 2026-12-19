@@ -55,7 +55,7 @@ a{color:var(--color-primary)}
 <main>
 <h1>${escapeHtml(title)}</h1>
 <pre>${lines.map(escapeHtml).join('\n')}</pre>
-<a href="/">Back to the homepage</a>
+<a href="/">Go home</a>
 </main>
 </body>
 </html>

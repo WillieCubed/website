@@ -5,7 +5,11 @@
   --page-width-wide: 1200px;
   --page-frame-max: var(--page-width-wide);
   --page-frame-gutter: var(--spacing-lg);
-  --sheet-frame-w: var(--page-frame-max);
+  /* The lifted sheet and the footer never narrow to a reading column: on
+     wide windows they keep at least the wide frame, and narrow text stays
+     centered inside the sheet. */
+  --surface-frame-max: max(var(--page-frame-max), var(--page-width-wide));
+  --sheet-frame-w: var(--surface-frame-max);
 }
 :root[data-page-column='home'],
 :root:not([data-page-column]):has(.home) {
@@ -33,6 +37,19 @@
   max-width: var(--page-frame-max);
   margin-inline: auto;
   padding-inline: var(--page-frame-gutter);
+}
+/* Wide windows give the frame a roomier gutter, so cards and quotes can
+   reach past the text line and still clear the lifted sheet's edge. */
+@media (min-width: 840px) {
+  :root,
+  .site-frame {
+    --page-frame-gutter: var(--spacing-2xl);
+  }
+  /* The homepage's shell keeps its own grid. */
+  :root[data-page-column='home'],
+  :root:not([data-page-column]):has(.home) {
+    --page-frame-gutter: var(--spacing-lg);
+  }
 }
 @media (min-width: 1200px) {
   :root[data-page-column='reading'],

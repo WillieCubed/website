@@ -85,7 +85,9 @@ primary content (`site-frame`), footer, and sheet all use the active page's fram
 The existing top-bar registration supplies that frame across client navigation;
 CSS supplies the first paint and no-JavaScript fallback. The homepage retains
 its wider work layout, content pages use 840px, reading pages use 768px, and
-wide pages use 1200px.
+wide pages use 1200px. The frame's gutter is 16px below 840px and 32px from
+840px, so cards that reach past the text line still clear the lifted sheet's
+edge. The homepage keeps 16px, and reading pages drop it to 0 from 1200px.
 
 The homepage and Status page request the compact contact dock. Other footers
 retain normal document flow. The contact/status/Feeds row has 40px of space above it, with the
@@ -117,12 +119,34 @@ the degree symbol and the full accessible reading. Feeds uses a
 circular shape when icon-only and a capsule when labelled, with the shared
 pressed shape and focus treatment.
 
-Webrings use 44px-square native targets with 32px visible surfaces, an
-outlined group, and tonal directory links. Compact footer link sizing meets
+Contact profiles are plain icons at every width; their names stay in the
+accessibility tree. Webrings form one compact toolbar. Where the footer is at
+least 900px wide it joins the contact row between status and
+Feeds, and Feeds becomes its icon-only circle so every profile still fits; Feeds
+closes the row. Narrower footers place the toolbar under the row, anchored to
+the row's end edge. The choice reads the full footer width, which the lifted
+sheet doesn't change, so the toolbar never moves mid-scroll. The threshold is
+in rem, so enlarged text keeps the toolbar under the row, and a status long
+enough to push a profile out of the row moves it there too. The footer keeps
+at least the wide frame on wide windows, like the lifted sheet, so its text
+and containers line up with the sheet's edges on both sides. It is
+a quiet `surface-container` pill holding the label and one
+[connected button group](https://m3.material.io/components/button-groups/specs)
+per ring. Each group is extra-small: 32px-square surfaces, 2px gaps, 4px inner
+corners and round ends. The tonal directory differs from its arrows by color,
+not size. Every target is 32px wide and 44px tall. Compact footer link sizing meets
 [WCAG's enhanced target-size criterion](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html)
-while remaining below [Material's recommended 48dp target](https://support.google.com/accessibility/android/answer/7101858?hl=en).
-Keep targets separate and their full padding clickable. The webring label
-can move above its controls; the contact/status/Feeds row must not stack.
+while remaining below [Material's recommended 48dp target](https://support.google.com/accessibility/android/answer/7101858?hl=en);
+the webring segments are the exception and meet
+[WCAG's minimum target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
+so the toolbar stays on one row. Keep targets separate and their full padding
+clickable. Painted containers in the footer share the edges of the
+lifted sheet above them: status, Feeds and the toolbar's pill end where the
+sheet ends, and on phones the pill spans the sheet's width. A full-bleed sheet
+has no side edges, so they stay on the text line. The toolbar's segments
+sit the same distance from every edge of the pill so the end corners stay
+concentric. Below 360px the label is announced but not shown; the toolbar and
+the contact/status/Feeds row must not stack.
 
 Playlist navigation uses small connected surfaces; Create a series and New writing are prominent
 labelled creation actions. Existing selected states, featured project links

@@ -41,9 +41,7 @@
 }
 .site-footer__pages a,
 .site-footer__tagline-link {
-  transition:
-    color 180ms var(--ease-site),
-    text-decoration-color 180ms var(--ease-site);
+  transition: var(--interaction-transition);
 }
 .site-footer__pages a:hover,
 .site-footer__pages a:focus-visible,

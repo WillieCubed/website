@@ -14,7 +14,7 @@
   color: var(--color-accent);
   background: color-mix(in srgb, var(--color-accent) 12%, transparent);
   text-decoration: none;
-  transition: background 160ms var(--ease-site);
+  transition: var(--interaction-transition);
 }
 .ref-mark:hover,
 .ref-mark:focus-visible,

@@ -39,7 +39,7 @@
   min-height: 44px;
   color: var(--color-ink);
   text-decoration: none;
-  transition: background-color 160ms var(--ease-site);
+  transition: var(--interaction-transition);
 }
 .sitemap-link__heading {
   display: flex;

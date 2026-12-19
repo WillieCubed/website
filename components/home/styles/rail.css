@@ -37,7 +37,7 @@
     text-decoration-color: var(--color-outline-variant);
     text-decoration-thickness: 2px;
     text-underline-offset: 4px;
-    transition: text-decoration-color 240ms var(--ease-site);
+    transition: var(--interaction-transition);
   }
   .venture-link:hover,
   .venture-link:focus-visible {

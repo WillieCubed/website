@@ -548,8 +548,9 @@ test('the token graph follows a component token down to its value', async ({
     .getByLabel('Component', { exact: true })
     .selectOption({ label: 'Card' });
   // The card, then under each of three component tokens: a role, two scheme
-  // tokens, two palette tokens, and two colors.
-  await expect(graph.locator('.react-flow__node')).toHaveCount(25);
+  // tokens, and two palette tokens, which hold the colors.
+  await expect(graph.locator('.react-flow__node')).toHaveCount(19);
+  await expect(graph.getByText('#fbfcf9').first()).toBeVisible();
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth
@@ -576,11 +577,11 @@ test('each token page has a graph for its own kind of token', async ({
     ).toBeVisible();
   }
   // Where the levels fit side by side, pressing a component token marks its
-  // path: the token, the motion token, and the value.
+  // path: the token, then the motion token, which holds the value.
   const graph = page.locator('.brand-graph');
   await graph.getByRole('button', { name: /--button-state-easing$/ }).click();
-  await expect(graph.locator('.react-flow__node.brand-flow-on')).toHaveCount(3);
-  await expect(graph.locator('.react-flow__edge.brand-flow-on')).toHaveCount(2);
+  await expect(graph.locator('.react-flow__node.brand-flow-on')).toHaveCount(2);
+  await expect(graph.locator('.react-flow__edge.brand-flow-on')).toHaveCount(1);
 });
 
 test('a surface is chosen from buttons, not read from a long list', async ({

@@ -4,12 +4,12 @@ import dynamic from 'next/dynamic';
 import {
   type CSSProperties,
   useCallback,
-  useId,
   useRef,
   useState,
   useSyncExternalStore,
 } from 'react';
 
+import GraphMenu, { type GraphMenuGroup } from '@/components/brand/GraphMenu';
 import {
   type GraphComponent,
   type GraphToken,
@@ -27,30 +27,6 @@ interface TokenGraphProps {
 const TokenFlow = dynamic(() => import('@/components/brand/TokenFlow'), {
   ssr: false,
 });
-
-interface PickProps {
-  label: string;
-  value: number;
-  onChange: (value: number) => void;
-  children: React.ReactNode;
-}
-
-/** A labelled menu, styled as a text field. */
-function Pick({ label, value, onChange, children }: PickProps) {
-  const id = useId();
-  return (
-    <p className="brand-graph-pick">
-      <label htmlFor={id}>{label}</label>
-      <select
-        id={id}
-        value={value}
-        onChange={(event) => onChange(Number(event.target.value))}
-      >
-        {children}
-      </select>
-    </p>
-  );
-}
 
 /** The width of an element, kept current as it resizes. Zero until known. */
 function useWidth(ref: React.RefObject<HTMLElement | null>) {
@@ -94,7 +70,22 @@ export default function TokenGraph({
   });
   const wide = columns.width <= available;
   const graph = wide ? columns : treeGraph(input, available);
-  const groups = [...new Set(components.map((entry) => entry.group))];
+  const componentGroups: GraphMenuGroup[] = [
+    ...new Set(components.map((entry) => entry.group)),
+  ].map((group) => ({
+    label: group,
+    options: components.flatMap((entry, value) =>
+      entry.group === group ? [{ value, label: entry.name }] : []
+    ),
+  }));
+  const variantGroups: GraphMenuGroup[] = [
+    {
+      options: component.variants.map((entry, value) => ({
+        value,
+        label: entry.name ?? '',
+      })),
+    },
+  ];
   const variant = component.variants[picked.variant];
 
   return (
@@ -104,40 +95,23 @@ export default function TokenGraph({
       style={{ '--graph-height': `${graph.height}px` } as CSSProperties}
     >
       <div className="brand-graph-picks">
-        <Pick
+        <GraphMenu
           label="Component"
           value={picked.component}
+          groups={componentGroups}
           onChange={(index) =>
             setPicked({ component: index, variant: 0, part: 0 })
           }
-        >
-          {groups.map((group) => (
-            <optgroup key={group} label={group}>
-              {components.map(
-                (entry, index) =>
-                  entry.group === group && (
-                    <option key={entry.name} value={index}>
-                      {entry.name}
-                    </option>
-                  )
-              )}
-            </optgroup>
-          ))}
-        </Pick>
+        />
         {!wide && variant.name !== null && (
-          <Pick
+          <GraphMenu
             label="Variant"
             value={picked.variant}
+            groups={variantGroups}
             onChange={(index) =>
               setPicked({ ...picked, variant: index, part: 0 })
             }
-          >
-            {component.variants.map((entry, index) => (
-              <option key={entry.name} value={index}>
-                {entry.name}
-              </option>
-            ))}
-          </Pick>
+          />
         )}
       </div>
       <div ref={frame} className="brand-graph-frame">

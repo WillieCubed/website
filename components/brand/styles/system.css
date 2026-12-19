@@ -904,6 +904,11 @@
   border-radius: var(--radius-2xl);
   background: var(--color-card);
 }
+@media (max-width: 599px) {
+  .brand-graph {
+    padding: var(--spacing-md);
+  }
+}
 .brand-graph-frame {
   min-height: var(--graph-height);
   overflow-x: auto;
@@ -974,15 +979,10 @@
   font-weight: 400;
   line-height: 16px;
 }
-.brand-flow-kind {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-lg);
-}
-/* The literal value a token holds, beside its label. */
+/* The literal value a token holds, after its name on the same row. */
 .brand-flow-value {
   display: inline-flex;
+  flex: none;
   align-items: center;
   gap: var(--spacing-sm);
   color: var(--color-ink);
@@ -990,13 +990,22 @@
   font-size: var(--text-label-medium);
   font-weight: 600;
 }
+.brand-flow-box .brand-flow-value .brand-copy-value code {
+  font-weight: 600;
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
 .brand-flow-on .brand-flow-value {
   color: inherit;
 }
+/* The value follows the name on the same row, and moves below it only
+   when the two don't fit. */
 .brand-flow-main {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--spacing-sm);
+  justify-content: space-between;
+  gap: 0 var(--spacing-sm);
   min-height: 20px;
 }
 button.brand-flow-box {
@@ -1050,9 +1059,16 @@ button.brand-flow-box:focus-visible {
 .brand-graph[data-layout='tree'] .brand-flow-box {
   white-space: normal;
 }
+.brand-flow-box .brand-flow-main .brand-copy-value {
+  height: auto;
+  min-height: 20px;
+}
+.brand-flow-box .brand-copy-value code,
+.brand-flow-label {
+  line-height: 20px;
+}
 .brand-graph[data-layout='tree'] .brand-flow-box .brand-copy-value code {
   overflow-wrap: anywhere;
-  line-height: 16px;
   text-align: start;
   white-space: normal;
 }

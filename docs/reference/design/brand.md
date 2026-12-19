@@ -147,7 +147,8 @@ Each token page has a graph from a component to literal values, drawn by
 ([`TokenFlow`](../../../components/brand/TokenFlow.tsx)). Every level is a
 named token: a component token (`--button-primary-container-color`), a
 role (`--color-primary`), a scheme token (`--color-primary-light`), a
-palette token (`--color-green-42`), then the literal. The data is
+palette token (`--color-green-42`), then the literal. Each node shows a
+plain label over the token name. The data is
 `componentTokens` and `palette` in `brand/system/source.mjs`, and the same
 tokens are generated into `app/globals.css` and the published CSS. Roles
 name palette tokens, never literal colors. When the columns don't fit, the

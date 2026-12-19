@@ -8,31 +8,13 @@ import { system } from '@/lib/brand/system';
 
 type Kind = 'color' | 'type' | 'shape' | 'space' | 'motion';
 
-/** The name of each kind, and of each level from the component token down. */
-const KINDS: Record<Kind, { name: string; heads: string[] }> = {
-  color: {
-    name: 'Color',
-    heads: [
-      'Component token',
-      'Role',
-      'Scheme token',
-      'Palette token',
-      'Value',
-    ],
-  },
-  type: {
-    name: 'Type',
-    heads: ['Component token', 'Type style', 'Property', 'Font', 'Value'],
-  },
-  shape: { name: 'Shape', heads: ['Component token', 'Shape token', 'Value'] },
-  space: {
-    name: 'Spacing',
-    heads: ['Component token', 'Spacing role', 'Step', 'Value'],
-  },
-  motion: {
-    name: 'Motion',
-    heads: ['Component token', 'Motion token', 'Value'],
-  },
+/** The name of each kind, for the graph's label. */
+const KINDS: Record<Kind, string> = {
+  color: 'Color',
+  type: 'Type',
+  shape: 'Shape',
+  space: 'Spacing',
+  motion: 'Motion',
 };
 
 const { tokens, components } = system.tokenGraph;
@@ -84,11 +66,6 @@ interface TokenPathProps {
 export default function TokenPath({ kind }: TokenPathProps) {
   const list = slice(kind);
   return (
-    <TokenGraph
-      kind={KINDS[kind].name}
-      components={list}
-      tokens={reached(list)}
-      heads={KINDS[kind].heads}
-    />
+    <TokenGraph kind={KINDS[kind]} components={list} tokens={reached(list)} />
   );
 }

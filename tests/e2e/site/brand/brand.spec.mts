@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { type Locator, expect, test } from '@playwright/test';
 
 import kit from '../../../../lib/brand/kit.json' with { type: 'json' };
 
@@ -518,6 +518,16 @@ test('the section list marks the section being read', async ({ page }) => {
   await expect(list.locator('[aria-current]')).toHaveText('Key colors');
 });
 
+/** Opens a graph menu from its trigger and presses one of its options. */
+async function choose(graph: Locator, menu: string, option: string) {
+  await graph.getByRole('button', { name: new RegExp(`^${menu}: `) }).click();
+  await graph
+    .page()
+    .locator('.brand-graph-menu:popover-open')
+    .getByRole('button', { name: option, exact: true })
+    .click();
+}
+
 test('the token graph follows a component token down to its value', async ({
   page,
 }) => {
@@ -537,16 +547,14 @@ test('the token graph follows a component token down to its value', async ({
     await expect(
       graph.getByRole('button', { name: `Copy ${token}`, exact: true })
     ).toBeVisible();
-  await graph.getByLabel('Variant', { exact: true }).selectOption('Tonal');
+  await choose(graph, 'Variant', 'Tonal');
   await expect(
     graph.getByRole('button', { name: 'Copy --button-tonal-container-color' })
   ).toBeVisible();
   await expect(page.getByText(/hairline/i)).toHaveCount(0);
 
   await page.setViewportSize({ width: 390, height: 900 });
-  await graph
-    .getByLabel('Component', { exact: true })
-    .selectOption({ label: 'Card' });
+  await choose(graph, 'Component', 'Card');
   // The card, then under each of three component tokens: a role, two scheme
   // tokens, and two palette tokens, which hold the colors.
   await expect(graph.locator('.react-flow__node')).toHaveCount(19);

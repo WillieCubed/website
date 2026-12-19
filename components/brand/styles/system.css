@@ -932,8 +932,14 @@ button.brand-flow-box:focus-visible {
 .brand-flow-on .brand-flow-note {
   color: inherit;
 }
+/* The token name is never cut; a long value gives way instead. */
 .brand-flow-token .brand-copy-value {
+  flex: 1 0 auto;
+}
+.brand-flow-token .brand-flow-note {
+  flex: 0 1 auto;
   min-width: 0;
+  max-width: none;
 }
 .brand-flow-swatch {
   flex: none;

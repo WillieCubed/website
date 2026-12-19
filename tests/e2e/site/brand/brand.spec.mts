@@ -550,7 +550,10 @@ test('the token graph follows a component token down to its value', async ({
   // The card, then under each of three component tokens: a role, two scheme
   // tokens, and two palette tokens, which hold the colors.
   await expect(graph.locator('.react-flow__node')).toHaveCount(19);
-  await expect(graph.getByText('#fbfcf9').first()).toBeVisible();
+  // A value copies on press, like a token name.
+  await expect(
+    graph.getByRole('button', { name: 'Copy #fbfcf9' }).first()
+  ).toBeVisible();
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth

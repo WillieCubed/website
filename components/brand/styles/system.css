@@ -974,6 +974,25 @@
   font-weight: 400;
   line-height: 16px;
 }
+.brand-flow-kind {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-lg);
+}
+/* The literal value a token holds, beside its label. */
+.brand-flow-value {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-label-medium);
+  font-weight: 600;
+}
+.brand-flow-on .brand-flow-value {
+  color: inherit;
+}
 .brand-flow-main {
   display: flex;
   align-items: center;

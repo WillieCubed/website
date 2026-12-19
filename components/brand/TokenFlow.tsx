@@ -34,9 +34,11 @@ export type FlowNode = Node<
     label: string;
     /** The token name, the value, or the name of a variant or component. */
     text: string;
+    /** The literal value the token holds, when it holds one. */
+    value?: string;
     /** The color to draw beside a literal color. */
     swatch?: string;
-    /** Whether the text is a token name or a value, set in mono. */
+    /** Whether the text is a token name, set in mono. */
     code: boolean;
     /** Whether pressing the text copies it. */
     copy: boolean;
@@ -68,15 +70,22 @@ function Handles({ ends }: HandlesProps) {
 function StepBox({ data }: NodeProps<FlowNode>) {
   const content = (
     <>
-      <span className="brand-flow-kind">{data.label}</span>
-      <span className="brand-flow-main">
-        {data.swatch !== undefined && (
-          <span
-            className="brand-flow-swatch"
-            style={{ background: data.swatch }}
-            aria-hidden="true"
-          />
+      <span className="brand-flow-kind">
+        {data.label}
+        {data.value !== undefined && (
+          <span className="brand-flow-value">
+            {data.swatch !== undefined && (
+              <span
+                className="brand-flow-swatch"
+                style={{ background: data.swatch }}
+                aria-hidden="true"
+              />
+            )}
+            {data.value}
+          </span>
         )}
+      </span>
+      <span className="brand-flow-main">
         {data.copy ? (
           <CopyValue value={data.text} />
         ) : (

@@ -80,6 +80,8 @@ interface StepContent {
   token: boolean;
   /** A token's id in the token set, when the step is a token. */
   key?: string;
+  /** The literal value the token holds, when it holds one. */
+  value?: string;
   swatch?: string;
 }
 
@@ -117,26 +119,21 @@ function walk(
     return id;
   };
   function token(key: string, parent: string | undefined, depth: number) {
-    const { label, name } = tokens[key];
+    const { label, name, links: out } = tokens[key];
+    // A token that holds a literal shows it; it is not a node of its own.
+    const literal = out.find((link) => link.value !== undefined);
     const id = add(`t:${key}`, parent, {
       depth,
       label,
       text: name,
       token: true,
       key,
+      value: literal?.value,
+      swatch: literal?.swatch,
     });
     if (id === undefined) return;
-    for (const link of tokens[key].links) {
-      if (link.value !== undefined)
-        add(`v:${key}`, id, {
-          depth: depth + 1,
-          label: 'Value',
-          text: link.value,
-          token: false,
-          swatch: link.swatch,
-        });
+    for (const link of out)
       if (link.to !== undefined) token(link.to, id, depth + 1);
-    }
   }
   for (const part of parts) token(part, start.parent, start.depth);
   return { steps, links };
@@ -147,10 +144,10 @@ const fit = (step: Step, pressable: boolean) =>
   Math.ceil(
     PADDING +
       Math.max(
-        step.label.length * LABEL_CHAR,
-        step.text.length * CHAR +
-          (step.token && !pressable ? ICON : 0) +
-          (step.swatch === undefined ? 0 : ICON)
+        step.label.length * LABEL_CHAR +
+          (step.value === undefined ? 0 : 16 + step.value.length * CHAR) +
+          (step.swatch === undefined ? 0 : ICON),
+        step.text.length * CHAR + (step.token && !pressable ? ICON : 0)
       )
   );
 
@@ -171,9 +168,10 @@ const node = (entry: Entry, out: 'right' | 'bottom' | undefined): FlowNode => {
       out,
       label: step.label,
       text: step.text,
+      value: step.value,
       swatch: step.swatch,
-      // A variant or component name is prose; everything else is code.
-      code: step.token || step.label === 'Value',
+      // A variant or component name is prose; a token name is code.
+      code: step.token,
       copy: step.token && !entry.onSelect,
       ...(entry.onSelect && { pressed: entry.on, onSelect: entry.onSelect }),
     },

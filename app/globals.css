@@ -182,6 +182,7 @@
   --ease-site: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-theme: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-theme: 520ms;
+  --duration-cube-hold: 1200ms;
 }
 
 :root {

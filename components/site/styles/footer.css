@@ -147,8 +147,8 @@ body:has(header[data-column='reading'])
 }
 .site-footer__mark path {
   transition:
-    fill 180ms var(--ease-site),
-    stroke 180ms var(--ease-site);
+    fill var(--control-effects-duration) var(--ease-site),
+    stroke var(--control-effects-duration) var(--ease-site);
 }
 @keyframes site-footer-cube-spin {
   from {

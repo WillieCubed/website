@@ -66,7 +66,10 @@ Choose the type from the resulting behavior:
 
 - **`feat`** adds a capability.
 - **`fix`** corrects broken behavior.
-- **`chore`** covers refactoring, tooling, dependencies, and documentation.
+- **`chore`** covers refactoring, tooling, dependencies, CI and build pipelines, and documentation.
+
+`ci` is not a type. Changes to workflows, test configuration, and other CI
+plumbing are `chore`.
 
 This repository files performance work under `chore`; avoid `perf`. The local
 convention takes precedence over the larger vocabulary Conventional Commits

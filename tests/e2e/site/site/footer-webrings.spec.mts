@@ -307,6 +307,10 @@ test('the restored ring group contains full touch targets at every width', async
         panel: box('.site-webrings__controls'),
         row: box('.site-footer__row'),
         feeds: box('.feeds-button'),
+        profilesOverflow: (() => {
+          const list = document.querySelector('.site-footer__profiles')!;
+          return list.scrollWidth > list.clientWidth;
+        })(),
         targets: [...document.querySelectorAll('.site-webring__link')].map(
           (e) => e.getBoundingClientRect().toJSON()
         ),
@@ -324,10 +328,24 @@ test('the restored ring group contains full touch targets at every width', async
     expect(painted.right).toBeCloseTo(bounds.viewport.right - inset, 0);
     expect(bounds.ringsLast).toBe(true);
     if (width < 600) expectMobileRingLayout(bounds, width);
-    // Painted containers end where the lifted sheet above ends: the
-    // toolbar sits under status and Feeds, and on phones spans the sheet.
-    expect(bounds.rings.top).toBeGreaterThan(bounds.row.bottom);
-    expect(bounds.feeds.right).toBeCloseTo(painted.right, 0);
+    // Painted containers end where the lifted sheet above ends. Wide
+    // footers end the contact row with the toolbar; narrower ones put it
+    // under status and Feeds, and phones stretch it across the sheet.
+    const inRow = bounds.rings.top < bounds.row.bottom;
+    // The toolbar joins the row only where every profile still fits.
+    if (inRow)
+      expect(bounds.profilesOverflow, `${width}px profiles fit`).toBe(false);
+    if (width >= 1199)
+      expect(inRow, `${width}px webrings join the row`).toBe(true);
+    if (inRow) {
+      expect(bounds.rings.left - bounds.feeds.right).toBeCloseTo(4, 0);
+      expect(
+        bounds.rings.top + bounds.rings.height / 2 - bounds.feeds.top
+      ).toBeCloseTo(bounds.feeds.height / 2, 0);
+    } else {
+      expect(bounds.rings.top).toBeGreaterThan(bounds.row.bottom);
+      expect(bounds.feeds.right).toBeCloseTo(painted.right, 0);
+    }
     expect(bounds.rings.right).toBeCloseTo(painted.right, 0);
     if (width < 600) expect(bounds.rings.left).toBeCloseTo(painted.left, 0);
     expectUsableTargets(bounds.targets, bounds.panel);
@@ -708,7 +726,7 @@ test('the invisible padding around a compact webring remains a native touch targ
   }
 });
 
-test('labelled homepage contacts stay visually separate', async ({
+test('homepage contacts are plain icons at wide widths', async ({
   page,
 }, testInfo) => {
   await page.goto('/');
@@ -728,26 +746,16 @@ test('labelled homepage contacts stay visually separate', async ({
           )
       )
       .toBe(1);
-    const gaps = await page
-      .locator('.site-footer__profiles a')
-      .evaluateAll((links) =>
-        links
-          .slice(1)
-          .map(
-            (link, index) =>
-              link.querySelector('svg')!.getBoundingClientRect().left -
-              links[index]
-                .querySelector('.site-footer__label')!
-                .getBoundingClientRect().right
-          )
+    for (const link of await page.locator('.site-footer__profiles a').all()) {
+      // The name stays in the accessibility tree but takes no space.
+      await expect(link.locator('.site-footer__label')).toHaveCSS(
+        'position',
+        'absolute'
       );
-    for (const gap of gaps)
-      expect(
-        gap,
-        `${width}px labelled contact separation`
-      ).toBeGreaterThanOrEqual(8);
+      await expect(link.locator('svg')).toHaveCSS('opacity', '1');
+    }
     await page.screenshot({
-      path: testInfo.outputPath(`labelled-contacts-${width}.png`),
+      path: testInfo.outputPath(`icon-contacts-${width}.png`),
     });
   }
 });

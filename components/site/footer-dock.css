@@ -395,7 +395,9 @@
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: repeat(4, auto);
   row-gap: 0;
-  column-gap: var(--spacing-xl);
+  /* Only the contact row and the webrings share a row, as neighbouring
+     controls. */
+  column-gap: var(--spacing-xs);
   padding-top: var(--footer-top-pad);
   padding-inline: var(--footer-panel-edge);
   padding-bottom: var(--footer-inset);
@@ -676,9 +678,10 @@
   translate: none;
 }
 
-/* Labels yield before the profile strip needs horizontal scrolling. Target padding hangs
-   outside the text line; the collapsed dock retains its original cube seat. */
-@container footer (max-width: 1120px) {
+/* Profiles are plain icons at every width; their names stay available to
+   assistive technology. Target padding hangs outside the text line; the
+   collapsed dock retains its original cube seat. */
+@container footer (min-width: 0px) {
   .site-footer__label {
     position: absolute;
     width: 1px;
@@ -721,18 +724,6 @@
     );
   }
 }
-/* Put labelled spacing on the label itself, so hiding it also removes the
-   space in the same layout pass as the shared frame changes width. */
-@container footer (width > 1120px) {
-  .site-footer__label {
-    margin-inline-end: var(--spacing-md);
-  }
-  .site-footer[data-dock] .site-footer__label {
-    margin-inline-end: calc(
-      20px * (1 - var(--dock)) + var(--spacing-md) * var(--dock)
-    );
-  }
-}
 /* The actual footer column determines when the two navigation groups fit,
    including narrower reading columns in a desktop window. */
 @container footer (min-width: 600px) {
@@ -749,6 +740,34 @@
 @container footer (min-width: 720px) {
   .site-footer .site-footer__pages ul {
     column-count: 3;
+  }
+}
+/* Wide footers have room for the webrings at the end of the contact row,
+   so the toolbar joins it instead of starting a second row. It then carries
+   the row's end edge out to the sheet's edge. */
+@container footer (min-width: 760px) {
+  .site-footer__brand,
+  .site-footer .site-footer__pages {
+    grid-column: 1 / 3;
+  }
+  .site-footer__row {
+    --footer-rings-offset: 0px;
+    grid-column: 1;
+    grid-row: 3;
+    margin-inline-end: 0;
+  }
+  .site-webrings {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: center;
+    margin-block-start: var(--footer-row-gap);
+    padding-inline-start: var(--spacing-md);
+  }
+  /* The row's content-width columns need the toolbar's compact label. */
+  .site-webrings__label {
+    margin-inline-end: var(--spacing-xs);
+    font-size: var(--text-label-medium);
+    line-height: 16px;
   }
 }
 

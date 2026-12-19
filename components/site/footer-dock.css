@@ -422,27 +422,6 @@
 .site-footer__profiles {
   padding-inline-start: var(--footer-profile-pad, var(--footer-content-pad));
 }
-/* The footer spans the sheet's wide frame, but its text starts on the page's
-   own text line. A narrower page column leaves this much room on each side
-   of the frame. It is registered as a length and set on the frame's
-   children, so container units resolve against the footer's frame even
-   inside the row, which is a container too. */
-@property --footer-column-shift {
-  syntax: '<length>';
-  inherits: true;
-  initial-value: 0px;
-}
-.site-footer__inner > * {
-  --footer-column-shift: max(
-    0px,
-    (100cqw + 2 * var(--footer-panel-edge) - var(--page-frame-max)) / 2
-  );
-}
-.site-footer__brand,
-.site-footer .site-footer__pages,
-.site-footer__row .site-footer__profiles {
-  margin-inline-start: var(--footer-column-shift);
-}
 .site-footer[data-dock] .site-footer__lockup {
   left: var(--footer-text-edge);
 }

@@ -47,11 +47,6 @@ const DOCKET = picture('docket-app', 1600, 928);
 const CURFEW = picture('curfew-lockout', 1544, 960);
 const LOVELACE_ADA = picture('lovelace-ada', 1350, 580);
 
-/** The LVBT countdown. The 2027 session opens on this date. */
-export const LVBT_DEADLINE = '2027-02-01';
-const LVBT_DEADLINE_CAPTION =
-  'days until the 2027 session decides whether fifteen bus routes survive';
-
 interface DetailLink {
   label: string;
   href: string;
@@ -65,7 +60,8 @@ interface DetailListItem {
 }
 
 export type DetailMedia =
-  | { kind: 'countdown'; deadline: string; caption: string }
+  /** Days until the Legislature's session opens, or until it ends. */
+  | { kind: 'countdown' }
   | (Picture & {
       kind: 'image';
       alt: string;
@@ -104,17 +100,22 @@ type TileBody =
       kind: 'lead';
       title: string;
       tagline: string;
-      countdown: { deadline: string; caption: string };
-      active: string[];
     }
   | (Picture & { kind: 'shot'; alt: string; low?: boolean })
   | { kind: 'products'; products: Product[] }
-  | { kind: 'atlas'; copy: string };
+  | { kind: 'atlas'; copy: string }
+  | (Picture & {
+      /** A screenshot set into a landscape that fills the whole tile. */
+      kind: 'scene';
+      alt: string;
+      /** Custom properties for the tile's own colors. */
+      palette: Record<`--${string}`, string>;
+    });
 
 export interface Venture {
   id: string;
   name: string;
-  /** The tile label when it is not simply `parent · name`. */
+  /** The tile label when it is not simply the name. */
   head?: string;
   brand: BrandKey;
   /**
@@ -145,7 +146,7 @@ export const products: Record<string, Product> = {
     brand: 'logdate',
     parent: 'Hypertext Studio',
     focuses: ['tools'],
-    platform: 'iOS · Android',
+    platform: 'iOS and Android',
     copy: 'A lifelog and social journal',
     image: LOGDATE,
     detail: {
@@ -209,7 +210,79 @@ export const products: Record<string, Product> = {
 
 const productList = Object.values(products);
 
+/**
+ * Curfew's launch tile sits at the top of the grid while this is true, and
+ * the studio tile leaves out its own Curfew card so it isn't shown twice.
+ */
+const CURFEW_LAUNCHED = true;
+const CURFEW_DOWNLOAD = 'https://curfew.hypertext.studio/download';
+
+/**
+ * Curfew's evening colors, from its website's hero. The launch tile paints
+ * its landscape with these in both themes, as Curfew's own site does.
+ */
+const CURFEW_EVENING = {
+  '--dusk-sky': '#faf6ed',
+  '--dusk-glow': '#f9efe3',
+  '--dusk-sun': '#e88a56',
+  '--dusk-far': '#ad9cbc',
+  '--dusk-near': '#e6deed',
+  '--dusk-ink': '#29221f',
+  '--dusk-muted': '#5b5150',
+};
+
+/** Curfew's Today window, counting down to the evening's curfew. */
+const CURFEW_TODAY = picture('curfew-today', 1080, 532);
+
 export const ventures: Venture[] = [
+  {
+    id: 'curfew-launch',
+    name: 'Curfew',
+    brand: 'curfew',
+    size: 'w3 h3 launch',
+    focuses: ['tools'],
+    hint: 'About Curfew',
+    weight: 110,
+    hidden: !CURFEW_LAUNCHED,
+    body: {
+      kind: 'scene',
+      ...CURFEW_TODAY,
+      alt: 'Curfew’s Today view counting down 8:56 until curfew at 10:00 PM, with a Call it a day button',
+      palette: CURFEW_EVENING,
+    },
+    detail: {
+      media: {
+        kind: 'image',
+        ...CURFEW,
+        alt: "Curfew's full-screen lockout reading 10:47 PM, that's the day",
+      },
+      body: [
+        'Curfew is a hard stop for your workday. Set your hours, and when the day is over it counts down, then shows a full-screen lockout so you actually step away from your Mac.',
+        'It’s free and open source, and it’s the first app from Hypertext Studio.',
+      ],
+      list: [
+        {
+          title: 'Warnings you can adjust',
+          text: 'Choose how early Curfew tells you to wrap up.',
+        },
+        {
+          title: 'Room for exceptions',
+          text: 'A few short extensions each week, for work that really can’t wait.',
+        },
+        {
+          title: 'Works with your assistant',
+          text: 'An MCP server lets AI assistants read your schedule and request extensions you approve.',
+        },
+      ],
+      links: [
+        { label: 'Download for Mac', href: CURFEW_DOWNLOAD },
+        {
+          label: 'Source on GitHub',
+          href: 'https://github.com/TheHypertextStudio/curfew',
+        },
+      ],
+    },
+  },
   {
     id: 'lvbt',
     name: 'Las Vegans for Better Transit',
@@ -222,20 +295,11 @@ export const ventures: Venture[] = [
     body: {
       kind: 'lead',
       title: 'Las Vegans for Better Transit',
-      tagline: 'Building the public transit movement Las Vegas has never had.',
-      countdown: { deadline: LVBT_DEADLINE, caption: LVBT_DEADLINE_CAPTION },
-      active: [
-        'Week Without Driving',
-        'State legislator outreach',
-        'Urbanism Book Club',
-      ],
+      tagline:
+        'Organizing riders and neighbors to build the public transit movement Las Vegas has never had.',
     },
     detail: {
-      media: {
-        kind: 'countdown',
-        deadline: LVBT_DEADLINE,
-        caption: LVBT_DEADLINE_CAPTION,
-      },
+      media: { kind: 'countdown' },
       body: [
         'Las Vegans for Better Transit is a nonprofit that organizes riders and neighbors into a constituency the Legislature has to answer to.',
       ],
@@ -270,11 +334,13 @@ export const ventures: Venture[] = [
     name: 'Week Without Driving - Las Vegas',
     parent: 'Las Vegans for Better Transit',
     brand: 'lvbt',
-    head: 'LVBT · Week Without Driving',
-    size: 'w3 h3',
+    head: 'Week Without Driving',
+    // The campaign ran in October; LVBT's tile still names it.
+    hidden: true,
+    size: 'w2 h3',
     focuses: ['cities'],
     hint: 'See the campaign',
-    weight: 95,
+    weight: 60,
     body: {
       kind: 'shot',
       ...WEEK_WITHOUT_DRIVING,
@@ -304,7 +370,7 @@ export const ventures: Venture[] = [
     name: 'TransitMapper',
     brand: 'lvbt',
     parent: 'Las Vegans for Better Transit',
-    size: 'w3 h3',
+    size: 'w6 h3 map',
     focuses: ['cities'],
     hint: 'See how it works',
     weight: 80,
@@ -344,7 +410,12 @@ export const ventures: Venture[] = [
     focuses: ['tools'],
     hint: 'About the studio',
     weight: 75,
-    body: { kind: 'products', products: productList },
+    body: {
+      kind: 'products',
+      products: productList.filter(
+        (p) => !(CURFEW_LAUNCHED && p.id === 'curfew')
+      ),
+    },
     detail: {
       media: {
         kind: 'stack',
@@ -369,7 +440,7 @@ export const ventures: Venture[] = [
   {
     id: 'rtc',
     name: 'Reasonable Tech Company',
-    head: 'Reasonable Tech Company · Project Lovelace',
+    head: 'Project Lovelace',
     brand: 'lovelace',
     // Fills the row it shared with Atlas; back to `w4 h3` when Atlas returns.
     size: 'w6 h3 full',

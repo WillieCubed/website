@@ -5,7 +5,8 @@ import type {
 } from '@/lib/home/ventures';
 
 import { Constellation } from './Constellation';
-import { CountdownDays } from './Countdown';
+import { SessionCount } from './Countdown';
+import { CurfewScene } from './CurfewScene';
 import { InitiativeTile } from './InitiativeTile';
 import { ProductScroller } from './ProductScroller';
 import { Tile } from './Tile';
@@ -34,14 +35,8 @@ function VentureBody({ venture, loading }: VentureBodyProps) {
           <h3>{body.title}</h3>
           <p>{body.tagline}</p>
           <div className="count" data-media="">
-            <b data-morph={venture.id}>
-              <CountdownDays deadline={body.countdown.deadline} animate />
-            </b>
-            <span>{body.countdown.caption}</span>
+            <SessionCount id={venture.id} animate />
           </div>
-          <p className="active">
-            <b>Active now:</b> {body.active.join(' · ')}
-          </p>
         </div>
       );
     case 'shot':
@@ -64,6 +59,8 @@ function VentureBody({ venture, loading }: VentureBodyProps) {
       );
     case 'products':
       return <ProductScroller products={body.products} loading={loading} />;
+    case 'scene':
+      return <CurfewScene picture={body} loading={loading} />;
     case 'atlas':
       return (
         <>
@@ -124,15 +121,15 @@ export function TileGrid({ tiles, playbills = {} }: TileGridProps) {
             key={tile.id}
             id={tile.id}
             name={tile.venture.name}
-            head={
-              tile.venture.head ??
-              [tile.venture.parent, tile.venture.name]
-                .filter(Boolean)
-                .join(' · ')
-            }
+            head={tile.venture.head ?? tile.venture.name}
             hint={tile.venture.hint}
             brand={tile.venture.brand}
             size={tile.size}
+            palette={
+              tile.venture.body.kind === 'scene'
+                ? tile.venture.body.palette
+                : undefined
+            }
           >
             <VentureBody venture={tile.venture} loading={loading} />
           </Tile>

@@ -510,83 +510,72 @@
 .site-footer__brand-detail > p {
   margin: 0;
 }
-/* Restore the original outlined group, with shared Expressive controls. */
+/* The webrings form one compact toolbar under the contact row: a quiet pill
+   holding a label and one connected extra-small button group per ring. */
 .site-webrings {
   grid-area: webrings;
-  align-self: start;
-  display: grid;
-  justify-items: stretch;
-  row-gap: var(--spacing-sm);
+  justify-self: end;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
   margin: 0;
   margin-block-start: var(--footer-tail-gap);
-  padding: var(--spacing-sm);
-  border-radius: var(--radius-2xl);
-  background: transparent;
-  outline: 1px solid var(--color-outline);
-  outline-offset: -1px;
-}
-.site-webrings__controls {
-  display: grid;
-  gap: var(--spacing-xs);
+  padding-block: 0;
+  padding-inline: var(--spacing-md) var(--spacing-xs);
+  border-radius: calc(var(--ring-target) / 2);
+  background: var(--color-surface-container);
+  --ring-target: 44px;
 }
 .site-webrings__label {
+  flex-shrink: 0;
   margin: 0;
-  padding-inline: var(--spacing-sm);
+  margin-inline-end: var(--spacing-sm);
   color: var(--color-muted);
-  font: 500 12px/16px var(--font-sans);
-  text-align: start;
+  font: 500 14px/20px var(--font-sans);
+  white-space: nowrap;
+}
+.site-webrings__controls {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--spacing-sm);
+  margin-inline-start: auto;
 }
 @media (max-width: 599px) {
   .site-webrings {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--spacing-xs) 0;
+    justify-self: stretch;
     width: calc(100% + var(--footer-row-hang, 0px));
     margin-inline-start: calc(-1 * var(--footer-row-hang, 0px));
-    padding-inline: calc(
-        var(--footer-content-pad) + var(--footer-row-hang, 0px)
-      )
-      var(--spacing-md);
-  }
-  .site-webrings__label {
-    flex-shrink: 0;
-    padding: 0;
-  }
-  .site-webrings__controls {
-    flex: 0 0 auto;
-    margin-inline-start: auto;
-    display: flex;
-    flex-wrap: nowrap;
-    gap: var(--spacing-xs);
+    padding-inline-start: calc(
+      var(--footer-content-pad) + var(--footer-row-hang, 0px)
+    );
   }
 }
-/* Full targets need the frame width on the narrowest phone columns. */
+/* The narrowest columns keep every ring control and name the group for
+   assistive technology only. */
 @media (max-width: 359px) {
   .site-footer {
     --footer-text-edge: calc(var(--spacing-xl) - var(--spacing-xs));
   }
   .site-webrings {
-    width: calc(100% + 2 * var(--footer-panel-edge));
-    margin-inline: calc(-1 * var(--footer-panel-edge));
     padding-inline: var(--spacing-xs);
   }
   .site-webrings__label {
-    padding: 0;
-    margin-inline-start: calc(var(--footer-text-edge) - var(--spacing-xs));
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .site-webrings__controls {
     margin-inline: auto;
-    gap: 0;
   }
 }
+/* Connected extra-small group: 2px gaps, 4px inner corners, round ends. The
+   32px surfaces fill each segment; targets extend to 44px vertically. */
 .site-webring {
-  --ring-target: 44px;
-  display: grid;
-  grid-template-columns: repeat(3, var(--ring-target));
-  align-content: center;
-  gap: 0;
-  width: max-content;
+  display: flex;
+  gap: var(--control-group-gap);
 }
 .site-footer[data-dock] .site-webrings {
   --ring-from: 0.5;
@@ -604,33 +593,42 @@
   }
 }
 
-.site-footer .site-webring__link {
+.site-footer .site-webring .site-webring__link {
   --control-target: var(--ring-target);
-  --control-ink: var(--color-muted);
-  --control-rest-radius: 16px;
-  width: var(--ring-target);
-  min-width: var(--ring-target);
+  --control-ink: var(--color-ink);
+  --control-fill: var(--color-surface-container-highest);
+  --control-rest-radius: 4px;
+  width: 32px;
+  min-width: 32px;
   height: var(--ring-target);
   padding: 0;
   text-decoration: none;
   touch-action: manipulation;
 }
+.site-footer .site-webring .site-webring__link:first-child {
+  --control-rest-radius: 16px 4px 4px 16px;
+}
+.site-footer .site-webring .site-webring__link:last-child {
+  --control-rest-radius: 4px 16px 16px 4px;
+}
 .site-footer .site-webring__link > .site-control__surface {
-  width: var(--control-container-size);
+  width: 100%;
   height: var(--control-container-size);
 }
-/* The ring's directory retains its original tonal emphasis. */
-.site-footer .site-webring__mark {
+/* The ring's directory is the wide segment, with tonal emphasis. */
+.site-footer .site-webring .site-webring__mark {
   --control-fill: var(--color-secondary-container);
   --control-ink: var(--color-on-secondary-container);
+  width: 44px;
+  min-width: 44px;
 }
 .site-webring__link svg {
   width: 18px;
   height: 18px;
 }
 .site-webring__mark svg[viewBox='0 0 640 480'] {
-  width: 24px;
-  height: 18px;
+  width: 22px;
+  height: 16px;
 }
 .webring-tooltip {
   position: fixed;
@@ -720,16 +718,9 @@
    including narrower reading columns in a desktop window. */
 @container footer (min-width: 600px) {
   .site-footer__brand,
-  .site-footer__row {
-    grid-column: 1 / 3;
-  }
+  .site-footer__row,
   .site-webrings {
-    grid-column: 2;
-    grid-row: 2;
-    margin-block-start: var(--footer-space);
-  }
-  .site-footer__row {
-    --footer-rings-offset: 0px;
+    grid-column: 1 / 3;
   }
   .site-footer .site-footer__pages ul {
     column-count: 2;

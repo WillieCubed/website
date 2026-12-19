@@ -1,7 +1,6 @@
 import TokenGraph from '@/components/brand/TokenGraph';
 import type {
   GraphComponent,
-  GraphHeads,
   GraphToken,
 } from '@/components/brand/token-graph';
 
@@ -9,19 +8,31 @@ import { system } from '@/lib/brand/system';
 
 type Kind = 'color' | 'type' | 'shape' | 'space' | 'motion';
 
-/** The name of each kind, and of the levels below a component part. */
-const KINDS: Record<Kind, { name: string; heads: GraphHeads }> = {
+/** The name of each kind, and of each level from the component token down. */
+const KINDS: Record<Kind, { name: string; heads: string[] }> = {
   color: {
     name: 'Color',
-    heads: { system: 'Role', via: 'Scheme', ref: 'Palette token' },
+    heads: [
+      'Component token',
+      'Role',
+      'Scheme token',
+      'Palette token',
+      'Value',
+    ],
   },
   type: {
     name: 'Type',
-    heads: { system: 'Type style', via: 'Property', ref: 'Font' },
+    heads: ['Component token', 'Type style', 'Property', 'Font', 'Value'],
   },
-  shape: { name: 'Shape', heads: { system: 'Shape token' } },
-  space: { name: 'Spacing', heads: { system: 'Spacing role', ref: 'Step' } },
-  motion: { name: 'Motion', heads: { system: 'Motion token' } },
+  shape: { name: 'Shape', heads: ['Component token', 'Shape token', 'Value'] },
+  space: {
+    name: 'Spacing',
+    heads: ['Component token', 'Spacing role', 'Step', 'Value'],
+  },
+  motion: {
+    name: 'Motion',
+    heads: ['Component token', 'Motion token', 'Value'],
+  },
 };
 
 const { tokens, components } = system.tokenGraph;
@@ -34,7 +45,7 @@ function slice(kind: Kind): GraphComponent[] {
       name: variant.name,
       parts: variant.parts
         .filter((part) => part.kind === kind)
-        .map((part) => ({ name: part.name, tokens: part.tokens })),
+        .map((part) => part.token),
     }));
     if (own.every((variant) => variant.parts.length === 0)) return [];
     // Variants that share every part of this kind are shown as one.
@@ -54,12 +65,11 @@ function reached(list: readonly GraphComponent[]) {
   const visit = (id: string) => {
     if (id in out) return;
     out[id] = all[id];
-    for (const link of all[id].links ?? [])
-      if (link.to !== undefined) visit(link.to);
+    for (const link of all[id].links)
+      if ('to' in link && link.to !== undefined) visit(link.to);
   };
   for (const component of list)
-    for (const variant of component.variants)
-      for (const part of variant.parts) part.tokens.forEach(visit);
+    for (const variant of component.variants) variant.parts.forEach(visit);
   return out;
 }
 

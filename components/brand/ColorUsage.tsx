@@ -1,6 +1,7 @@
 import Image from 'next/image';
 
 import { Rules } from '@/components/brand/Chapter';
+import SurfacePicker from '@/components/brand/SurfacePicker';
 import { sceneColors } from '@/components/brand/scene';
 import Icon from '@/components/icons/Icon';
 
@@ -265,39 +266,22 @@ export function ColorPrinciples() {
   );
 }
 
+/** When to use each surface, in nesting order and then the special ones. */
+const SURFACE_USES: Record<string, string> = {
+  Page: 'The base of every view. Everything else sits on it.',
+  Panel:
+    'One tone deeper. Groups related things: a sidebar, a section, a tool area.',
+  Card: 'The lightest surface. Holds what people read or act on, so it stands out from a panel.',
+  Tray: 'The deepest tone. Holds controls, inputs, and the row under the pointer.',
+  Dim: 'A recessed area of the page itself, such as the space behind a sheet. In dark it equals the page.',
+  Bright: 'A raised area of the page itself. In light it equals the card.',
+  'Quiet section':
+    'A section set off from the page by the smallest step. In light it equals the page.',
+  'Strong fill':
+    'The strongest neutral fill, for a control that sits inside a tray.',
+};
+
 const SURFACE_RULES = [
-  {
-    title: 'Page',
-    text: 'The base of every view. Everything else sits on it.',
-  },
-  {
-    title: 'Panel',
-    text: 'One tone deeper. Groups related things: a sidebar, a section, a tool area.',
-  },
-  {
-    title: 'Card',
-    text: 'The lightest surface. Holds what people read or act on, so it stands out from a panel.',
-  },
-  {
-    title: 'Tray',
-    text: 'The deepest tone. Holds controls, inputs, and the row under the pointer.',
-  },
-  {
-    title: 'Dim',
-    text: 'A recessed area of the page itself, such as the space behind a sheet. In dark it equals the page.',
-  },
-  {
-    title: 'Bright',
-    text: 'A raised area of the page itself. In light it equals the card.',
-  },
-  {
-    title: 'Quiet section',
-    text: 'A section set off from the page by the smallest step. In light it equals the page.',
-  },
-  {
-    title: 'Strong fill',
-    text: 'The strongest neutral fill, for a control that sits inside a tray.',
-  },
   {
     title: 'Text comes in pairs',
     text: 'Every surface has a text role made for it, named on- and the surface. Use the two together and contrast is already right.',
@@ -307,6 +291,26 @@ const SURFACE_RULES = [
     text: 'Separate containers by tone, not by borders or shadows. Never place a surface inside the same surface.',
   },
 ];
+
+/** Every surface role with its use, its text role, and its literal colors. */
+function surfaceChoices() {
+  const pairs = system.roleGroups[0].pairs;
+  const { light, dark } = system.schemes;
+  const color = (scheme: typeof light, role: string) =>
+    scheme[role as keyof typeof scheme];
+  return Object.entries(SURFACE_USES).map(([name, text]) => {
+    const pair = pairs.find((entry) => entry.label === name);
+    if (!pair) throw new Error(`No surface role is named ${name}`);
+    return {
+      name,
+      text,
+      fill: pair.fill,
+      on: pair.text,
+      light: { fill: color(light, pair.fill), on: color(light, pair.text) },
+      dark: { fill: color(dark, pair.fill), on: color(dark, pair.text) },
+    };
+  });
+}
 
 function SurfaceStack() {
   return (
@@ -354,6 +358,7 @@ export function ColorSurfaces() {
           <p>Light on the left, dark on the right, from the same roles.</p>
         </figcaption>
       </figure>
+      <SurfacePicker surfaces={surfaceChoices()} />
       <Rules items={SURFACE_RULES} />
     </>
   );

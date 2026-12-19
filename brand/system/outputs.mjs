@@ -38,9 +38,24 @@ export function tokensCss() {
   const tones = Object.entries(paletteTokens()).map(
     ([k, hex]) => `  --wc-${k}: ${hex};`
   );
-  const color = Object.entries(roleRefs()).map(
-    ([k, [l, d]]) => `  --wc-${k}: light-dark(var(--wc-${l}), var(--wc-${d}));`
-  );
+  const color = Object.entries(roleRefs()).flatMap(([k, [l, d]]) => [
+    `  --wc-${k}-light: var(--wc-${l});`,
+    `  --wc-${k}-dark: var(--wc-${d});`,
+    `  --wc-${k}: light-dark(var(--wc-${k}-light), var(--wc-${k}-dark));`,
+  ]);
+  // Component tokens: each part of a component points to a system token.
+  const TARGET = {
+    color: (t) => `--wc-${t}`,
+    shape: (t) => `--wc-radius-${t}`,
+    space: (t) => `--wc-space-${t}`,
+    motion: (t) => `--wc-${t}`,
+  };
+  const parts = uniqueTokens()
+    .filter(({ kind }) => kind !== 'type')
+    .map(
+      ({ name, kind, target }) =>
+        `  --wc-${name}: var(${TARGET[kind](target)});`
+    );
   const base = Object.entries(COLOR).map(([k, v]) => `  --wc-${k}: ${v.hex};`);
   const space = [
     ...Object.entries(spacing.steps).map(
@@ -84,6 +99,8 @@ export function tokensCss() {
     ...space,
     ...rad,
     ...mot,
+    '  /* Component tokens: the token each part of a component uses. */',
+    ...parts,
     '}',
     '',
   ].join('\n');
@@ -397,9 +414,17 @@ function page(name) {
 /** Regions of the site stylesheet, keyed by marker name. */
 export function siteCssRegions() {
   const colors = [
-    ...Object.entries(allRoles()).map(
-      ([k, [l, d]]) => `  --color-${k}: light-dark(${l}, ${d});`
+    ...Object.entries(paletteTokens()).map(
+      ([k, hex]) => `  --color-${k}: ${hex};`
     ),
+    ...Object.entries(roleRefs()).flatMap(([k, [l, d]]) => [
+      `  --color-${k}-light: var(--color-${l});`,
+      `  --color-${k}-dark: var(--color-${d});`,
+      `  --color-${k}: light-dark(var(--color-${k}-light), var(--color-${k}-dark));`,
+    ]),
+    ...uniqueTokens()
+      .filter(({ kind }) => kind === 'color')
+      .map(({ name, target }) => `  --${name}: var(--color-${target});`),
     '  --color-scrim: #000000;',
     '  --color-on-scrim: #ffffff;',
   ];
@@ -493,11 +518,72 @@ const ROLE_GROUPS = [
 /** The token kinds a component part can use, in the order pages list them. */
 const KINDS = ['color', 'type', 'shape', 'space', 'motion'];
 
+const slug = (text) =>
+  text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+/** What a component token's name ends in, when the part doesn't say it. */
+const SUFFIX = { color: 'color', type: 'type', shape: 'shape', space: '' };
+
 /**
- * Every token a component reaches, as a graph: `tokens` maps an id to its
- * name, its literal value when it has one, and its links to other tokens.
- * A link may carry a label (a scheme, or a property of a type style).
- * `components` lists each component's variants and their parts.
+ * Every component token as { name, kind, component, variant, part, target }.
+ * `name` has no prefix, and `target` is the token it points to: a color
+ * role, a type style, a radius step, a spacing role, or a motion token.
+ */
+export function componentTokenList() {
+  // A variant's own parts come first, then the shared ones it keeps. A
+  // shared part is one token for every variant, so its name has no variant.
+  const own = (shared = {}, variant = {}, kind, name) => [
+    ...Object.entries(variant[kind] ?? {}).map((entry) => [...entry, name]),
+    ...Object.entries(shared[kind] ?? {})
+      .filter(([part]) => variant[kind]?.[part] === undefined)
+      .map((entry) => [...entry, '']),
+  ];
+  return componentTokens.flatMap((component) =>
+    Object.entries(component.variants ?? { '': {} }).flatMap(
+      ([variant, parts]) =>
+        KINDS.flatMap((kind) =>
+          own(component.shared, parts, kind, variant).flatMap(
+            ([part, value, owner]) =>
+              [value].flat().map((target) => ({
+                name: [
+                  component.slug ?? slug(component.name),
+                  slug(owner),
+                  slug(part),
+                  // A motion part has a duration and an easing.
+                  kind === 'motion'
+                    ? target.startsWith('duration-')
+                      ? 'duration'
+                      : 'easing'
+                    : SUFFIX[kind],
+                ]
+                  .filter(Boolean)
+                  .join('-'),
+                kind,
+                component: component.name,
+                group: component.group,
+                variant: variant === '' ? null : variant,
+                target,
+              }))
+          )
+        )
+    )
+  );
+}
+
+/** Each component token once; variants repeat the ones they share. */
+const uniqueTokens = () => [
+  ...new Map(componentTokenList().map((entry) => [entry.name, entry])).values(),
+];
+
+/**
+ * Every token a component reaches, as a graph: `tokens` maps an id to the
+ * token's name and its links. A link points to another token (`to`) or ends
+ * in a literal `value`, and may carry a label when it is one property of a
+ * type style. `components` lists each component's variants and the ids of
+ * their component tokens. Names are the site's custom properties.
  */
 function tokenGraph() {
   const refs = roleRefs();
@@ -507,21 +593,30 @@ function tokenGraph() {
     if (found === undefined) throw new Error(`Unknown token: ${what}`);
     return found;
   };
+  const literal = (name, value, swatch) => ({
+    name,
+    links: [{ value, ...(swatch && { swatch }) }],
+  });
   const add = {
     color(name) {
       const [light, dark] = need(refs[name], `color role ${name}`);
-      for (const tone of [light, dark])
-        tokens[`palette.${tone}`] = {
-          name: tone,
-          value: hexes[tone],
-          swatch: hexes[tone],
+      for (const [scheme, tone] of [
+        ['light', light],
+        ['dark', dark],
+      ]) {
+        tokens[`palette.${tone}`] = literal(
+          `--color-${tone}`,
+          hexes[tone],
+          hexes[tone]
+        );
+        tokens[`scheme.${name}.${scheme}`] = {
+          name: `--color-${name}-${scheme}`,
+          links: [{ to: `palette.${tone}` }],
         };
+      }
       tokens[`color.${name}`] = {
-        name,
-        links: [
-          { label: 'Light', to: `palette.${light}` },
-          { label: 'Dark', to: `palette.${dark}` },
-        ],
+        name: `--color-${name}`,
+        links: [{ to: `scheme.${name}.light` }, { to: `scheme.${name}.dark` }],
       };
       return `color.${name}`;
     },
@@ -530,12 +625,9 @@ function tokenGraph() {
         typeScale.find((entry) => entry.name === name),
         `type style ${name}`
       );
-      tokens['font.display'] = {
-        name: 'font-display',
-        value: fonts.sans.family,
-      };
+      tokens['font.display'] = literal('--font-display', fonts.sans.family);
       tokens[`type.${name}`] = {
-        name: `text-${name}`,
+        name: `--text-${name}`,
         links: [
           { label: 'Family', to: 'font.display' },
           { label: 'Size', value: `${style.size}px` },
@@ -551,17 +643,17 @@ function tokenGraph() {
         radius.find(([key]) => key === name),
         `radius ${name}`
       );
-      tokens[`radius.${name}`] = { name: `radius-${name}`, value };
+      tokens[`radius.${name}`] = literal(`--radius-${name}`, value);
       return `radius.${name}`;
     },
     space(name) {
       const [step] = need(spacing.roles[name], `spacing role ${name}`);
-      tokens[`space.${step}`] = {
-        name: `space-${step}`,
-        value: spacing.steps[step],
-      };
+      tokens[`space.${step}`] = literal(
+        `--spacing-${step}`,
+        spacing.steps[step]
+      );
       tokens[`space.${name}`] = {
-        name: `space-${name}`,
+        name: `--spacing-${name}`,
         links: [{ to: `space.${step}` }],
       };
       return `space.${name}`;
@@ -571,40 +663,33 @@ function tokenGraph() {
         ? ['duration', name.slice(9)]
         : ['easing', name.slice(5)];
       const [value] = need(motion[set][key], `motion token ${name}`);
-      tokens[`motion.${name}`] = {
-        name,
-        // An easing is a cubic-bezier; its four numbers are the value.
-        value: value.replace(/^cubic-bezier\((.*)\)$/, '$1'),
-      };
+      tokens[`motion.${name}`] = literal(`--${name}`, value);
       return `motion.${name}`;
     },
   };
-  const parts = (shared = {}, variant = {}) =>
-    KINDS.flatMap((kind) =>
-      // A variant's own parts come first, then the shared ones it keeps.
-      Object.entries({
-        ...variant[kind],
-        ...Object.fromEntries(
-          Object.entries(shared[kind] ?? {}).filter(
-            ([name]) => variant[kind]?.[name] === undefined
-          )
-        ),
-      }).map(([name, value]) => ({
-        kind,
-        name: name[0].toUpperCase() + name.slice(1),
-        tokens: [value].flat().map((token) => add[kind](token)),
-      }))
+  const list = [];
+  for (const entry of componentTokenList()) {
+    const id = `component.${entry.name}`;
+    tokens[id] = {
+      name: `--${entry.name}`,
+      links: [{ to: add[entry.kind](entry.target) }],
+    };
+    let component = list.find((known) => known.name === entry.component);
+    if (!component)
+      list.push(
+        (component = {
+          group: entry.group,
+          name: entry.component,
+          variants: [],
+        })
+      );
+    let variant = component.variants.find(
+      (known) => known.name === entry.variant
     );
-  const list = componentTokens.map(({ group, name, shared, variants }) => ({
-    group,
-    name,
-    variants: variants
-      ? Object.entries(variants).map(([variant, own]) => ({
-          name: variant,
-          parts: parts(shared, own),
-        }))
-      : [{ name: null, parts: parts(shared) }],
-  }));
+    if (!variant)
+      component.variants.push((variant = { name: entry.variant, parts: [] }));
+    variant.parts.push({ kind: entry.kind, token: id });
+  }
   return { tokens, components: list };
 }
 

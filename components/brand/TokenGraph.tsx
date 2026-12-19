@@ -12,7 +12,6 @@ import {
 
 import {
   type GraphComponent,
-  type GraphHeads,
   type GraphToken,
   treeGraph,
   wideGraph,
@@ -23,7 +22,8 @@ interface TokenGraphProps {
   kind: string;
   components: readonly GraphComponent[];
   tokens: Readonly<Record<string, GraphToken>>;
-  heads: GraphHeads;
+  /** Column names, from the component token down to the literal value. */
+  heads: readonly string[];
 }
 
 const TokenFlow = dynamic(() => import('@/components/brand/TokenFlow'), {
@@ -72,10 +72,10 @@ function useWidth(ref: React.RefObject<HTMLElement | null>) {
 }
 
 /**
- * The path a token takes, as a graph: a component, its variants, the parts
- * of a variant, the token each part names, and what that token points to,
- * down to a literal value. When every level fits side by side they are
- * columns, and pressing a part marks its path. Otherwise the selected
+ * The path a token takes, as a graph: a component, its variants, the
+ * component tokens of a variant, and every token each one points to, down
+ * to a literal value. When every level fits side by side they are columns,
+ * and pressing a component token marks its path. Otherwise the selected
  * variant is drawn as a tree.
  */
 export default function TokenGraph({

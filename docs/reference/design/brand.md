@@ -142,16 +142,14 @@ lists a page's sections beside its content. It starts level with the first
 section heading, stays in view, and marks the section being read as the page
 scrolls. Its color change uses the effects duration and easing.
 
-The Colors page draws the path from a component to its color roles to each
-role's light and dark value with
-[`ColorGraph`](../../../components/brand/ColorGraph.tsx). It lays out the
-nodes and [`ColorFlow`](../../../components/brand/ColorFlow.tsx) draws them
-with [xyflow](https://reactflow.dev), loaded only when the graph is shown and
-with panning, zooming, dragging, and selection turned off. A narrow window
-shows the selected component's branch as a tree. The roles of each
-component are `componentRoles` in `brand/system/source.mjs`. The two outline
-roles are called Outline and Outline variant, and are used for dividers and
-borders.
+Each token page has a graph from a component to literal values, drawn by
+[`TokenGraph`](../../../components/brand/TokenGraph.tsx) on xyflow
+([`TokenFlow`](../../../components/brand/TokenFlow.tsx)). The levels are
+component, variant, part, token, then what the token points to: for color, a
+role, its light and dark scheme, and a palette token. The data is
+`componentTokens` and `palette` in `brand/system/source.mjs`; roles name
+palette tokens, never literal colors. When the columns don't fit, the
+selected variant is drawn as a tree.
 
 The site's stylesheet is an output like the others, so the site cannot use a
 color the published system does not describe. `tests/unit/brand/brand-system.test.mts`

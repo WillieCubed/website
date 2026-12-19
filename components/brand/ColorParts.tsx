@@ -1,6 +1,5 @@
 import type { CSSProperties } from 'react';
 
-import ColorGraph from '@/components/brand/ColorGraph';
 import CopyHex from '@/components/brand/CopyHex';
 import DataTable from '@/components/brand/DataTable';
 
@@ -8,24 +7,6 @@ import { kit } from '@/lib/brand/kit';
 import { system } from '@/lib/brand/system';
 
 const pair = (light: string, dark: string) => `light-dark(${light}, ${dark})`;
-
-/** From a component, to the roles it uses, to each role's literal colors. */
-export function ColorPath() {
-  const used = new Set(system.components.flatMap(({ roles }) => roles));
-  const { light, dark } = system.schemes;
-  return (
-    <ColorGraph
-      components={system.components}
-      roles={Object.keys(light)
-        .filter((token) => used.has(token))
-        .map((token) => ({
-          token,
-          light: light[token as keyof typeof light],
-          dark: dark[token as keyof typeof dark],
-        }))}
-    />
-  );
-}
 
 export function ColorPalette() {
   return (

@@ -516,33 +516,56 @@ test('the section list marks the section being read', async ({ page }) => {
   await expect(list.locator('[aria-current]')).toHaveText('Key colors');
 });
 
-test('the color path follows a component to its roles and colors', async ({
+test('the token graph follows a component part down to its values', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/brand/colors');
   const graph = page.locator('.brand-graph');
-  await graph.getByRole('button', { name: 'Card', exact: true }).click();
   await expect(
-    graph.getByRole('group', { name: 'Roles and colors of Card' })
+    graph.getByRole('group', { name: 'Color tokens of Button, Primary' })
   ).toBeVisible();
-  // The branch: three links to roles, then one from each role to its values.
+  // The marked path: variant, part, role, two schemes, two palette tokens.
   await expect(graph.locator('.react-flow__edge.brand-flow-on')).toHaveCount(6);
   await expect(graph.locator('.react-flow__node.brand-flow-on')).toHaveCount(7);
   await expect(
-    graph.getByRole('button', { name: 'Copy outline-variant' })
+    graph.getByRole('button', { name: 'Copy green-42' })
+  ).toBeVisible();
+  await graph.getByRole('button', { name: 'Tonal', exact: true }).click();
+  await expect(
+    graph.getByRole('button', { name: 'Copy primary-container' })
   ).toBeVisible();
   await expect(page.getByText(/hairline/i)).toHaveCount(0);
 
-  // A narrow window shows the selected branch as a tree, picked from a menu.
+  // A narrow window shows the selected variant as a tree, picked from menus.
   await page.setViewportSize({ width: 390, height: 900 });
   await graph
     .getByLabel('Component', { exact: true })
-    .selectOption({ label: 'Text field' });
-  await expect(graph.locator('.react-flow__node')).toHaveCount(9);
+    .selectOption({ label: 'Card' });
+  // The card, three parts, and under each a role, two schemes, two tokens.
+  await expect(graph.locator('.react-flow__node')).toHaveCount(19);
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth
     )
   ).toBe(true);
+});
+
+test('each token page has a graph for its own kind of token', async ({
+  page,
+}) => {
+  for (const [path, token] of [
+    ['/brand/typography', 'text-label-large'],
+    ['/brand/shape', 'radius-full'],
+    ['/brand/spacing', 'space-control-inline'],
+    ['/brand/motion', 'duration-effects'],
+  ]) {
+    await page.goto(path);
+    await expect(
+      page.locator('.brand-graph').getByRole('button', {
+        name: `Copy ${token}`,
+        exact: true,
+      })
+    ).toBeVisible();
+  }
 });

@@ -21,89 +21,151 @@ export const identity = {
 export { COLOR, typeScale };
 
 /**
- * Material 3 color roles as [light, dark]. Components use roles, never the
- * base palette, so the scheme alone switches between light and dark.
+ * The reference palette: every literal color, named by family and by its
+ * tone (lightness from 0 to 100). Roles point here, so a color is written
+ * once. The colors were tuned by hand, so where two in a family share a
+ * tone, the darker one takes the number below.
+ */
+export const palette = {
+  'paper-99': '#fbfcf9',
+  'paper-96': '#f4f5ef',
+  'paper-94': '#eef0e9',
+  'paper-92': '#e7eae2',
+  'paper-90': '#e1e3dc',
+  'paper-89': '#dfe3da',
+  'ink-13': '#1c231e',
+  'charcoal-90': '#e1e3e0',
+  'charcoal-24': '#363a38',
+  'charcoal-22': '#323534',
+  'charcoal-17': '#272b29',
+  'charcoal-12': '#1d201f',
+  'charcoal-10': '#191c1b',
+  'charcoal-6': '#111413',
+  'charcoal-4': '#0b0f0e',
+  'stone-80': '#bfc9c4',
+  'stone-60': '#89938e',
+  'stone-56': '#7f8981',
+  'stone-42': '#5c665e',
+  'stone-30': '#3f4945',
+  'green-90': '#aeefda',
+  'green-89': '#c9e8db',
+  'green-80': '#93d3bf',
+  'green-79': '#8fd1b8',
+  'green-42': '#2f6f5e',
+  'green-20': '#00382c',
+  'green-15': '#0f2b23',
+  'sage-90': '#d5e7df',
+  'sage-89': '#d0e8de',
+  'sage-80': '#b3ccc2',
+  'sage-40': '#4c635b',
+  'sage-31': '#374e46',
+  'sage-24': '#263d35',
+  'sage-20': '#1e352e',
+  'clay-90': '#f3dfd4',
+  'clay-89': '#ffd9d2',
+  'clay-80': '#ffb4a8',
+  'clay-46': '#a05a3c',
+  'clay-31': '#72372f',
+  'clay-20': '#53211a',
+  'clay-15': '#3b1e12',
+  'red-91': '#f9dedc',
+  'red-90': '#ffdad6',
+  'red-80': '#ffb4ab',
+  'red-40': '#b3261e',
+  'red-30': '#93000a',
+  'red-20': '#690005',
+  'red-12': '#410e0b',
+};
+
+/**
+ * Material 3 color roles as [light, dark], each a palette token. Components
+ * use roles, never the palette, so the scheme alone switches between light
+ * and dark.
  */
 export const roles = {
   primary: [
-    '#2f6f5e',
-    '#93d3bf',
+    'green-42',
+    'green-80',
     'Main actions, links, focus rings, the one accent on a surface.',
   ],
-  'on-primary': ['#fbfcf9', '#00382c', 'Text and icons on primary.'],
+  'on-primary': ['paper-99', 'green-20', 'Text and icons on primary.'],
   'primary-container': [
-    '#c9e8db',
-    '#2f6f5e',
+    'green-89',
+    'green-42',
     'Selected states, highlighted panels, tonal buttons.',
   ],
-  'on-primary-container': ['#0f2b23', '#aeefda', 'Text on primary-container.'],
-  secondary: ['#4c635b', '#b3ccc2', 'Less prominent actions and filters.'],
-  'on-secondary': ['#fbfcf9', '#1e352e', 'Text on secondary.'],
+  'on-primary-container': [
+    'green-15',
+    'green-90',
+    'Text on primary-container.',
+  ],
+  secondary: ['sage-40', 'sage-80', 'Less prominent actions and filters.'],
+  'on-secondary': ['paper-99', 'sage-20', 'Text on secondary.'],
   'secondary-container': [
-    '#d5e7df',
-    '#374e46',
+    'sage-90',
+    'sage-31',
     'Chips, tags, quiet selected states.',
   ],
   'on-secondary-container': [
-    '#263d35',
-    '#d0e8de',
+    'sage-24',
+    'sage-89',
     'Text on secondary-container.',
   ],
   tertiary: [
-    '#a05a3c',
-    '#ffb4a8',
+    'clay-46',
+    'clay-80',
     'A warm counterpoint, used sparingly for emphasis.',
   ],
-  'on-tertiary': ['#fbfcf9', '#53211a', 'Text on tertiary.'],
-  'tertiary-container': ['#f3dfd4', '#72372f', 'Warm callouts.'],
+  'on-tertiary': ['paper-99', 'clay-20', 'Text on tertiary.'],
+  'tertiary-container': ['clay-90', 'clay-31', 'Warm callouts.'],
   'on-tertiary-container': [
-    '#3b1e12',
-    '#ffd9d2',
+    'clay-15',
+    'clay-89',
     'Text on tertiary-container.',
   ],
-  surface: ['#f4f5ef', '#111413', 'The page background.'],
-  'surface-dim': ['#e1e3dc', '#111413', 'A recessed page area.'],
-  'surface-bright': ['#fbfcf9', '#363a38', 'A raised page area.'],
-  'surface-container-lowest': ['#fbfcf9', '#0b0f0e', 'Cards on the page.'],
-  'surface-container-low': ['#f4f5ef', '#191c1b', 'Quiet sections.'],
-  'surface-container': ['#eef0e9', '#1d201f', 'Panels and sidebars.'],
+  surface: ['paper-96', 'charcoal-6', 'The page background.'],
+  'surface-dim': ['paper-90', 'charcoal-6', 'A recessed page area.'],
+  'surface-bright': ['paper-99', 'charcoal-24', 'A raised page area.'],
+  'surface-container-lowest': ['paper-99', 'charcoal-4', 'Cards on the page.'],
+  'surface-container-low': ['paper-96', 'charcoal-10', 'Quiet sections.'],
+  'surface-container': ['paper-94', 'charcoal-12', 'Panels and sidebars.'],
   'surface-container-high': [
-    '#e7eae2',
-    '#272b29',
+    'paper-92',
+    'charcoal-17',
     'Trays, inputs, hovered rows.',
   ],
   'surface-container-highest': [
-    '#dfe3da',
-    '#323534',
+    'paper-89',
+    'charcoal-22',
     'The strongest neutral fill.',
   ],
-  'on-surface': ['#1c231e', '#e1e3e0', 'Body text and icons.'],
+  'on-surface': ['ink-13', 'charcoal-90', 'Body text and icons.'],
   'on-surface-variant': [
-    '#5c665e',
-    '#bfc9c4',
+    'stone-42',
+    'stone-80',
     'Secondary text. Meets 4.5:1 on every surface container.',
   ],
   outline: [
-    '#7f8981',
-    '#89938e',
+    'stone-56',
+    'stone-60',
     'Input borders and dividers that must be seen.',
   ],
   'outline-variant': [
-    '#dfe3da',
-    '#3f4945',
+    'paper-89',
+    'stone-30',
     'Dividers, and borders on cards and tables.',
   ],
-  error: ['#b3261e', '#ffb4ab', 'Errors and destructive actions.'],
-  'on-error': ['#fbfcf9', '#690005', 'Text on error.'],
-  'error-container': ['#f9dedc', '#93000a', 'Error messages and banners.'],
-  'on-error-container': ['#410e0b', '#ffdad6', 'Text on error-container.'],
+  error: ['red-40', 'red-80', 'Errors and destructive actions.'],
+  'on-error': ['paper-99', 'red-20', 'Text on error.'],
+  'error-container': ['red-91', 'red-30', 'Error messages and banners.'],
+  'on-error-container': ['red-12', 'red-90', 'Text on error-container.'],
 };
 
 /** The cube's three faces, which swap in dark mode so it keeps its shading. */
 export const cube = {
-  'brand-cube-top': ['#8fd1b8', '#f4f5ef'],
-  'brand-cube-left': ['#2f6f5e', '#8fd1b8'],
-  'brand-cube-right': ['#1c231e', '#2f6f5e'],
+  'brand-cube-top': ['green-79', 'paper-96'],
+  'brand-cube-left': ['green-42', 'green-79'],
+  'brand-cube-right': ['ink-13', 'green-42'],
 };
 
 /**
@@ -239,65 +301,238 @@ export const modes = {
 };
 
 /**
- * The color roles each component is drawn with, in the order they are
- * applied: fill, text, then borders and states. The brand page draws the
- * path from a component to its roles to their literal colors from this.
+ * The tokens each component is drawn with, by part. `shared` applies to
+ * every variant; a variant adds or replaces parts. Each kind names tokens
+ * from its own set: color roles, radius steps, type styles, spacing roles,
+ * and motion tokens (`duration-` or `ease-` plus the name). The brand pages
+ * draw the path from a component down to literal values from this, so list
+ * only what the component recipes below state.
  */
-export const componentRoles = {
-  'Button, primary': ['primary', 'on-primary'],
-  'Button, tonal': ['primary-container', 'on-primary-container'],
-  'Button, outlined': ['outline', 'on-surface'],
-  'Button, quiet': ['primary', 'surface-container-high'],
-  'Text field': ['surface-container-high', 'on-surface', 'outline', 'primary'],
-  'Select and menu': [
-    'surface-container-lowest',
-    'on-surface',
-    'outline-variant',
-  ],
-  'Checkbox, radio, switch': [
-    'primary',
-    'on-primary',
-    'outline',
-    'on-surface-variant',
-  ],
-  Card: ['surface-container-lowest', 'on-surface', 'outline-variant'],
-  Table: [
-    'surface-container-lowest',
-    'on-surface',
-    'on-surface-variant',
-    'outline-variant',
-    'surface-container-high',
-  ],
-  Tabs: ['on-surface', 'on-surface-variant', 'primary'],
-  'Segmented button': [
-    'outline',
-    'secondary-container',
-    'on-secondary-container',
-  ],
-  'Chip and tag': ['secondary-container', 'on-secondary-container'],
-  'Badge and status': [
-    'success-container',
-    'on-success-container',
-    'error-container',
-    'on-error-container',
-  ],
-  Notice: ['info-container', 'on-info-container'],
-  Dialog: ['surface-container-lowest', 'on-surface'],
-  'Top bar': ['surface', 'on-surface'],
-  'Side panel': ['surface-container', 'on-surface'],
-  Loading: ['surface-container-high', 'primary', 'outline-variant'],
-  Code: ['surface-container', 'on-surface'],
-  Chart: [
-    'chart-1',
-    'chart-2',
-    'chart-3',
-    'chart-4',
-    'chart-5',
-    'chart-6',
-    'outline-variant',
-    'on-surface-variant',
-  ],
+const STATE_FEEDBACK = ['duration-effects', 'ease-effects'];
+const status = (name) => ({
+  color: { container: `${name}-container`, label: `on-${name}-container` },
+});
+const STATUS_VARIANTS = {
+  Success: status('success'),
+  Warning: status('warning'),
+  Info: status('info'),
+  Error: status('error'),
 };
+export const componentTokens = [
+  {
+    group: 'Actions',
+    name: 'Button',
+    shared: {
+      color: { 'focus ring': 'primary' },
+      shape: { container: 'full', 'container, pressed': 'lg' },
+      type: { label: 'label-large' },
+      space: {
+        'inline padding': 'control-inline',
+        'block padding': 'control-block',
+        'icon to label': 'inline',
+      },
+      motion: {
+        'hover, press, focus': STATE_FEEDBACK,
+        'pressed shape': ['duration-shape', 'ease-standard'],
+      },
+    },
+    variants: {
+      Primary: { color: { container: 'primary', label: 'on-primary' } },
+      Tonal: {
+        color: {
+          container: 'primary-container',
+          label: 'on-primary-container',
+        },
+      },
+      Outlined: { color: { border: 'outline', label: 'on-surface' } },
+      Quiet: {
+        color: {
+          label: 'primary',
+          'container, hovered': 'surface-container-high',
+        },
+      },
+    },
+  },
+  {
+    group: 'Actions',
+    name: 'Segmented button',
+    shared: {
+      color: { border: 'outline' },
+      shape: { container: 'full' },
+      motion: { 'hover, press, focus': STATE_FEEDBACK },
+    },
+    variants: {
+      Selected: {
+        color: {
+          container: 'secondary-container',
+          label: 'on-secondary-container',
+        },
+      },
+      Unselected: {},
+    },
+  },
+  {
+    group: 'Text inputs',
+    name: 'Text field',
+    shared: {
+      color: { container: 'surface-container-high', text: 'on-surface' },
+      shape: { container: 'lg' },
+      type: { label: 'label-large', 'help text': 'body-small' },
+      motion: { focus: STATE_FEEDBACK },
+    },
+    variants: {
+      Resting: { color: { border: 'outline' } },
+      Focused: { color: { border: 'primary' } },
+    },
+  },
+  {
+    group: 'Text inputs',
+    name: 'Menu',
+    shared: {
+      color: {
+        container: 'surface-container-lowest',
+        text: 'on-surface',
+        border: 'outline-variant',
+      },
+      shape: { container: 'xl' },
+    },
+  },
+  {
+    group: 'Selection',
+    name: 'Checkbox, radio, switch',
+    shared: { motion: { 'on and off': STATE_FEEDBACK } },
+    variants: {
+      On: { color: { fill: 'primary', mark: 'on-primary' } },
+      Off: { color: { border: 'outline', mark: 'on-surface-variant' } },
+    },
+  },
+  {
+    group: 'Selection',
+    name: 'Chip and tag',
+    shared: {
+      color: {
+        container: 'secondary-container',
+        label: 'on-secondary-container',
+      },
+      shape: { container: 'full' },
+      type: { label: 'label-medium' },
+    },
+  },
+  {
+    group: 'Containment',
+    name: 'Card',
+    shared: {
+      color: {
+        container: 'surface-container-lowest',
+        text: 'on-surface',
+        border: 'outline-variant',
+      },
+      shape: { container: '2xl' },
+      space: { padding: 'panel' },
+    },
+  },
+  {
+    group: 'Containment',
+    name: 'Dialog',
+    shared: {
+      color: { container: 'surface-container-lowest', text: 'on-surface' },
+      shape: { container: '2xl' },
+      type: { title: 'headline-small' },
+    },
+  },
+  {
+    group: 'Containment',
+    name: 'Side panel',
+    shared: {
+      color: { container: 'surface-container', text: 'on-surface' },
+      space: { padding: 'panel' },
+    },
+  },
+  {
+    group: 'Containment',
+    name: 'Table',
+    shared: {
+      color: {
+        container: 'surface-container-lowest',
+        text: 'on-surface',
+        'header text': 'on-surface-variant',
+        'row divider': 'outline-variant',
+      },
+      shape: { container: '2xl' },
+      type: { header: 'label-medium' },
+    },
+    variants: {
+      'Row, resting': {},
+      'Row, hovered': { color: { 'row fill': 'surface-container-high' } },
+    },
+  },
+  {
+    group: 'Containment',
+    name: 'Code',
+    shared: {
+      color: { container: 'surface-container', text: 'on-surface' },
+      shape: { container: 'lg' },
+    },
+  },
+  {
+    group: 'Navigation',
+    name: 'Tabs',
+    shared: { type: { label: 'title-small' } },
+    variants: {
+      Active: { color: { label: 'on-surface', indicator: 'primary' } },
+      Inactive: { color: { label: 'on-surface-variant' } },
+    },
+  },
+  {
+    group: 'Navigation',
+    name: 'Top bar',
+    shared: {
+      color: { container: 'surface', text: 'on-surface' },
+      type: { title: 'title-large' },
+    },
+  },
+  {
+    group: 'Communication',
+    name: 'Badge and status',
+    shared: { shape: { container: 'full' }, type: { label: 'label-small' } },
+    variants: STATUS_VARIANTS,
+  },
+  {
+    group: 'Communication',
+    name: 'Notice',
+    shared: { shape: { container: 'xl' } },
+    variants: STATUS_VARIANTS,
+  },
+  {
+    group: 'Communication',
+    name: 'Loading',
+    shared: {
+      color: {
+        placeholder: 'surface-container-high',
+        'progress bar': 'primary',
+        'progress track': 'outline-variant',
+      },
+      shape: { 'progress track': 'full' },
+    },
+  },
+  {
+    group: 'Communication',
+    name: 'Chart',
+    shared: {
+      color: {
+        'series 1': 'chart-1',
+        'series 2': 'chart-2',
+        'series 3': 'chart-3',
+        'series 4': 'chart-4',
+        'series 5': 'chart-5',
+        'series 6': 'chart-6',
+        gridline: 'outline-variant',
+        'axis label': 'on-surface-variant',
+      },
+      type: { 'axis label': 'label-medium' },
+    },
+  },
+];
 
 /** One sentence per component: the roles and shapes that make it look right. */
 export const components = [

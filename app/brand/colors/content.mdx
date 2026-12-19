@@ -1,7 +1,6 @@
 import {
   ColorCharts,
   ColorPalette,
-  ColorPath,
   ColorRoles,
   ColorTokens,
 } from '@/components/brand/ColorParts';
@@ -15,6 +14,7 @@ import {
   ElevationNote,
 } from '@/components/brand/ColorUsage';
 import { ColorBasis } from '@/components/brand/ColorsSection';
+import TokenPath from '@/components/brand/TokenPath';
 
 ## Overview
 
@@ -64,9 +64,9 @@ The same colors work off the screen. On a poster, a cover, or a slide, one key c
 
 ### How the system works
 
-A component names color roles, and each role resolves to one literal color in light and one in dark. Select a component to follow its colors from role to value.
+Each part of a component names a color role. A role points to one palette token in light and another in dark, and a palette token holds the literal color. Choose a component, then follow a part to its value.
 
-<ColorPath />
+<TokenPath kind="color" />
 
 ### Key colors
 

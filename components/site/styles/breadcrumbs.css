@@ -48,6 +48,8 @@ header[data-compact='true'] .site-breadcrumb-name__label {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+  /* A hidden name has nothing to grow into the homepage headline. */
+  view-transition-name: none !important;
 }
 /* Before the bar has measured itself, a phone with two or more crumbs
    starts compact, since nearly every such trail overflows there. This keeps
@@ -63,6 +65,7 @@ header[data-compact='true'] .site-breadcrumb-name__label {
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+    view-transition-name: none !important;
   }
 }
 /* The ellipsis crumb swaps in for the crumbs it folds, with no transition

@@ -74,7 +74,14 @@ export default function TopBar({
 }: TopBarProps) {
   return (
     // Each page renders its own bar, so navigation pairs the old and new bars.
-    <ViewTransition name="site-top-bar" share="top-bar" default="none">
+    // A page without one, such as the homepage, still gets a transition: the
+    // bar fades out with the page it belonged to instead of cutting away.
+    <ViewTransition
+      name="site-top-bar"
+      share="top-bar"
+      exit="page-exit"
+      default="none"
+    >
       <TopBarFrame
         column={column}
         floatOnScroll={floating}

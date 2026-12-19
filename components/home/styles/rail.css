@@ -14,7 +14,9 @@
     line-height: 1.18;
     letter-spacing: -0.025em;
   }
+  /* One box, so a page's breadcrumb can morph into it (SharedTitle). */
   .statement b {
+    display: inline-block;
     font-weight: 700;
   }
   .copy {

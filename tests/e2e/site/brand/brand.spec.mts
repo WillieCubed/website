@@ -287,6 +287,8 @@ for (const width of [320, 390, 1440]) {
     test(`brand is accessible at ${width}px in ${colorScheme}`, async ({
       page,
     }) => {
+      // Eight pages are each checked in full, which outlasts the default.
+      test.slow();
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
       await page.goto('/brand');

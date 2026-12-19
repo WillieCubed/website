@@ -33,8 +33,15 @@ interface FooterLockupProps {
   name: string;
 }
 
+/** A CSS time as milliseconds. Browsers serialize 1200ms as 1.2s. */
+function readMilliseconds(time: string): number {
+  const value = parseFloat(time);
+  return time.trim().endsWith('ms') ? value : value * 1000;
+}
+
 export default function FooterLockup({ name }: FooterLockupProps) {
   const menuId = useId();
+  const colorHold = useRef<number | undefined>(undefined);
   const markButton = useRef<HTMLButtonElement>(null);
   const menu = useRef<CubeMenuHandle>(null);
   const cubeActivations = useRef(0);
@@ -48,7 +55,14 @@ export default function FooterLockup({ name }: FooterLockupProps) {
   const [spinSequence, setSpinSequence] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
 
+  function cancelColorHold() {
+    window.clearTimeout(colorHold.current);
+  }
+
+  useEffect(() => cancelColorHold, []);
+
   function handleCubeClick() {
+    cancelColorHold();
     setColorPinned((pinned) => !pinned);
     cubeActivations.current = (cubeActivations.current + 1) % 3;
     if (cubeActivations.current === 0) {
@@ -87,6 +101,21 @@ export default function FooterLockup({ name }: FooterLockupProps) {
           aria-expanded={menuOpen}
           aria-controls={menuId}
           onClick={handleCubeClick}
+          onAnimationEnd={(event) => {
+            // The color holds for --duration-cube-hold after a spin, then
+            // fades back to ink over --control-effects-duration.
+            if (event.animationName === 'site-footer-cube-spin') {
+              cancelColorHold();
+              colorHold.current = window.setTimeout(
+                () => setColorPinned(false),
+                readMilliseconds(
+                  getComputedStyle(document.documentElement).getPropertyValue(
+                    '--duration-cube-hold'
+                  )
+                )
+              );
+            }
+          }}
           onContextMenu={(event) => {
             event.preventDefault();
             menu.current?.openAt(event.clientX, event.clientY);

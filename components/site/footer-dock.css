@@ -431,12 +431,23 @@
 .site-footer[data-flow] :is(a, button) {
   scroll-margin-block: 24px;
 }
+/* Painted containers in the footer end where the lifted sheet above ends,
+   which is the footer frame's edge, so status, Feeds and the webring pill
+   reach past the text line by the frame's padding. A full-bleed sheet has no
+   side edges to meet, so they stay on the text line. */
+.site-footer {
+  --footer-frame-hang: 0px;
+}
+:root[data-footer-sheet]:not([data-footer-static]) .site-footer {
+  --footer-frame-hang: calc(var(--footer-panel-edge) * var(--sheet));
+}
 .site-footer__row {
   --footer-rings-offset: calc(
     var(--footer-webrings-h, 48px) + var(--footer-tail-gap)
   );
   grid-area: contacts;
   margin-block-start: var(--footer-row-gap);
+  margin-inline-end: calc(-1 * var(--footer-frame-hang) * var(--dock, 1));
 }
 @container footer (max-width: 560px) {
   .site-footer:not([data-dock]) .site-footer__profiles li[data-extra] {
@@ -528,6 +539,7 @@
     (var(--ring-target) - var(--control-container-extra-small)) / 2
   );
   padding-inline: var(--spacing-md) var(--ring-inset);
+  margin-inline-end: calc(-1 * var(--footer-frame-hang));
   border-radius: calc(var(--ring-target) / 2);
   background: var(--color-surface-container);
 }
@@ -546,12 +558,14 @@
   margin-inline-start: auto;
 }
 @media (max-width: 599px) {
+  /* The pill spans the sheet's width; its label stays on the text line. */
   .site-webrings {
     justify-self: stretch;
-    width: calc(100% + var(--footer-row-hang, 0px));
-    margin-inline-start: calc(-1 * var(--footer-row-hang, 0px));
-    padding-inline-start: calc(
-      var(--footer-content-pad) + var(--footer-row-hang, 0px)
+    width: calc(100% + 2 * var(--footer-frame-hang));
+    margin-inline: calc(-1 * var(--footer-frame-hang));
+    padding-inline-start: max(
+      var(--spacing-md),
+      calc(var(--footer-frame-hang) + var(--footer-content-pad))
     );
   }
 }

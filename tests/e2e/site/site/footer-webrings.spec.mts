@@ -26,9 +26,9 @@ type TargetBounds = Pick<
 
 function expectUsableTargets(targets: TargetBounds[], panel: TargetBounds) {
   for (const [index, target] of targets.entries()) {
-    // Connected extra-small segments: 32px arrows and a 44px directory, each
-    // 44px tall, so every target clears WCAG 2.5.8's 24px minimum.
-    expect([32, 44]).toContain(target.width);
+    // Connected extra-small segments are 32px wide and 44px tall, so every
+    // target clears WCAG 2.5.8's 24px minimum.
+    expect(target.width).toBe(32);
     expect(target.height).toBe(44);
     expect(target.left).toBeGreaterThanOrEqual(panel.left);
     expect(target.right).toBeLessThanOrEqual(panel.right);
@@ -109,10 +109,10 @@ async function expectFooterTouchTargets(
       return {
         label: link.getAttribute('aria-label') ?? link.textContent,
         minimum: link.classList.contains('feeds-button') ? 48 : 44,
-        // Connected webring arrows trade width for a single-row toolbar.
+        // Connected webring segments trade width for a single-row toolbar.
         minimumWidth: link.classList.contains('feeds-button')
           ? 48
-          : link.classList.contains('site-webring__direction')
+          : link.classList.contains('site-webring__link')
             ? 32
             : 44,
         bounds: r.toJSON(),
@@ -634,9 +634,9 @@ for (const width of [390, 1440]) {
     await expect(surface).toHaveCount(1);
     const box = (await link.boundingBox())!;
     const visual = (await surface.boundingBox())!;
-    expect(box.width).toBe(44);
+    expect(box.width).toBe(32);
     expect(box.height).toBe(44);
-    expect(visual.width).toBe(44);
+    expect(visual.width).toBe(32);
     expect(visual.height).toBe(32);
     const frame = page.locator('.site-webrings');
     await expect(frame).toHaveCSS('outline-style', 'none');

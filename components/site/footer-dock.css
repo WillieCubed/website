@@ -521,10 +521,15 @@
   margin: 0;
   margin-block-start: var(--footer-tail-gap);
   padding-block: 0;
-  padding-inline: var(--spacing-md) var(--spacing-xs);
+  /* The segments sit the same distance from every edge of the pill, so the
+     end segments' round corners stay concentric with its ends. */
+  --ring-target: 44px;
+  --ring-inset: calc(
+    (var(--ring-target) - var(--control-container-extra-small)) / 2
+  );
+  padding-inline: var(--spacing-md) var(--ring-inset);
   border-radius: calc(var(--ring-target) / 2);
   background: var(--color-surface-container);
-  --ring-target: 44px;
 }
 .site-webrings__label {
   flex-shrink: 0;
@@ -557,7 +562,7 @@
     --footer-text-edge: calc(var(--spacing-xl) - var(--spacing-xs));
   }
   .site-webrings {
-    padding-inline: var(--spacing-xs);
+    padding-inline: var(--ring-inset);
   }
   .site-webrings__label {
     position: absolute;
@@ -615,12 +620,10 @@
   width: 100%;
   height: var(--control-container-size);
 }
-/* The ring's directory is the wide segment, with tonal emphasis. */
+/* The ring's directory is set apart by color alone. */
 .site-footer .site-webring .site-webring__mark {
   --control-fill: var(--color-secondary-container);
   --control-ink: var(--color-on-secondary-container);
-  width: 44px;
-  min-width: 44px;
 }
 .site-webring__link svg {
   width: 18px;

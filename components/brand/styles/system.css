@@ -911,12 +911,29 @@ button.brand-flow-box:focus-visible {
 .brand-flow-on .brand-copy-value svg {
   color: inherit;
 }
-.brand-flow-value {
-  display: inline-flex;
-  flex: 1;
-  align-items: center;
-  gap: var(--spacing-sm);
-  height: 100%;
+.brand-flow-label {
+  overflow: hidden;
+  font-size: var(--text-label-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* A literal value, at the end of a path. */
+.brand-flow-note {
+  flex: none;
+  max-width: 55%;
+  overflow: hidden;
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-label-medium);
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.brand-flow-on .brand-flow-note {
+  color: inherit;
+}
+.brand-flow-token .brand-copy-value {
+  min-width: 0;
 }
 .brand-flow-swatch {
   flex: none;
@@ -925,7 +942,16 @@ button.brand-flow-box:focus-visible {
   border: 1px solid var(--color-outline);
   border-radius: var(--radius-sm);
 }
-/* The component picker on a narrow window: a text field with a menu. */
+/* The component and variant menus: each a text field with a menu. */
+.brand-graph-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-lg);
+}
+.brand-graph-picks > * {
+  flex: 1 1 200px;
+  max-width: 320px;
+}
 .brand-graph-pick {
   display: grid;
   gap: var(--spacing-xs);

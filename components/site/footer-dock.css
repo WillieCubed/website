@@ -308,9 +308,11 @@
   }
 }
 
-/* A docked footer follows the registered page column, just like a plain footer. */
+/* A docked footer follows the registered page column, just like a plain footer.
+   The collapsed row's surface is drawn from --shell-max, so it takes the
+   width the footer's frame has, or the surface and the links part ways. */
 .site-footer[data-dock][data-column='content'] {
-  --shell-max: 800px;
+  --shell-max: calc(var(--surface-frame-max) - 2 * var(--shell-gutter));
   --rail-w: 360px;
 }
 

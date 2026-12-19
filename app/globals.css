@@ -11,55 +11,446 @@
      is the system's unless the visitor picked one in the command palette
      (the theme boundary below). */
   /* @generated brand:colors start: edit the brand system source, then run pnpm brand:system */
-  --color-primary: light-dark(#2f6f5e, #93d3bf);
-  --color-on-primary: light-dark(#fbfcf9, #00382c);
-  --color-primary-container: light-dark(#c9e8db, #2f6f5e);
-  --color-on-primary-container: light-dark(#0f2b23, #aeefda);
-  --color-secondary: light-dark(#4c635b, #b3ccc2);
-  --color-on-secondary: light-dark(#fbfcf9, #1e352e);
-  --color-secondary-container: light-dark(#d5e7df, #374e46);
-  --color-on-secondary-container: light-dark(#263d35, #d0e8de);
-  --color-tertiary: light-dark(#a05a3c, #ffb4a8);
-  --color-on-tertiary: light-dark(#fbfcf9, #53211a);
-  --color-tertiary-container: light-dark(#f3dfd4, #72372f);
-  --color-on-tertiary-container: light-dark(#3b1e12, #ffd9d2);
-  --color-surface: light-dark(#f4f5ef, #111413);
-  --color-surface-dim: light-dark(#e1e3dc, #111413);
-  --color-surface-bright: light-dark(#fbfcf9, #363a38);
-  --color-surface-container-lowest: light-dark(#fbfcf9, #0b0f0e);
-  --color-surface-container-low: light-dark(#f4f5ef, #191c1b);
-  --color-surface-container: light-dark(#eef0e9, #1d201f);
-  --color-surface-container-high: light-dark(#e7eae2, #272b29);
-  --color-surface-container-highest: light-dark(#dfe3da, #323534);
-  --color-on-surface: light-dark(#1c231e, #e1e3e0);
-  --color-on-surface-variant: light-dark(#5c665e, #bfc9c4);
-  --color-outline: light-dark(#7f8981, #89938e);
-  --color-outline-variant: light-dark(#dfe3da, #3f4945);
-  --color-error: light-dark(#b3261e, #ffb4ab);
-  --color-on-error: light-dark(#fbfcf9, #690005);
-  --color-error-container: light-dark(#f9dedc, #93000a);
-  --color-on-error-container: light-dark(#410e0b, #ffdad6);
-  --color-success: light-dark(#2d6b2a, #94d789);
-  --color-on-success: light-dark(#f7ffef, #003a06);
-  --color-success-container: light-dark(#aff4a3, #125214);
-  --color-on-success-container: light-dark(#002202, #aff4a3);
-  --color-warning: light-dark(#7e5700, #f7bd56);
-  --color-on-warning: light-dark(#fffbff, #432c00);
-  --color-warning-container: light-dark(#ffdeac, #604100);
-  --color-on-warning-container: light-dark(#281900, #ffdeac);
-  --color-info: light-dark(#315f9c, #a7c8ff);
-  --color-on-info: light-dark(#fdfbff, #003060);
-  --color-info-container: light-dark(#d5e3ff, #104783);
-  --color-on-info-container: light-dark(#001b3b, #d5e3ff);
-  --color-chart-1: light-dark(#226453, #98d9c4);
-  --color-chart-2: light-dark(#b96e4e, #dd8c6b);
-  --color-chart-3: light-dark(#2b5a97, #b0cdff);
-  --color-chart-4: light-dark(#a97814, #cd9734);
-  --color-chart-5: light-dark(#754981, #efbafa);
-  --color-chart-6: light-dark(#76838b, #95a3aa);
-  --color-brand-cube-top: light-dark(#8fd1b8, #f4f5ef);
-  --color-brand-cube-left: light-dark(#2f6f5e, #8fd1b8);
-  --color-brand-cube-right: light-dark(#1c231e, #2f6f5e);
+  --color-paper-99: #fbfcf9;
+  --color-paper-96: #f4f5ef;
+  --color-paper-94: #eef0e9;
+  --color-paper-92: #e7eae2;
+  --color-paper-90: #e1e3dc;
+  --color-paper-89: #dfe3da;
+  --color-ink-13: #1c231e;
+  --color-charcoal-90: #e1e3e0;
+  --color-charcoal-24: #363a38;
+  --color-charcoal-22: #323534;
+  --color-charcoal-17: #272b29;
+  --color-charcoal-12: #1d201f;
+  --color-charcoal-10: #191c1b;
+  --color-charcoal-6: #111413;
+  --color-charcoal-4: #0b0f0e;
+  --color-stone-80: #bfc9c4;
+  --color-stone-60: #89938e;
+  --color-stone-56: #7f8981;
+  --color-stone-42: #5c665e;
+  --color-stone-30: #3f4945;
+  --color-green-90: #aeefda;
+  --color-green-89: #c9e8db;
+  --color-green-80: #93d3bf;
+  --color-green-79: #8fd1b8;
+  --color-green-42: #2f6f5e;
+  --color-green-20: #00382c;
+  --color-green-15: #0f2b23;
+  --color-sage-90: #d5e7df;
+  --color-sage-89: #d0e8de;
+  --color-sage-80: #b3ccc2;
+  --color-sage-40: #4c635b;
+  --color-sage-31: #374e46;
+  --color-sage-24: #263d35;
+  --color-sage-20: #1e352e;
+  --color-clay-90: #f3dfd4;
+  --color-clay-89: #ffd9d2;
+  --color-clay-80: #ffb4a8;
+  --color-clay-46: #a05a3c;
+  --color-clay-31: #72372f;
+  --color-clay-20: #53211a;
+  --color-clay-15: #3b1e12;
+  --color-red-91: #f9dedc;
+  --color-red-90: #ffdad6;
+  --color-red-80: #ffb4ab;
+  --color-red-40: #b3261e;
+  --color-red-30: #93000a;
+  --color-red-20: #690005;
+  --color-red-12: #410e0b;
+  --color-success-40: #2d6b2a;
+  --color-success-80: #94d789;
+  --color-success-99: #f7ffef;
+  --color-success-20: #003a06;
+  --color-success-90: #aff4a3;
+  --color-success-30: #125214;
+  --color-success-10: #002202;
+  --color-warning-40: #7e5700;
+  --color-warning-80: #f7bd56;
+  --color-warning-99: #fffbff;
+  --color-warning-20: #432c00;
+  --color-warning-90: #ffdeac;
+  --color-warning-30: #604100;
+  --color-warning-10: #281900;
+  --color-info-40: #315f9c;
+  --color-info-80: #a7c8ff;
+  --color-info-99: #fdfbff;
+  --color-info-20: #003060;
+  --color-info-90: #d5e3ff;
+  --color-info-30: #104783;
+  --color-info-10: #001b3b;
+  --color-green-38: #226453;
+  --color-green-82: #98d9c4;
+  --color-clay-54: #b96e4e;
+  --color-clay-66: #dd8c6b;
+  --color-blue-38: #2b5a97;
+  --color-blue-82: #b0cdff;
+  --color-ochre-54: #a97814;
+  --color-ochre-66: #cd9734;
+  --color-plum-38: #754981;
+  --color-plum-82: #efbafa;
+  --color-slate-54: #76838b;
+  --color-slate-66: #95a3aa;
+  --color-primary-light: var(--color-green-42);
+  --color-primary-dark: var(--color-green-80);
+  --color-primary: light-dark(
+    var(--color-primary-light),
+    var(--color-primary-dark)
+  );
+  --color-on-primary-light: var(--color-paper-99);
+  --color-on-primary-dark: var(--color-green-20);
+  --color-on-primary: light-dark(
+    var(--color-on-primary-light),
+    var(--color-on-primary-dark)
+  );
+  --color-primary-container-light: var(--color-green-89);
+  --color-primary-container-dark: var(--color-green-42);
+  --color-primary-container: light-dark(
+    var(--color-primary-container-light),
+    var(--color-primary-container-dark)
+  );
+  --color-on-primary-container-light: var(--color-green-15);
+  --color-on-primary-container-dark: var(--color-green-90);
+  --color-on-primary-container: light-dark(
+    var(--color-on-primary-container-light),
+    var(--color-on-primary-container-dark)
+  );
+  --color-secondary-light: var(--color-sage-40);
+  --color-secondary-dark: var(--color-sage-80);
+  --color-secondary: light-dark(
+    var(--color-secondary-light),
+    var(--color-secondary-dark)
+  );
+  --color-on-secondary-light: var(--color-paper-99);
+  --color-on-secondary-dark: var(--color-sage-20);
+  --color-on-secondary: light-dark(
+    var(--color-on-secondary-light),
+    var(--color-on-secondary-dark)
+  );
+  --color-secondary-container-light: var(--color-sage-90);
+  --color-secondary-container-dark: var(--color-sage-31);
+  --color-secondary-container: light-dark(
+    var(--color-secondary-container-light),
+    var(--color-secondary-container-dark)
+  );
+  --color-on-secondary-container-light: var(--color-sage-24);
+  --color-on-secondary-container-dark: var(--color-sage-89);
+  --color-on-secondary-container: light-dark(
+    var(--color-on-secondary-container-light),
+    var(--color-on-secondary-container-dark)
+  );
+  --color-tertiary-light: var(--color-clay-46);
+  --color-tertiary-dark: var(--color-clay-80);
+  --color-tertiary: light-dark(
+    var(--color-tertiary-light),
+    var(--color-tertiary-dark)
+  );
+  --color-on-tertiary-light: var(--color-paper-99);
+  --color-on-tertiary-dark: var(--color-clay-20);
+  --color-on-tertiary: light-dark(
+    var(--color-on-tertiary-light),
+    var(--color-on-tertiary-dark)
+  );
+  --color-tertiary-container-light: var(--color-clay-90);
+  --color-tertiary-container-dark: var(--color-clay-31);
+  --color-tertiary-container: light-dark(
+    var(--color-tertiary-container-light),
+    var(--color-tertiary-container-dark)
+  );
+  --color-on-tertiary-container-light: var(--color-clay-15);
+  --color-on-tertiary-container-dark: var(--color-clay-89);
+  --color-on-tertiary-container: light-dark(
+    var(--color-on-tertiary-container-light),
+    var(--color-on-tertiary-container-dark)
+  );
+  --color-surface-light: var(--color-paper-96);
+  --color-surface-dark: var(--color-charcoal-6);
+  --color-surface: light-dark(
+    var(--color-surface-light),
+    var(--color-surface-dark)
+  );
+  --color-surface-dim-light: var(--color-paper-90);
+  --color-surface-dim-dark: var(--color-charcoal-6);
+  --color-surface-dim: light-dark(
+    var(--color-surface-dim-light),
+    var(--color-surface-dim-dark)
+  );
+  --color-surface-bright-light: var(--color-paper-99);
+  --color-surface-bright-dark: var(--color-charcoal-24);
+  --color-surface-bright: light-dark(
+    var(--color-surface-bright-light),
+    var(--color-surface-bright-dark)
+  );
+  --color-surface-container-lowest-light: var(--color-paper-99);
+  --color-surface-container-lowest-dark: var(--color-charcoal-4);
+  --color-surface-container-lowest: light-dark(
+    var(--color-surface-container-lowest-light),
+    var(--color-surface-container-lowest-dark)
+  );
+  --color-surface-container-low-light: var(--color-paper-96);
+  --color-surface-container-low-dark: var(--color-charcoal-10);
+  --color-surface-container-low: light-dark(
+    var(--color-surface-container-low-light),
+    var(--color-surface-container-low-dark)
+  );
+  --color-surface-container-light: var(--color-paper-94);
+  --color-surface-container-dark: var(--color-charcoal-12);
+  --color-surface-container: light-dark(
+    var(--color-surface-container-light),
+    var(--color-surface-container-dark)
+  );
+  --color-surface-container-high-light: var(--color-paper-92);
+  --color-surface-container-high-dark: var(--color-charcoal-17);
+  --color-surface-container-high: light-dark(
+    var(--color-surface-container-high-light),
+    var(--color-surface-container-high-dark)
+  );
+  --color-surface-container-highest-light: var(--color-paper-89);
+  --color-surface-container-highest-dark: var(--color-charcoal-22);
+  --color-surface-container-highest: light-dark(
+    var(--color-surface-container-highest-light),
+    var(--color-surface-container-highest-dark)
+  );
+  --color-on-surface-light: var(--color-ink-13);
+  --color-on-surface-dark: var(--color-charcoal-90);
+  --color-on-surface: light-dark(
+    var(--color-on-surface-light),
+    var(--color-on-surface-dark)
+  );
+  --color-on-surface-variant-light: var(--color-stone-42);
+  --color-on-surface-variant-dark: var(--color-stone-80);
+  --color-on-surface-variant: light-dark(
+    var(--color-on-surface-variant-light),
+    var(--color-on-surface-variant-dark)
+  );
+  --color-outline-light: var(--color-stone-56);
+  --color-outline-dark: var(--color-stone-60);
+  --color-outline: light-dark(
+    var(--color-outline-light),
+    var(--color-outline-dark)
+  );
+  --color-outline-variant-light: var(--color-paper-89);
+  --color-outline-variant-dark: var(--color-stone-30);
+  --color-outline-variant: light-dark(
+    var(--color-outline-variant-light),
+    var(--color-outline-variant-dark)
+  );
+  --color-error-light: var(--color-red-40);
+  --color-error-dark: var(--color-red-80);
+  --color-error: light-dark(var(--color-error-light), var(--color-error-dark));
+  --color-on-error-light: var(--color-paper-99);
+  --color-on-error-dark: var(--color-red-20);
+  --color-on-error: light-dark(
+    var(--color-on-error-light),
+    var(--color-on-error-dark)
+  );
+  --color-error-container-light: var(--color-red-91);
+  --color-error-container-dark: var(--color-red-30);
+  --color-error-container: light-dark(
+    var(--color-error-container-light),
+    var(--color-error-container-dark)
+  );
+  --color-on-error-container-light: var(--color-red-12);
+  --color-on-error-container-dark: var(--color-red-90);
+  --color-on-error-container: light-dark(
+    var(--color-on-error-container-light),
+    var(--color-on-error-container-dark)
+  );
+  --color-success-light: var(--color-success-40);
+  --color-success-dark: var(--color-success-80);
+  --color-success: light-dark(
+    var(--color-success-light),
+    var(--color-success-dark)
+  );
+  --color-on-success-light: var(--color-success-99);
+  --color-on-success-dark: var(--color-success-20);
+  --color-on-success: light-dark(
+    var(--color-on-success-light),
+    var(--color-on-success-dark)
+  );
+  --color-success-container-light: var(--color-success-90);
+  --color-success-container-dark: var(--color-success-30);
+  --color-success-container: light-dark(
+    var(--color-success-container-light),
+    var(--color-success-container-dark)
+  );
+  --color-on-success-container-light: var(--color-success-10);
+  --color-on-success-container-dark: var(--color-success-90);
+  --color-on-success-container: light-dark(
+    var(--color-on-success-container-light),
+    var(--color-on-success-container-dark)
+  );
+  --color-warning-light: var(--color-warning-40);
+  --color-warning-dark: var(--color-warning-80);
+  --color-warning: light-dark(
+    var(--color-warning-light),
+    var(--color-warning-dark)
+  );
+  --color-on-warning-light: var(--color-warning-99);
+  --color-on-warning-dark: var(--color-warning-20);
+  --color-on-warning: light-dark(
+    var(--color-on-warning-light),
+    var(--color-on-warning-dark)
+  );
+  --color-warning-container-light: var(--color-warning-90);
+  --color-warning-container-dark: var(--color-warning-30);
+  --color-warning-container: light-dark(
+    var(--color-warning-container-light),
+    var(--color-warning-container-dark)
+  );
+  --color-on-warning-container-light: var(--color-warning-10);
+  --color-on-warning-container-dark: var(--color-warning-90);
+  --color-on-warning-container: light-dark(
+    var(--color-on-warning-container-light),
+    var(--color-on-warning-container-dark)
+  );
+  --color-info-light: var(--color-info-40);
+  --color-info-dark: var(--color-info-80);
+  --color-info: light-dark(var(--color-info-light), var(--color-info-dark));
+  --color-on-info-light: var(--color-info-99);
+  --color-on-info-dark: var(--color-info-20);
+  --color-on-info: light-dark(
+    var(--color-on-info-light),
+    var(--color-on-info-dark)
+  );
+  --color-info-container-light: var(--color-info-90);
+  --color-info-container-dark: var(--color-info-30);
+  --color-info-container: light-dark(
+    var(--color-info-container-light),
+    var(--color-info-container-dark)
+  );
+  --color-on-info-container-light: var(--color-info-10);
+  --color-on-info-container-dark: var(--color-info-90);
+  --color-on-info-container: light-dark(
+    var(--color-on-info-container-light),
+    var(--color-on-info-container-dark)
+  );
+  --color-chart-1-light: var(--color-green-38);
+  --color-chart-1-dark: var(--color-green-82);
+  --color-chart-1: light-dark(
+    var(--color-chart-1-light),
+    var(--color-chart-1-dark)
+  );
+  --color-chart-2-light: var(--color-clay-54);
+  --color-chart-2-dark: var(--color-clay-66);
+  --color-chart-2: light-dark(
+    var(--color-chart-2-light),
+    var(--color-chart-2-dark)
+  );
+  --color-chart-3-light: var(--color-blue-38);
+  --color-chart-3-dark: var(--color-blue-82);
+  --color-chart-3: light-dark(
+    var(--color-chart-3-light),
+    var(--color-chart-3-dark)
+  );
+  --color-chart-4-light: var(--color-ochre-54);
+  --color-chart-4-dark: var(--color-ochre-66);
+  --color-chart-4: light-dark(
+    var(--color-chart-4-light),
+    var(--color-chart-4-dark)
+  );
+  --color-chart-5-light: var(--color-plum-38);
+  --color-chart-5-dark: var(--color-plum-82);
+  --color-chart-5: light-dark(
+    var(--color-chart-5-light),
+    var(--color-chart-5-dark)
+  );
+  --color-chart-6-light: var(--color-slate-54);
+  --color-chart-6-dark: var(--color-slate-66);
+  --color-chart-6: light-dark(
+    var(--color-chart-6-light),
+    var(--color-chart-6-dark)
+  );
+  --color-brand-cube-top-light: var(--color-green-79);
+  --color-brand-cube-top-dark: var(--color-paper-96);
+  --color-brand-cube-top: light-dark(
+    var(--color-brand-cube-top-light),
+    var(--color-brand-cube-top-dark)
+  );
+  --color-brand-cube-left-light: var(--color-green-42);
+  --color-brand-cube-left-dark: var(--color-green-79);
+  --color-brand-cube-left: light-dark(
+    var(--color-brand-cube-left-light),
+    var(--color-brand-cube-left-dark)
+  );
+  --color-brand-cube-right-light: var(--color-ink-13);
+  --color-brand-cube-right-dark: var(--color-green-42);
+  --color-brand-cube-right: light-dark(
+    var(--color-brand-cube-right-light),
+    var(--color-brand-cube-right-dark)
+  );
+  --button-primary-container-color: var(--color-primary);
+  --button-primary-label-color: var(--color-on-primary);
+  --button-focus-ring-color: var(--color-primary);
+  --button-tonal-container-color: var(--color-primary-container);
+  --button-tonal-label-color: var(--color-on-primary-container);
+  --button-outlined-border-color: var(--color-outline);
+  --button-outlined-label-color: var(--color-on-surface);
+  --button-quiet-label-color: var(--color-primary);
+  --button-quiet-container-hovered-color: var(--color-surface-container-high);
+  --segmented-selected-container-color: var(--color-secondary-container);
+  --segmented-selected-label-color: var(--color-on-secondary-container);
+  --segmented-border-color: var(--color-outline);
+  --field-resting-border-color: var(--color-outline);
+  --field-container-color: var(--color-surface-container-high);
+  --field-text-color: var(--color-on-surface);
+  --field-focused-border-color: var(--color-primary);
+  --menu-container-color: var(--color-surface-container-lowest);
+  --menu-text-color: var(--color-on-surface);
+  --menu-border-color: var(--color-outline-variant);
+  --check-on-fill-color: var(--color-primary);
+  --check-on-mark-color: var(--color-on-primary);
+  --check-off-border-color: var(--color-outline);
+  --check-off-mark-color: var(--color-on-surface-variant);
+  --chip-container-color: var(--color-secondary-container);
+  --chip-label-color: var(--color-on-secondary-container);
+  --card-container-color: var(--color-surface-container-lowest);
+  --card-text-color: var(--color-on-surface);
+  --card-border-color: var(--color-outline-variant);
+  --dialog-container-color: var(--color-surface-container-lowest);
+  --dialog-text-color: var(--color-on-surface);
+  --panel-container-color: var(--color-surface-container);
+  --panel-text-color: var(--color-on-surface);
+  --table-container-color: var(--color-surface-container-lowest);
+  --table-text-color: var(--color-on-surface);
+  --table-header-text-color: var(--color-on-surface-variant);
+  --table-row-divider-color: var(--color-outline-variant);
+  --table-row-hovered-row-fill-color: var(--color-surface-container-high);
+  --code-container-color: var(--color-surface-container);
+  --code-text-color: var(--color-on-surface);
+  --tabs-active-label-color: var(--color-on-surface);
+  --tabs-active-indicator-color: var(--color-primary);
+  --tabs-inactive-label-color: var(--color-on-surface-variant);
+  --top-bar-container-color: var(--color-surface);
+  --top-bar-text-color: var(--color-on-surface);
+  --badge-success-container-color: var(--color-success-container);
+  --badge-success-label-color: var(--color-on-success-container);
+  --badge-warning-container-color: var(--color-warning-container);
+  --badge-warning-label-color: var(--color-on-warning-container);
+  --badge-info-container-color: var(--color-info-container);
+  --badge-info-label-color: var(--color-on-info-container);
+  --badge-error-container-color: var(--color-error-container);
+  --badge-error-label-color: var(--color-on-error-container);
+  --notice-success-container-color: var(--color-success-container);
+  --notice-success-label-color: var(--color-on-success-container);
+  --notice-warning-container-color: var(--color-warning-container);
+  --notice-warning-label-color: var(--color-on-warning-container);
+  --notice-info-container-color: var(--color-info-container);
+  --notice-info-label-color: var(--color-on-info-container);
+  --notice-error-container-color: var(--color-error-container);
+  --notice-error-label-color: var(--color-on-error-container);
+  --loading-placeholder-color: var(--color-surface-container-high);
+  --loading-progress-bar-color: var(--color-primary);
+  --loading-progress-track-color: var(--color-outline-variant);
+  --chart-series-1-color: var(--color-chart-1);
+  --chart-series-2-color: var(--color-chart-2);
+  --chart-series-3-color: var(--color-chart-3);
+  --chart-series-4-color: var(--color-chart-4);
+  --chart-series-5-color: var(--color-chart-5);
+  --chart-series-6-color: var(--color-chart-6);
+  --chart-gridline-color: var(--color-outline-variant);
+  --chart-axis-label-color: var(--color-on-surface-variant);
   --color-scrim: #000000;
   --color-on-scrim: #ffffff;
   /* @generated brand:colors end */

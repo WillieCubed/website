@@ -304,7 +304,9 @@ export const modes = {
  * The tokens each component is drawn with, by part. `shared` applies to
  * every variant; a variant adds or replaces parts. Each kind names tokens
  * from its own set: color roles, radius steps, type styles, spacing roles,
- * and motion tokens (`duration-` or `ease-` plus the name). The brand pages
+ * and motion tokens (`duration-` or `ease-` plus the name). Each part is a
+ * component token, named from the component (or its `slug`), the variant,
+ * the part, and the kind: `button-primary-container-color`. The brand pages
  * draw the path from a component down to literal values from this, so list
  * only what the component recipes below state.
  */
@@ -332,7 +334,7 @@ export const componentTokens = [
         'icon to label': 'inline',
       },
       motion: {
-        'hover, press, focus': STATE_FEEDBACK,
+        state: STATE_FEEDBACK,
         'pressed shape': ['duration-shape', 'ease-standard'],
       },
     },
@@ -356,10 +358,11 @@ export const componentTokens = [
   {
     group: 'Actions',
     name: 'Segmented button',
+    slug: 'segmented',
     shared: {
       color: { border: 'outline' },
       shape: { container: 'full' },
-      motion: { 'hover, press, focus': STATE_FEEDBACK },
+      motion: { state: STATE_FEEDBACK },
     },
     variants: {
       Selected: {
@@ -374,6 +377,7 @@ export const componentTokens = [
   {
     group: 'Text inputs',
     name: 'Text field',
+    slug: 'field',
     shared: {
       color: { container: 'surface-container-high', text: 'on-surface' },
       shape: { container: 'lg' },
@@ -400,7 +404,8 @@ export const componentTokens = [
   {
     group: 'Selection',
     name: 'Checkbox, radio, switch',
-    shared: { motion: { 'on and off': STATE_FEEDBACK } },
+    slug: 'check',
+    shared: { motion: { toggle: STATE_FEEDBACK } },
     variants: {
       On: { color: { fill: 'primary', mark: 'on-primary' } },
       Off: { color: { border: 'outline', mark: 'on-surface-variant' } },
@@ -409,6 +414,7 @@ export const componentTokens = [
   {
     group: 'Selection',
     name: 'Chip and tag',
+    slug: 'chip',
     shared: {
       color: {
         container: 'secondary-container',
@@ -443,6 +449,7 @@ export const componentTokens = [
   {
     group: 'Containment',
     name: 'Side panel',
+    slug: 'panel',
     shared: {
       color: { container: 'surface-container', text: 'on-surface' },
       space: { padding: 'panel' },
@@ -494,6 +501,7 @@ export const componentTokens = [
   {
     group: 'Communication',
     name: 'Badge and status',
+    slug: 'badge',
     shared: { shape: { container: 'full' }, type: { label: 'label-small' } },
     variants: STATUS_VARIANTS,
   },

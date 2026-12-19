@@ -27,27 +27,29 @@ interface HandlesProps {
   ends: Ends;
 }
 
-/** A step that is not a token: a component, a variant, a part, a scheme. */
+/** A step that is not a copyable token: a variant, a property, a value. */
 export type ItemNode = Node<
   Ends & {
     label: string;
     /** A literal value that ends the path here, such as a font size. */
     value?: string;
+    /** The color to draw beside a literal color. */
+    swatch?: string;
+    /** Whether the label is a token name or a value, set in mono. */
+    code?: boolean;
     pressed?: boolean;
     onSelect?: () => void;
   },
   'item'
 >;
-/** A token, with its literal value when it has one. */
-export type TokenNode = Node<
-  Ends & { name: string; value?: string; swatch?: string },
-  'token'
->;
+/** A token, which copies its name when pressed. */
+export type TokenNode = Node<Ends & { name: string }, 'token'>;
 export type HeadNode = Node<{ label: string }, 'head'>;
 export type FlowNode = ItemNode | TokenNode | HeadNode;
 
-/** In a tree, a link leaves a node near its left edge and runs down. */
-const TREE_HANDLE = { left: 12 };
+/** In a tree, a link runs down from near a node's left edge, then turns
+ * right into the node below, which is indented past it. */
+const TREE_HANDLE = { left: 8 };
 
 function Handles({ ends }: HandlesProps) {
   return (
@@ -67,7 +69,16 @@ function Handles({ ends }: HandlesProps) {
 function ItemBox({ data }: NodeProps<ItemNode>) {
   const content = (
     <>
-      <span className="brand-flow-label">{data.label}</span>
+      {data.swatch !== undefined && (
+        <span
+          className="brand-flow-swatch"
+          style={{ background: data.swatch }}
+          aria-hidden="true"
+        />
+      )}
+      <span className="brand-flow-label" data-code={data.code || undefined}>
+        {data.label}
+      </span>
       {data.value !== undefined && (
         <span className="brand-flow-note">{data.value}</span>
       )}
@@ -96,17 +107,7 @@ function TokenBox({ data }: NodeProps<TokenNode>) {
   return (
     <>
       <span className="brand-flow-box brand-flow-token">
-        {data.swatch !== undefined && (
-          <span
-            className="brand-flow-swatch"
-            style={{ background: data.swatch }}
-            aria-hidden="true"
-          />
-        )}
         <CopyValue value={data.name} />
-        {data.value !== undefined && (
-          <span className="brand-flow-note">{data.value}</span>
-        )}
       </span>
       <Handles ends={data} />
     </>

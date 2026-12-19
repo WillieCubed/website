@@ -516,7 +516,7 @@ test('the section list marks the section being read', async ({ page }) => {
   await expect(list.locator('[aria-current]')).toHaveText('Key colors');
 });
 
-test('the token graph follows a component part down to its values', async ({
+test('the token graph follows a component token down to its value', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -525,25 +525,29 @@ test('the token graph follows a component part down to its values', async ({
   await expect(
     graph.getByRole('group', { name: 'Color tokens of Button, Primary' })
   ).toBeVisible();
-  // The marked path: variant, part, role, two schemes, two palette tokens.
-  await expect(graph.locator('.react-flow__edge.brand-flow-on')).toHaveCount(6);
-  await expect(graph.locator('.react-flow__node.brand-flow-on')).toHaveCount(7);
+  // Every level is a token: component, role, scheme, palette, then the color.
+  for (const token of [
+    '--button-primary-container-color',
+    '--color-on-primary',
+    '--color-on-primary-light',
+    '--color-paper-99',
+  ])
+    await expect(
+      graph.getByRole('button', { name: `Copy ${token}`, exact: true })
+    ).toBeVisible();
+  await graph.getByLabel('Variant', { exact: true }).selectOption('Tonal');
   await expect(
-    graph.getByRole('button', { name: 'Copy green-42' })
-  ).toBeVisible();
-  await graph.getByRole('button', { name: 'Tonal', exact: true }).click();
-  await expect(
-    graph.getByRole('button', { name: 'Copy primary-container' })
+    graph.getByRole('button', { name: 'Copy --button-tonal-container-color' })
   ).toBeVisible();
   await expect(page.getByText(/hairline/i)).toHaveCount(0);
 
-  // A narrow window shows the selected variant as a tree, picked from menus.
   await page.setViewportSize({ width: 390, height: 900 });
   await graph
     .getByLabel('Component', { exact: true })
     .selectOption({ label: 'Card' });
-  // The card, three parts, and under each a role, two schemes, two tokens.
-  await expect(graph.locator('.react-flow__node')).toHaveCount(19);
+  // The card, then under each of three component tokens: a role, two scheme
+  // tokens, two palette tokens, and two colors.
+  await expect(graph.locator('.react-flow__node')).toHaveCount(25);
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth
@@ -554,11 +558,12 @@ test('the token graph follows a component part down to its values', async ({
 test('each token page has a graph for its own kind of token', async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   for (const [path, token] of [
-    ['/brand/typography', 'text-label-large'],
-    ['/brand/shape', 'radius-full'],
-    ['/brand/spacing', 'space-control-inline'],
-    ['/brand/motion', 'duration-effects'],
+    ['/brand/typography', '--text-label-large'],
+    ['/brand/shape', '--radius-full'],
+    ['/brand/spacing', '--spacing-control-inline'],
+    ['/brand/motion', '--duration-effects'],
   ]) {
     await page.goto(path);
     await expect(
@@ -568,4 +573,35 @@ test('each token page has a graph for its own kind of token', async ({
       })
     ).toBeVisible();
   }
+  // Where the levels fit side by side, pressing a component token marks its
+  // path: the token, the motion token, and the value.
+  const graph = page.locator('.brand-graph');
+  await graph
+    .getByRole('button', { name: '--button-state-easing', exact: true })
+    .click();
+  await expect(graph.locator('.react-flow__node.brand-flow-on')).toHaveCount(3);
+  await expect(graph.locator('.react-flow__edge.brand-flow-on')).toHaveCount(2);
+});
+
+test('a surface is chosen from buttons, not read from a long list', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto('/brand/colors');
+  const picker = page.locator('.brand-surface-picker');
+  await expect(picker.getByRole('button', { pressed: true })).toHaveText(
+    'Page'
+  );
+  await picker.getByRole('button', { name: 'Tray', exact: true }).click();
+  await expect(
+    picker.getByRole('button', { name: 'Copy surface-container-high' })
+  ).toBeVisible();
+  await expect(
+    picker.getByRole('button', { name: 'Copy on-surface-variant' })
+  ).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth
+    )
+  ).toBe(true);
 });

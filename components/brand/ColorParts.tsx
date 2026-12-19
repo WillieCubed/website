@@ -9,29 +9,20 @@ import { system } from '@/lib/brand/system';
 
 const pair = (light: string, dark: string) => `light-dark(${light}, ${dark})`;
 
-const motionToken = (kind: 'duration' | 'easing', name: string) => {
-  const token = system.motion[kind].find((entry) => entry.name === name);
-  if (!token) throw new Error(`The brand system has no ${name} ${kind}`);
-  return token.value;
-};
-
 /** From a component, to the roles it uses, to each role's literal colors. */
 export function ColorPath() {
+  const used = new Set(system.components.flatMap(({ roles }) => roles));
+  const { light, dark } = system.schemes;
   return (
     <ColorGraph
-      components={system.components.map(({ name, roles }) => ({
-        name,
-        roles: roles.map((token) => ({
+      components={system.components}
+      roles={Object.keys(light)
+        .filter((token) => used.has(token))
+        .map((token) => ({
           token,
-          light:
-            system.schemes.light[token as keyof typeof system.schemes.light],
-          dark: system.schemes.dark[token as keyof typeof system.schemes.dark],
-        })),
-      }))}
-      motion={{
-        duration: motionToken('duration', 'shape'),
-        easing: motionToken('easing', 'standard'),
-      }}
+          light: light[token as keyof typeof light],
+          dark: dark[token as keyof typeof dark],
+        }))}
     />
   );
 }

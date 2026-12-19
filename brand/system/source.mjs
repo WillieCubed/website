@@ -30,7 +30,7 @@ export const roles = {
     '#93d3bf',
     'Main actions, links, focus rings, the one accent on a surface.',
   ],
-  'on-primary': ['#ffffff', '#00382c', 'Text and icons on primary.'],
+  'on-primary': ['#fbfcf9', '#00382c', 'Text and icons on primary.'],
   'primary-container': [
     '#c9e8db',
     '#2f6f5e',
@@ -38,7 +38,7 @@ export const roles = {
   ],
   'on-primary-container': ['#0f2b23', '#aeefda', 'Text on primary-container.'],
   secondary: ['#4c635b', '#b3ccc2', 'Less prominent actions and filters.'],
-  'on-secondary': ['#ffffff', '#1e352e', 'Text on secondary.'],
+  'on-secondary': ['#fbfcf9', '#1e352e', 'Text on secondary.'],
   'secondary-container': [
     '#d5e7df',
     '#374e46',
@@ -54,7 +54,7 @@ export const roles = {
     '#ffb4a8',
     'A warm counterpoint, used sparingly for emphasis.',
   ],
-  'on-tertiary': ['#ffffff', '#53211a', 'Text on tertiary.'],
+  'on-tertiary': ['#fbfcf9', '#53211a', 'Text on tertiary.'],
   'tertiary-container': ['#f3dfd4', '#72372f', 'Warm callouts.'],
   'on-tertiary-container': [
     '#3b1e12',
@@ -94,7 +94,7 @@ export const roles = {
     'Dividers, and borders on cards and tables.',
   ],
   error: ['#b3261e', '#ffb4ab', 'Errors and destructive actions.'],
-  'on-error': ['#ffffff', '#690005', 'Text on error.'],
+  'on-error': ['#fbfcf9', '#690005', 'Text on error.'],
   'error-container': ['#f9dedc', '#93000a', 'Error messages and banners.'],
   'on-error-container': ['#410e0b', '#ffdad6', 'Text on error-container.'],
 };

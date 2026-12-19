@@ -523,11 +523,26 @@ test('the color path follows a component to its roles and colors', async ({
   await page.goto('/brand/colors');
   const graph = page.locator('.brand-graph');
   await graph.getByRole('button', { name: 'Card', exact: true }).click();
-  const roles = graph.getByRole('list', { name: 'Roles and colors of Card' });
-  await expect(roles.getByRole('listitem')).toHaveCount(3);
   await expect(
-    roles.getByRole('button', { name: 'Copy outline-variant' })
+    graph.getByRole('group', { name: 'Roles and colors of Card' })
   ).toBeVisible();
-  await expect(graph.locator('.brand-graph-join path')).toHaveCount(3);
+  // The branch: three links to roles, then one from each role to its values.
+  await expect(graph.locator('.react-flow__edge.brand-flow-on')).toHaveCount(6);
+  await expect(graph.locator('.react-flow__node.brand-flow-on')).toHaveCount(7);
+  await expect(
+    graph.getByRole('button', { name: 'Copy outline-variant' })
+  ).toBeVisible();
   await expect(page.getByText(/hairline/i)).toHaveCount(0);
+
+  // A narrow window shows the selected branch as a tree, picked from a menu.
+  await page.setViewportSize({ width: 390, height: 900 });
+  await graph
+    .getByLabel('Component', { exact: true })
+    .selectOption({ label: 'Text field' });
+  await expect(graph.locator('.react-flow__node')).toHaveCount(9);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth
+    )
+  ).toBe(true);
 });

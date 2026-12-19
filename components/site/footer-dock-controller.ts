@@ -11,7 +11,10 @@ function dockElements(footer: HTMLElement) {
     contact: footer.querySelector<HTMLElement>('[data-footer-contact]'),
     row: footer.querySelector<HTMLElement>('.site-footer__row'),
     pages: footer.querySelector<HTMLElement>('.site-footer__pages'),
-    rings: footer.querySelector<HTMLElement>('.site-webrings'),
+    rings: footer.querySelector<HTMLElement>(
+      '.site-webrings[data-placement="stacked"]'
+    ),
+    allRings: [...footer.querySelectorAll<HTMLElement>('.site-webrings')],
     mark: footer.querySelector<HTMLElement>('.site-footer__mark-button'),
     feed: footer.querySelector<HTMLElement>('.feeds-button'),
     tagline: footer.querySelector<HTMLElement>(
@@ -68,10 +71,20 @@ function setFocusAvailability(
   p: number,
   compact: boolean
 ) {
-  const { footer, pages, rings, mark, feed, tagline, contact, extraProfiles } =
-    elements;
+  const {
+    footer,
+    pages,
+    allRings,
+    mark,
+    feed,
+    tagline,
+    contact,
+    extraProfiles,
+  } = elements;
   if (pages) pages.inert = p < 0.9;
-  if (rings) rings.inert = p < 0.9;
+  allRings.forEach((rings) => {
+    rings.inert = p < 0.9;
+  });
   if (mark) mark.inert = compact && p < 0.08;
   if (feed) feed.inert = p < 0.6;
   const status = footer.querySelector<HTMLElement>('.microstatus');
@@ -150,7 +163,7 @@ function resetDock(elements: DockElements) {
     footer,
     root,
     pages,
-    rings,
+    allRings,
     mark,
     feed,
     tagline,
@@ -159,7 +172,7 @@ function resetDock(elements: DockElements) {
   } = elements;
   [
     pages,
-    rings,
+    ...allRings,
     mark,
     feed,
     footer.querySelector<HTMLElement>('.microstatus'),

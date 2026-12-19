@@ -742,32 +742,46 @@
     column-count: 3;
   }
 }
-/* Wide footers have room for the webrings at the end of the contact row,
-   so the toolbar joins it instead of starting a second row. It then carries
-   the row's end edge out to the sheet's edge. */
-@container footer (min-width: 800px) {
-  .site-footer__brand,
-  .site-footer .site-footer__pages {
-    grid-column: 1 / 3;
+/* The footer holds a toolbar under the contact row and one inside it, before
+   Feeds. Wide footers show the one in the row, with Feeds as a circle so
+   every profile still fits; narrower footers show the one under it. */
+.site-webrings[data-placement='inline'] {
+  display: none;
+}
+@container footer (min-width: 760px) {
+  .site-webrings[data-placement='stacked'] {
+    display: none;
   }
   .site-footer__row {
     --footer-rings-offset: 0px;
-    grid-column: 1;
-    grid-row: 3;
-    margin-inline-end: 0;
   }
-  .site-webrings {
-    grid-column: 2;
-    grid-row: 3;
-    align-self: center;
-    margin-block-start: var(--footer-row-gap);
+  .site-webrings[data-placement='inline'] {
+    display: flex;
+    flex-shrink: 0;
+    margin: 0;
     padding-inline-start: var(--spacing-md);
   }
-  /* The row's content-width columns need the toolbar's compact label. */
-  .site-webrings__label {
-    margin-inline-end: var(--spacing-xs);
-    font-size: var(--text-label-medium);
-    line-height: 16px;
+  /* The collapsed homepage rail holds no space for a toolbar it hides. */
+  .site-footer[data-dock] .site-webrings[data-placement='inline'] {
+    max-width: calc(var(--ring-shown) * 24rem);
+    overflow: clip;
+    /* It moves with the row, so it stays on the row's line. */
+    translate: none;
+  }
+  .site-footer__utilities .feeds-button {
+    inline-size: 48px;
+    block-size: 48px;
+    justify-content: center;
+    padding: 0;
+    gap: 0;
+  }
+  .site-footer__utilities .feeds-button__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 

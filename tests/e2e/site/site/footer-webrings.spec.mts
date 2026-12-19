@@ -169,7 +169,7 @@ test('the open dock keeps all six ring links available while tabbing', async ({
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  const rings = page.locator('.site-webrings');
+  const rings = page.locator('.site-webrings:visible');
   await expect(rings).toHaveAttribute('inert', '');
   await expect(page.locator('.site-footer')).toHaveAttribute('data-dock', '');
   await expect
@@ -293,7 +293,10 @@ test('the restored ring group contains full touch targets at every width', async
       .toBeLessThan(0.5);
     const bounds = await page.evaluate(() => {
       const box = (selector: string) =>
-        document.querySelector(selector)!.getBoundingClientRect().toJSON();
+        [...document.querySelectorAll(selector)]
+          .find((element) => element.getClientRects().length > 0)!
+          .getBoundingClientRect()
+          .toJSON();
       return {
         footer: box('.site-footer'),
         page: box('body > .grow'),
@@ -311,13 +314,13 @@ test('the restored ring group contains full touch targets at every width', async
           const list = document.querySelector('.site-footer__profiles')!;
           return list.scrollWidth > list.clientWidth;
         })(),
-        targets: [...document.querySelectorAll('.site-webring__link')].map(
-          (e) => e.getBoundingClientRect().toJSON()
-        ),
+        targets: [...document.querySelectorAll('.site-webring__link')]
+          .filter((e) => e.getClientRects().length > 0)
+          .map((e) => e.getBoundingClientRect().toJSON()),
         overflow: document.documentElement.scrollWidth > innerWidth,
         ringsLast:
           document.querySelector('.site-footer__inner')!.lastElementChild ===
-          document.querySelector('.site-webrings'),
+          document.querySelector('.site-webrings[data-placement="stacked"]'),
       };
     });
     expect(bounds.overflow, `${width}px overflow`).toBe(false);
@@ -337,16 +340,17 @@ test('the restored ring group contains full touch targets at every width', async
       expect(bounds.profilesOverflow, `${width}px profiles fit`).toBe(false);
     if (width >= 1199)
       expect(inRow, `${width}px webrings join the row`).toBe(true);
+    expect(bounds.feeds.right).toBeCloseTo(painted.right, 0);
     if (inRow) {
-      expect(bounds.rings.left - bounds.feeds.right).toBeCloseTo(4, 0);
+      // Feeds closes the row, 4px after the toolbar.
+      expect(bounds.feeds.left - bounds.rings.right).toBeCloseTo(4, 0);
       expect(
         bounds.rings.top + bounds.rings.height / 2 - bounds.feeds.top
       ).toBeCloseTo(bounds.feeds.height / 2, 0);
     } else {
       expect(bounds.rings.top).toBeGreaterThan(bounds.row.bottom);
-      expect(bounds.feeds.right).toBeCloseTo(painted.right, 0);
+      expect(bounds.rings.right).toBeCloseTo(painted.right, 0);
     }
-    expect(bounds.rings.right).toBeCloseTo(painted.right, 0);
     if (width < 600) expect(bounds.rings.left).toBeCloseTo(painted.left, 0);
     expectUsableTargets(bounds.targets, bounds.panel);
     await expectFooterTouchTargets(page, bounds.footer, width);
@@ -419,7 +423,7 @@ for (const route of ['/', '/writings']) {
       300, 316, 318, 320, 360, 390, 480, 599, 600, 840, 1000, 1200, 1440, 1920,
     ]) {
       await page.setViewportSize({ width, height: 1000 });
-      await page.locator('.site-webrings').scrollIntoViewIfNeeded();
+      await page.locator('.site-webrings:visible').scrollIntoViewIfNeeded();
       await expect
         .poll(() =>
           page.evaluate(() => {
@@ -452,6 +456,21 @@ for (const route of ['/', '/writings']) {
           status: box('.site-footer__utilities .microstatus'),
           row: box('.site-footer__row'),
           feeds: box('.site-footer__utilities .feeds-button'),
+          // Wide rows hold the webring toolbar between status and Feeds.
+          before: (() => {
+            const inline = document.querySelector(
+              '.site-footer__utilities .site-webrings'
+            )!;
+            return (
+              inline.getClientRects().length > 0
+                ? inline
+                : document.querySelector(
+                    '.site-footer__utilities .microstatus'
+                  )!
+            )
+              .getBoundingClientRect()
+              .toJSON();
+          })(),
           weather: box('.site-footer .microstatus-weather'),
           temperatureFits: (() => {
             const temperature = document.querySelector<HTMLElement>(
@@ -514,8 +533,8 @@ for (const route of ['/', '/writings']) {
       );
       expect(geometry.row.height, `${width}px row must never stack`).toBe(48);
       expect(
-        geometry.feeds.left - geometry.status.right,
-        `${width}px status keeps the requested 4px gap before Feeds`
+        geometry.feeds.left - geometry.before.right,
+        `${width}px Feeds keeps the requested 4px gap after its neighbour`
       ).toBeCloseTo(4, 0);
       expect(
         geometry.feeds.top,
@@ -545,7 +564,7 @@ for (const route of ['/', '/writings']) {
       request.fulfill({ json: { ...footerStatusFixture, weather: null } })
     );
     await page.setViewportSize({ width: 318, height: 1000 });
-    await page.locator('.site-webrings').scrollIntoViewIfNeeded();
+    await page.locator('.site-webrings:visible').scrollIntoViewIfNeeded();
     await page.evaluate(() =>
       document.dispatchEvent(new Event('visibilitychange'))
     );
@@ -644,7 +663,7 @@ for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 1000 });
     await page.goto('/writings');
     await page.addStyleTag({ content: 'nextjs-portal{display:none}' });
-    const link = page.locator('.site-webring__mark').first();
+    const link = page.locator('.site-webring__mark:visible').first();
     await link.scrollIntoViewIfNeeded();
     const surface = link.locator('.site-control__surface');
     await expect(surface).toHaveCount(1);
@@ -654,7 +673,7 @@ for (const width of [390, 1440]) {
     expect(box.height).toBe(44);
     expect(visual.width).toBe(32);
     expect(visual.height).toBe(32);
-    const frame = page.locator('.site-webrings');
+    const frame = page.locator('.site-webrings:visible');
     await expect(frame).toHaveCSS('outline-style', 'none');
     expect(
       await frame.evaluate(

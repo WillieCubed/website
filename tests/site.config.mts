@@ -14,6 +14,8 @@ const ci = Boolean(process.env.CI);
 export default defineConfig({
   outputDir: join(import.meta.dirname, '../test-results/site'),
   testDir: join(import.meta.dirname, 'e2e/site'),
+  // Split work by test, not by file, so CI shards come out even.
+  fullyParallel: true,
   forbidOnly: ci,
   retries: ci ? 1 : 0,
   reporter: ci ? [['github'], ['html', { open: 'never' }]] : 'list',

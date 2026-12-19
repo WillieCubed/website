@@ -7,7 +7,7 @@ import Icon from '@/components/icons/Icon';
 import SiteLink from '@/components/link/SiteLink';
 
 import Popover from './Popover';
-import SharedTitle from './SharedTitle';
+import SiteNameTitle from './SiteNameTitle';
 
 export type BreadcrumbMenuItem = {
   label: string;
@@ -53,9 +53,9 @@ export default function BreadcrumbMenu({
         <span className="site-control__surface">
           <Mark className="site-breadcrumb-name__mark" />
           {/* Grows into the homepage headline's name on the way home. */}
-          <SharedTitle id="site-name" size="small">
+          <SiteNameTitle size="small">
             <span className="site-breadcrumb-name__label">{label}</span>
-          </SharedTitle>
+          </SiteNameTitle>
         </span>
       </SiteLink>
     );

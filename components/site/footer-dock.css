@@ -434,12 +434,14 @@
 /* Painted containers in the footer end where the lifted sheet above ends,
    which is the footer frame's edge, so status, Feeds and the webring pill
    reach past the text line by the frame's padding. A full-bleed sheet has no
-   side edges to meet, so they stay on the text line. */
+   side edges to meet, so they stay on the text line. The reach is set once
+   per page rather than following the sheet's progress, so the footer never
+   re-lays out while the page scrolls. */
 .site-footer {
   --footer-frame-hang: 0px;
 }
-:root[data-footer-sheet]:not([data-footer-static]) .site-footer {
-  --footer-frame-hang: calc(var(--footer-panel-edge) * var(--sheet));
+:root[data-footer-motion]:not([data-footer-static]) .site-footer {
+  --footer-frame-hang: var(--footer-panel-edge);
 }
 .site-footer__row {
   --footer-rings-offset: calc(

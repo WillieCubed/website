@@ -14,14 +14,14 @@ downloads from `/brand`.
 
 ### Geometry and clear space
 
-A lockup combines the cube and a name into one supplied drawing. The gap
-between them also provides the measure for the empty space around the finished
-logo: _x_ is 25% of the cube's drawn height. Someone placing a lockup can see
-that unit in the drawing itself rather than needing an unrelated measurement.
+A lockup combines the cube and a name into one supplied drawing. The empty
+space around any finished logo is measured in one unit: _x_ is the drawn width
+of one side face of the cube, 42.9% of the cube's drawn height. Someone placing
+a logo can measure that unit on the artwork itself.
 
-In the generator, `GAP` sets the space between the cube and name, and
-`CLEAR_SPACE` uses the same value, 0.25. These “Usage rules” constants sit
-beside the geometry they measure, so a change to that relationship can update
+In the generator, `CLEAR_SPACE` is computed from the cube's own geometry, and
+`GAP` sets the space between the cube and name in a lockup. These “Usage rules”
+constants sit beside the geometry they measure, so a change to the cube updates
 both the drawing and its instructions.
 
 Every logo file is trimmed to its drawing. Measure clear space outward from
@@ -113,16 +113,29 @@ writing rules. Edit it, then run `pnpm brand:system`. That command writes:
   roles, chart colors, spacing, corners, motion, the two examples, and each
   file's size.
 
-The brand has eight pages, listed in `lib/brand/pages.ts` with the sections of
-each. `/brand` is the overview: the kit download, the two examples, and every
-file once, under Files. Brand mark, colors, typography, spacing, shape, motion,
-and platform adaptation each have a page under `/brand/`.
-`components/brand/BrandShell.tsx` gives all eight the same top bar, whose menu
-moves between pages, and a side list of the current page's sections on wide
-windows. Every section heading is a
+The brand has eight pages, listed in `lib/brand/pages.ts`. `/brand` is the
+overview: the kit download, the two examples, and every file once, under Files.
+Brand mark, colors, typography, spacing, shape, motion, and platform adaptation
+each have a page under `/brand/`.
+
+Each of those seven pages is a chapter. Its title and one-sentence subtitle
+come from `lib/brand/pages.ts`, and its body is the `content.mdx` beside its
+`page.tsx`. [`BrandChapter`](../../../components/brand/BrandChapter.tsx) reads
+the MDX's second and third-level headings and draws the sections, their ids,
+and the side list of what is on the page from them. A chapter's MDX can write
+only those two heading levels and paragraphs, and all of them get one style
+each, so a page cannot set its own text styles. Examples, tables, and
+downloads are components the MDX imports; they draw their specimens from the
+generated data and contain no section headings or introductions of their own.
+Section names follow Material Design 3's guidelines where the subject matches:
+Overview, Principles, a scale, Applying, Accessibility, Tokens.
+
+`components/brand/BrandShell.tsx` gives all eight pages the same top bar,
+whose menu moves between pages. Every section heading is a
 [`SectionHeading`](../../../components/brand/SectionHeading.tsx), which links
-to itself and copies its address. Each chapter draws its specimens from the
-generated data.
+to itself and copies its address. Tables are a
+[`DataTable`](../../../components/brand/DataTable.tsx): the name first, then
+what the value is for, then the token and value.
 
 The site's stylesheet is an output like the others, so the site cannot use a
 color the published system does not describe. `tests/unit/brand/brand-system.test.mts`

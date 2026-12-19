@@ -131,9 +131,9 @@
   margin-top: 40px;
 }
 .brand-page .brand-subheading {
-  margin-bottom: 20px;
-  font-size: 20px;
-  line-height: 1.4;
+  margin-bottom: var(--spacing-lg);
+  font-size: var(--text-title-large);
+  line-height: var(--text-title-large--line-height);
   letter-spacing: normal;
   scroll-margin-top: 88px;
 }

@@ -51,16 +51,16 @@ test('typography guide shows composition and the complete role catalog', async (
   page,
 }) => {
   await page.goto('/brand/typography');
-  const guide = page.locator('section[aria-labelledby="type"]');
+  const guide = page.locator('article[aria-labelledby="chapter-title"]');
   await expect(
-    guide.getByRole('heading', { name: 'Composing a page' })
+    guide.getByRole('heading', { name: 'Applying type' })
   ).toBeVisible();
   await expect(guide.getByText('Subtitle, when it helps')).toBeVisible();
   await expect(
-    guide.getByRole('heading', { name: 'Type roles' })
+    guide.getByRole('heading', { name: 'Type scale' })
   ).toBeVisible();
   await expect(guide.locator('[data-type-role]')).toHaveCount(15);
-  const roles = guide.getByRole('table', { name: 'Type role values' });
+  const roles = guide.getByRole('table', { name: 'Type scale tokens' });
   await expect(roles.locator('tbody tr')).toHaveCount(15);
   await guide.getByRole('button', { name: 'Body', exact: true }).click();
   await expect(roles.locator('tbody tr')).toHaveCount(3);
@@ -133,7 +133,7 @@ test('brand downloads, navigation, and disclosures work', async ({ page }) => {
     'Brand mark'
   );
   if (wide) {
-    await sections.getByRole('link', { name: 'Rules', exact: true }).click();
+    await sections.getByRole('link', { name: 'Usage', exact: true }).click();
     await expect(page).toHaveURL(/\/brand\/mark#usage$/);
   }
 
@@ -230,10 +230,11 @@ test('logo usage is drawn and listed from the kit', async ({ page }) => {
   await page.goto('/brand/mark#usage');
   const usage = page.locator('section[aria-labelledby="usage"]');
   // One diagram each for the tile, the bare cube, and a lockup, with an x
-  // on three sides, four x squares, and the lockup's gap.
+  // on the measured face and on three sides of the clear space.
   await expect(usage.locator('.brand-clear-space')).toHaveCount(3);
-  await expect(usage.locator('.brand-clear-space > span')).toHaveCount(
-    3 * 7 + 1
+  await expect(usage.locator('.brand-clear-space > span')).toHaveCount(3 * 4);
+  await expect(usage.locator('#clear-space ~ p').first()).toContainText(
+    'the width of one side face of the cube'
   );
   const avoid = usage.locator('.brand-avoid > li');
   await expect(avoid).toHaveCount(kit.usage.prohibited.length);
@@ -241,7 +242,7 @@ test('logo usage is drawn and listed from the kit', async ({ page }) => {
     await expect(
       usage.getByRole('img', { name: `Incorrect: ${item.rule}` })
     ).toBeVisible();
-  await expect(usage.locator('#minimum-size + p')).toContainText(
+  await expect(usage.locator('#minimum-size ~ p').first()).toContainText(
     `At ${kit.usage.smallMaxPx}px or smaller`
   );
 });
@@ -353,7 +354,7 @@ for (const deviceScaleFactor of [1, 2, 3]) {
     });
     const page = await context.newPage();
     await page.goto(
-      new URL('/brand/platforms#app-icon', testInfo.project.use.baseURL).href
+      new URL('/brand/platforms#apple', testInfo.project.use.baseURL).href
     );
     const images = page.locator('.brand-app-icon');
     await expect(images).toHaveCount(3);
@@ -428,11 +429,11 @@ for (const width of [390, 1440]) {
         ['spacing', '/spacing', 'Spacing'],
         ['shape', '/shape', 'Shape'],
         ['motion', '/motion', 'Motion'],
-        ['glass', '/platforms#app-icon', 'Platform adaptation'],
+        ['glass', '/platforms#apple', 'Platform adaptation'],
         ['usage', '/mark#usage', 'Brand mark'],
         ['clear-space', '/mark#clear-space', 'Brand mark'],
         ['minimum-size', '/mark#minimum-size', 'Brand mark'],
-        ['avoid', '/mark#avoid', 'Brand mark'],
+        ['misuse', '/mark#misuse', 'Brand mark'],
       ] as const) {
         await page.goto(`/brand${path}`);
         await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
@@ -457,27 +458,33 @@ test('every section is listed, links to itself, and copies its address', async (
       .getByRole('link')
       .evaluateAll((links) => links.map((link) => link.getAttribute('href')));
     const headings = await page
-      .locator('h2.brand-heading')
+      .locator('.brand-heading')
       .evaluateAll((items) => items.map((item) => `#${item.id}`));
     expect(listed, path).toEqual(headings);
   }
   await page.goto('/brand/motion');
   await page
-    .getByRole('link', { name: 'Durations', exact: true })
+    .getByRole('link', { name: 'Duration', exact: true })
     .last()
     .click();
-  await expect(page).toHaveURL(/\/brand\/motion#motion-durations$/);
-  await expect(page.locator('#motion-durations [role="status"]')).toHaveText(
+  await expect(page).toHaveURL(/\/brand\/motion#duration$/);
+  await expect(page.locator('#duration [role="status"]')).toHaveText(
     'Link copied'
   );
   expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(
-    /\/brand\/motion#motion-durations$/
+    /\/brand\/motion#duration$/
+  );
+  // The page's one sentence sits under its title, above every section.
+  await expect(page.locator('.brand-chapter-title p')).toHaveText(
+    'Motion shows what an action did.'
   );
 });
 
 test('motion examples stay still until played', async ({ page }) => {
   await page.goto('/brand/motion');
-  const stage = page.locator('.brand-motion-stage[data-kind="transition"]');
+  const stage = page
+    .locator('.brand-motion-stage[data-kind="transition"]')
+    .first();
   await expect(stage).not.toHaveAttribute('data-on');
   await page
     .getByRole('button', { name: 'Play Transition', exact: true })

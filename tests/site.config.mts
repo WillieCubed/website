@@ -16,8 +16,6 @@ export default defineConfig({
   testDir: join(import.meta.dirname, 'e2e/site'),
   // Split work by test, not by file, so CI shards come out even.
   fullyParallel: true,
-  // GitHub's public-repo runners have 4 cores; use all of them.
-  workers: ci ? '100%' : undefined,
   forbidOnly: ci,
   retries: ci ? 1 : 0,
   reporter: ci ? [['github'], ['html', { open: 'never' }]] : 'list',

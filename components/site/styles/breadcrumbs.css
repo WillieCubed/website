@@ -32,6 +32,16 @@
   min-width: 0;
   margin-inline-start: calc(-1 * var(--home-crumb-padding-x));
 }
+/* The name's hover surface is its own snapshot during a transition, so on
+   the way home it fades where it was while the trail moves aside and the
+   name grows out of it. */
+:root:active-view-transition .site-breadcrumb-name > .site-control__surface {
+  view-transition-name: site-name-surface;
+}
+::view-transition-old(site-name-surface) {
+  animation: page-exit var(--motion-duration-effects)
+    var(--motion-easing-effects) both;
+}
 .site-breadcrumb-name__mark {
   display: none;
   width: 1.375em;

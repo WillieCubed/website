@@ -125,7 +125,11 @@ least 900px wide it joins the contact row between status and
 Feeds, and Feeds becomes its icon-only circle so every profile still fits; Feeds
 closes the row. Narrower footers place the toolbar under the row, anchored to
 the row's end edge. The choice reads the full footer width, which the lifted
-sheet doesn't change, so the toolbar never moves mid-scroll. It is
+sheet doesn't change, so the toolbar never moves mid-scroll. The threshold is
+in rem, so enlarged text keeps the toolbar under the row, and a status long
+enough to push a profile out of the row moves it there too. The footer keeps
+at least the wide frame on wide windows, like the lifted sheet, while its text
+starts on the page's own text line. It is
 a quiet `surface-container` pill holding the label and one
 [connected button group](https://m3.material.io/components/button-groups/specs)
 per ring. Each group is extra-small: 32px-square surfaces, 2px gaps, 4px inner

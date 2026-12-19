@@ -2,7 +2,7 @@
   "archive": {
     "label": "Download brand kit",
     "href": "/brand/williecubed-brand.zip",
-    "bytes": 5996639
+    "bytes": 5996640
   },
   "marks": [
     {
@@ -861,7 +861,7 @@
     {
       "label": "Design tokens (DTCG JSON)",
       "href": "/brand/tokens/williecubed.tokens.json",
-      "bytes": 25750
+      "bytes": 25760
     },
     {
       "label": "CSS custom properties",

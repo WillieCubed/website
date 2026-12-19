@@ -14,7 +14,7 @@ export const identity = {
   name: 'WillieCubed',
   owner: 'Willie Chalmers III',
   summary:
-    'Warm paper, deep green ink, one typeface family, flat surfaces with hairline borders, and generous space. Calm by default, with small moments of play.',
+    'Warm paper, deep green ink, one typeface family, flat surfaces with thin borders, and generous space. Calm by default, with small moments of play.',
   page: `${ORIGIN}/brand`,
 };
 
@@ -91,7 +91,7 @@ export const roles = {
   'outline-variant': [
     '#dfe3da',
     '#3f4945',
-    'Hairline borders on cards and tables.',
+    'Dividers, and borders on cards and tables.',
   ],
   error: ['#b3261e', '#ffb4ab', 'Errors and destructive actions.'],
   'on-error': ['#ffffff', '#690005', 'Text on error.'],
@@ -236,6 +236,67 @@ export const modes = {
       'Wide layouts may use a side panel on surface-container; content stays on surface.',
     ],
   },
+};
+
+/**
+ * The color roles each component is drawn with, in the order they are
+ * applied: fill, text, then borders and states. The brand page draws the
+ * path from a component to its roles to their literal colors from this.
+ */
+export const componentRoles = {
+  'Button, primary': ['primary', 'on-primary'],
+  'Button, tonal': ['primary-container', 'on-primary-container'],
+  'Button, outlined': ['outline', 'on-surface'],
+  'Button, quiet': ['primary', 'surface-container-high'],
+  'Text field': ['surface-container-high', 'on-surface', 'outline', 'primary'],
+  'Select and menu': [
+    'surface-container-lowest',
+    'on-surface',
+    'outline-variant',
+  ],
+  'Checkbox, radio, switch': [
+    'primary',
+    'on-primary',
+    'outline',
+    'on-surface-variant',
+  ],
+  Card: ['surface-container-lowest', 'on-surface', 'outline-variant'],
+  Table: [
+    'surface-container-lowest',
+    'on-surface',
+    'on-surface-variant',
+    'outline-variant',
+    'surface-container-high',
+  ],
+  Tabs: ['on-surface', 'on-surface-variant', 'primary'],
+  'Segmented button': [
+    'outline',
+    'secondary-container',
+    'on-secondary-container',
+  ],
+  'Chip and tag': ['secondary-container', 'on-secondary-container'],
+  'Badge and status': [
+    'success-container',
+    'on-success-container',
+    'error-container',
+    'on-error-container',
+  ],
+  Notice: ['info-container', 'on-info-container'],
+  Dialog: ['surface-container-lowest', 'on-surface'],
+  'Top bar': ['surface', 'on-surface'],
+  'Side panel': ['surface-container', 'on-surface'],
+  Loading: ['surface-container-high', 'primary', 'outline-variant'],
+  Code: ['surface-container', 'on-surface'],
+  Chart: [
+    'chart-1',
+    'chart-2',
+    'chart-3',
+    'chart-4',
+    'chart-5',
+    'chart-6',
+    'outline-variant',
+    'on-surface-variant',
+  ],
 };
 
 /** One sentence per component: the roles and shapes that make it look right. */

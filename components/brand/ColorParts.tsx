@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 
+import ColorGraph from '@/components/brand/ColorGraph';
 import CopyHex from '@/components/brand/CopyHex';
 import DataTable from '@/components/brand/DataTable';
 
@@ -7,6 +8,33 @@ import { kit } from '@/lib/brand/kit';
 import { system } from '@/lib/brand/system';
 
 const pair = (light: string, dark: string) => `light-dark(${light}, ${dark})`;
+
+const motionToken = (kind: 'duration' | 'easing', name: string) => {
+  const token = system.motion[kind].find((entry) => entry.name === name);
+  if (!token) throw new Error(`The brand system has no ${name} ${kind}`);
+  return token.value;
+};
+
+/** From a component, to the roles it uses, to each role's literal colors. */
+export function ColorPath() {
+  return (
+    <ColorGraph
+      components={system.components.map(({ name, roles }) => ({
+        name,
+        roles: roles.map((token) => ({
+          token,
+          light:
+            system.schemes.light[token as keyof typeof system.schemes.light],
+          dark: system.schemes.dark[token as keyof typeof system.schemes.dark],
+        })),
+      }))}
+      motion={{
+        duration: motionToken('duration', 'shape'),
+        easing: motionToken('easing', 'standard'),
+      }}
+    />
+  );
+}
 
 export function ColorPalette() {
   return (
@@ -51,6 +79,24 @@ export function ColorRoles() {
           </ul>
         </div>
       ))}
+      <div className="brand-roles">
+        <h4>Outlines</h4>
+        <ul>
+          {system.lines.map((line) => (
+            <li key={line.name}>
+              <span className="brand-role-fill brand-role-line">
+                <span
+                  style={{ borderColor: pair(line.light, line.dark) }}
+                  aria-hidden="true"
+                />
+              </span>
+              <h5>{line.label}</h5>
+              <p>{line.use}</p>
+              <code>{line.name}</code>
+            </li>
+          ))}
+        </ul>
+      </div>
     </>
   );
 }
@@ -115,7 +161,7 @@ export function ColorTokens() {
             }))
           ),
           ...system.lines.map((line) => ({
-            group: 'Lines',
+            group: 'Outlines',
             values: {
               label: line.label,
               token: line.name,

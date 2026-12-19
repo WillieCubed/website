@@ -107,14 +107,18 @@ export default function BrandChapter({ page, Content }: BrandChapterProps) {
     children: parts.map((part) => ({ id: part.id, label: part.label })),
   }));
   return (
-    <BrandShell page={{ ...page, sections: listed }}>
-      <article className="brand-chapter" aria-labelledby="chapter-title">
+    <BrandShell
+      page={{ ...page, sections: listed }}
+      header={
         <header className="brand-chapter-title">
           <h1 id="chapter-title" tabIndex={-1}>
             {page.label}
           </h1>
           {page.subtitle && <p>{page.subtitle}</p>}
         </header>
+      }
+    >
+      <article className="brand-chapter" aria-labelledby="chapter-title">
         {sections.map((section) => (
           <section key={section.id} aria-labelledby={section.id}>
             <SectionHeading id={section.id}>{section.label}</SectionHeading>

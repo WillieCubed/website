@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 
+import SectionNav from '@/components/brand/SectionNav';
 import JsonLd from '@/components/seo/JsonLd';
 import TopBar from '@/components/site/TopBar';
 
@@ -9,6 +10,7 @@ import {
   brandChapters,
   brandOverview,
 } from '@/lib/brand/pages';
+import { system } from '@/lib/brand/system';
 import {
   breadcrumbLd,
   graph,
@@ -26,6 +28,17 @@ const PREVIEW_SURFACES = {
   '--brand-green': kitColor('green'),
 } as CSSProperties;
 
+const motionValue = (kind: 'duration' | 'easing') => {
+  const token = system.motion[kind].find((entry) => entry.name === 'effects');
+  if (!token) throw new Error(`The brand system has no effects ${kind}`);
+  return token.value;
+};
+/** Color changes in the section list use the effects tokens. */
+const EFFECTS = {
+  duration: motionValue('duration'),
+  easing: motionValue('easing'),
+};
+
 const CHAPTER_LINKS = brandChapters.map(({ label, path }) => ({
   label,
   href: path,
@@ -36,6 +49,8 @@ interface BrandShellProps {
   page: BrandPage;
   /** Shown above the page list. Only the overview has one. */
   intro?: ReactNode;
+  /** A chapter's title block. It sits above the sections and their list. */
+  header?: ReactNode;
   children: ReactNode;
 }
 
@@ -43,7 +58,12 @@ interface BrandShellProps {
  * The frame every brand page shares: the top bar's trail and menu of brand
  * pages, and a list of the page's own sections beside its content.
  */
-export default function BrandShell({ page, intro, children }: BrandShellProps) {
+export default function BrandShell({
+  page,
+  intro,
+  header,
+  children,
+}: BrandShellProps) {
   const overview = page.path === brandOverview.path;
   const trail = overview
     ? [{ name: brandOverview.title, path: brandOverview.path }]
@@ -95,24 +115,8 @@ export default function BrandShell({ page, intro, children }: BrandShellProps) {
       >
         {intro}
         <div className="brand-body">
-          <nav className="brand-nav" aria-label="On this page">
-            <ul>
-              {(page.sections ?? []).map((item) => (
-                <li key={item.id}>
-                  <a href={`#${item.id}`}>{item.label}</a>
-                  {item.children && item.children.length > 0 && (
-                    <ul>
-                      {item.children.map((child) => (
-                        <li key={child.id}>
-                          <a href={`#${child.id}`}>{child.label}</a>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </nav>
+          {header}
+          <SectionNav sections={page.sections ?? []} effects={EFFECTS} />
           <div className="brand-sections">{children}</div>
         </div>
       </main>

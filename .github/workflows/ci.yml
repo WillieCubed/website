@@ -17,13 +17,11 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # `pnpm build` runs `content:check` in its prebuild step, so content
-  # problems fail here without a job of their own. The browser smoke tests
-  # and axe checks reuse that build through the browser suite's production
-  # server configuration.
-  ci:
+  # Unit tests, lint, and type checks. Browser tests run beside this in
+  # shards, so neither waits on the other.
+  checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
 
@@ -40,6 +38,53 @@ jobs:
       - run: pnpm test
       - run: pnpm lint
       - run: pnpm typecheck
+
+  # `pnpm build` runs `content:check` in its prebuild step, so content
+  # problems fail here without a job of their own. Each shard builds the
+  # site itself: a build takes about as long as moving `.next` between
+  # jobs would, and it keeps the shards independent.
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Playwright shards slice the test list in order, and the slowest
+    # files sit together, so they get jobs of their own and the rest of
+    # the suite splits four ways. SLOW_FILES below must name exactly the
+    # files the first two jobs run, or tests are skipped or run twice.
+    name: browser (${{ matrix.name }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: footer contracts
+            args: site/footer-row-contract.spec site/footer-webrings.spec
+          - name: interactions
+            args: site/interactions.spec
+          - name: 1 of 4
+            args: --shard=1/4
+          - name: 2 of 4
+            args: --shard=2/4
+          - name: 3 of 4
+            args: --shard=3/4
+          - name: 4 of 4
+            args: --shard=4/4
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - uses: pnpm/action-setup@v6
+        with:
+          cache: true
+
+      - run: pnpm install --frozen-lockfile
+      # Next.js reuses compiled output from earlier builds.
+      - uses: actions/cache@v6
+        with:
+          path: .next/cache
+          key: next-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: next-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
       - run: pnpm build
       # Keep the Playwright browser between runs; the install below still
       # adds the system packages it needs.
@@ -48,15 +93,38 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
       - run: pnpm exec playwright install --with-deps chromium
-      - name: Browser tests and strict single-row footer contract
-        run: pnpm test:e2e
+      - name: Browser tests
+        env:
+          SLOW_FILES: site/(footer-row-contract|footer-webrings|interactions)\.spec
+        run: |
+          case "${{ matrix.args }}" in
+            --shard=*) pnpm test:e2e --grep-invert "$SLOW_FILES" ${{ matrix.args }} ;;
+            *) pnpm test:e2e ${{ matrix.args }} ;;
+          esac
 
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() && hashFiles('playwright-report/**') != '' }}
         with:
-          name: playwright-report
+          name: playwright-report-${{ strategy.job-index }}
           path: playwright-report/
           retention-days: 14
+
+  # The required status check. It passes only when every job above passed,
+  # so branch rules keep naming one check however the work is split.
+  ci:
+    if: ${{ always() }}
+    needs: [checks, browser]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require every check to pass
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Results: $RESULTS"
+          for result in $RESULTS; do
+            [ "$result" = success ] || exit 1
+          done
 
   # Times its own OpenNext build and serves it with Wrangler, so it cannot
   # reuse the Next.js build above.

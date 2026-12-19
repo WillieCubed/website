@@ -22,8 +22,6 @@ interface TokenGraphProps {
   kind: string;
   components: readonly GraphComponent[];
   tokens: Readonly<Record<string, GraphToken>>;
-  /** Column names, from the component token down to the literal value. */
-  heads: readonly string[];
 }
 
 const TokenFlow = dynamic(() => import('@/components/brand/TokenFlow'), {
@@ -82,13 +80,12 @@ export default function TokenGraph({
   kind,
   components,
   tokens,
-  heads,
 }: TokenGraphProps) {
   const [picked, setPicked] = useState({ component: 0, variant: 0, part: 0 });
   const frame = useRef<HTMLDivElement>(null);
   const available = useWidth(frame);
   const component = components[picked.component];
-  const input = { component, variant: picked.variant, tokens, heads };
+  const input = { component, variant: picked.variant, tokens };
   const columns = wideGraph({
     ...input,
     part: picked.part,

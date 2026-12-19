@@ -562,10 +562,10 @@ test('each token page has a graph for its own kind of token', async ({
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   for (const [path, token] of [
-    ['/brand/typography', '--text-label-large'],
+    ['/brand/typography', '--text-label-large--line-height'],
     ['/brand/shape', '--radius-full'],
     ['/brand/spacing', '--spacing-control-inline'],
-    ['/brand/motion', '--duration-effects'],
+    ['/brand/motion', '--motion-duration-effects'],
   ]) {
     await page.goto(path);
     await expect(
@@ -578,9 +578,7 @@ test('each token page has a graph for its own kind of token', async ({
   // Where the levels fit side by side, pressing a component token marks its
   // path: the token, the motion token, and the value.
   const graph = page.locator('.brand-graph');
-  await graph
-    .getByRole('button', { name: '--button-state-easing', exact: true })
-    .click();
+  await graph.getByRole('button', { name: /--button-state-easing$/ }).click();
   await expect(graph.locator('.react-flow__node.brand-flow-on')).toHaveCount(3);
   await expect(graph.locator('.react-flow__edge.brand-flow-on')).toHaveCount(2);
 });

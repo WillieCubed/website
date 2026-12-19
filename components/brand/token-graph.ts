@@ -4,8 +4,6 @@ import type { FlowNode } from '@/components/brand/TokenFlow';
 
 /** A link from a token: to another token, or to a literal value. */
 export interface GraphLink {
-  /** The property of a type style this link is for. */
-  label?: string;
   to?: string;
   value?: string;
   /** The color to draw beside a literal color. */
@@ -13,6 +11,8 @@ export interface GraphLink {
 }
 
 export interface GraphToken {
+  /** What the token is, in plain words: "Container", "Light", "Role". */
+  label: string;
   name: string;
   links: readonly GraphLink[];
 }
@@ -42,8 +42,6 @@ export interface GraphInput {
   /** Index of the variant whose tokens are shown. */
   variant: number;
   tokens: Readonly<Record<string, GraphToken>>;
-  /** Column names, from the component token down to the literal value. */
-  heads: readonly string[];
 }
 
 export interface WideInput extends GraphInput {
@@ -54,9 +52,8 @@ export interface WideInput extends GraphInput {
 }
 
 /** Node height and the distance from one row to the next, in pixels. */
-const NODE = 28;
-const PITCH = 34;
-const HEAD = 28;
+const NODE = 44;
+const PITCH = 52;
 const GAP = 32;
 /** The tree: each level is indented under the one above, rows 4px apart. */
 const INDENT = 16;
@@ -65,6 +62,7 @@ const ROW_GAP = 4;
 const LINE = 16;
 /** Widths used to size a node to its text: a character, and the fixed parts. */
 const CHAR = 8;
+const LABEL_CHAR = 6.5;
 const PADDING = 26;
 const ICON = 24;
 
@@ -74,11 +72,14 @@ const mark = (on: boolean) => (on ? ON : undefined);
 /** What a step shows, before it has an id or a place. */
 interface StepContent {
   depth: number;
-  kind: 'token' | 'item';
+  /** What the step is, in plain words. */
   label: string;
+  /** A token name, a value, or the name of a variant or component. */
+  text: string;
+  /** Whether the text is a token name, which can be copied. */
+  token: boolean;
   /** A token's id in the token set, when the step is a token. */
-  token?: string;
-  value?: string;
+  key?: string;
   swatch?: string;
 }
 
@@ -115,38 +116,27 @@ function walk(
     steps.push({ ...step, id, parent });
     return id;
   };
-  const follow = (key: string, link: GraphLink, id: string, depth: number) => {
-    let from = id;
-    let next = depth + 1;
-    if (link.label !== undefined) {
-      const step = add(`l:${key}:${link.label}`, id, {
-        depth: next,
-        kind: 'item',
-        label: link.label,
-        value: link.to === undefined ? link.value : undefined,
-      });
-      if (step === undefined) return;
-      from = step;
-      next += 1;
-    } else if (link.value !== undefined) {
-      add(`v:${key}`, id, {
-        depth: next,
-        kind: 'item',
-        label: link.value,
-        swatch: link.swatch,
-      });
-    }
-    if (link.to !== undefined) token(link.to, from, next);
-  };
   function token(key: string, parent: string | undefined, depth: number) {
+    const { label, name } = tokens[key];
     const id = add(`t:${key}`, parent, {
       depth,
-      kind: 'token',
-      label: tokens[key].name,
-      token: key,
+      label,
+      text: name,
+      token: true,
+      key,
     });
     if (id === undefined) return;
-    for (const link of tokens[key].links) follow(key, link, id, depth);
+    for (const link of tokens[key].links) {
+      if (link.value !== undefined)
+        add(`v:${key}`, id, {
+          depth: depth + 1,
+          label: 'Value',
+          text: link.value,
+          token: false,
+          swatch: link.swatch,
+        });
+      if (link.to !== undefined) token(link.to, id, depth + 1);
+    }
   }
   for (const part of parts) token(part, start.parent, start.depth);
   return { steps, links };
@@ -156,10 +146,12 @@ function walk(
 const fit = (step: Step, pressable: boolean) =>
   Math.ceil(
     PADDING +
-      step.label.length * CHAR +
-      (step.kind === 'token' && !pressable ? ICON : 0) +
-      (step.swatch === undefined ? 0 : ICON) +
-      (step.value === undefined ? 0 : 16 + step.value.length * CHAR)
+      Math.max(
+        step.label.length * LABEL_CHAR,
+        step.text.length * CHAR +
+          (step.token && !pressable ? ICON : 0) +
+          (step.swatch === undefined ? 0 : ICON)
+      )
   );
 
 interface Entry {
@@ -170,30 +162,22 @@ interface Entry {
 
 const node = (entry: Entry, out: 'right' | 'bottom' | undefined): FlowNode => {
   const { step } = entry;
-  const ends = { in: step.parent !== undefined, out };
-  return step.kind === 'token' && !entry.onSelect
-    ? {
-        id: step.id,
-        type: 'token',
-        position: { x: 0, y: 0 },
-        data: { ...ends, name: step.label },
-      }
-    : {
-        id: step.id,
-        type: 'item',
-        position: { x: 0, y: 0 },
-        data: {
-          ...ends,
-          label: step.label,
-          value: step.value,
-          swatch: step.swatch,
-          code: step.kind === 'token' || /(^|\/)v:/.test(step.id),
-          ...(entry.onSelect && {
-            pressed: entry.on,
-            onSelect: entry.onSelect,
-          }),
-        },
-      };
+  return {
+    id: step.id,
+    type: 'step',
+    position: { x: 0, y: 0 },
+    data: {
+      in: step.parent !== undefined,
+      out,
+      label: step.label,
+      text: step.text,
+      swatch: step.swatch,
+      // A variant or component name is prose; everything else is code.
+      code: step.token || step.label === 'Value',
+      copy: step.token && !entry.onSelect,
+      ...(entry.onSelect && { pressed: entry.on, onSelect: entry.onSelect }),
+    },
+  };
 };
 
 /** The steps a link leads to from one step, directly or further on. */
@@ -225,7 +209,7 @@ function columns(input: WideInput) {
     step,
     on: marked.has(step.id),
     ...(step.depth === base && {
-      onSelect: () => input.onPart(variant.parts.indexOf(step.token ?? '')),
+      onSelect: () => input.onPart(variant.parts.indexOf(step.key ?? '')),
     }),
   }));
   if (named)
@@ -234,16 +218,16 @@ function columns(input: WideInput) {
         step: {
           id: `v:${index}`,
           depth: 0,
-          kind: 'item',
-          label: entry.name ?? '',
+          label: 'Variant',
+          text: entry.name ?? '',
+          token: false,
         },
         on: index === input.variant,
         onSelect: () => input.onVariant(index),
       })
     );
-  const heads = named ? ['Variant', ...input.heads] : input.heads;
   const sources = new Set(links.map(([source]) => source));
-  return { entries, links, heads, sources };
+  return { entries, links, sources };
 }
 
 /**
@@ -252,7 +236,7 @@ function columns(input: WideInput) {
  * those reach. The path from the selected component token is marked.
  */
 export function wideGraph(input: WideInput): Graph {
-  const { entries, links, heads, sources } = columns(input);
+  const { entries, links, sources } = columns(input);
   const depths = [...new Set(entries.map((entry) => entry.step.depth))].sort();
   const rows = Math.max(
     ...depths.map(
@@ -267,21 +251,13 @@ export function wideGraph(input: WideInput): Graph {
     const width = Math.max(
       ...column.map((entry) => fit(entry.step, Boolean(entry.onSelect)))
     );
-    nodes.push({
-      id: `head:${depth}`,
-      type: 'head',
-      position: { x, y: 0 },
-      width,
-      height: 20,
-      data: { label: heads[depth] ?? '' },
-    });
     column.forEach((entry, index) => {
       nodes.push({
         ...node(entry, sources.has(entry.step.id) ? 'right' : undefined),
         // A shorter column is centered against the tallest one.
         position: {
           x,
-          y: HEAD + ((rows - column.length) / 2 + index) * PITCH,
+          y: ((rows - column.length) / 2 + index) * PITCH,
         },
         width,
         height: NODE,
@@ -299,10 +275,15 @@ export function wideGraph(input: WideInput): Graph {
       target: to,
       className: mark(on),
       zIndex: on ? 1 : 0,
-      ariaLabel: `${source?.step.label} to ${target?.step.label}`,
+      ariaLabel: `${source?.step.text} to ${target?.step.text}`,
     };
   });
-  return { nodes, edges, width: x - GAP, height: HEAD + rows * PITCH };
+  return {
+    nodes,
+    edges,
+    width: x - GAP,
+    height: (rows - 1) * PITCH + NODE,
+  };
 }
 
 /** One variant as a tree: each level sits indented under the one above. */
@@ -310,15 +291,22 @@ export function treeGraph(input: GraphInput, available: number): Graph {
   const { component, tokens } = input;
   const variant = component.variants[input.variant];
   const top: Step[] = [
-    { id: 'c', depth: 0, kind: 'item', label: component.name },
+    {
+      id: 'c',
+      depth: 0,
+      label: 'Component',
+      text: component.name,
+      token: false,
+    },
   ];
   if (variant.name !== null)
     top.push({
       id: 'v',
       parent: 'c',
       depth: 1,
-      kind: 'item',
-      label: variant.name,
+      label: 'Variant',
+      text: variant.name,
+      token: false,
     });
   const start = { parent: top[top.length - 1].id, depth: top.length };
   const walked = walk(variant.parts, tokens, start, false);
@@ -329,16 +317,17 @@ export function treeGraph(input: GraphInput, available: number): Graph {
   ];
   const sources = new Set(links.map(([source]) => source));
   const width = Math.min(Math.max(available, 272), 520);
-  const labels = new Map(steps.map((step) => [step.id, step.label]));
+  const labels = new Map(steps.map((step) => [step.id, step.text]));
   let y = 0;
   const nodes = steps.map((step) => {
-    const box = width - step.depth * INDENT;
-    // A name too long for its row wraps onto a second line.
-    const height = fit(step, false) > box ? NODE + LINE : NODE;
+    const room = width - step.depth * INDENT;
+    // A node is as wide as its text. A name too long for the row wraps
+    // onto a second line.
+    const box = Math.min(fit(step, false), room);
+    const height = fit(step, false) > room ? NODE + LINE : NODE;
     const placed = {
       ...node({ step, on: false }, sources.has(step.id) ? 'bottom' : undefined),
       position: { x: step.depth * INDENT, y },
-      // Every node ends at the same right edge.
       width: box,
       height,
     } as FlowNode;

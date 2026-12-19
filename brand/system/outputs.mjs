@@ -48,7 +48,7 @@ export function tokensCss() {
     color: (t) => `--wc-${t}`,
     shape: (t) => `--wc-radius-${t}`,
     space: (t) => `--wc-space-${t}`,
-    motion: (t) => `--wc-${t}`,
+    motion: (t) => `--wc-${motionName(t)}`,
   };
   const parts = uniqueTokens()
     .filter(({ kind }) => kind !== 'type')
@@ -68,10 +68,17 @@ export function tokensCss() {
   const rad = radius.map(([k, v]) => `  --wc-radius-${k}: ${v};`);
   const mot = [
     ...Object.entries(motion.easing).map(
-      ([k, [v]]) => `  --wc-ease-${k}: ${v};`
+      ([k, [v]]) => `  --wc-motion-easing-${k}: ${v};`
     ),
     ...Object.entries(motion.duration).map(
-      ([k, [v]]) => `  --wc-duration-${k}: ${v};`
+      ([k, [v]]) => `  --wc-motion-duration-${k}: ${v};`
+    ),
+    '  /* Earlier names for the motion tokens, kept so existing pages still work. */',
+    ...Object.keys(motion.easing).map(
+      (k) => `  --wc-ease-${k}: var(--wc-motion-easing-${k});`
+    ),
+    ...Object.keys(motion.duration).map(
+      (k) => `  --wc-duration-${k}: var(--wc-motion-duration-${k});`
     ),
   ];
   const type = typeScale.flatMap((r) => [
@@ -433,11 +440,28 @@ export function siteCssRegions() {
     ...Object.entries(spacing.roles).map(
       ([k, [step]]) => `  --spacing-${k}: var(--spacing-${step});`
     ),
+    // The framework supplies the other radius steps at the same sizes.
+    `  --radius-full: ${radius.find(([k]) => k === 'full')[1]};`,
+    ...uniqueTokens()
+      .filter(({ kind }) => kind === 'space' || kind === 'shape')
+      .map(
+        ({ name, kind, target }) =>
+          `  --${name}: var(--${kind === 'space' ? 'spacing' : 'radius'}-${target});`
+      ),
   ];
   const mot = [
     `  --ease-site: ${motion.easing.standard[0]};`,
     `  --ease-theme: ${motion.easing.theme[0]};`,
     `  --duration-theme: ${motion.duration.theme[0]};`,
+    ...Object.entries(motion.easing).map(
+      ([k, [v]]) => `  --motion-easing-${k}: ${v};`
+    ),
+    ...Object.entries(motion.duration).map(
+      ([k, [v]]) => `  --motion-duration-${k}: ${v};`
+    ),
+    ...uniqueTokens()
+      .filter(({ kind }) => kind === 'motion')
+      .map(({ name, target }) => `  --${name}: var(--${motionName(target)});`),
   ];
   return { colors, spacing: space, motion: mot };
 }
@@ -562,6 +586,7 @@ export function componentTokenList() {
                   .filter(Boolean)
                   .join('-'),
                 kind,
+                part: part[0].toUpperCase() + part.slice(1),
                 component: component.name,
                 group: component.group,
                 variant: variant === '' ? null : variant,
@@ -572,6 +597,12 @@ export function componentTokenList() {
     )
   );
 }
+
+/** A motion token's custom property, without its prefix. */
+const motionName = (target) =>
+  target.startsWith('duration-')
+    ? `motion-duration-${target.slice(9)}`
+    : `motion-easing-${target.slice(5)}`;
 
 /** Each component token once; variants repeat the ones they share. */
 const uniqueTokens = () => [
@@ -593,7 +624,9 @@ function tokenGraph() {
     if (found === undefined) throw new Error(`Unknown token: ${what}`);
     return found;
   };
-  const literal = (name, value, swatch) => ({
+  // Each token has a plain label for its level, then its name.
+  const literal = (label, name, value, swatch) => ({
+    label,
     name,
     links: [{ value, ...(swatch && { swatch }) }],
   });
@@ -605,16 +638,19 @@ function tokenGraph() {
         ['dark', dark],
       ]) {
         tokens[`palette.${tone}`] = literal(
+          'Palette',
           `--color-${tone}`,
           hexes[tone],
           hexes[tone]
         );
         tokens[`scheme.${name}.${scheme}`] = {
+          label: scheme === 'light' ? 'Light' : 'Dark',
           name: `--color-${name}-${scheme}`,
           links: [{ to: `palette.${tone}` }],
         };
       }
       tokens[`color.${name}`] = {
+        label: 'Role',
         name: `--color-${name}`,
         links: [{ to: `scheme.${name}.light` }, { to: `scheme.${name}.dark` }],
       };
@@ -625,15 +661,41 @@ function tokenGraph() {
         typeScale.find((entry) => entry.name === name),
         `type style ${name}`
       );
-      tokens['font.display'] = literal('--font-display', fonts.sans.family);
+      tokens['font.display'] = literal(
+        'Family',
+        '--font-display',
+        fonts.sans.family
+      );
+      const own = [
+        ['size', 'Size', `--text-${name}`, `${style.size}px`],
+        [
+          'line-height',
+          'Line height',
+          `--text-${name}--line-height`,
+          `${style.lineHeight}px`,
+        ],
+        [
+          'font-weight',
+          'Weight',
+          `--text-${name}--font-weight`,
+          String(style.weight),
+        ],
+        [
+          'letter-spacing',
+          'Letter spacing',
+          `--text-${name}--letter-spacing`,
+          style.letterSpacing,
+        ],
+      ];
+      for (const [key, label, token, value] of own)
+        tokens[`type.${name}.${key}`] = literal(label, token, value);
       tokens[`type.${name}`] = {
-        name: `--text-${name}`,
+        label: 'Type style',
+        // A type style is a class: it sets every property below at once.
+        name: `text-${name}`,
         links: [
-          { label: 'Family', to: 'font.display' },
-          { label: 'Size', value: `${style.size}px` },
-          { label: 'Line height', value: `${style.lineHeight}px` },
-          { label: 'Weight', value: String(style.weight) },
-          { label: 'Letter spacing', value: style.letterSpacing },
+          { to: 'font.display' },
+          ...own.map(([key]) => ({ to: `type.${name}.${key}` })),
         ],
       };
       return `type.${name}`;
@@ -643,16 +705,18 @@ function tokenGraph() {
         radius.find(([key]) => key === name),
         `radius ${name}`
       );
-      tokens[`radius.${name}`] = literal(`--radius-${name}`, value);
+      tokens[`radius.${name}`] = literal('Radius', `--radius-${name}`, value);
       return `radius.${name}`;
     },
     space(name) {
       const [step] = need(spacing.roles[name], `spacing role ${name}`);
       tokens[`space.${step}`] = literal(
+        'Step',
         `--spacing-${step}`,
         spacing.steps[step]
       );
       tokens[`space.${name}`] = {
+        label: 'Role',
         name: `--spacing-${name}`,
         links: [{ to: `space.${step}` }],
       };
@@ -663,7 +727,11 @@ function tokenGraph() {
         ? ['duration', name.slice(9)]
         : ['easing', name.slice(5)];
       const [value] = need(motion[set][key], `motion token ${name}`);
-      tokens[`motion.${name}`] = literal(`--${name}`, value);
+      tokens[`motion.${name}`] = literal(
+        set === 'duration' ? 'Duration' : 'Easing',
+        `--${motionName(name)}`,
+        value
+      );
       return `motion.${name}`;
     },
   };
@@ -671,6 +739,7 @@ function tokenGraph() {
   for (const entry of componentTokenList()) {
     const id = `component.${entry.name}`;
     tokens[id] = {
+      label: entry.part,
       name: `--${entry.name}`,
       links: [{ to: add[entry.kind](entry.target) }],
     };

@@ -164,6 +164,7 @@
   "tokenGraph": {
     "tokens": {
       "palette.green-42": {
+        "label": "Palette",
         "name": "--color-green-42",
         "links": [
           {
@@ -173,6 +174,7 @@
         ]
       },
       "scheme.primary.light": {
+        "label": "Light",
         "name": "--color-primary-light",
         "links": [
           {
@@ -181,6 +183,7 @@
         ]
       },
       "palette.green-80": {
+        "label": "Palette",
         "name": "--color-green-80",
         "links": [
           {
@@ -190,6 +193,7 @@
         ]
       },
       "scheme.primary.dark": {
+        "label": "Dark",
         "name": "--color-primary-dark",
         "links": [
           {
@@ -198,6 +202,7 @@
         ]
       },
       "color.primary": {
+        "label": "Role",
         "name": "--color-primary",
         "links": [
           {
@@ -209,6 +214,7 @@
         ]
       },
       "component.button-primary-container-color": {
+        "label": "Container",
         "name": "--button-primary-container-color",
         "links": [
           {
@@ -217,6 +223,7 @@
         ]
       },
       "palette.paper-99": {
+        "label": "Palette",
         "name": "--color-paper-99",
         "links": [
           {
@@ -226,6 +233,7 @@
         ]
       },
       "scheme.on-primary.light": {
+        "label": "Light",
         "name": "--color-on-primary-light",
         "links": [
           {
@@ -234,6 +242,7 @@
         ]
       },
       "palette.green-20": {
+        "label": "Palette",
         "name": "--color-green-20",
         "links": [
           {
@@ -243,6 +252,7 @@
         ]
       },
       "scheme.on-primary.dark": {
+        "label": "Dark",
         "name": "--color-on-primary-dark",
         "links": [
           {
@@ -251,6 +261,7 @@
         ]
       },
       "color.on-primary": {
+        "label": "Role",
         "name": "--color-on-primary",
         "links": [
           {
@@ -262,6 +273,7 @@
         ]
       },
       "component.button-primary-label-color": {
+        "label": "Label",
         "name": "--button-primary-label-color",
         "links": [
           {
@@ -270,6 +282,7 @@
         ]
       },
       "component.button-focus-ring-color": {
+        "label": "Focus ring",
         "name": "--button-focus-ring-color",
         "links": [
           {
@@ -278,6 +291,7 @@
         ]
       },
       "font.display": {
+        "label": "Family",
         "name": "--font-display",
         "links": [
           {
@@ -285,32 +299,65 @@
           }
         ]
       },
-      "type.label-large": {
+      "type.label-large.size": {
+        "label": "Size",
         "name": "--text-label-large",
         "links": [
           {
-            "label": "Family",
-            "to": "font.display"
-          },
-          {
-            "label": "Size",
             "value": "14px"
-          },
+          }
+        ]
+      },
+      "type.label-large.line-height": {
+        "label": "Line height",
+        "name": "--text-label-large--line-height",
+        "links": [
           {
-            "label": "Line height",
             "value": "20px"
-          },
+          }
+        ]
+      },
+      "type.label-large.font-weight": {
+        "label": "Weight",
+        "name": "--text-label-large--font-weight",
+        "links": [
           {
-            "label": "Weight",
             "value": "600"
-          },
+          }
+        ]
+      },
+      "type.label-large.letter-spacing": {
+        "label": "Letter spacing",
+        "name": "--text-label-large--letter-spacing",
+        "links": [
           {
-            "label": "Letter spacing",
             "value": "0.01em"
           }
         ]
       },
+      "type.label-large": {
+        "label": "Type style",
+        "name": "text-label-large",
+        "links": [
+          {
+            "to": "font.display"
+          },
+          {
+            "to": "type.label-large.size"
+          },
+          {
+            "to": "type.label-large.line-height"
+          },
+          {
+            "to": "type.label-large.font-weight"
+          },
+          {
+            "to": "type.label-large.letter-spacing"
+          }
+        ]
+      },
       "component.button-label-type": {
+        "label": "Label",
         "name": "--button-label-type",
         "links": [
           {
@@ -319,6 +366,7 @@
         ]
       },
       "radius.full": {
+        "label": "Radius",
         "name": "--radius-full",
         "links": [
           {
@@ -327,6 +375,7 @@
         ]
       },
       "component.button-container-shape": {
+        "label": "Container",
         "name": "--button-container-shape",
         "links": [
           {
@@ -335,6 +384,7 @@
         ]
       },
       "radius.lg": {
+        "label": "Radius",
         "name": "--radius-lg",
         "links": [
           {
@@ -343,6 +393,7 @@
         ]
       },
       "component.button-container-pressed-shape": {
+        "label": "Container, pressed",
         "name": "--button-container-pressed-shape",
         "links": [
           {
@@ -351,6 +402,7 @@
         ]
       },
       "space.lg": {
+        "label": "Step",
         "name": "--spacing-lg",
         "links": [
           {
@@ -359,6 +411,7 @@
         ]
       },
       "space.control-inline": {
+        "label": "Role",
         "name": "--spacing-control-inline",
         "links": [
           {
@@ -367,6 +420,7 @@
         ]
       },
       "component.button-inline-padding": {
+        "label": "Inline padding",
         "name": "--button-inline-padding",
         "links": [
           {
@@ -375,6 +429,7 @@
         ]
       },
       "space.sm": {
+        "label": "Step",
         "name": "--spacing-sm",
         "links": [
           {
@@ -383,6 +438,7 @@
         ]
       },
       "space.control-block": {
+        "label": "Role",
         "name": "--spacing-control-block",
         "links": [
           {
@@ -391,6 +447,7 @@
         ]
       },
       "component.button-block-padding": {
+        "label": "Block padding",
         "name": "--button-block-padding",
         "links": [
           {
@@ -399,6 +456,7 @@
         ]
       },
       "space.inline": {
+        "label": "Role",
         "name": "--spacing-inline",
         "links": [
           {
@@ -407,6 +465,7 @@
         ]
       },
       "component.button-icon-to-label": {
+        "label": "Icon to label",
         "name": "--button-icon-to-label",
         "links": [
           {
@@ -415,7 +474,8 @@
         ]
       },
       "motion.duration-effects": {
-        "name": "--duration-effects",
+        "label": "Duration",
+        "name": "--motion-duration-effects",
         "links": [
           {
             "value": "160ms"
@@ -423,6 +483,7 @@
         ]
       },
       "component.button-state-duration": {
+        "label": "State",
         "name": "--button-state-duration",
         "links": [
           {
@@ -431,7 +492,8 @@
         ]
       },
       "motion.ease-effects": {
-        "name": "--ease-effects",
+        "label": "Easing",
+        "name": "--motion-easing-effects",
         "links": [
           {
             "value": "cubic-bezier(0.2, 0, 0, 1)"
@@ -439,6 +501,7 @@
         ]
       },
       "component.button-state-easing": {
+        "label": "State",
         "name": "--button-state-easing",
         "links": [
           {
@@ -447,7 +510,8 @@
         ]
       },
       "motion.duration-shape": {
-        "name": "--duration-shape",
+        "label": "Duration",
+        "name": "--motion-duration-shape",
         "links": [
           {
             "value": "350ms"
@@ -455,6 +519,7 @@
         ]
       },
       "component.button-pressed-shape-duration": {
+        "label": "Pressed shape",
         "name": "--button-pressed-shape-duration",
         "links": [
           {
@@ -463,7 +528,8 @@
         ]
       },
       "motion.ease-standard": {
-        "name": "--ease-standard",
+        "label": "Easing",
+        "name": "--motion-easing-standard",
         "links": [
           {
             "value": "cubic-bezier(0.2, 0.8, 0.2, 1)"
@@ -471,6 +537,7 @@
         ]
       },
       "component.button-pressed-shape-easing": {
+        "label": "Pressed shape",
         "name": "--button-pressed-shape-easing",
         "links": [
           {
@@ -479,6 +546,7 @@
         ]
       },
       "palette.green-89": {
+        "label": "Palette",
         "name": "--color-green-89",
         "links": [
           {
@@ -488,6 +556,7 @@
         ]
       },
       "scheme.primary-container.light": {
+        "label": "Light",
         "name": "--color-primary-container-light",
         "links": [
           {
@@ -496,6 +565,7 @@
         ]
       },
       "scheme.primary-container.dark": {
+        "label": "Dark",
         "name": "--color-primary-container-dark",
         "links": [
           {
@@ -504,6 +574,7 @@
         ]
       },
       "color.primary-container": {
+        "label": "Role",
         "name": "--color-primary-container",
         "links": [
           {
@@ -515,6 +586,7 @@
         ]
       },
       "component.button-tonal-container-color": {
+        "label": "Container",
         "name": "--button-tonal-container-color",
         "links": [
           {
@@ -523,6 +595,7 @@
         ]
       },
       "palette.green-15": {
+        "label": "Palette",
         "name": "--color-green-15",
         "links": [
           {
@@ -532,6 +605,7 @@
         ]
       },
       "scheme.on-primary-container.light": {
+        "label": "Light",
         "name": "--color-on-primary-container-light",
         "links": [
           {
@@ -540,6 +614,7 @@
         ]
       },
       "palette.green-90": {
+        "label": "Palette",
         "name": "--color-green-90",
         "links": [
           {
@@ -549,6 +624,7 @@
         ]
       },
       "scheme.on-primary-container.dark": {
+        "label": "Dark",
         "name": "--color-on-primary-container-dark",
         "links": [
           {
@@ -557,6 +633,7 @@
         ]
       },
       "color.on-primary-container": {
+        "label": "Role",
         "name": "--color-on-primary-container",
         "links": [
           {
@@ -568,6 +645,7 @@
         ]
       },
       "component.button-tonal-label-color": {
+        "label": "Label",
         "name": "--button-tonal-label-color",
         "links": [
           {
@@ -576,6 +654,7 @@
         ]
       },
       "palette.stone-56": {
+        "label": "Palette",
         "name": "--color-stone-56",
         "links": [
           {
@@ -585,6 +664,7 @@
         ]
       },
       "scheme.outline.light": {
+        "label": "Light",
         "name": "--color-outline-light",
         "links": [
           {
@@ -593,6 +673,7 @@
         ]
       },
       "palette.stone-60": {
+        "label": "Palette",
         "name": "--color-stone-60",
         "links": [
           {
@@ -602,6 +683,7 @@
         ]
       },
       "scheme.outline.dark": {
+        "label": "Dark",
         "name": "--color-outline-dark",
         "links": [
           {
@@ -610,6 +692,7 @@
         ]
       },
       "color.outline": {
+        "label": "Role",
         "name": "--color-outline",
         "links": [
           {
@@ -621,6 +704,7 @@
         ]
       },
       "component.button-outlined-border-color": {
+        "label": "Border",
         "name": "--button-outlined-border-color",
         "links": [
           {
@@ -629,6 +713,7 @@
         ]
       },
       "palette.ink-13": {
+        "label": "Palette",
         "name": "--color-ink-13",
         "links": [
           {
@@ -638,6 +723,7 @@
         ]
       },
       "scheme.on-surface.light": {
+        "label": "Light",
         "name": "--color-on-surface-light",
         "links": [
           {
@@ -646,6 +732,7 @@
         ]
       },
       "palette.charcoal-90": {
+        "label": "Palette",
         "name": "--color-charcoal-90",
         "links": [
           {
@@ -655,6 +742,7 @@
         ]
       },
       "scheme.on-surface.dark": {
+        "label": "Dark",
         "name": "--color-on-surface-dark",
         "links": [
           {
@@ -663,6 +751,7 @@
         ]
       },
       "color.on-surface": {
+        "label": "Role",
         "name": "--color-on-surface",
         "links": [
           {
@@ -674,6 +763,7 @@
         ]
       },
       "component.button-outlined-label-color": {
+        "label": "Label",
         "name": "--button-outlined-label-color",
         "links": [
           {
@@ -682,6 +772,7 @@
         ]
       },
       "component.button-quiet-label-color": {
+        "label": "Label",
         "name": "--button-quiet-label-color",
         "links": [
           {
@@ -690,6 +781,7 @@
         ]
       },
       "palette.paper-92": {
+        "label": "Palette",
         "name": "--color-paper-92",
         "links": [
           {
@@ -699,6 +791,7 @@
         ]
       },
       "scheme.surface-container-high.light": {
+        "label": "Light",
         "name": "--color-surface-container-high-light",
         "links": [
           {
@@ -707,6 +800,7 @@
         ]
       },
       "palette.charcoal-17": {
+        "label": "Palette",
         "name": "--color-charcoal-17",
         "links": [
           {
@@ -716,6 +810,7 @@
         ]
       },
       "scheme.surface-container-high.dark": {
+        "label": "Dark",
         "name": "--color-surface-container-high-dark",
         "links": [
           {
@@ -724,6 +819,7 @@
         ]
       },
       "color.surface-container-high": {
+        "label": "Role",
         "name": "--color-surface-container-high",
         "links": [
           {
@@ -735,6 +831,7 @@
         ]
       },
       "component.button-quiet-container-hovered-color": {
+        "label": "Container, hovered",
         "name": "--button-quiet-container-hovered-color",
         "links": [
           {
@@ -743,6 +840,7 @@
         ]
       },
       "palette.sage-90": {
+        "label": "Palette",
         "name": "--color-sage-90",
         "links": [
           {
@@ -752,6 +850,7 @@
         ]
       },
       "scheme.secondary-container.light": {
+        "label": "Light",
         "name": "--color-secondary-container-light",
         "links": [
           {
@@ -760,6 +859,7 @@
         ]
       },
       "palette.sage-31": {
+        "label": "Palette",
         "name": "--color-sage-31",
         "links": [
           {
@@ -769,6 +869,7 @@
         ]
       },
       "scheme.secondary-container.dark": {
+        "label": "Dark",
         "name": "--color-secondary-container-dark",
         "links": [
           {
@@ -777,6 +878,7 @@
         ]
       },
       "color.secondary-container": {
+        "label": "Role",
         "name": "--color-secondary-container",
         "links": [
           {
@@ -788,6 +890,7 @@
         ]
       },
       "component.segmented-selected-container-color": {
+        "label": "Container",
         "name": "--segmented-selected-container-color",
         "links": [
           {
@@ -796,6 +899,7 @@
         ]
       },
       "palette.sage-24": {
+        "label": "Palette",
         "name": "--color-sage-24",
         "links": [
           {
@@ -805,6 +909,7 @@
         ]
       },
       "scheme.on-secondary-container.light": {
+        "label": "Light",
         "name": "--color-on-secondary-container-light",
         "links": [
           {
@@ -813,6 +918,7 @@
         ]
       },
       "palette.sage-89": {
+        "label": "Palette",
         "name": "--color-sage-89",
         "links": [
           {
@@ -822,6 +928,7 @@
         ]
       },
       "scheme.on-secondary-container.dark": {
+        "label": "Dark",
         "name": "--color-on-secondary-container-dark",
         "links": [
           {
@@ -830,6 +937,7 @@
         ]
       },
       "color.on-secondary-container": {
+        "label": "Role",
         "name": "--color-on-secondary-container",
         "links": [
           {
@@ -841,6 +949,7 @@
         ]
       },
       "component.segmented-selected-label-color": {
+        "label": "Label",
         "name": "--segmented-selected-label-color",
         "links": [
           {
@@ -849,6 +958,7 @@
         ]
       },
       "component.segmented-border-color": {
+        "label": "Border",
         "name": "--segmented-border-color",
         "links": [
           {
@@ -857,6 +967,7 @@
         ]
       },
       "component.segmented-container-shape": {
+        "label": "Container",
         "name": "--segmented-container-shape",
         "links": [
           {
@@ -865,6 +976,7 @@
         ]
       },
       "component.segmented-state-duration": {
+        "label": "State",
         "name": "--segmented-state-duration",
         "links": [
           {
@@ -873,6 +985,7 @@
         ]
       },
       "component.segmented-state-easing": {
+        "label": "State",
         "name": "--segmented-state-easing",
         "links": [
           {
@@ -881,6 +994,7 @@
         ]
       },
       "component.field-resting-border-color": {
+        "label": "Border",
         "name": "--field-resting-border-color",
         "links": [
           {
@@ -889,6 +1003,7 @@
         ]
       },
       "component.field-container-color": {
+        "label": "Container",
         "name": "--field-container-color",
         "links": [
           {
@@ -897,6 +1012,7 @@
         ]
       },
       "component.field-text-color": {
+        "label": "Text",
         "name": "--field-text-color",
         "links": [
           {
@@ -905,6 +1021,7 @@
         ]
       },
       "component.field-label-type": {
+        "label": "Label",
         "name": "--field-label-type",
         "links": [
           {
@@ -912,32 +1029,65 @@
           }
         ]
       },
-      "type.body-small": {
+      "type.body-small.size": {
+        "label": "Size",
         "name": "--text-body-small",
         "links": [
           {
-            "label": "Family",
-            "to": "font.display"
-          },
-          {
-            "label": "Size",
             "value": "14px"
-          },
+          }
+        ]
+      },
+      "type.body-small.line-height": {
+        "label": "Line height",
+        "name": "--text-body-small--line-height",
+        "links": [
           {
-            "label": "Line height",
             "value": "16px"
-          },
+          }
+        ]
+      },
+      "type.body-small.font-weight": {
+        "label": "Weight",
+        "name": "--text-body-small--font-weight",
+        "links": [
           {
-            "label": "Weight",
             "value": "400"
-          },
+          }
+        ]
+      },
+      "type.body-small.letter-spacing": {
+        "label": "Letter spacing",
+        "name": "--text-body-small--letter-spacing",
+        "links": [
           {
-            "label": "Letter spacing",
             "value": "0.04em"
           }
         ]
       },
+      "type.body-small": {
+        "label": "Type style",
+        "name": "text-body-small",
+        "links": [
+          {
+            "to": "font.display"
+          },
+          {
+            "to": "type.body-small.size"
+          },
+          {
+            "to": "type.body-small.line-height"
+          },
+          {
+            "to": "type.body-small.font-weight"
+          },
+          {
+            "to": "type.body-small.letter-spacing"
+          }
+        ]
+      },
       "component.field-help-text-type": {
+        "label": "Help text",
         "name": "--field-help-text-type",
         "links": [
           {
@@ -946,6 +1096,7 @@
         ]
       },
       "component.field-container-shape": {
+        "label": "Container",
         "name": "--field-container-shape",
         "links": [
           {
@@ -954,6 +1105,7 @@
         ]
       },
       "component.field-focus-duration": {
+        "label": "Focus",
         "name": "--field-focus-duration",
         "links": [
           {
@@ -962,6 +1114,7 @@
         ]
       },
       "component.field-focus-easing": {
+        "label": "Focus",
         "name": "--field-focus-easing",
         "links": [
           {
@@ -970,6 +1123,7 @@
         ]
       },
       "component.field-focused-border-color": {
+        "label": "Border",
         "name": "--field-focused-border-color",
         "links": [
           {
@@ -978,6 +1132,7 @@
         ]
       },
       "scheme.surface-container-lowest.light": {
+        "label": "Light",
         "name": "--color-surface-container-lowest-light",
         "links": [
           {
@@ -986,6 +1141,7 @@
         ]
       },
       "palette.charcoal-4": {
+        "label": "Palette",
         "name": "--color-charcoal-4",
         "links": [
           {
@@ -995,6 +1151,7 @@
         ]
       },
       "scheme.surface-container-lowest.dark": {
+        "label": "Dark",
         "name": "--color-surface-container-lowest-dark",
         "links": [
           {
@@ -1003,6 +1160,7 @@
         ]
       },
       "color.surface-container-lowest": {
+        "label": "Role",
         "name": "--color-surface-container-lowest",
         "links": [
           {
@@ -1014,6 +1172,7 @@
         ]
       },
       "component.menu-container-color": {
+        "label": "Container",
         "name": "--menu-container-color",
         "links": [
           {
@@ -1022,6 +1181,7 @@
         ]
       },
       "component.menu-text-color": {
+        "label": "Text",
         "name": "--menu-text-color",
         "links": [
           {
@@ -1030,6 +1190,7 @@
         ]
       },
       "palette.paper-89": {
+        "label": "Palette",
         "name": "--color-paper-89",
         "links": [
           {
@@ -1039,6 +1200,7 @@
         ]
       },
       "scheme.outline-variant.light": {
+        "label": "Light",
         "name": "--color-outline-variant-light",
         "links": [
           {
@@ -1047,6 +1209,7 @@
         ]
       },
       "palette.stone-30": {
+        "label": "Palette",
         "name": "--color-stone-30",
         "links": [
           {
@@ -1056,6 +1219,7 @@
         ]
       },
       "scheme.outline-variant.dark": {
+        "label": "Dark",
         "name": "--color-outline-variant-dark",
         "links": [
           {
@@ -1064,6 +1228,7 @@
         ]
       },
       "color.outline-variant": {
+        "label": "Role",
         "name": "--color-outline-variant",
         "links": [
           {
@@ -1075,6 +1240,7 @@
         ]
       },
       "component.menu-border-color": {
+        "label": "Border",
         "name": "--menu-border-color",
         "links": [
           {
@@ -1083,6 +1249,7 @@
         ]
       },
       "radius.xl": {
+        "label": "Radius",
         "name": "--radius-xl",
         "links": [
           {
@@ -1091,6 +1258,7 @@
         ]
       },
       "component.menu-container-shape": {
+        "label": "Container",
         "name": "--menu-container-shape",
         "links": [
           {
@@ -1099,6 +1267,7 @@
         ]
       },
       "component.check-on-fill-color": {
+        "label": "Fill",
         "name": "--check-on-fill-color",
         "links": [
           {
@@ -1107,6 +1276,7 @@
         ]
       },
       "component.check-on-mark-color": {
+        "label": "Mark",
         "name": "--check-on-mark-color",
         "links": [
           {
@@ -1115,6 +1285,7 @@
         ]
       },
       "component.check-toggle-duration": {
+        "label": "Toggle",
         "name": "--check-toggle-duration",
         "links": [
           {
@@ -1123,6 +1294,7 @@
         ]
       },
       "component.check-toggle-easing": {
+        "label": "Toggle",
         "name": "--check-toggle-easing",
         "links": [
           {
@@ -1131,6 +1303,7 @@
         ]
       },
       "component.check-off-border-color": {
+        "label": "Border",
         "name": "--check-off-border-color",
         "links": [
           {
@@ -1139,6 +1312,7 @@
         ]
       },
       "palette.stone-42": {
+        "label": "Palette",
         "name": "--color-stone-42",
         "links": [
           {
@@ -1148,6 +1322,7 @@
         ]
       },
       "scheme.on-surface-variant.light": {
+        "label": "Light",
         "name": "--color-on-surface-variant-light",
         "links": [
           {
@@ -1156,6 +1331,7 @@
         ]
       },
       "palette.stone-80": {
+        "label": "Palette",
         "name": "--color-stone-80",
         "links": [
           {
@@ -1165,6 +1341,7 @@
         ]
       },
       "scheme.on-surface-variant.dark": {
+        "label": "Dark",
         "name": "--color-on-surface-variant-dark",
         "links": [
           {
@@ -1173,6 +1350,7 @@
         ]
       },
       "color.on-surface-variant": {
+        "label": "Role",
         "name": "--color-on-surface-variant",
         "links": [
           {
@@ -1184,6 +1362,7 @@
         ]
       },
       "component.check-off-mark-color": {
+        "label": "Mark",
         "name": "--check-off-mark-color",
         "links": [
           {
@@ -1192,6 +1371,7 @@
         ]
       },
       "component.chip-container-color": {
+        "label": "Container",
         "name": "--chip-container-color",
         "links": [
           {
@@ -1200,6 +1380,7 @@
         ]
       },
       "component.chip-label-color": {
+        "label": "Label",
         "name": "--chip-label-color",
         "links": [
           {
@@ -1207,32 +1388,65 @@
           }
         ]
       },
-      "type.label-medium": {
+      "type.label-medium.size": {
+        "label": "Size",
         "name": "--text-label-medium",
         "links": [
           {
-            "label": "Family",
-            "to": "font.display"
-          },
-          {
-            "label": "Size",
             "value": "12px"
-          },
+          }
+        ]
+      },
+      "type.label-medium.line-height": {
+        "label": "Line height",
+        "name": "--text-label-medium--line-height",
+        "links": [
           {
-            "label": "Line height",
             "value": "16px"
-          },
+          }
+        ]
+      },
+      "type.label-medium.font-weight": {
+        "label": "Weight",
+        "name": "--text-label-medium--font-weight",
+        "links": [
           {
-            "label": "Weight",
             "value": "600"
-          },
+          }
+        ]
+      },
+      "type.label-medium.letter-spacing": {
+        "label": "Letter spacing",
+        "name": "--text-label-medium--letter-spacing",
+        "links": [
           {
-            "label": "Letter spacing",
             "value": "0.05em"
           }
         ]
       },
+      "type.label-medium": {
+        "label": "Type style",
+        "name": "text-label-medium",
+        "links": [
+          {
+            "to": "font.display"
+          },
+          {
+            "to": "type.label-medium.size"
+          },
+          {
+            "to": "type.label-medium.line-height"
+          },
+          {
+            "to": "type.label-medium.font-weight"
+          },
+          {
+            "to": "type.label-medium.letter-spacing"
+          }
+        ]
+      },
       "component.chip-label-type": {
+        "label": "Label",
         "name": "--chip-label-type",
         "links": [
           {
@@ -1241,6 +1455,7 @@
         ]
       },
       "component.chip-container-shape": {
+        "label": "Container",
         "name": "--chip-container-shape",
         "links": [
           {
@@ -1249,6 +1464,7 @@
         ]
       },
       "component.card-container-color": {
+        "label": "Container",
         "name": "--card-container-color",
         "links": [
           {
@@ -1257,6 +1473,7 @@
         ]
       },
       "component.card-text-color": {
+        "label": "Text",
         "name": "--card-text-color",
         "links": [
           {
@@ -1265,6 +1482,7 @@
         ]
       },
       "component.card-border-color": {
+        "label": "Border",
         "name": "--card-border-color",
         "links": [
           {
@@ -1273,6 +1491,7 @@
         ]
       },
       "radius.2xl": {
+        "label": "Radius",
         "name": "--radius-2xl",
         "links": [
           {
@@ -1281,6 +1500,7 @@
         ]
       },
       "component.card-container-shape": {
+        "label": "Container",
         "name": "--card-container-shape",
         "links": [
           {
@@ -1289,6 +1509,7 @@
         ]
       },
       "space.xl": {
+        "label": "Step",
         "name": "--spacing-xl",
         "links": [
           {
@@ -1297,6 +1518,7 @@
         ]
       },
       "space.panel": {
+        "label": "Role",
         "name": "--spacing-panel",
         "links": [
           {
@@ -1305,6 +1527,7 @@
         ]
       },
       "component.card-padding": {
+        "label": "Padding",
         "name": "--card-padding",
         "links": [
           {
@@ -1313,6 +1536,7 @@
         ]
       },
       "component.dialog-container-color": {
+        "label": "Container",
         "name": "--dialog-container-color",
         "links": [
           {
@@ -1321,6 +1545,7 @@
         ]
       },
       "component.dialog-text-color": {
+        "label": "Text",
         "name": "--dialog-text-color",
         "links": [
           {
@@ -1328,32 +1553,65 @@
           }
         ]
       },
-      "type.headline-small": {
+      "type.headline-small.size": {
+        "label": "Size",
         "name": "--text-headline-small",
         "links": [
           {
-            "label": "Family",
-            "to": "font.display"
-          },
-          {
-            "label": "Size",
             "value": "24px"
-          },
+          }
+        ]
+      },
+      "type.headline-small.line-height": {
+        "label": "Line height",
+        "name": "--text-headline-small--line-height",
+        "links": [
           {
-            "label": "Line height",
             "value": "32px"
-          },
+          }
+        ]
+      },
+      "type.headline-small.font-weight": {
+        "label": "Weight",
+        "name": "--text-headline-small--font-weight",
+        "links": [
           {
-            "label": "Weight",
             "value": "600"
-          },
+          }
+        ]
+      },
+      "type.headline-small.letter-spacing": {
+        "label": "Letter spacing",
+        "name": "--text-headline-small--letter-spacing",
+        "links": [
           {
-            "label": "Letter spacing",
             "value": "-0.025em"
           }
         ]
       },
+      "type.headline-small": {
+        "label": "Type style",
+        "name": "text-headline-small",
+        "links": [
+          {
+            "to": "font.display"
+          },
+          {
+            "to": "type.headline-small.size"
+          },
+          {
+            "to": "type.headline-small.line-height"
+          },
+          {
+            "to": "type.headline-small.font-weight"
+          },
+          {
+            "to": "type.headline-small.letter-spacing"
+          }
+        ]
+      },
       "component.dialog-title-type": {
+        "label": "Title",
         "name": "--dialog-title-type",
         "links": [
           {
@@ -1362,6 +1620,7 @@
         ]
       },
       "component.dialog-container-shape": {
+        "label": "Container",
         "name": "--dialog-container-shape",
         "links": [
           {
@@ -1370,6 +1629,7 @@
         ]
       },
       "palette.paper-94": {
+        "label": "Palette",
         "name": "--color-paper-94",
         "links": [
           {
@@ -1379,6 +1639,7 @@
         ]
       },
       "scheme.surface-container.light": {
+        "label": "Light",
         "name": "--color-surface-container-light",
         "links": [
           {
@@ -1387,6 +1648,7 @@
         ]
       },
       "palette.charcoal-12": {
+        "label": "Palette",
         "name": "--color-charcoal-12",
         "links": [
           {
@@ -1396,6 +1658,7 @@
         ]
       },
       "scheme.surface-container.dark": {
+        "label": "Dark",
         "name": "--color-surface-container-dark",
         "links": [
           {
@@ -1404,6 +1667,7 @@
         ]
       },
       "color.surface-container": {
+        "label": "Role",
         "name": "--color-surface-container",
         "links": [
           {
@@ -1415,6 +1679,7 @@
         ]
       },
       "component.panel-container-color": {
+        "label": "Container",
         "name": "--panel-container-color",
         "links": [
           {
@@ -1423,6 +1688,7 @@
         ]
       },
       "component.panel-text-color": {
+        "label": "Text",
         "name": "--panel-text-color",
         "links": [
           {
@@ -1431,6 +1697,7 @@
         ]
       },
       "component.panel-padding": {
+        "label": "Padding",
         "name": "--panel-padding",
         "links": [
           {
@@ -1439,6 +1706,7 @@
         ]
       },
       "component.table-container-color": {
+        "label": "Container",
         "name": "--table-container-color",
         "links": [
           {
@@ -1447,6 +1715,7 @@
         ]
       },
       "component.table-text-color": {
+        "label": "Text",
         "name": "--table-text-color",
         "links": [
           {
@@ -1455,6 +1724,7 @@
         ]
       },
       "component.table-header-text-color": {
+        "label": "Header text",
         "name": "--table-header-text-color",
         "links": [
           {
@@ -1463,6 +1733,7 @@
         ]
       },
       "component.table-row-divider-color": {
+        "label": "Row divider",
         "name": "--table-row-divider-color",
         "links": [
           {
@@ -1471,6 +1742,7 @@
         ]
       },
       "component.table-header-type": {
+        "label": "Header",
         "name": "--table-header-type",
         "links": [
           {
@@ -1479,6 +1751,7 @@
         ]
       },
       "component.table-container-shape": {
+        "label": "Container",
         "name": "--table-container-shape",
         "links": [
           {
@@ -1487,6 +1760,7 @@
         ]
       },
       "component.table-row-hovered-row-fill-color": {
+        "label": "Row fill",
         "name": "--table-row-hovered-row-fill-color",
         "links": [
           {
@@ -1495,6 +1769,7 @@
         ]
       },
       "component.code-container-color": {
+        "label": "Container",
         "name": "--code-container-color",
         "links": [
           {
@@ -1503,6 +1778,7 @@
         ]
       },
       "component.code-text-color": {
+        "label": "Text",
         "name": "--code-text-color",
         "links": [
           {
@@ -1511,6 +1787,7 @@
         ]
       },
       "component.code-container-shape": {
+        "label": "Container",
         "name": "--code-container-shape",
         "links": [
           {
@@ -1519,6 +1796,7 @@
         ]
       },
       "component.tabs-active-label-color": {
+        "label": "Label",
         "name": "--tabs-active-label-color",
         "links": [
           {
@@ -1527,6 +1805,7 @@
         ]
       },
       "component.tabs-active-indicator-color": {
+        "label": "Indicator",
         "name": "--tabs-active-indicator-color",
         "links": [
           {
@@ -1534,32 +1813,65 @@
           }
         ]
       },
-      "type.title-small": {
+      "type.title-small.size": {
+        "label": "Size",
         "name": "--text-title-small",
         "links": [
           {
-            "label": "Family",
-            "to": "font.display"
-          },
-          {
-            "label": "Size",
             "value": "14px"
-          },
+          }
+        ]
+      },
+      "type.title-small.line-height": {
+        "label": "Line height",
+        "name": "--text-title-small--line-height",
+        "links": [
           {
-            "label": "Line height",
             "value": "20px"
-          },
+          }
+        ]
+      },
+      "type.title-small.font-weight": {
+        "label": "Weight",
+        "name": "--text-title-small--font-weight",
+        "links": [
           {
-            "label": "Weight",
             "value": "500"
-          },
+          }
+        ]
+      },
+      "type.title-small.letter-spacing": {
+        "label": "Letter spacing",
+        "name": "--text-title-small--letter-spacing",
+        "links": [
           {
-            "label": "Letter spacing",
             "value": "0.01em"
           }
         ]
       },
+      "type.title-small": {
+        "label": "Type style",
+        "name": "text-title-small",
+        "links": [
+          {
+            "to": "font.display"
+          },
+          {
+            "to": "type.title-small.size"
+          },
+          {
+            "to": "type.title-small.line-height"
+          },
+          {
+            "to": "type.title-small.font-weight"
+          },
+          {
+            "to": "type.title-small.letter-spacing"
+          }
+        ]
+      },
       "component.tabs-label-type": {
+        "label": "Label",
         "name": "--tabs-label-type",
         "links": [
           {
@@ -1568,6 +1880,7 @@
         ]
       },
       "component.tabs-inactive-label-color": {
+        "label": "Label",
         "name": "--tabs-inactive-label-color",
         "links": [
           {
@@ -1576,6 +1889,7 @@
         ]
       },
       "palette.paper-96": {
+        "label": "Palette",
         "name": "--color-paper-96",
         "links": [
           {
@@ -1585,6 +1899,7 @@
         ]
       },
       "scheme.surface.light": {
+        "label": "Light",
         "name": "--color-surface-light",
         "links": [
           {
@@ -1593,6 +1908,7 @@
         ]
       },
       "palette.charcoal-6": {
+        "label": "Palette",
         "name": "--color-charcoal-6",
         "links": [
           {
@@ -1602,6 +1918,7 @@
         ]
       },
       "scheme.surface.dark": {
+        "label": "Dark",
         "name": "--color-surface-dark",
         "links": [
           {
@@ -1610,6 +1927,7 @@
         ]
       },
       "color.surface": {
+        "label": "Role",
         "name": "--color-surface",
         "links": [
           {
@@ -1621,6 +1939,7 @@
         ]
       },
       "component.top-bar-container-color": {
+        "label": "Container",
         "name": "--top-bar-container-color",
         "links": [
           {
@@ -1629,6 +1948,7 @@
         ]
       },
       "component.top-bar-text-color": {
+        "label": "Text",
         "name": "--top-bar-text-color",
         "links": [
           {
@@ -1636,32 +1956,65 @@
           }
         ]
       },
-      "type.title-large": {
+      "type.title-large.size": {
+        "label": "Size",
         "name": "--text-title-large",
         "links": [
           {
-            "label": "Family",
-            "to": "font.display"
-          },
-          {
-            "label": "Size",
             "value": "22px"
-          },
+          }
+        ]
+      },
+      "type.title-large.line-height": {
+        "label": "Line height",
+        "name": "--text-title-large--line-height",
+        "links": [
           {
-            "label": "Line height",
             "value": "28px"
-          },
+          }
+        ]
+      },
+      "type.title-large.font-weight": {
+        "label": "Weight",
+        "name": "--text-title-large--font-weight",
+        "links": [
           {
-            "label": "Weight",
             "value": "600"
-          },
+          }
+        ]
+      },
+      "type.title-large.letter-spacing": {
+        "label": "Letter spacing",
+        "name": "--text-title-large--letter-spacing",
+        "links": [
           {
-            "label": "Letter spacing",
             "value": "0em"
           }
         ]
       },
+      "type.title-large": {
+        "label": "Type style",
+        "name": "text-title-large",
+        "links": [
+          {
+            "to": "font.display"
+          },
+          {
+            "to": "type.title-large.size"
+          },
+          {
+            "to": "type.title-large.line-height"
+          },
+          {
+            "to": "type.title-large.font-weight"
+          },
+          {
+            "to": "type.title-large.letter-spacing"
+          }
+        ]
+      },
       "component.top-bar-title-type": {
+        "label": "Title",
         "name": "--top-bar-title-type",
         "links": [
           {
@@ -1670,6 +2023,7 @@
         ]
       },
       "palette.success-90": {
+        "label": "Palette",
         "name": "--color-success-90",
         "links": [
           {
@@ -1679,6 +2033,7 @@
         ]
       },
       "scheme.success-container.light": {
+        "label": "Light",
         "name": "--color-success-container-light",
         "links": [
           {
@@ -1687,6 +2042,7 @@
         ]
       },
       "palette.success-30": {
+        "label": "Palette",
         "name": "--color-success-30",
         "links": [
           {
@@ -1696,6 +2052,7 @@
         ]
       },
       "scheme.success-container.dark": {
+        "label": "Dark",
         "name": "--color-success-container-dark",
         "links": [
           {
@@ -1704,6 +2061,7 @@
         ]
       },
       "color.success-container": {
+        "label": "Role",
         "name": "--color-success-container",
         "links": [
           {
@@ -1715,6 +2073,7 @@
         ]
       },
       "component.badge-success-container-color": {
+        "label": "Container",
         "name": "--badge-success-container-color",
         "links": [
           {
@@ -1723,6 +2082,7 @@
         ]
       },
       "palette.success-10": {
+        "label": "Palette",
         "name": "--color-success-10",
         "links": [
           {
@@ -1732,6 +2092,7 @@
         ]
       },
       "scheme.on-success-container.light": {
+        "label": "Light",
         "name": "--color-on-success-container-light",
         "links": [
           {
@@ -1740,6 +2101,7 @@
         ]
       },
       "scheme.on-success-container.dark": {
+        "label": "Dark",
         "name": "--color-on-success-container-dark",
         "links": [
           {
@@ -1748,6 +2110,7 @@
         ]
       },
       "color.on-success-container": {
+        "label": "Role",
         "name": "--color-on-success-container",
         "links": [
           {
@@ -1759,6 +2122,7 @@
         ]
       },
       "component.badge-success-label-color": {
+        "label": "Label",
         "name": "--badge-success-label-color",
         "links": [
           {
@@ -1766,32 +2130,65 @@
           }
         ]
       },
-      "type.label-small": {
+      "type.label-small.size": {
+        "label": "Size",
         "name": "--text-label-small",
         "links": [
           {
-            "label": "Family",
-            "to": "font.display"
-          },
-          {
-            "label": "Size",
             "value": "11px"
-          },
+          }
+        ]
+      },
+      "type.label-small.line-height": {
+        "label": "Line height",
+        "name": "--text-label-small--line-height",
+        "links": [
           {
-            "label": "Line height",
             "value": "16px"
-          },
+          }
+        ]
+      },
+      "type.label-small.font-weight": {
+        "label": "Weight",
+        "name": "--text-label-small--font-weight",
+        "links": [
           {
-            "label": "Weight",
             "value": "600"
-          },
+          }
+        ]
+      },
+      "type.label-small.letter-spacing": {
+        "label": "Letter spacing",
+        "name": "--text-label-small--letter-spacing",
+        "links": [
           {
-            "label": "Letter spacing",
             "value": "0.025em"
           }
         ]
       },
+      "type.label-small": {
+        "label": "Type style",
+        "name": "text-label-small",
+        "links": [
+          {
+            "to": "font.display"
+          },
+          {
+            "to": "type.label-small.size"
+          },
+          {
+            "to": "type.label-small.line-height"
+          },
+          {
+            "to": "type.label-small.font-weight"
+          },
+          {
+            "to": "type.label-small.letter-spacing"
+          }
+        ]
+      },
       "component.badge-label-type": {
+        "label": "Label",
         "name": "--badge-label-type",
         "links": [
           {
@@ -1800,6 +2197,7 @@
         ]
       },
       "component.badge-container-shape": {
+        "label": "Container",
         "name": "--badge-container-shape",
         "links": [
           {
@@ -1808,6 +2206,7 @@
         ]
       },
       "palette.warning-90": {
+        "label": "Palette",
         "name": "--color-warning-90",
         "links": [
           {
@@ -1817,6 +2216,7 @@
         ]
       },
       "scheme.warning-container.light": {
+        "label": "Light",
         "name": "--color-warning-container-light",
         "links": [
           {
@@ -1825,6 +2225,7 @@
         ]
       },
       "palette.warning-30": {
+        "label": "Palette",
         "name": "--color-warning-30",
         "links": [
           {
@@ -1834,6 +2235,7 @@
         ]
       },
       "scheme.warning-container.dark": {
+        "label": "Dark",
         "name": "--color-warning-container-dark",
         "links": [
           {
@@ -1842,6 +2244,7 @@
         ]
       },
       "color.warning-container": {
+        "label": "Role",
         "name": "--color-warning-container",
         "links": [
           {
@@ -1853,6 +2256,7 @@
         ]
       },
       "component.badge-warning-container-color": {
+        "label": "Container",
         "name": "--badge-warning-container-color",
         "links": [
           {
@@ -1861,6 +2265,7 @@
         ]
       },
       "palette.warning-10": {
+        "label": "Palette",
         "name": "--color-warning-10",
         "links": [
           {
@@ -1870,6 +2275,7 @@
         ]
       },
       "scheme.on-warning-container.light": {
+        "label": "Light",
         "name": "--color-on-warning-container-light",
         "links": [
           {
@@ -1878,6 +2284,7 @@
         ]
       },
       "scheme.on-warning-container.dark": {
+        "label": "Dark",
         "name": "--color-on-warning-container-dark",
         "links": [
           {
@@ -1886,6 +2293,7 @@
         ]
       },
       "color.on-warning-container": {
+        "label": "Role",
         "name": "--color-on-warning-container",
         "links": [
           {
@@ -1897,6 +2305,7 @@
         ]
       },
       "component.badge-warning-label-color": {
+        "label": "Label",
         "name": "--badge-warning-label-color",
         "links": [
           {
@@ -1905,6 +2314,7 @@
         ]
       },
       "palette.info-90": {
+        "label": "Palette",
         "name": "--color-info-90",
         "links": [
           {
@@ -1914,6 +2324,7 @@
         ]
       },
       "scheme.info-container.light": {
+        "label": "Light",
         "name": "--color-info-container-light",
         "links": [
           {
@@ -1922,6 +2333,7 @@
         ]
       },
       "palette.info-30": {
+        "label": "Palette",
         "name": "--color-info-30",
         "links": [
           {
@@ -1931,6 +2343,7 @@
         ]
       },
       "scheme.info-container.dark": {
+        "label": "Dark",
         "name": "--color-info-container-dark",
         "links": [
           {
@@ -1939,6 +2352,7 @@
         ]
       },
       "color.info-container": {
+        "label": "Role",
         "name": "--color-info-container",
         "links": [
           {
@@ -1950,6 +2364,7 @@
         ]
       },
       "component.badge-info-container-color": {
+        "label": "Container",
         "name": "--badge-info-container-color",
         "links": [
           {
@@ -1958,6 +2373,7 @@
         ]
       },
       "palette.info-10": {
+        "label": "Palette",
         "name": "--color-info-10",
         "links": [
           {
@@ -1967,6 +2383,7 @@
         ]
       },
       "scheme.on-info-container.light": {
+        "label": "Light",
         "name": "--color-on-info-container-light",
         "links": [
           {
@@ -1975,6 +2392,7 @@
         ]
       },
       "scheme.on-info-container.dark": {
+        "label": "Dark",
         "name": "--color-on-info-container-dark",
         "links": [
           {
@@ -1983,6 +2401,7 @@
         ]
       },
       "color.on-info-container": {
+        "label": "Role",
         "name": "--color-on-info-container",
         "links": [
           {
@@ -1994,6 +2413,7 @@
         ]
       },
       "component.badge-info-label-color": {
+        "label": "Label",
         "name": "--badge-info-label-color",
         "links": [
           {
@@ -2002,6 +2422,7 @@
         ]
       },
       "palette.red-91": {
+        "label": "Palette",
         "name": "--color-red-91",
         "links": [
           {
@@ -2011,6 +2432,7 @@
         ]
       },
       "scheme.error-container.light": {
+        "label": "Light",
         "name": "--color-error-container-light",
         "links": [
           {
@@ -2019,6 +2441,7 @@
         ]
       },
       "palette.red-30": {
+        "label": "Palette",
         "name": "--color-red-30",
         "links": [
           {
@@ -2028,6 +2451,7 @@
         ]
       },
       "scheme.error-container.dark": {
+        "label": "Dark",
         "name": "--color-error-container-dark",
         "links": [
           {
@@ -2036,6 +2460,7 @@
         ]
       },
       "color.error-container": {
+        "label": "Role",
         "name": "--color-error-container",
         "links": [
           {
@@ -2047,6 +2472,7 @@
         ]
       },
       "component.badge-error-container-color": {
+        "label": "Container",
         "name": "--badge-error-container-color",
         "links": [
           {
@@ -2055,6 +2481,7 @@
         ]
       },
       "palette.red-12": {
+        "label": "Palette",
         "name": "--color-red-12",
         "links": [
           {
@@ -2064,6 +2491,7 @@
         ]
       },
       "scheme.on-error-container.light": {
+        "label": "Light",
         "name": "--color-on-error-container-light",
         "links": [
           {
@@ -2072,6 +2500,7 @@
         ]
       },
       "palette.red-90": {
+        "label": "Palette",
         "name": "--color-red-90",
         "links": [
           {
@@ -2081,6 +2510,7 @@
         ]
       },
       "scheme.on-error-container.dark": {
+        "label": "Dark",
         "name": "--color-on-error-container-dark",
         "links": [
           {
@@ -2089,6 +2519,7 @@
         ]
       },
       "color.on-error-container": {
+        "label": "Role",
         "name": "--color-on-error-container",
         "links": [
           {
@@ -2100,6 +2531,7 @@
         ]
       },
       "component.badge-error-label-color": {
+        "label": "Label",
         "name": "--badge-error-label-color",
         "links": [
           {
@@ -2108,6 +2540,7 @@
         ]
       },
       "component.notice-success-container-color": {
+        "label": "Container",
         "name": "--notice-success-container-color",
         "links": [
           {
@@ -2116,6 +2549,7 @@
         ]
       },
       "component.notice-success-label-color": {
+        "label": "Label",
         "name": "--notice-success-label-color",
         "links": [
           {
@@ -2124,6 +2558,7 @@
         ]
       },
       "component.notice-container-shape": {
+        "label": "Container",
         "name": "--notice-container-shape",
         "links": [
           {
@@ -2132,6 +2567,7 @@
         ]
       },
       "component.notice-warning-container-color": {
+        "label": "Container",
         "name": "--notice-warning-container-color",
         "links": [
           {
@@ -2140,6 +2576,7 @@
         ]
       },
       "component.notice-warning-label-color": {
+        "label": "Label",
         "name": "--notice-warning-label-color",
         "links": [
           {
@@ -2148,6 +2585,7 @@
         ]
       },
       "component.notice-info-container-color": {
+        "label": "Container",
         "name": "--notice-info-container-color",
         "links": [
           {
@@ -2156,6 +2594,7 @@
         ]
       },
       "component.notice-info-label-color": {
+        "label": "Label",
         "name": "--notice-info-label-color",
         "links": [
           {
@@ -2164,6 +2603,7 @@
         ]
       },
       "component.notice-error-container-color": {
+        "label": "Container",
         "name": "--notice-error-container-color",
         "links": [
           {
@@ -2172,6 +2612,7 @@
         ]
       },
       "component.notice-error-label-color": {
+        "label": "Label",
         "name": "--notice-error-label-color",
         "links": [
           {
@@ -2180,6 +2621,7 @@
         ]
       },
       "component.loading-placeholder-color": {
+        "label": "Placeholder",
         "name": "--loading-placeholder-color",
         "links": [
           {
@@ -2188,6 +2630,7 @@
         ]
       },
       "component.loading-progress-bar-color": {
+        "label": "Progress bar",
         "name": "--loading-progress-bar-color",
         "links": [
           {
@@ -2196,6 +2639,7 @@
         ]
       },
       "component.loading-progress-track-color": {
+        "label": "Progress track",
         "name": "--loading-progress-track-color",
         "links": [
           {
@@ -2204,6 +2648,7 @@
         ]
       },
       "component.loading-progress-track-shape": {
+        "label": "Progress track",
         "name": "--loading-progress-track-shape",
         "links": [
           {
@@ -2212,6 +2657,7 @@
         ]
       },
       "palette.green-38": {
+        "label": "Palette",
         "name": "--color-green-38",
         "links": [
           {
@@ -2221,6 +2667,7 @@
         ]
       },
       "scheme.chart-1.light": {
+        "label": "Light",
         "name": "--color-chart-1-light",
         "links": [
           {
@@ -2229,6 +2676,7 @@
         ]
       },
       "palette.green-82": {
+        "label": "Palette",
         "name": "--color-green-82",
         "links": [
           {
@@ -2238,6 +2686,7 @@
         ]
       },
       "scheme.chart-1.dark": {
+        "label": "Dark",
         "name": "--color-chart-1-dark",
         "links": [
           {
@@ -2246,6 +2695,7 @@
         ]
       },
       "color.chart-1": {
+        "label": "Role",
         "name": "--color-chart-1",
         "links": [
           {
@@ -2257,6 +2707,7 @@
         ]
       },
       "component.chart-series-1-color": {
+        "label": "Series 1",
         "name": "--chart-series-1-color",
         "links": [
           {
@@ -2265,6 +2716,7 @@
         ]
       },
       "palette.clay-54": {
+        "label": "Palette",
         "name": "--color-clay-54",
         "links": [
           {
@@ -2274,6 +2726,7 @@
         ]
       },
       "scheme.chart-2.light": {
+        "label": "Light",
         "name": "--color-chart-2-light",
         "links": [
           {
@@ -2282,6 +2735,7 @@
         ]
       },
       "palette.clay-66": {
+        "label": "Palette",
         "name": "--color-clay-66",
         "links": [
           {
@@ -2291,6 +2745,7 @@
         ]
       },
       "scheme.chart-2.dark": {
+        "label": "Dark",
         "name": "--color-chart-2-dark",
         "links": [
           {
@@ -2299,6 +2754,7 @@
         ]
       },
       "color.chart-2": {
+        "label": "Role",
         "name": "--color-chart-2",
         "links": [
           {
@@ -2310,6 +2766,7 @@
         ]
       },
       "component.chart-series-2-color": {
+        "label": "Series 2",
         "name": "--chart-series-2-color",
         "links": [
           {
@@ -2318,6 +2775,7 @@
         ]
       },
       "palette.blue-38": {
+        "label": "Palette",
         "name": "--color-blue-38",
         "links": [
           {
@@ -2327,6 +2785,7 @@
         ]
       },
       "scheme.chart-3.light": {
+        "label": "Light",
         "name": "--color-chart-3-light",
         "links": [
           {
@@ -2335,6 +2794,7 @@
         ]
       },
       "palette.blue-82": {
+        "label": "Palette",
         "name": "--color-blue-82",
         "links": [
           {
@@ -2344,6 +2804,7 @@
         ]
       },
       "scheme.chart-3.dark": {
+        "label": "Dark",
         "name": "--color-chart-3-dark",
         "links": [
           {
@@ -2352,6 +2813,7 @@
         ]
       },
       "color.chart-3": {
+        "label": "Role",
         "name": "--color-chart-3",
         "links": [
           {
@@ -2363,6 +2825,7 @@
         ]
       },
       "component.chart-series-3-color": {
+        "label": "Series 3",
         "name": "--chart-series-3-color",
         "links": [
           {
@@ -2371,6 +2834,7 @@
         ]
       },
       "palette.ochre-54": {
+        "label": "Palette",
         "name": "--color-ochre-54",
         "links": [
           {
@@ -2380,6 +2844,7 @@
         ]
       },
       "scheme.chart-4.light": {
+        "label": "Light",
         "name": "--color-chart-4-light",
         "links": [
           {
@@ -2388,6 +2853,7 @@
         ]
       },
       "palette.ochre-66": {
+        "label": "Palette",
         "name": "--color-ochre-66",
         "links": [
           {
@@ -2397,6 +2863,7 @@
         ]
       },
       "scheme.chart-4.dark": {
+        "label": "Dark",
         "name": "--color-chart-4-dark",
         "links": [
           {
@@ -2405,6 +2872,7 @@
         ]
       },
       "color.chart-4": {
+        "label": "Role",
         "name": "--color-chart-4",
         "links": [
           {
@@ -2416,6 +2884,7 @@
         ]
       },
       "component.chart-series-4-color": {
+        "label": "Series 4",
         "name": "--chart-series-4-color",
         "links": [
           {
@@ -2424,6 +2893,7 @@
         ]
       },
       "palette.plum-38": {
+        "label": "Palette",
         "name": "--color-plum-38",
         "links": [
           {
@@ -2433,6 +2903,7 @@
         ]
       },
       "scheme.chart-5.light": {
+        "label": "Light",
         "name": "--color-chart-5-light",
         "links": [
           {
@@ -2441,6 +2912,7 @@
         ]
       },
       "palette.plum-82": {
+        "label": "Palette",
         "name": "--color-plum-82",
         "links": [
           {
@@ -2450,6 +2922,7 @@
         ]
       },
       "scheme.chart-5.dark": {
+        "label": "Dark",
         "name": "--color-chart-5-dark",
         "links": [
           {
@@ -2458,6 +2931,7 @@
         ]
       },
       "color.chart-5": {
+        "label": "Role",
         "name": "--color-chart-5",
         "links": [
           {
@@ -2469,6 +2943,7 @@
         ]
       },
       "component.chart-series-5-color": {
+        "label": "Series 5",
         "name": "--chart-series-5-color",
         "links": [
           {
@@ -2477,6 +2952,7 @@
         ]
       },
       "palette.slate-54": {
+        "label": "Palette",
         "name": "--color-slate-54",
         "links": [
           {
@@ -2486,6 +2962,7 @@
         ]
       },
       "scheme.chart-6.light": {
+        "label": "Light",
         "name": "--color-chart-6-light",
         "links": [
           {
@@ -2494,6 +2971,7 @@
         ]
       },
       "palette.slate-66": {
+        "label": "Palette",
         "name": "--color-slate-66",
         "links": [
           {
@@ -2503,6 +2981,7 @@
         ]
       },
       "scheme.chart-6.dark": {
+        "label": "Dark",
         "name": "--color-chart-6-dark",
         "links": [
           {
@@ -2511,6 +2990,7 @@
         ]
       },
       "color.chart-6": {
+        "label": "Role",
         "name": "--color-chart-6",
         "links": [
           {
@@ -2522,6 +3002,7 @@
         ]
       },
       "component.chart-series-6-color": {
+        "label": "Series 6",
         "name": "--chart-series-6-color",
         "links": [
           {
@@ -2530,6 +3011,7 @@
         ]
       },
       "component.chart-gridline-color": {
+        "label": "Gridline",
         "name": "--chart-gridline-color",
         "links": [
           {
@@ -2538,6 +3020,7 @@
         ]
       },
       "component.chart-axis-label-color": {
+        "label": "Axis label",
         "name": "--chart-axis-label-color",
         "links": [
           {
@@ -2546,6 +3029,7 @@
         ]
       },
       "component.chart-axis-label-type": {
+        "label": "Axis label",
         "name": "--chart-axis-label-type",
         "links": [
           {
@@ -3790,7 +4274,7 @@
       {
         "label": "CSS custom properties",
         "href": "/brand/tokens/williecubed.css",
-        "bytes": 23012,
+        "bytes": 23625,
         "purpose": "Every token as a custom property, light and dark."
       },
       {

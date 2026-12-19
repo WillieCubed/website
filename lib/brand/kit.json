@@ -2,7 +2,7 @@
   "archive": {
     "label": "Download brand kit",
     "href": "/brand/williecubed-brand.zip",
-    "bytes": 6003392
+    "bytes": 6003722
   },
   "marks": [
     {
@@ -866,7 +866,7 @@
     {
       "label": "CSS custom properties",
       "href": "/brand/tokens/williecubed.css",
-      "bytes": 23012
+      "bytes": 23625
     }
   ],
   "appIcons": [

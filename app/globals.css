@@ -556,6 +556,25 @@
   --spacing-control-block: var(--spacing-sm);
   --spacing-control-inline: var(--spacing-lg);
   --spacing-panel: var(--spacing-xl);
+  --radius-full: 9999px;
+  --button-container-shape: var(--radius-full);
+  --button-container-pressed-shape: var(--radius-lg);
+  --button-inline-padding: var(--spacing-control-inline);
+  --button-block-padding: var(--spacing-control-block);
+  --button-icon-to-label: var(--spacing-inline);
+  --segmented-container-shape: var(--radius-full);
+  --field-container-shape: var(--radius-lg);
+  --menu-container-shape: var(--radius-xl);
+  --chip-container-shape: var(--radius-full);
+  --card-container-shape: var(--radius-2xl);
+  --card-padding: var(--spacing-panel);
+  --dialog-container-shape: var(--radius-2xl);
+  --panel-padding: var(--spacing-panel);
+  --table-container-shape: var(--radius-2xl);
+  --code-container-shape: var(--radius-lg);
+  --badge-container-shape: var(--radius-full);
+  --notice-container-shape: var(--radius-xl);
+  --loading-progress-track-shape: var(--radius-full);
   /* @generated brand:spacing end */
   --spacing-section-roomy: 2.5rem;
   --spacing-editor-clearance: 7rem;
@@ -592,6 +611,23 @@
   --ease-site: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-theme: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-theme: 520ms;
+  --motion-easing-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --motion-easing-theme: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-easing-effects: cubic-bezier(0.2, 0, 0, 1);
+  --motion-duration-effects: 160ms;
+  --motion-duration-shape: 350ms;
+  --motion-duration-transition: 420ms;
+  --motion-duration-theme: 520ms;
+  --button-state-duration: var(--motion-duration-effects);
+  --button-state-easing: var(--motion-easing-effects);
+  --button-pressed-shape-duration: var(--motion-duration-shape);
+  --button-pressed-shape-easing: var(--motion-easing-standard);
+  --segmented-state-duration: var(--motion-duration-effects);
+  --segmented-state-easing: var(--motion-easing-effects);
+  --field-focus-duration: var(--motion-duration-effects);
+  --field-focus-easing: var(--motion-easing-effects);
+  --check-toggle-duration: var(--motion-duration-effects);
+  --check-toggle-easing: var(--motion-easing-effects);
   /* @generated brand:motion end */
   --duration-cube-hold: 1200ms;
 }

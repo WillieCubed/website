@@ -121,7 +121,7 @@ pressed shape and focus treatment.
 
 Contact profiles are plain icons at every width; their names stay in the
 accessibility tree. Webrings form one compact toolbar. Where the footer's
-content is at least 760px wide it ends the contact row, 4px after Feeds;
+content is at least 800px wide it ends the contact row, 4px after Feeds;
 narrower footers place it under the row, anchored to the row's end edge. It is
 a quiet `surface-container` pill holding the label and one
 [connected button group](https://m3.material.io/components/button-groups/specs)

@@ -745,7 +745,7 @@
 /* Wide footers have room for the webrings at the end of the contact row,
    so the toolbar joins it instead of starting a second row. It then carries
    the row's end edge out to the sheet's edge. */
-@container footer (min-width: 760px) {
+@container footer (min-width: 800px) {
   .site-footer__brand,
   .site-footer .site-footer__pages {
     grid-column: 1 / 3;

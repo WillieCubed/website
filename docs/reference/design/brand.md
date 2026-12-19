@@ -14,14 +14,14 @@ downloads from `/brand`.
 
 ### Geometry and clear space
 
-A lockup combines the cube and a name into one supplied drawing. The gap
-between them also provides the measure for the empty space around the finished
-logo: _x_ is 25% of the cube's drawn height. Someone placing a lockup can see
-that unit in the drawing itself rather than needing an unrelated measurement.
+A lockup combines the cube and a name into one supplied drawing. The empty
+space around any finished logo is measured in one unit: _x_ is the drawn width
+of one side face of the cube, 42.9% of the cube's drawn height. Someone placing
+a logo can measure that unit on the artwork itself.
 
-In the generator, `GAP` sets the space between the cube and name, and
-`CLEAR_SPACE` uses the same value, 0.25. These “Usage rules” constants sit
-beside the geometry they measure, so a change to that relationship can update
+In the generator, `CLEAR_SPACE` is computed from the cube's own geometry, and
+`GAP` sets the space between the cube and name in a lockup. These “Usage rules”
+constants sit beside the geometry they measure, so a change to the cube updates
 both the drawing and its instructions.
 
 Every logo file is trimmed to its drawing. Measure clear space outward from
@@ -79,7 +79,7 @@ When changing geometry, review the diagram together with the file. A correct
 number rendered against an unexpected crop can still teach the wrong
 placement.
 
-### Rules for downloads, agents, and tools
+### Machine-readable rules
 
 `public/brand/guidelines.json` and `public/brand/guidelines.md` express the same
 rules with absolute URLs. Both are included in the kit zip, and `/llms.txt`
@@ -90,6 +90,89 @@ independent policy source.
 `public/brand/guide/` contains images used only by the page and stays out of
 the zip. That distinction keeps explanatory page graphics separate from the
 assets someone should use in their own work.
+
+## The design system
+
+[`brand/system/source.mjs`](../../../brand/system/source.mjs) holds the rest
+of the brand: color roles for light and dark, status and chart colors, spacing,
+radius, depth, motion, icons, two surface modes, component recipes, and the
+writing rules. Edit it, then run `pnpm brand:system`. That command writes:
+
+- `public/brand.md`: the whole system on one page, served at `/brand.md`.
+- `public/brand/DESIGN.md`: the same prose with YAML tokens, in the DESIGN.md
+  format.
+- `public/brand/tokens/`: CSS custom properties with `light-dark()` roles, and
+  W3C DTCG JSON.
+- `public/brand/examples/`: a reading page and an interactive page, each one
+  self-contained HTML file.
+- The marked regions of `app/globals.css`: the site's own colors, spacing, and
+  motion.
+- `lib/theme/tokens.ts`: colors for metadata, generated images, and plain
+  route-handler pages.
+- `lib/brand/system.json`: what the brand page shows beyond the logo kit: color
+  roles, chart colors, spacing, corners, motion, the two examples, and each
+  file's size.
+
+The brand has eight pages, listed in `lib/brand/pages.ts`. `/brand` is the
+overview: the kit download, the two examples, and every file once, under Files.
+Brand mark, colors, typography, spacing, shape, motion, and platform adaptation
+each have a page under `/brand/`.
+
+Each of those seven pages is a chapter. Its title and one-sentence subtitle
+come from `lib/brand/pages.ts`, and its body is the `content.mdx` beside its
+`page.tsx`. [`BrandChapter`](../../../components/brand/BrandChapter.tsx) reads
+the MDX's second and third-level headings and draws the sections, their ids,
+and the side list of what is on the page from them. A chapter's MDX can write
+only those two heading levels and paragraphs, and all of them get one style
+each, so a page cannot set its own text styles. Examples, tables, and
+downloads are components the MDX imports; they draw their specimens from the
+generated data and contain no section headings or introductions of their own.
+Section names follow Material Design 3's guidelines where the subject matches:
+Overview, Principles, a scale, Applying, Accessibility, Tokens.
+
+`components/brand/BrandShell.tsx` gives all eight pages the same top bar,
+whose menu moves between pages. Every section heading is a
+[`SectionHeading`](../../../components/brand/SectionHeading.tsx), which links
+to itself and copies its address. Tables are a
+[`DataTable`](../../../components/brand/DataTable.tsx): the name first, then
+what the value is for, then the token and value.
+
+On a wide window [`SectionNav`](../../../components/brand/SectionNav.tsx)
+lists a page's sections beside its content. It starts level with the first
+section heading, stays in view, and marks the section being read as the page
+scrolls. Its color change uses the effects duration and easing.
+
+Each token page has a graph from a component to literal values, drawn by
+[`TokenGraph`](../../../components/brand/TokenGraph.tsx) on xyflow
+([`TokenFlow`](../../../components/brand/TokenFlow.tsx)). Every level is a
+named token: a component token (`--button-primary-container-color`), a
+role (`--color-primary`), a scheme token (`--color-primary-light`), a
+palette token (`--color-green-42`), then the literal. Each node shows a
+plain label over the token name. The data is
+`componentTokens` and `palette` in `brand/system/source.mjs`, and the same
+tokens are generated into `app/globals.css` and the published CSS. Roles
+name palette tokens, never literal colors. When the columns don't fit, the
+selected variant is drawn as a tree.
+
+The site's stylesheet is an output like the others, so the site cannot use a
+color the published system does not describe. `tests/unit/brand/brand-system.test.mts`
+fails when any output differs from the source, when a text role drops below
+4.5:1 on its pair, or when a brand file names what it will be used for.
+
+### Why the brief is neutral
+
+The brief describes surfaces, components, and rules, never what someone
+will make with them. The same rules then apply to anything built in the
+brand. Instructions about when to use the brand belong wherever that work is
+set up, not in the brief.
+
+### Rebuilding the logo kit
+
+`pnpm brand:build` also writes the `public/brand/` files above and puts them,
+with `DESIGN.md` and the example pages, in `williecubed-brand.zip`.
+`pnpm brand:system` runs without Xcode: when a kit file changes, it rebuilds
+the zip from the files already in `public/brand/` and updates the byte counts
+the brand page prints.
 
 ## The site's own exception
 

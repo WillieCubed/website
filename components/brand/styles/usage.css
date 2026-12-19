@@ -3,7 +3,7 @@
 .brand-rule {
   margin-top: 32px;
 }
-.brand-rule > h4 {
+.brand-rule > h3 {
   margin: 0 0 8px;
   color: var(--color-ink);
   font-size: 17px;
@@ -15,7 +15,7 @@
   color: var(--color-ink);
   line-height: 1.65;
 }
-.brand-page h5 {
+.brand-page h4:where(:not([class*='text-'])) {
   margin: 0;
   color: var(--color-ink);
   font-size: 15px;
@@ -61,30 +61,37 @@
   stroke-dasharray: 4 3;
   vector-effect: non-scaling-stroke;
 }
-.brand-clear-space-unit {
-  fill: color-mix(in srgb, var(--brand-green) 22%, transparent);
-  stroke: var(--brand-green);
+/* Guides from the measured face up to its line in the band. */
+.brand-clear-space-guide {
+  fill: none;
+  stroke: var(--brand-ink);
+  stroke-dasharray: 2 3;
   vector-effect: non-scaling-stroke;
 }
 .brand-clear-space > span {
   position: absolute;
   translate: -50% -50%;
   color: var(--brand-ink);
-  font: italic 12px/1 var(--font-mono);
+  font: italic 600 13px/1 var(--font-mono);
   pointer-events: none;
 }
-/* A lockup keeps a readable band on a phone by scrolling in its card, like
-   the lockup previews above, instead of shrinking. */
-.brand-clear-space-wide .brand-preview {
-  display: flex;
-  justify-content: safe center;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
+/* A measured x sits beside its line rather than on it. */
+.brand-clear-space > span[data-side='upright'] {
+  translate: 8px -50%;
 }
+.brand-clear-space > span[data-side='level'] {
+  translate: -50% calc(-100% - 6px);
+}
+.brand-clear-space-measure {
+  fill: none;
+  stroke: var(--brand-ink);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+/* A lockup is drawn 150px tall where it fits, and scales down to the card's
+   width on a phone so the whole drawing stays in view. */
 .brand-clear-space-wide .brand-clear-space {
-  flex: none;
-  width: auto;
-  height: 150px;
+  width: min(100%, calc(150px * var(--clear-space-ratio)));
 }
 
 .brand-min-sizes {
@@ -158,33 +165,6 @@
   min-height: 120px;
 }
 
-.brand-selection {
-  display: grid;
-  gap: var(--spacing-inline);
-  max-width: 72ch;
-  margin: 0;
-  padding-left: 24px;
-  color: var(--color-ink);
-  list-style: decimal;
-}
-.brand-selection li::marker {
-  color: var(--color-muted);
-  font-family: var(--font-mono);
-  font-size: 13px;
-}
-.brand-selection strong {
-  display: block;
-  font-weight: 600;
-}
-.brand-selection span {
-  color: var(--color-muted);
-}
-.brand-selection a {
-  color: var(--color-ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 .brand-avoid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
@@ -224,8 +204,6 @@
   margin-bottom: 4px;
   color: var(--color-signal);
   font: 600 12px var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 .brand-avoid-rotate {
   rotate: 18deg;

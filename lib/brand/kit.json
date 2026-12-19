@@ -2,7 +2,7 @@
   "archive": {
     "label": "Download brand kit",
     "href": "/brand/williecubed-brand.zip",
-    "bytes": 5974037
+    "bytes": 6003722
   },
   "marks": [
     {
@@ -79,7 +79,7 @@
         "width": 512,
         "height": 512,
         "cube": { "x": 91.36, "y": 68.96, "width": 329.28, "height": 355.71 },
-        "clearSpace": { "x": 88.93, "ofWidth": 0.174, "ofHeight": 0.174 },
+        "clearSpace": { "x": 152.6, "ofWidth": 0.298, "ofHeight": 0.298 },
         "minSize": { "px": 16, "mm": 5 }
       }
     },
@@ -198,7 +198,7 @@
         "width": 403.52,
         "height": 435.92,
         "cube": { "x": 0, "y": 0, "width": 403.52, "height": 435.92 },
-        "clearSpace": { "x": 108.98, "ofWidth": 0.27, "ofHeight": 0.25 },
+        "clearSpace": { "x": 187.01, "ofWidth": 0.463, "ofHeight": 0.429 },
         "minSize": { "px": 16, "mm": 5 }
       }
     },
@@ -276,7 +276,7 @@
         "width": 403.52,
         "height": 435.92,
         "cube": { "x": 0, "y": 0, "width": 403.52, "height": 435.92 },
-        "clearSpace": { "x": 108.98, "ofWidth": 0.27, "ofHeight": 0.25 },
+        "clearSpace": { "x": 187.01, "ofWidth": 0.463, "ofHeight": 0.429 },
         "minSize": { "px": 16, "mm": 5 }
       }
     },
@@ -354,7 +354,7 @@
         "width": 403.52,
         "height": 435.92,
         "cube": { "x": 0, "y": 0, "width": 403.52, "height": 435.92 },
-        "clearSpace": { "x": 108.98, "ofWidth": 0.27, "ofHeight": 0.25 },
+        "clearSpace": { "x": 187.01, "ofWidth": 0.463, "ofHeight": 0.429 },
         "minSize": { "px": 16, "mm": 5 }
       }
     },
@@ -432,7 +432,7 @@
         "width": 403.52,
         "height": 435.92,
         "cube": { "x": 0, "y": 0, "width": 403.52, "height": 435.92 },
-        "clearSpace": { "x": 108.98, "ofWidth": 0.27, "ofHeight": 0.25 },
+        "clearSpace": { "x": 187.01, "ofWidth": 0.463, "ofHeight": 0.429 },
         "minSize": { "px": 16, "mm": 5 }
       }
     }
@@ -469,7 +469,7 @@
         "background": "light",
         "width": 508.8,
         "height": 73.16,
-        "clearSpace": { "x": 24.05, "ofWidth": 0.047, "ofHeight": 0.329 },
+        "clearSpace": { "x": 41.27, "ofWidth": 0.081, "ofHeight": 0.564 },
         "minSize": { "px": 16, "mm": 4 }
       }
     },
@@ -504,7 +504,7 @@
         "background": "dark",
         "width": 508.8,
         "height": 73.16,
-        "clearSpace": { "x": 24.05, "ofWidth": 0.047, "ofHeight": 0.329 },
+        "clearSpace": { "x": 41.27, "ofWidth": 0.081, "ofHeight": 0.564 },
         "minSize": { "px": 16, "mm": 4 }
       }
     },
@@ -540,7 +540,7 @@
         "width": 1163.72,
         "height": 180.01,
         "cube": { "x": -0.01, "y": 0, "width": 166.62, "height": 180 },
-        "clearSpace": { "x": 45, "ofWidth": 0.039, "ofHeight": 0.25 },
+        "clearSpace": { "x": 77.22, "ofWidth": 0.066, "ofHeight": 0.429 },
         "minSize": { "px": 24, "mm": 6 }
       }
     },
@@ -576,7 +576,7 @@
         "width": 1163.72,
         "height": 180.01,
         "cube": { "x": -0.01, "y": 0, "width": 166.62, "height": 180 },
-        "clearSpace": { "x": 45, "ofWidth": 0.039, "ofHeight": 0.25 },
+        "clearSpace": { "x": 77.22, "ofWidth": 0.066, "ofHeight": 0.429 },
         "minSize": { "px": 24, "mm": 6 }
       }
     },
@@ -612,7 +612,7 @@
         "width": 1813.3,
         "height": 180.01,
         "cube": { "x": -0.01, "y": 0, "width": 166.62, "height": 180 },
-        "clearSpace": { "x": 45, "ofWidth": 0.025, "ofHeight": 0.25 },
+        "clearSpace": { "x": 77.22, "ofWidth": 0.043, "ofHeight": 0.429 },
         "minSize": { "px": 24, "mm": 6 }
       }
     },
@@ -648,13 +648,13 @@
         "width": 1813.3,
         "height": 180.01,
         "cube": { "x": -0.01, "y": 0, "width": 166.62, "height": 180 },
-        "clearSpace": { "x": 45, "ofWidth": 0.025, "ofHeight": 0.25 },
+        "clearSpace": { "x": 77.22, "ofWidth": 0.043, "ofHeight": 0.429 },
         "minSize": { "px": 24, "mm": 6 }
       }
     }
   ],
   "usage": {
-    "clearSpace": 0.25,
+    "clearSpace": 0.429,
     "smallMaxPx": 48,
     "selection": [
       {
@@ -803,7 +803,7 @@
       {
         "label": "guidelines.md",
         "href": "/brand/guidelines.md",
-        "bytes": 10790
+        "bytes": 10765
       }
     ]
   },
@@ -861,12 +861,12 @@
     {
       "label": "Design tokens (DTCG JSON)",
       "href": "/brand/tokens/williecubed.tokens.json",
-      "bytes": 7596
+      "bytes": 34189
     },
     {
       "label": "CSS custom properties",
       "href": "/brand/tokens/williecubed.css",
-      "bytes": 3813
+      "bytes": 23625
     }
   ],
   "appIcons": [

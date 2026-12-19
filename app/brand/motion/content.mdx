@@ -1,0 +1,64 @@
+import {
+  ComponentExample,
+  DurationExamples,
+  EasingExamples,
+  MotionAvoid,
+  MotionPrinciples,
+  MotionTokens,
+  ReducedMotionExample,
+} from '@/components/brand/MotionSection';
+import TokenPath from '@/components/brand/TokenPath';
+
+## Overview
+
+A control changes when it is pressed, and an element travels from where it was to where it ends up. Nothing moves until someone acts, so movement on screen always means something happened.
+
+## Principles
+
+<MotionPrinciples />
+
+## Easing and duration
+
+Every change uses one of four durations and one of three easing curves.
+
+### Duration
+
+Each duration belongs to one kind of change, and larger changes take longer. Press Play to run an example, and press it again to run it back.
+
+<DurationExamples />
+
+### Easing
+
+Easing sets how a change speeds up and slows down. Each graph plots progress against time, and the marker under it travels on that curve.
+
+<EasingExamples />
+
+## Applying motion
+
+### Components
+
+A component moves only when it is used, and only the part that changed moves.
+
+<ComponentExample />
+
+A state change names one duration token and one easing token.
+
+<TokenPath kind="motion" />
+
+### What to avoid
+
+<MotionAvoid />
+
+## Accessibility
+
+### Reduced motion
+
+Some people ask their device to reduce motion. For them every change still happens, without the movement. Press Play on both to compare.
+
+<ReducedMotionExample />
+
+## Tokens
+
+Select a token or a value to copy it.
+
+<MotionTokens />

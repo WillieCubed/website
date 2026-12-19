@@ -1,0 +1,91 @@
+import {
+  ColorCharts,
+  ColorPalette,
+  ColorRoles,
+  ColorTokens,
+} from '@/components/brand/ColorParts';
+import {
+  ColorContent,
+  ColorGraphics,
+  ColorPrinciples,
+  ColorProportions,
+  ColorScenes,
+  ColorSurfaces,
+  ElevationNote,
+} from '@/components/brand/ColorUsage';
+import { ColorBasis } from '@/components/brand/ColorsSection';
+import TokenPath from '@/components/brand/TokenPath';
+
+## Overview
+
+Every color is assigned by role. A role names a job, such as the page, a card, or the main action, and carries a light and a dark value. A layout built from roles works in both schemes without anyone choosing a hex.
+
+Roles also make the system easy for an agent to apply. Picking the role for each element is enough to get a pleasant, consistent interface.
+
+<ColorBasis />
+
+## Principles
+
+<ColorPrinciples />
+
+## Applying color
+
+Most of a page is paper and ink. Green is the one accent, and it marks the action or link that matters most. Tray and mint sit behind things. Status and chart colors appear only with data.
+
+<ColorProportions />
+
+### Pages and interfaces
+
+<ColorScenes />
+
+### Surfaces and containers
+
+There are eight surface roles. Page, panel, card, and tray do most of the work and nest in this order. The difference in tone does the separating.
+
+<ColorSurfaces />
+
+### Elevation
+
+<ElevationNote />
+
+### Content
+
+Photos, covers, maps, and artwork bring their own color. Give them the room, run them to the edges where it fits, and keep everything around them tonal so the two don’t compete.
+
+<ColorContent />
+
+### Graphics
+
+The same colors work off the screen. On a poster, a cover, or a slide, one key color fills the whole sheet, the type is large, and the cube sits small in a corner. The four fields are green, mint, ink, and paper.
+
+<ColorGraphics />
+
+## Color system
+
+### How the system works
+
+Each part of a component names a color role. A role points to one palette token in light and another in dark, and a palette token holds the literal color. Choose a component, then follow a part to its value.
+
+<TokenPath kind="color" />
+
+### Key colors
+
+<ColorPalette />
+
+### Color roles
+
+Each role has a light and a dark value. Every fill is shown with the text color made for it, in the scheme on screen now.
+
+<ColorRoles />
+
+### Chart colors
+
+Six series colors, used in this order. Neighbors differ in lightness as well as hue, so a chart never depends on hue alone.
+
+<ColorCharts />
+
+## Tokens
+
+Select a value to copy it.
+
+<ColorTokens />

@@ -6,8 +6,8 @@
   "tokens": "https://willie.page/brand/tokens/williecubed.tokens.json",
   "clearSpace": {
     "unit": "x",
-    "ratio": 0.25,
-    "rule": "x is 25% of the cube’s drawn height. It is the same space that separates the cube from the name in every lockup. Every file ends where its drawing ends, so leave x clear outside the file’s edge on all four sides."
+    "ratio": 0.429,
+    "rule": "x is the width of one side face of the cube, which is 42.9% of the cube’s drawn height. Every file ends where its drawing ends, so leave x clear outside the file’s edge on all four sides."
   },
   "minimumSize": {
     "measure": "height",
@@ -164,9 +164,9 @@
       "width": 512,
       "height": 512,
       "clearSpace": {
-        "x": 88.93,
-        "ofWidth": 0.174,
-        "ofHeight": 0.174
+        "x": 152.6,
+        "ofWidth": 0.298,
+        "ofHeight": 0.298
       },
       "minSize": {
         "px": 16,
@@ -222,9 +222,9 @@
       "width": 403.52,
       "height": 435.92,
       "clearSpace": {
-        "x": 108.98,
-        "ofWidth": 0.27,
-        "ofHeight": 0.25
+        "x": 187.01,
+        "ofWidth": 0.463,
+        "ofHeight": 0.429
       },
       "minSize": {
         "px": 16,
@@ -260,9 +260,9 @@
       "width": 403.52,
       "height": 435.92,
       "clearSpace": {
-        "x": 108.98,
-        "ofWidth": 0.27,
-        "ofHeight": 0.25
+        "x": 187.01,
+        "ofWidth": 0.463,
+        "ofHeight": 0.429
       },
       "minSize": {
         "px": 16,
@@ -298,9 +298,9 @@
       "width": 403.52,
       "height": 435.92,
       "clearSpace": {
-        "x": 108.98,
-        "ofWidth": 0.27,
-        "ofHeight": 0.25
+        "x": 187.01,
+        "ofWidth": 0.463,
+        "ofHeight": 0.429
       },
       "minSize": {
         "px": 16,
@@ -336,9 +336,9 @@
       "width": 403.52,
       "height": 435.92,
       "clearSpace": {
-        "x": 108.98,
-        "ofWidth": 0.27,
-        "ofHeight": 0.25
+        "x": 187.01,
+        "ofWidth": 0.463,
+        "ofHeight": 0.429
       },
       "minSize": {
         "px": 16,
@@ -374,9 +374,9 @@
       "width": 508.8,
       "height": 73.16,
       "clearSpace": {
-        "x": 24.05,
-        "ofWidth": 0.047,
-        "ofHeight": 0.329
+        "x": 41.27,
+        "ofWidth": 0.081,
+        "ofHeight": 0.564
       },
       "minSize": {
         "px": 16,
@@ -399,9 +399,9 @@
       "width": 508.8,
       "height": 73.16,
       "clearSpace": {
-        "x": 24.05,
-        "ofWidth": 0.047,
-        "ofHeight": 0.329
+        "x": 41.27,
+        "ofWidth": 0.081,
+        "ofHeight": 0.564
       },
       "minSize": {
         "px": 16,
@@ -424,9 +424,9 @@
       "width": 1163.72,
       "height": 180.01,
       "clearSpace": {
-        "x": 45,
-        "ofWidth": 0.039,
-        "ofHeight": 0.25
+        "x": 77.22,
+        "ofWidth": 0.066,
+        "ofHeight": 0.429
       },
       "minSize": {
         "px": 24,
@@ -449,9 +449,9 @@
       "width": 1163.72,
       "height": 180.01,
       "clearSpace": {
-        "x": 45,
-        "ofWidth": 0.039,
-        "ofHeight": 0.25
+        "x": 77.22,
+        "ofWidth": 0.066,
+        "ofHeight": 0.429
       },
       "minSize": {
         "px": 24,
@@ -474,9 +474,9 @@
       "width": 1813.3,
       "height": 180.01,
       "clearSpace": {
-        "x": 45,
-        "ofWidth": 0.025,
-        "ofHeight": 0.25
+        "x": 77.22,
+        "ofWidth": 0.043,
+        "ofHeight": 0.429
       },
       "minSize": {
         "px": 24,
@@ -499,9 +499,9 @@
       "width": 1813.3,
       "height": 180.01,
       "clearSpace": {
-        "x": 45,
-        "ofWidth": 0.025,
-        "ofHeight": 0.25
+        "x": 77.22,
+        "ofWidth": 0.043,
+        "ofHeight": 0.429
       },
       "minSize": {
         "px": 24,

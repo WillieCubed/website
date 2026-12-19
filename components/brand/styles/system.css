@@ -1,0 +1,1779 @@
+/* The design system chapters: color roles, charts, space, shape, motion,
+   examples, and files. Every specimen is drawn with the token it names. */
+.brand-roles + .brand-roles {
+  margin-top: var(--spacing-xl);
+}
+.brand-roles > h4 {
+  margin: 0 0 var(--spacing-md);
+  color: var(--color-muted);
+  font-size: var(--text-label-large);
+  font-weight: 600;
+}
+.brand-roles ul,
+.brand-chart-colors,
+.brand-radii {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: var(--spacing-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.brand-chart-colors {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.5rem), 1fr));
+}
+.brand-radii {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+}
+.brand-roles li,
+.brand-chart-colors li,
+.brand-radii li {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-outline-variant);
+  padding-bottom: var(--spacing-lg);
+  border-radius: var(--radius-xl);
+  background: var(--color-tray);
+}
+.brand-roles li > :not(.brand-role-fill),
+.brand-chart-colors li > :not(span:first-child),
+.brand-radii li > :not(span:first-child) {
+  margin-inline: var(--spacing-lg);
+}
+.brand-role-fill {
+  display: flex;
+  align-items: flex-end;
+  height: 5rem;
+  margin-bottom: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: 1px solid var(--color-outline-variant);
+  font-size: var(--text-title-large);
+  font-weight: 600;
+}
+.brand-page
+  :is(.brand-roles, .brand-chart-colors, .brand-radii, .brand-rows)
+  code {
+  display: block;
+  color: var(--color-ink);
+  font-size: var(--text-label-medium);
+  overflow-wrap: anywhere;
+}
+.brand-roles p,
+.brand-chart-colors p,
+.brand-radii p {
+  margin: var(--spacing-xs) 0 0;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.brand-chart-colors li > span:first-child {
+  display: block;
+  height: 3rem;
+  margin-bottom: var(--spacing-md);
+}
+.brand-radii li > span:first-child {
+  display: block;
+  width: 6rem;
+  height: 3rem;
+  margin: var(--spacing-lg) var(--spacing-lg) var(--spacing-md);
+  background: var(--color-primary-container);
+}
+.brand-spec {
+  color: var(--color-muted);
+  font: 400 12px/18px var(--font-mono);
+}
+
+/* A name, its value, and what it is for, one per row. */
+.brand-rows {
+  display: grid;
+  gap: var(--spacing-md);
+  max-width: 44rem;
+  margin: 0;
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-xl);
+  background: var(--color-tray);
+  list-style: none;
+}
+.brand-rows li {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 7.5rem) 4rem minmax(0, 1fr);
+  gap: var(--spacing-md);
+  align-items: center;
+}
+.brand-rows.brand-motion li {
+  grid-template-columns: minmax(0, 7.5rem) 4rem minmax(0, 1fr);
+}
+.brand-rows p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.brand-spacing-bar {
+  display: block;
+  height: var(--spacing-lg);
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+}
+@media (max-width: 599px) {
+  .brand-rows {
+    gap: var(--spacing-lg);
+  }
+  .brand-rows li {
+    row-gap: var(--spacing-xs);
+  }
+  .brand-rows li,
+  .brand-rows.brand-motion li {
+    grid-template-columns: 3rem minmax(0, 1fr) auto;
+  }
+  .brand-rows.brand-motion li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .brand-rows p {
+    grid-column: 1 / -1;
+  }
+}
+
+/* A live example, scaled to half size so a whole screen fits in the card. */
+.brand-example-frame {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--color-ground);
+}
+.brand-example-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 200%;
+  height: 200%;
+  border: 0;
+  scale: 0.5;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.brand-files {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: var(--spacing-md);
+}
+.brand-files > section {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-xl);
+  background: var(--color-tray);
+}
+.brand-files p:not(.brand-downloads) {
+  margin: var(--spacing-xs) 0 var(--spacing-lg);
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.brand-files .brand-downloads {
+  margin: 0;
+}
+/* An example's own background can match the page, so its card is outlined. */
+.brand-example {
+  border: 1px solid var(--color-outline-variant);
+}
+
+/* The overview: one card per chapter. The logo's card takes a whole row and
+   the other four pair up. */
+.brand-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+@media (min-width: 700px) {
+  .brand-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .brand-overview-card:first-child {
+    grid-column: 1 / -1;
+  }
+}
+/* Seven chapters: the mark takes two columns, so both rows of four fill. */
+@media (min-width: 1000px) {
+  .brand-overview {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .brand-overview-card:first-child {
+    grid-column: span 2;
+  }
+  /* A quarter-width card is narrow, so its specimen steps down to fit. */
+  .brand-overview-type {
+    font-size: 56px;
+  }
+  .brand-overview-icons {
+    gap: var(--spacing-sm);
+  }
+  .brand-overview-icons img {
+    width: 48px;
+    height: 48px;
+  }
+}
+.brand-overview-spacing {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+.brand-overview-spacing span {
+  height: 4rem;
+  border-radius: var(--radius-sm);
+  background: var(--brand-green);
+}
+.brand-overview-motion {
+  width: 6rem;
+  height: 6rem;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+}
+.brand-overview-motion path:first-child {
+  stroke: var(--color-outline-variant);
+  stroke-width: 1;
+}
+.brand-overview-motion path:last-child {
+  stroke: var(--brand-green);
+  stroke-width: 3;
+}
+.brand-page .brand-overview-card {
+  color: var(--color-ink);
+  text-decoration: none;
+}
+.brand-overview-card .brand-preview {
+  overflow: hidden;
+}
+.brand-overview-caption {
+  padding: var(--spacing-lg);
+}
+.brand-page .brand-overview-card h2 {
+  margin: 0;
+  font-size: var(--text-title-large);
+  line-height: var(--text-title-large--line-height);
+  letter-spacing: normal;
+}
+.brand-overview-card:hover h2 {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.brand-overview-caption p {
+  margin: var(--spacing-xs) 0 0;
+  color: var(--color-muted);
+  font-size: var(--text-body-medium);
+}
+.brand-overview-lockup {
+  width: min(100%, 520px);
+  height: auto;
+}
+.brand-overview-card .brand-preview:has(.brand-overview-palette) {
+  padding: 0;
+}
+.brand-overview-palette {
+  display: flex;
+  align-self: stretch;
+  justify-self: stretch;
+}
+.brand-overview-palette span {
+  flex: 1;
+}
+.brand-overview-type {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-xl);
+  margin: 0;
+  color: var(--brand-ink);
+  font-size: 88px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.brand-overview-type .font-mono {
+  color: var(--brand-green);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.brand-overview-shapes,
+.brand-overview-icons {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-lg);
+}
+.brand-overview-shapes span {
+  flex: 0 1 56px;
+  aspect-ratio: 1;
+  background: var(--brand-green);
+}
+.brand-overview-icons img {
+  width: 72px;
+  height: 72px;
+}
+
+/* The table. Its name, the search field, and the group filter share one
+   row, then the rows sit on a card that scrolls sideways when its columns
+   need more room. */
+.brand-table {
+  padding: var(--spacing-lg) var(--spacing-xl) var(--spacing-xl);
+  border-radius: var(--radius-2xl);
+  background: var(--color-card);
+}
+.brand-table + .brand-table {
+  margin-top: var(--spacing-lg);
+}
+.brand-table-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm) var(--spacing-lg);
+  min-height: 40px;
+}
+.brand-table-caption {
+  margin: 0 auto 0 0;
+  color: var(--color-ink);
+  font-size: var(--text-title-medium);
+  font-weight: 600;
+}
+.brand-table-search {
+  display: flex;
+  flex: 0 1 14rem;
+  align-items: center;
+  gap: var(--spacing-sm);
+  max-width: 20rem;
+  min-height: 40px;
+  padding-inline: var(--spacing-md);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-container-high);
+  color: var(--color-muted);
+}
+.brand-table-search:focus-within {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -1px;
+}
+.brand-table-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--text-body-small);
+}
+.brand-table-search input::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}
+.brand-table-groups {
+  display: flex;
+  overflow-x: auto;
+  max-width: 100%;
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-3xl);
+  scrollbar-width: none;
+}
+.brand-table-groups button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--spacing-xs);
+  min-height: 38px;
+  padding: 0 var(--spacing-lg);
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  font-size: var(--text-label-large);
+  font-weight: 600;
+  cursor: pointer;
+}
+.brand-table-groups button + button {
+  border-inline-start: 1px solid var(--color-outline);
+}
+.brand-table-groups button:hover {
+  background: var(--color-surface-container-high);
+}
+.brand-table-groups button[aria-pressed='true'] {
+  background: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+}
+.brand-table-groups button:focus-visible,
+.brand-table thead button:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: -3px;
+}
+.brand-table-scroll {
+  overflow-x: auto;
+  margin-top: var(--spacing-md);
+}
+.brand-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-body-small);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+.brand-table :is(th, td) {
+  padding: var(--spacing-md) var(--spacing-xl) var(--spacing-md) 0;
+  border-bottom: 1px solid var(--color-outline-variant);
+  vertical-align: baseline;
+}
+.brand-table :is(th, td):last-child {
+  padding-right: 0;
+}
+.brand-table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.brand-table tbody tr:hover {
+  background: var(--color-surface-container-high);
+}
+.brand-table thead th {
+  border-bottom-color: var(--color-outline);
+  color: var(--color-muted);
+  font-size: var(--text-label-medium);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.brand-table thead button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.brand-table thead button:hover,
+.brand-table thead th[aria-sort] button {
+  color: var(--color-ink);
+}
+/* The arrow shows only on the sorted column, and points the way it sorts. */
+.brand-table-sort {
+  display: inline-flex;
+  opacity: 0;
+}
+.brand-table thead button:hover .brand-table-sort {
+  opacity: 0.5;
+}
+.brand-table-sort[data-direction] {
+  opacity: 1;
+}
+.brand-table-sort[data-direction='ascending'] {
+  rotate: 180deg;
+}
+.brand-table [data-numeric] {
+  text-align: right;
+}
+.brand-table tbody th {
+  color: var(--color-ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.brand-table td {
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+.brand-table td[data-prose] {
+  min-width: 14rem;
+  color: var(--color-muted);
+  white-space: normal;
+}
+.brand-table code {
+  font-family: var(--font-mono);
+  font-size: var(--text-label-medium);
+  white-space: nowrap;
+}
+.brand-table-empty {
+  margin: var(--spacing-lg) 0 0;
+  color: var(--color-muted);
+  font-size: var(--text-body-small);
+}
+.brand-table-sample {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  white-space: nowrap;
+}
+.brand-table-bar {
+  block-size: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+}
+.brand-table-corner {
+  inline-size: 28px;
+  block-size: 28px;
+  border: 2px solid var(--color-accent);
+  background: var(--color-primary-container);
+}
+.brand-table-hex {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+.brand-table-hex > span {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 0 1px var(--color-outline-variant);
+}
+/* A chapter never grows past its column, so a wide table scrolls in its
+   card. */
+.brand-sections > * {
+  min-width: 0;
+}
+
+/* A value that copies itself. The icon marks it as a control. */
+.brand-copy-value {
+  /* Holds its hidden status text, so the text scrolls with the table. */
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  min-height: 32px;
+  padding: 0 var(--spacing-sm);
+  margin-inline-start: calc(-1 * var(--spacing-sm));
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: none;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.brand-copy-value svg {
+  flex: none;
+  color: var(--color-muted);
+}
+.brand-copy-value:hover {
+  background: var(--color-surface-container-high);
+}
+.brand-copy-value:hover svg,
+.brand-copy-value[data-status='copied'] svg {
+  color: var(--color-accent);
+}
+/* An outline role is shown as the edge of a box on the page surface. */
+.brand-role-line {
+  align-items: stretch;
+  background: var(--color-surface);
+}
+.brand-role-line > span {
+  flex: 1;
+  border: 2px solid;
+  border-radius: var(--radius-lg);
+}
+.brand-copy-value:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.brand-page :is(.brand-roles h5, .brand-chart-colors h4) {
+  margin-block: 0;
+  color: var(--color-ink);
+  font-size: var(--text-title-medium);
+  font-weight: 600;
+}
+.brand-page :is(.brand-roles, .brand-chart-colors) li code {
+  margin-top: var(--spacing-xs);
+  color: var(--color-muted);
+}
+
+/* How color is used: the share each color takes, then two small scenes, each
+   shown in light and in dark. */
+.brand-color-shares {
+  margin: 0 0 var(--spacing-xl);
+}
+.brand-color-shares > div {
+  display: flex;
+  overflow: hidden;
+  height: 3rem;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-xl);
+}
+.brand-color-shares figcaption {
+  margin-top: var(--spacing-sm);
+  color: var(--color-muted);
+  font-size: var(--text-body-small);
+}
+/* The drawing takes the spare height, so captions line up across a row. */
+.brand-color-figure {
+  grid-template-rows: 1fr auto;
+  border: 1px solid var(--color-outline-variant);
+}
+.brand-color-scenes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 600px) {
+  .brand-color-scenes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.brand-color-scene {
+  display: grid;
+  align-content: center;
+  gap: var(--spacing-md);
+  min-width: 0;
+  padding: var(--spacing-xl);
+  background: var(--scene-surface);
+  color: var(--scene-on-surface);
+}
+.brand-color-scene p {
+  margin: 0;
+}
+.brand-scene-meta {
+  color: var(--scene-on-surface-variant);
+  font-size: var(--text-label-medium);
+}
+.brand-scene-title {
+  font-size: var(--text-title-large);
+  line-height: var(--text-title-large--line-height);
+  font-weight: 600;
+  text-wrap: balance;
+}
+.brand-scene-body {
+  font-size: var(--text-body-small);
+  line-height: 1.5;
+}
+.brand-scene-link {
+  color: var(--scene-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.brand-scene-actions,
+.brand-scene-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: var(--text-label-medium);
+  font-weight: 600;
+}
+.brand-scene-button,
+.brand-scene-quiet,
+.brand-scene-chips span,
+.brand-scene-status {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-3xl);
+}
+.brand-scene-button {
+  background: var(--scene-primary);
+  color: var(--scene-on-primary);
+}
+.brand-scene-quiet {
+  color: var(--scene-primary);
+}
+.brand-scene-chips span {
+  background: var(--scene-surface-container-high);
+  color: var(--scene-on-surface-variant);
+}
+.brand-scene-chips span[data-selected] {
+  background: var(--scene-primary-container);
+  color: var(--scene-on-primary-container);
+}
+.brand-scene-status[data-status='success'] {
+  background: var(--scene-success-container);
+  color: var(--scene-on-success-container);
+}
+.brand-scene-status[data-status='warning'] {
+  background: var(--scene-warning-container);
+  color: var(--scene-on-warning-container);
+}
+.brand-scene-panel {
+  display: grid;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-xl);
+  background: var(--scene-surface-container-high);
+}
+.brand-scene-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--spacing-xs);
+  height: 56px;
+  margin-top: var(--spacing-sm);
+}
+.brand-scene-bars span {
+  flex: 1;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+
+/* A chapter's title block: the page name, then one sentence, above all
+   of the page's sections. */
+.brand-chapter-title {
+  min-width: 0;
+}
+.brand-chapter-title h1 {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--text-display-small);
+  line-height: var(--text-display-small--line-height);
+  font-weight: 600;
+  letter-spacing: var(--text-display-small--letter-spacing);
+  text-wrap: balance;
+}
+.brand-chapter-title p {
+  max-width: 44rem;
+  margin: var(--spacing-sm) 0 0;
+  color: var(--color-muted);
+  font-size: var(--text-title-large);
+  line-height: var(--text-title-large--line-height);
+  text-wrap: balance;
+}
+.brand-chapter > section:first-child {
+  margin-top: 0;
+}
+
+/* Every paragraph a chapter's MDX writes. */
+.brand-text {
+  max-width: 44rem;
+  margin: 0 0 var(--spacing-lg);
+  color: var(--color-ink);
+  font-size: var(--text-body-medium);
+  line-height: var(--text-body-large--line-height);
+  text-wrap: pretty;
+}
+.brand-text a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.brand-text + :not(.brand-text) {
+  margin-top: var(--spacing-xl);
+}
+
+/* A third-level section inside a chapter's section. */
+.brand-part {
+  margin-top: var(--spacing-2xl);
+}
+.brand-page .brand-heading[data-level='sub'] {
+  margin: 0 0 var(--spacing-md);
+  font-size: var(--text-title-medium);
+  line-height: var(--text-title-medium--line-height);
+  font-weight: 600;
+  letter-spacing: normal;
+}
+
+/* The four surfaces, each nested in the one before. */
+.brand-surface-figure {
+  margin-bottom: var(--spacing-md);
+}
+.brand-surface-scene {
+  min-height: 0;
+}
+.brand-surface-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--spacing-xs) var(--spacing-sm);
+  font-size: var(--text-label-large);
+  font-weight: 600;
+}
+.brand-surface-label code {
+  color: var(--scene-on-surface-variant);
+  font-family: var(--font-mono);
+  font-size: var(--text-label-small);
+  font-weight: 400;
+}
+.brand-surface-panel,
+.brand-surface-card,
+.brand-surface-tray {
+  display: grid;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-xl);
+}
+.brand-surface-panel {
+  background: var(--scene-surface-container);
+}
+.brand-surface-card {
+  background: var(--scene-surface-container-lowest);
+}
+.brand-surface-tray {
+  background: var(--scene-surface-container-high);
+}
+
+/* The surface picker: a button per surface, in that surface's own color,
+   over the details of the one selected. */
+.brand-surface-picker {
+  display: grid;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-2xl);
+  background: var(--color-card);
+}
+.brand-surface-picks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-sm);
+}
+@media (min-width: 700px) {
+  .brand-surface-picks {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.brand-surface-picks button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  min-height: 48px;
+  padding: 0 var(--spacing-lg);
+  border: 1px solid var(--color-outline);
+  border-radius: 999px;
+  font: inherit;
+  font-size: var(--text-label-large);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color var(--effects-duration, 160ms)
+    var(--effects-easing, ease);
+}
+.brand-surface-picks button[aria-pressed='true'] {
+  border-color: var(--color-primary);
+  outline: 1px solid var(--color-primary);
+}
+.brand-surface-picks button:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+.brand-surface-detail {
+  display: grid;
+  gap: var(--spacing-md);
+}
+.brand-page .brand-surface-detail h4 {
+  margin: 0;
+  font-size: var(--text-title-medium);
+  line-height: var(--text-title-medium--line-height);
+  font-weight: 600;
+  letter-spacing: normal;
+}
+.brand-surface-detail > p {
+  /* Two lines on a phone, so the card keeps its height between surfaces. */
+  min-height: calc(3 * var(--text-body-medium--line-height));
+  margin: 0;
+  color: var(--color-muted);
+}
+@media (min-width: 700px) {
+  .brand-surface-detail > p {
+    min-height: 0;
+  }
+}
+.brand-surface-detail dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: var(--spacing-sm) var(--spacing-xl);
+  margin: 0;
+}
+.brand-surface-detail dl > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+.brand-surface-detail dt {
+  color: var(--color-muted);
+  font-size: var(--text-label-large);
+}
+.brand-surface-detail dd {
+  margin: 0;
+}
+.brand-surface-previews {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-sm);
+}
+.brand-surface-previews p {
+  margin: 0;
+  padding: var(--spacing-lg);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-xl);
+  font-size: var(--text-label-large);
+  font-weight: 600;
+}
+
+/* The color path, drawn as a graph with xyflow: a node for each component,
+   role, and pair of values. The frame holds the graph's height before the
+   graph loads, so nothing below it moves. */
+.brand-graph {
+  display: grid;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-2xl);
+  background: var(--color-card);
+}
+@media (max-width: 599px) {
+  .brand-graph {
+    padding: var(--spacing-md);
+  }
+}
+.brand-graph-frame {
+  min-height: var(--graph-height);
+  overflow-x: auto;
+}
+.brand-flow {
+  margin-inline: auto;
+}
+/* The graph sits on its card, not on xyflow's own background. */
+.brand-flow .react-flow {
+  background: none;
+}
+.brand-graph[data-layout='tree'] .brand-flow {
+  margin-inline: 0;
+}
+/* Nothing drags or pans, so only the controls inside nodes take the pointer
+   and the page scrolls and selects text as usual. */
+.brand-flow .react-flow__pane {
+  pointer-events: none;
+}
+.brand-flow .react-flow__node {
+  /* xyflow turns the pointer off inline on nodes that can't be dragged. */
+  pointer-events: auto !important;
+  cursor: default;
+}
+.brand-flow .react-flow__handle {
+  width: 1px;
+  height: 1px;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  background: none;
+  pointer-events: none;
+}
+.brand-flow .react-flow__edge-path {
+  stroke: var(--color-outline-variant);
+  stroke-width: 1;
+}
+.brand-graph[data-layout='tree'] .react-flow__edge-path {
+  stroke: var(--color-outline);
+  stroke-width: 1.5;
+}
+.brand-flow .react-flow__edge.brand-flow-on .react-flow__edge-path {
+  stroke: var(--color-primary);
+  stroke-width: 2;
+}
+/* A node: a plain label over a token name or a value. */
+.brand-flow-box {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0 var(--spacing-md);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--text-label-medium);
+  font-weight: 600;
+  text-align: start;
+  white-space: nowrap;
+}
+.brand-flow-kind {
+  color: var(--color-muted);
+  font-size: var(--text-label-small);
+  font-weight: 400;
+  line-height: 16px;
+}
+/* The literal value a token holds, after its name on the same row. */
+.brand-flow-value {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--spacing-sm);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-label-medium);
+  font-weight: 600;
+}
+.brand-flow-box .brand-flow-value .brand-copy-value code {
+  font-weight: 600;
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+.brand-flow-on .brand-flow-value {
+  color: inherit;
+}
+/* The value follows the name on the same row, and moves below it only
+   when the two don't fit. */
+.brand-flow-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--spacing-sm);
+  min-height: 20px;
+}
+button.brand-flow-box {
+  cursor: pointer;
+}
+button.brand-flow-box:hover {
+  border-color: var(--color-outline);
+  color: var(--color-ink);
+}
+button.brand-flow-box:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.brand-flow-on .brand-flow-box {
+  border-color: var(--color-primary);
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+.brand-flow-box .brand-copy-value {
+  justify-content: flex-start;
+  gap: var(--spacing-sm);
+  min-height: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+}
+.brand-flow-box .brand-copy-value:hover {
+  background: none;
+}
+.brand-flow-box .brand-copy-value code {
+  color: inherit;
+  font-size: var(--text-label-medium);
+  font-weight: 400;
+  white-space: nowrap;
+}
+.brand-flow-on .brand-copy-value svg {
+  color: inherit;
+}
+.brand-flow-label {
+  overflow: hidden;
+  font-size: var(--text-label-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.brand-flow-label[data-code] {
+  font-family: var(--font-mono);
+  font-weight: 400;
+}
+/* In a tree, a name too long for its row wraps instead of being cut. */
+.brand-graph[data-layout='tree'] .brand-flow-box {
+  white-space: normal;
+}
+/* A name and its value are two targets side by side, so each is 24px tall. */
+.brand-flow-box .brand-flow-main .brand-copy-value {
+  height: auto;
+  min-height: 24px;
+}
+.brand-flow-box .brand-copy-value code,
+.brand-flow-label {
+  line-height: 24px;
+}
+.brand-graph[data-layout='tree'] .brand-flow-box .brand-copy-value code {
+  overflow-wrap: anywhere;
+  text-align: start;
+  white-space: normal;
+}
+.brand-flow-box .brand-flow-swatch + .brand-flow-label {
+  flex: 1;
+  text-align: start;
+}
+.brand-flow-swatch {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-sm);
+}
+/* The component and variant menus: each a text field with a menu. */
+.brand-graph-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-lg);
+}
+.brand-graph-picks > * {
+  flex: 1 1 200px;
+  max-width: 320px;
+}
+.brand-graph-pick {
+  display: grid;
+  gap: var(--spacing-xs);
+  margin: 0;
+}
+.brand-graph-pick label {
+  color: var(--color-ink);
+  font-size: var(--text-label-large);
+  font-weight: 600;
+}
+.brand-graph-pick select {
+  min-height: 48px;
+  padding: 0 var(--spacing-md);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-container-high);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--text-body-large);
+}
+.brand-graph-pick select:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 0;
+}
+
+/* Color principles: one drawn example above each rule. */
+.brand-principle-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 700px) {
+  .brand-principle-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.brand-principle {
+  display: grid;
+  height: 220px;
+  background: var(--scene-surface);
+  color: var(--scene-on-surface);
+}
+.brand-principle p {
+  margin: 0;
+}
+.brand-principle-swatches {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-content: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-xl);
+}
+.brand-principle-swatches > div {
+  display: grid;
+  gap: var(--spacing-sm);
+}
+.brand-principle-swatches span {
+  height: 88px;
+  border: 1px solid var(--scene-outline-variant);
+  border-radius: var(--radius-xl);
+}
+.brand-principle-swatches p {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: var(--text-label-medium);
+  font-weight: 600;
+}
+.brand-principle-swatches [data-used='false'] p {
+  color: var(--scene-on-surface-variant);
+  font-weight: 400;
+}
+.brand-principle-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.brand-principle-tones,
+.brand-principle-content {
+  display: grid;
+  align-content: center;
+  padding: var(--spacing-xl);
+}
+.brand-principle-tones .brand-surface-card {
+  gap: var(--spacing-sm);
+}
+.brand-principle-content {
+  gap: var(--spacing-sm);
+  margin: var(--spacing-xl);
+  border-radius: var(--radius-xl);
+  background: var(--scene-surface-container-lowest);
+}
+.brand-principle-content .brand-scene-bars {
+  height: 96px;
+}
+
+/* Content that brings its own color: to the edges, or framed on a tone. */
+.brand-content-example {
+  display: grid;
+  height: 300px;
+  background: var(--color-surface-container);
+}
+.brand-content-example > div {
+  position: relative;
+  overflow: hidden;
+}
+.brand-content-example:not([data-bleed]) {
+  padding: var(--spacing-2xl);
+}
+.brand-content-example:not([data-bleed]) > div {
+  border-radius: var(--radius-xl);
+}
+.brand-content-example img {
+  object-fit: cover;
+}
+.brand-content-example span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: var(--spacing-3xl) var(--spacing-xl) var(--spacing-lg);
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--color-scrim) 70%, transparent),
+    transparent
+  );
+  color: var(--color-on-scrim);
+  font-size: var(--text-title-large);
+  font-weight: 600;
+}
+
+/* Posters: one palette color fills the sheet. */
+.brand-posters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+  gap: var(--spacing-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.brand-poster {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-sm);
+  aspect-ratio: 4 / 5;
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 0 0 1px var(--color-outline-variant);
+}
+.brand-poster span:first-child {
+  font-size: var(--text-headline-small);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.brand-poster span:nth-child(2) {
+  font-size: var(--text-label-large);
+  font-weight: 600;
+}
+.brand-poster img {
+  position: absolute;
+  right: var(--spacing-lg);
+  bottom: var(--spacing-lg);
+  width: 32px;
+  height: auto;
+}
+.brand-posters p {
+  margin: var(--spacing-sm) 0 0;
+  color: var(--color-muted);
+  font-size: var(--text-body-small);
+}
+
+/* A section heading links to itself and copies its address when pressed. */
+.brand-page .brand-heading a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  color: inherit;
+  text-decoration: none;
+}
+.brand-heading-mark {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  min-width: 1em;
+  color: var(--color-muted);
+  font-weight: 400;
+}
+.brand-heading a:hover .brand-heading-mark,
+.brand-heading a:focus-visible .brand-heading-mark {
+  color: var(--color-accent);
+}
+.brand-heading a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.brand-heading a:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+/* Rules as a list: the rule's name beside its explanation. */
+.brand-rules {
+  display: grid;
+  max-width: 52rem;
+  margin: 0;
+  border-top: 1px solid var(--color-outline-variant);
+}
+.brand-rules > div {
+  display: grid;
+  gap: var(--spacing-xs);
+  padding-block: var(--spacing-lg);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+.brand-rules dt {
+  color: var(--color-ink);
+  font-size: var(--text-title-medium);
+  font-weight: 600;
+}
+.brand-rules dd {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--text-body-medium);
+  line-height: 1.5;
+}
+/* A summary on the card surface, like a table: no rule above or below. */
+.brand-rules[data-surface='card'] {
+  padding: var(--spacing-xs) var(--spacing-xl);
+  border-top: 0;
+  border-radius: var(--radius-2xl);
+  background: var(--color-card);
+}
+.brand-rules[data-surface='card'] > div:last-child {
+  border-bottom: 0;
+}
+@media (min-width: 700px) {
+  .brand-rules > div {
+    grid-template-columns: 16rem minmax(0, 1fr);
+    gap: var(--spacing-xl);
+  }
+}
+
+/* Spacing and shape rows carry a token that copies. */
+.brand-rows.brand-spacing li {
+  grid-template-columns: 3rem minmax(0, 16rem) 3rem minmax(0, 1fr);
+}
+.brand-rows.brand-shape-rows {
+  max-width: 52rem;
+}
+.brand-rows.brand-shape-rows li {
+  grid-template-columns: 6rem minmax(0, 10rem) minmax(0, 10rem) 5rem minmax(
+      0,
+      1fr
+    );
+}
+.brand-page .brand-shape-rows h3 {
+  margin: 0;
+  font-size: var(--text-title-small);
+}
+.brand-shape-specimen {
+  display: block;
+  height: 3rem;
+  background: var(--color-primary-container);
+}
+@media (max-width: 799px) {
+  .brand-rows.brand-spacing li {
+    grid-template-columns: 3rem minmax(0, 1fr) auto;
+  }
+  .brand-rows.brand-shape-rows li {
+    grid-template-columns: 6rem minmax(0, 1fr);
+    row-gap: var(--spacing-xs);
+  }
+  .brand-shape-rows li > :not(.brand-shape-specimen) {
+    grid-column: 2;
+  }
+  .brand-shape-specimen {
+    grid-row: 1 / span 4;
+    align-self: start;
+  }
+  .brand-rows.brand-spacing p {
+    grid-column: 1 / -1;
+  }
+}
+
+/* A card with each gap drawn at its real size and labelled. */
+.brand-space-figure .brand-preview,
+.brand-shape-figure .brand-preview {
+  place-items: stretch;
+}
+.brand-space-demo {
+  width: min(100%, 34rem);
+  margin-inline: auto;
+  padding-inline-end: 8rem;
+  color: var(--scene-on-surface);
+}
+.brand-space-card {
+  padding: var(--spacing-panel);
+  border-radius: var(--radius-2xl);
+  background:
+    linear-gradient(
+        var(--scene-surface-container-lowest),
+        var(--scene-surface-container-lowest)
+      )
+      content-box,
+    var(--scene-primary-container);
+}
+.brand-space-card p {
+  margin: 0;
+  font-size: var(--text-body-medium);
+  line-height: 1.5;
+}
+.brand-space-card .brand-scene-meta {
+  color: var(--scene-on-surface-variant);
+}
+.brand-gap {
+  position: relative;
+  display: block;
+  background: var(--scene-primary-container);
+}
+.brand-gap > span {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: calc(100% + var(--spacing-panel) + var(--spacing-md));
+  width: 7rem;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  color: var(--scene-on-surface);
+  font: 400 12px/16px var(--font-mono);
+}
+.brand-space-actions {
+  display: flex;
+  align-items: center;
+}
+.brand-space-actions .brand-scene-button {
+  font-size: var(--text-label-large);
+  font-weight: 600;
+}
+.brand-space-actions [data-quiet] {
+  background: var(--scene-surface-container-high);
+  color: var(--scene-on-surface);
+}
+.brand-gap-inline {
+  align-self: stretch;
+  width: var(--spacing-inline);
+  background: var(--scene-primary-container);
+}
+/* A card whose parts each name their own radius. */
+.brand-shape-demo {
+  display: grid;
+  gap: var(--spacing-lg);
+  width: min(100%, 26rem);
+  margin-inline: auto;
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-2xl);
+  background: var(--scene-surface-container-lowest);
+  box-shadow: inset 0 0 0 1px var(--scene-outline-variant);
+  color: var(--scene-on-surface);
+  font-size: var(--text-label-large);
+}
+.brand-shape-demo p {
+  margin: 0;
+}
+.brand-shape-label {
+  font-weight: 600;
+}
+.brand-shape-tile {
+  display: grid;
+  place-items: center;
+  height: 6rem;
+  border-radius: var(--radius-xl);
+  background: var(--scene-primary-container);
+  color: var(--scene-on-primary-container);
+}
+.brand-shape-field {
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 0 0 1px var(--scene-outline);
+  color: var(--scene-on-surface-variant);
+}
+.brand-shape-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+.brand-shape-tag,
+.brand-shape-chip,
+.brand-shape-button {
+  padding: var(--spacing-sm) var(--spacing-md);
+  white-space: nowrap;
+}
+.brand-shape-tag {
+  border-radius: var(--radius-sm);
+  background: var(--scene-surface-container-high);
+}
+.brand-shape-chip {
+  border-radius: var(--radius-3xl);
+  background: var(--scene-secondary-container);
+  color: var(--scene-on-secondary-container);
+}
+.brand-shape-button {
+  border-radius: var(--radius-3xl);
+  background: var(--scene-primary);
+  color: var(--scene-on-primary);
+  font-weight: 600;
+}
+
+/* Motion examples. Each stage is still until its Play button is pressed. */
+.brand-motion-stage {
+  min-height: 200px;
+  color: var(--scene-on-surface);
+}
+.brand-motion-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-md);
+}
+.brand-motion-controls .brand-copy-value code,
+.brand-rows .brand-copy-value code,
+.brand-rows .brand-spec {
+  white-space: nowrap;
+}
+.brand-rows .brand-copy-value {
+  justify-self: start;
+}
+[data-kind='easing'] + figcaption .brand-copy-value code {
+  font-size: var(--text-label-medium);
+}
+.brand-space-actions .brand-scene-button {
+  white-space: nowrap;
+}
+.brand-motion-play {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  min-height: 40px;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-3xl);
+  background: var(--color-card);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--text-label-large);
+  font-weight: 600;
+  cursor: pointer;
+}
+.brand-motion-play:hover {
+  background: var(--color-primary-container);
+}
+.brand-motion-play:focus-visible,
+.brand-motion-interface button:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.brand-motion-button,
+.brand-motion-morph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  border-radius: var(--radius-3xl);
+  font-size: var(--text-label-large);
+  font-weight: 600;
+}
+.brand-motion-button {
+  padding-inline: var(--spacing-xl);
+  background: var(--scene-surface-container-high);
+  color: var(--scene-on-surface);
+  transition:
+    background-color var(--demo-duration) var(--demo-easing),
+    color var(--demo-duration) var(--demo-easing);
+}
+[data-on] > .brand-motion-button {
+  background: var(--scene-primary);
+  color: var(--scene-on-primary);
+}
+.brand-motion-morph {
+  gap: var(--spacing-sm);
+  width: 48px;
+  overflow: hidden;
+  background: var(--scene-primary-container);
+  color: var(--scene-on-primary-container);
+  transition: width var(--demo-duration) var(--demo-easing);
+}
+.brand-motion-morph span {
+  display: none;
+}
+[data-on] > .brand-motion-morph {
+  width: 12rem;
+}
+[data-on] > .brand-motion-morph span {
+  display: inline;
+}
+.brand-motion-track {
+  position: relative;
+  display: block;
+  width: min(100%, 16rem);
+  height: 4rem;
+  border-radius: var(--radius-xl);
+  background: var(--scene-surface-container-high);
+}
+.brand-motion-tile,
+.brand-motion-dot {
+  position: absolute;
+  inset-block: var(--spacing-sm);
+  inset-inline-start: var(--spacing-sm);
+  width: 3rem;
+  border-radius: var(--radius-lg);
+  background: var(--scene-primary);
+  transition: inset-inline-start var(--demo-duration) var(--demo-easing);
+}
+[data-on] :is(.brand-motion-tile, .brand-motion-dot) {
+  inset-inline-start: calc(100% - 3rem - var(--spacing-sm));
+}
+.brand-motion-scheme {
+  display: grid;
+  gap: var(--spacing-md);
+  width: min(100%, 16rem);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-xl);
+  background: var(--scene-surface);
+  box-shadow: inset 0 0 0 1px var(--scene-outline-variant);
+  color: var(--scene-on-surface);
+  font-size: var(--text-headline-small);
+  font-weight: 600;
+  transition:
+    background-color var(--demo-duration) var(--demo-easing),
+    color var(--demo-duration) var(--demo-easing);
+}
+.brand-motion-scheme span:last-child {
+  height: var(--spacing-sm);
+  border-radius: var(--radius-3xl);
+  background: var(--scene-primary);
+  transition: background-color var(--demo-duration) var(--demo-easing);
+}
+[data-on] > .brand-motion-scheme {
+  background: var(--scene-dark-surface);
+  color: var(--scene-dark-on-surface);
+}
+[data-on] > .brand-motion-scheme span:last-child {
+  background: var(--scene-dark-primary);
+}
+.brand-motion-stage[data-kind='easing'] {
+  gap: var(--spacing-lg);
+}
+.brand-motion-curve {
+  width: 7rem;
+  height: 7rem;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+}
+.brand-motion-curve path:first-child {
+  stroke: var(--scene-outline-variant);
+  stroke-width: 1;
+}
+.brand-motion-curve path:last-child {
+  stroke: var(--scene-primary);
+  stroke-width: 3;
+}
+[data-kind='easing'] .brand-motion-track {
+  height: 2rem;
+}
+.brand-motion-dot {
+  width: 1rem;
+  border-radius: var(--radius-3xl);
+}
+[data-on] .brand-motion-dot {
+  inset-inline-start: calc(100% - 1rem - var(--spacing-sm));
+}
+
+/* Working controls on the brand's durations. */
+.brand-motion-interface {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xl);
+  color: var(--scene-on-surface);
+}
+.brand-motion-interface button {
+  border: 0;
+  font: inherit;
+  font-size: var(--text-label-large);
+  font-weight: 600;
+  cursor: pointer;
+}
+.brand-motion-segments {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 6.5rem);
+  padding: var(--spacing-xs);
+  border-radius: var(--radius-3xl);
+  background: var(--scene-surface-container-high);
+}
+.brand-motion-segments::before {
+  content: '';
+  position: absolute;
+  inset-block: var(--spacing-xs);
+  inset-inline-start: calc(var(--spacing-xs) + var(--selected) * 6.5rem);
+  width: 6.5rem;
+  border-radius: var(--radius-3xl);
+  background: var(--scene-primary-container);
+  transition: inset-inline-start var(--shape-duration) var(--shape-easing);
+}
+.brand-motion-segments button {
+  position: relative;
+  min-height: 40px;
+  border-radius: var(--radius-3xl);
+  background: none;
+  color: var(--scene-on-surface-variant);
+  transition: color var(--effects-duration) var(--effects-easing);
+}
+.brand-motion-segments button[aria-pressed='true'] {
+  color: var(--scene-on-primary-container);
+}
+.brand-motion-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  min-height: 48px;
+  background: none;
+  color: var(--scene-on-surface);
+}
+.brand-motion-switch span {
+  position: relative;
+  width: 3rem;
+  height: 1.75rem;
+  border-radius: var(--radius-3xl);
+  background: var(--scene-surface-container-highest);
+  transition: background-color var(--effects-duration) var(--effects-easing);
+}
+.brand-motion-switch span::after {
+  content: '';
+  position: absolute;
+  inset-block: var(--spacing-xs);
+  inset-inline-start: var(--spacing-xs);
+  width: 1.25rem;
+  border-radius: var(--radius-3xl);
+  background: var(--scene-on-surface-variant);
+  transition:
+    inset-inline-start var(--shape-duration) var(--shape-easing),
+    background-color var(--effects-duration) var(--effects-easing);
+}
+.brand-motion-switch[aria-checked='true'] span {
+  background: var(--scene-primary);
+}
+.brand-motion-switch[aria-checked='true'] span::after {
+  inset-inline-start: calc(100% - 1.25rem - var(--spacing-xs));
+  background: var(--scene-on-primary);
+}
+.brand-motion-action {
+  min-height: 48px;
+  padding-inline: var(--spacing-xl);
+  border-radius: var(--radius-3xl);
+  background: var(--scene-primary);
+  color: var(--scene-on-primary);
+  transition: background-color var(--effects-duration) var(--effects-easing);
+}
+.brand-motion-action:hover,
+.brand-motion-action:active {
+  background: var(--scene-on-primary-container);
+}
+@media (max-width: 599px) {
+  .brand-motion-segments {
+    grid-template-columns: repeat(3, 5.5rem);
+  }
+  .brand-motion-segments::before {
+    inset-inline-start: calc(var(--spacing-xs) + var(--selected) * 5.5rem);
+    width: 5.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-motion-stage *,
+  .brand-motion-interface *,
+  .brand-motion-interface *::before,
+  .brand-motion-interface *::after {
+    transition: none;
+  }
+}
+.brand-flow-on .brand-flow-kind {
+  color: inherit;
+}

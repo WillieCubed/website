@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import type { CSSProperties } from 'react';
 
+import DataTable from '@/components/brand/DataTable';
 import {
   Downloads,
   PlatformFiles,
@@ -9,63 +10,132 @@ import {
 
 import { iosIconMask, kit } from '@/lib/brand/kit';
 
-export default function ApplicationsSection() {
+const REQUIREMENTS = [
+  {
+    need: 'Small icon',
+    where: 'Browser tabs, bookmarks, and history',
+    supply:
+      'The small version of the mark, whose faces sit further apart, at 48px and under.',
+  },
+  {
+    need: 'Home Screen icon',
+    where: 'Phone and tablet Home Screens, installed web apps',
+    supply:
+      'An opaque square with the artwork inside the safe area. The device crops it to its own shape.',
+  },
+  {
+    need: 'Browser color',
+    where: 'Safari and Chrome toolbars',
+    supply:
+      'A theme color equal to the page surface, one value for light and one for dark. Never pure white or black.',
+  },
+  {
+    need: 'Layered app icon',
+    where: 'Apple and Android app icons',
+    supply:
+      'Separate foreground, background, and single-color layers, so the system can light or tint them.',
+  },
+  {
+    need: 'Icon appearances',
+    where: 'Home Screens in light, dark, and tinted modes',
+    supply: 'A version for each appearance the platform offers.',
+  },
+  {
+    need: 'Link preview',
+    where: 'Messages, social posts, and search results',
+    supply: 'An image that carries the name and what the thing is.',
+  },
+];
+
+/** Eight Home Screen positions, with the cube among placeholder apps. */
+const HOME_SLOTS = Array.from({ length: 8 }, (_, index) =>
+  index === 5 ? 'cube' : `app-${index}`
+);
+
+/** What an app or site supplies, and where each item appears. */
+export function PlatformRequirements() {
   return (
-    <section className="brand-chapter" aria-labelledby="in-use">
-      <h2 id="in-use" tabIndex={-1}>
-        Applications
-      </h2>
-      <p className="brand-section-note">
-        I use the cube as a calling card, but I can’t give every platform the
-        exact same file. A browser tab has a few pixels to work with; an app
-        icon has room for a different treatment.
-      </p>
-      <BrowserApplications />
-      <SocialApplications />
-      <AppleAppIcons />
-      <AndroidAppIcons />
-    </section>
+    <DataTable
+      caption="Platform requirements"
+      noun="requirements"
+      searchable={false}
+      columns={[
+        { key: 'need', label: 'Requirement' },
+        { key: 'where', label: 'Where it appears', prose: true },
+        { key: 'supply', label: 'What to supply', prose: true },
+      ]}
+      rows={REQUIREMENTS.map((values) => ({ values }))}
+    />
   );
 }
 
-function BrowserApplications() {
+/** The tab icon and the Home Screen icon, with the web files. */
+export function WebExamples() {
   return (
-    <section aria-labelledby="browser-icons" id="platforms">
-      <h3 id="browser-icons" className="brand-subheading">
-        Browser and Home Screen
-      </h3>
-      <p className="brand-section-note">
-        I widen the gaps between the faces for the browser icon so you can still
-        make out the cube at 16px. If you save the site to your Home Screen,
-        your device uses one of the larger versions.
-      </p>
-      <div className="brand-browser-example">
-        <Image
-          src="/brand/web/favicon.svg"
-          alt=""
-          aria-hidden="true"
-          width={16}
-          height={16}
-        />
-        <span>Willie Chalmers III</span>
-        <span aria-hidden="true">×</span>
+    <>
+      <div className="brand-grid brand-grid-wide">
+        <figure className="brand-asset">
+          <div className="brand-preview brand-use-preview">
+            <Image
+              className="brand-browser-capture"
+              src="/assets/brand/browser-tab.png"
+              alt="A browser window showing the cube beside the page title in its tab"
+              width={1120}
+              height={560}
+              sizes="(min-width: 700px) 440px, 90vw"
+            />
+          </div>
+          <figcaption>
+            <h4>Browser tab</h4>
+            <p>
+              The icon at 16px beside the page title, captured from a Chromium
+              window.
+            </p>
+          </figcaption>
+        </figure>
+        <figure className="brand-asset">
+          <div className="brand-preview brand-use-preview">
+            <div className="brand-home-example" aria-hidden="true">
+              {HOME_SLOTS.map((slot) =>
+                slot === 'cube' ? (
+                  <span key={slot} className="brand-home-app">
+                    <Image
+                      src="/brand/web/apple-touch-icon.png"
+                      alt=""
+                      aria-hidden="true"
+                      width={180}
+                      height={180}
+                      sizes="56px"
+                    />
+                    <span>Willie</span>
+                  </span>
+                ) : (
+                  <span key={slot} className="brand-home-app" data-placeholder>
+                    <span />
+                    <span />
+                  </span>
+                )
+              )}
+            </div>
+          </div>
+          <figcaption>
+            <h4>Home Screen</h4>
+            <p>
+              The larger icon, among other apps once the site is saved. The grey
+              tiles stand in for those apps.
+            </p>
+          </figcaption>
+        </figure>
       </div>
       <PlatformFiles title="Web and PWA" />
-    </section>
+    </>
   );
 }
 
-function SocialApplications() {
+/** The avatar and the link preview, with their files. */
+export function SocialExamples() {
   return (
-    <section aria-labelledby="social">
-      <h3 id="social" className="brand-subheading">
-        Social profiles and link previews
-      </h3>
-      <p className="brand-section-note">
-        I use the avatar across my profiles. For shared links, I include my name
-        and what I do in the preview. You shouldn’t have to recognize the cube
-        to know whose site you’re opening.
-      </p>
+    <>
       <div className="brand-grid brand-grid-wide">
         {[
           {
@@ -100,41 +170,35 @@ function SocialApplications() {
               />
             </div>
             <figcaption>
-              <h3>{asset.title}</h3>
+              <h4>{asset.title}</h4>
               <Downloads
                 files={(
                   kit.platforms.find((group) => group.title === 'Social')
                     ?.files ?? []
                 )
                   .filter((file) => file.name.startsWith(asset.prefix))
-                  .map((file) => ({ ...file, label: file.name }))}
+                  .map((file) => ({
+                    ...file,
+                    label: file.name
+                      .replace(/^avatar-(\d+)\.png$/, 'PNG $1')
+                      .replace(/^og-image\.(\w+)$/, (_, type: string) =>
+                        type.toUpperCase()
+                      ),
+                  }))}
               />
             </figcaption>
           </figure>
         ))}
       </div>
-    </section>
+    </>
   );
 }
 
-function AppleAppIcons() {
+/** The app icon in each appearance, with the Apple files. */
+export function AppleAppIcons() {
   if (kit.appIcons.length === 0) return null;
   return (
-    <section aria-labelledby="app-icon">
-      <h3 id="app-icon" className="brand-subheading">
-        Apple app icons
-      </h3>
-      <p className="brand-section-note">
-        This is the cube in Liquid Glass. The three faces are separate layers in
-        Icon Composer, which lets Apple’s renderer light them individually. It
-        gives my otherwise flat logo some depth without changing the cube
-        itself. These PNGs are useful for mockups; the editable Icon Composer
-        version is in the{' '}
-        <a href={kit.archive.href} download>
-          brand kit
-        </a>
-        .
-      </p>
+    <>
       {/* The renders are opaque squares because iOS applies its own
                 mask. The previews borrow that outline so the glass rim
                 shows whole; the downloads stay unmasked. */}
@@ -160,46 +224,45 @@ function AppleAppIcons() {
               />
             </div>
             <figcaption>
-              <h3>{capitalize(icon.appearance)}</h3>
+              <h4>{capitalize(icon.appearance)}</h4>
               <Downloads files={icon.downloads} />
             </figcaption>
           </figure>
         ))}
       </div>
       <PlatformFiles title="Apple platforms" />
-    </section>
+    </>
   );
 }
 
-function AndroidAppIcons() {
+/** The launcher crops, with the Android files. */
+export function AndroidAppIcons() {
   return (
-    <section aria-labelledby="android-icons">
-      <h3 id="android-icons" className="brand-subheading">
-        Android app icons
-      </h3>
-      <p className="brand-section-note">
-        On Android, I don’t get to pick the final outline. Your launcher might
-        use a circle or a rounded square. The artwork leaves enough room around
-        the cube for either crop, and the separate monochrome layer lets it
-        follow your phone’s icon theme.
-      </p>
-      <div className="brand-android-examples">
-        <Image
-          src="/brand/android/play-store-512.png"
-          alt="Cube with a circular launcher crop"
-          width={512}
-          height={512}
-          sizes="120px"
-        />
-        <Image
-          src="/brand/android/play-store-512.png"
-          alt="Cube with a rounded-square launcher crop"
-          width={512}
-          height={512}
-          sizes="120px"
-        />
+    <>
+      <div className="brand-grid brand-grid-wide">
+        {[
+          { title: 'Circle', crop: 'circular', shape: 'circle' },
+          { title: 'Rounded square', crop: 'rounded-square', shape: 'square' },
+        ].map(({ title, crop, shape }) => (
+          <figure className="brand-asset" key={title}>
+            <div className="brand-preview brand-use-preview">
+              <Image
+                className="brand-android-icon"
+                data-shape={shape}
+                src="/brand/android/play-store-512.png"
+                alt={`Cube with a ${crop} launcher crop`}
+                width={512}
+                height={512}
+                sizes="120px"
+              />
+            </div>
+            <figcaption>
+              <h4>{title}</h4>
+            </figcaption>
+          </figure>
+        ))}
       </div>
       <PlatformFiles title="Android" />
-    </section>
+    </>
   );
 }

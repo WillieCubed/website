@@ -1,0 +1,4288 @@
+{
+  "version": "1.0.0",
+  "roleGroups": [
+    {
+      "name": "Surfaces",
+      "pairs": [
+        {
+          "fill": "surface",
+          "text": "on-surface",
+          "label": "Page",
+          "light": "#f4f5ef",
+          "dark": "#111413",
+          "use": "The page background."
+        },
+        {
+          "fill": "surface-dim",
+          "text": "on-surface",
+          "label": "Dim",
+          "light": "#e1e3dc",
+          "dark": "#111413",
+          "use": "A recessed page area."
+        },
+        {
+          "fill": "surface-bright",
+          "text": "on-surface",
+          "label": "Bright",
+          "light": "#fbfcf9",
+          "dark": "#363a38",
+          "use": "A raised page area."
+        },
+        {
+          "fill": "surface-container-lowest",
+          "text": "on-surface",
+          "label": "Card",
+          "light": "#fbfcf9",
+          "dark": "#0b0f0e",
+          "use": "Cards on the page."
+        },
+        {
+          "fill": "surface-container-low",
+          "text": "on-surface",
+          "label": "Quiet section",
+          "light": "#f4f5ef",
+          "dark": "#191c1b",
+          "use": "Quiet sections."
+        },
+        {
+          "fill": "surface-container",
+          "text": "on-surface",
+          "label": "Panel",
+          "light": "#eef0e9",
+          "dark": "#1d201f",
+          "use": "Panels and sidebars."
+        },
+        {
+          "fill": "surface-container-high",
+          "text": "on-surface-variant",
+          "label": "Tray",
+          "light": "#e7eae2",
+          "dark": "#272b29",
+          "use": "Trays, inputs, hovered rows."
+        },
+        {
+          "fill": "surface-container-highest",
+          "text": "on-surface",
+          "label": "Strong fill",
+          "light": "#dfe3da",
+          "dark": "#323534",
+          "use": "The strongest neutral fill."
+        }
+      ]
+    },
+    {
+      "name": "Accents",
+      "pairs": [
+        {
+          "fill": "primary",
+          "text": "on-primary",
+          "label": "Accent",
+          "light": "#2f6f5e",
+          "dark": "#93d3bf",
+          "use": "Main actions, links, focus rings, the one accent on a surface."
+        },
+        {
+          "fill": "primary-container",
+          "text": "on-primary-container",
+          "label": "Selected",
+          "light": "#c9e8db",
+          "dark": "#2f6f5e",
+          "use": "Selected states, highlighted panels, tonal buttons."
+        },
+        {
+          "fill": "secondary-container",
+          "text": "on-secondary-container",
+          "label": "Chip",
+          "light": "#d5e7df",
+          "dark": "#374e46",
+          "use": "Chips, tags, quiet selected states."
+        },
+        {
+          "fill": "tertiary-container",
+          "text": "on-tertiary-container",
+          "label": "Warm callout",
+          "light": "#f3dfd4",
+          "dark": "#72372f",
+          "use": "Warm callouts."
+        }
+      ]
+    },
+    {
+      "name": "Status",
+      "pairs": [
+        {
+          "fill": "success-container",
+          "text": "on-success-container",
+          "label": "Success",
+          "light": "#aff4a3",
+          "dark": "#125214",
+          "use": "Success messages and badges."
+        },
+        {
+          "fill": "warning-container",
+          "text": "on-warning-container",
+          "label": "Warning",
+          "light": "#ffdeac",
+          "dark": "#604100",
+          "use": "Warning messages and badges."
+        },
+        {
+          "fill": "info-container",
+          "text": "on-info-container",
+          "label": "Info",
+          "light": "#d5e3ff",
+          "dark": "#104783",
+          "use": "Info messages and badges."
+        },
+        {
+          "fill": "error-container",
+          "text": "on-error-container",
+          "label": "Error",
+          "light": "#f9dedc",
+          "dark": "#93000a",
+          "use": "Error messages and banners."
+        }
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "name": "outline",
+      "label": "Outline",
+      "light": "#7f8981",
+      "dark": "#89938e",
+      "use": "Input borders and dividers that must be seen."
+    },
+    {
+      "name": "outline-variant",
+      "label": "Outline variant",
+      "light": "#dfe3da",
+      "dark": "#3f4945",
+      "use": "Dividers, and borders on cards and tables."
+    }
+  ],
+  "tokenGraph": {
+    "tokens": {
+      "palette.green-42": {
+        "label": "Palette",
+        "name": "--color-green-42",
+        "links": [
+          {
+            "value": "#2f6f5e",
+            "swatch": "#2f6f5e"
+          }
+        ]
+      },
+      "scheme.primary.light": {
+        "label": "Light",
+        "name": "--color-primary-light",
+        "links": [
+          {
+            "to": "palette.green-42"
+          }
+        ]
+      },
+      "palette.green-80": {
+        "label": "Palette",
+        "name": "--color-green-80",
+        "links": [
+          {
+            "value": "#93d3bf",
+            "swatch": "#93d3bf"
+          }
+        ]
+      },
+      "scheme.primary.dark": {
+        "label": "Dark",
+        "name": "--color-primary-dark",
+        "links": [
+          {
+            "to": "palette.green-80"
+          }
+        ]
+      },
+      "color.primary": {
+        "label": "Role",
+        "name": "--color-primary",
+        "links": [
+          {
+            "to": "scheme.primary.light"
+          },
+          {
+            "to": "scheme.primary.dark"
+          }
+        ]
+      },
+      "component.button-primary-container-color": {
+        "label": "Container",
+        "name": "--button-primary-container-color",
+        "links": [
+          {
+            "to": "color.primary"
+          }
+        ]
+      },
+      "palette.paper-99": {
+        "label": "Palette",
+        "name": "--color-paper-99",
+        "links": [
+          {
+            "value": "#fbfcf9",
+            "swatch": "#fbfcf9"
+          }
+        ]
+      },
+      "scheme.on-primary.light": {
+        "label": "Light",
+        "name": "--color-on-primary-light",
+        "links": [
+          {
+            "to": "palette.paper-99"
+          }
+        ]
+      },
+      "palette.green-20": {
+        "label": "Palette",
+        "name": "--color-green-20",
+        "links": [
+          {
+            "value": "#00382c",
+            "swatch": "#00382c"
+          }
+        ]
+      },
+      "scheme.on-primary.dark": {
+        "label": "Dark",
+        "name": "--color-on-primary-dark",
+        "links": [
+          {
+            "to": "palette.green-20"
+          }
+        ]
+      },
+      "color.on-primary": {
+        "label": "Role",
+        "name": "--color-on-primary",
+        "links": [
+          {
+            "to": "scheme.on-primary.light"
+          },
+          {
+            "to": "scheme.on-primary.dark"
+          }
+        ]
+      },
+      "component.button-primary-label-color": {
+        "label": "Label",
+        "name": "--button-primary-label-color",
+        "links": [
+          {
+            "to": "color.on-primary"
+          }
+        ]
+      },
+      "component.button-focus-ring-color": {
+        "label": "Focus ring",
+        "name": "--button-focus-ring-color",
+        "links": [
+          {
+            "to": "color.primary"
+          }
+        ]
+      },
+      "font.display": {
+        "label": "Family",
+        "name": "--font-display",
+        "links": [
+          {
+            "value": "Atkinson Hyperlegible Next"
+          }
+        ]
+      },
+      "type.label-large.size": {
+        "label": "Size",
+        "name": "--text-label-large",
+        "links": [
+          {
+            "value": "14px"
+          }
+        ]
+      },
+      "type.label-large.line-height": {
+        "label": "Line height",
+        "name": "--text-label-large--line-height",
+        "links": [
+          {
+            "value": "20px"
+          }
+        ]
+      },
+      "type.label-large.font-weight": {
+        "label": "Weight",
+        "name": "--text-label-large--font-weight",
+        "links": [
+          {
+            "value": "600"
+          }
+        ]
+      },
+      "type.label-large.letter-spacing": {
+        "label": "Letter spacing",
+        "name": "--text-label-large--letter-spacing",
+        "links": [
+          {
+            "value": "0.01em"
+          }
+        ]
+      },
+      "type.label-large": {
+        "label": "Type style",
+        "name": "text-label-large",
+        "links": [
+          {
+            "to": "font.display"
+          },
+          {
+            "to": "type.label-large.size"
+          },
+          {
+            "to": "type.label-large.line-height"
+          },
+          {
+            "to": "type.label-large.font-weight"
+          },
+          {
+            "to": "type.label-large.letter-spacing"
+          }
+        ]
+      },
+      "component.button-label-type": {
+        "label": "Label",
+        "name": "--button-label-type",
+        "links": [
+          {
+            "to": "type.label-large"
+          }
+        ]
+      },
+      "radius.full": {
+        "label": "Radius",
+        "name": "--radius-full",
+        "links": [
+          {
+            "value": "9999px"
+          }
+        ]
+      },
+      "component.button-container-shape": {
+        "label": "Container",
+        "name": "--button-container-shape",
+        "links": [
+          {
+            "to": "radius.full"
+          }
+        ]
+      },
+      "radius.lg": {
+        "label": "Radius",
+        "name": "--radius-lg",
+        "links": [
+          {
+            "value": "8px"
+          }
+        ]
+      },
+      "component.button-container-pressed-shape": {
+        "label": "Container, pressed",
+        "name": "--button-container-pressed-shape",
+        "links": [
+          {
+            "to": "radius.lg"
+          }
+        ]
+      },
+      "space.lg": {
+        "label": "Step",
+        "name": "--spacing-lg",
+        "links": [
+          {
+            "value": "1rem"
+          }
+        ]
+      },
+      "space.control-inline": {
+        "label": "Role",
+        "name": "--spacing-control-inline",
+        "links": [
+          {
+            "to": "space.lg"
+          }
+        ]
+      },
+      "component.button-inline-padding": {
+        "label": "Inline padding",
+        "name": "--button-inline-padding",
+        "links": [
+          {
+            "to": "space.control-inline"
+          }
+        ]
+      },
+      "space.sm": {
+        "label": "Step",
+        "name": "--spacing-sm",
+        "links": [
+          {
+            "value": "0.5rem"
+          }
+        ]
+      },
+      "space.control-block": {
+        "label": "Role",
+        "name": "--spacing-control-block",
+        "links": [
+          {
+            "to": "space.sm"
+          }
+        ]
+      },
+      "component.button-block-padding": {
+        "label": "Block padding",
+        "name": "--button-block-padding",
+        "links": [
+          {
+            "to": "space.control-block"
+          }
+        ]
+      },
+      "space.inline": {
+        "label": "Role",
+        "name": "--spacing-inline",
+        "links": [
+          {
+            "to": "space.sm"
+          }
+        ]
+      },
+      "component.button-icon-to-label": {
+        "label": "Icon to label",
+        "name": "--button-icon-to-label",
+        "links": [
+          {
+            "to": "space.inline"
+          }
+        ]
+      },
+      "motion.duration-effects": {
+        "label": "Duration",
+        "name": "--motion-duration-effects",
+        "links": [
+          {
+            "value": "160ms"
+          }
+        ]
+      },
+      "component.button-state-duration": {
+        "label": "State",
+        "name": "--button-state-duration",
+        "links": [
+          {
+            "to": "motion.duration-effects"
+          }
+        ]
+      },
+      "motion.ease-effects": {
+        "label": "Easing",
+        "name": "--motion-easing-effects",
+        "links": [
+          {
+            "value": "cubic-bezier(0.2, 0, 0, 1)"
+          }
+        ]
+      },
+      "component.button-state-easing": {
+        "label": "State",
+        "name": "--button-state-easing",
+        "links": [
+          {
+            "to": "motion.ease-effects"
+          }
+        ]
+      },
+      "motion.duration-shape": {
+        "label": "Duration",
+        "name": "--motion-duration-shape",
+        "links": [
+          {
+            "value": "350ms"
+          }
+        ]
+      },
+      "component.button-pressed-shape-duration": {
+        "label": "Pressed shape",
+        "name": "--button-pressed-shape-duration",
+        "links": [
+          {
+            "to": "motion.duration-shape"
+          }
+        ]
+      },
+      "motion.ease-standard": {
+        "label": "Easing",
+        "name": "--motion-easing-standard",
+        "links": [
+          {
+            "value": "cubic-bezier(0.2, 0.8, 0.2, 1)"
+          }
+        ]
+      },
+      "component.button-pressed-shape-easing": {
+        "label": "Pressed shape",
+        "name": "--button-pressed-shape-easing",
+        "links": [
+          {
+            "to": "motion.ease-standard"
+          }
+        ]
+      },
+      "palette.green-89": {
+        "label": "Palette",
+        "name": "--color-green-89",
+        "links": [
+          {
+            "value": "#c9e8db",
+            "swatch": "#c9e8db"
+          }
+        ]
+      },
+      "scheme.primary-container.light": {
+        "label": "Light",
+        "name": "--color-primary-container-light",
+        "links": [
+          {
+            "to": "palette.green-89"
+          }
+        ]
+      },
+      "scheme.primary-container.dark": {
+        "label": "Dark",
+        "name": "--color-primary-container-dark",
+        "links": [
+          {
+            "to": "palette.green-42"
+          }
+        ]
+      },
+      "color.primary-container": {
+        "label": "Role",
+        "name": "--color-primary-container",
+        "links": [
+          {
+            "to": "scheme.primary-container.light"
+          },
+          {
+            "to": "scheme.primary-container.dark"
+          }
+        ]
+      },
+      "component.button-tonal-container-color": {
+        "label": "Container",
+        "name": "--button-tonal-container-color",
+        "links": [
+          {
+            "to": "color.primary-container"
+          }
+        ]
+      },
+      "palette.green-15": {
+        "label": "Palette",
+        "name": "--color-green-15",
+        "links": [
+          {
+            "value": "#0f2b23",
+            "swatch": "#0f2b23"
+          }
+        ]
+      },
+      "scheme.on-primary-container.light": {
+        "label": "Light",
+        "name": "--color-on-primary-container-light",
+        "links": [
+          {
+            "to": "palette.green-15"
+          }
+        ]
+      },
+      "palette.green-90": {
+        "label": "Palette",
+        "name": "--color-green-90",
+        "links": [
+          {
+            "value": "#aeefda",
+            "swatch": "#aeefda"
+          }
+        ]
+      },
+      "scheme.on-primary-container.dark": {
+        "label": "Dark",
+        "name": "--color-on-primary-container-dark",
+        "links": [
+          {
+            "to": "palette.green-90"
+          }
+        ]
+      },
+      "color.on-primary-container": {
+        "label": "Role",
+        "name": "--color-on-primary-container",
+        "links": [
+          {
+            "to": "scheme.on-primary-container.light"
+          },
+          {
+            "to": "scheme.on-primary-container.dark"
+          }
+        ]
+      },
+      "component.button-tonal-label-color": {
+        "label": "Label",
+        "name": "--button-tonal-label-color",
+        "links": [
+          {
+            "to": "color.on-primary-container"
+          }
+        ]
+      },
+      "palette.stone-56": {
+        "label": "Palette",
+        "name": "--color-stone-56",
+        "links": [
+          {
+            "value": "#7f8981",
+            "swatch": "#7f8981"
+          }
+        ]
+      },
+      "scheme.outline.light": {
+        "label": "Light",
+        "name": "--color-outline-light",
+        "links": [
+          {
+            "to": "palette.stone-56"
+          }
+        ]
+      },
+      "palette.stone-60": {
+        "label": "Palette",
+        "name": "--color-stone-60",
+        "links": [
+          {
+            "value": "#89938e",
+            "swatch": "#89938e"
+          }
+        ]
+      },
+      "scheme.outline.dark": {
+        "label": "Dark",
+        "name": "--color-outline-dark",
+        "links": [
+          {
+            "to": "palette.stone-60"
+          }
+        ]
+      },
+      "color.outline": {
+        "label": "Role",
+        "name": "--color-outline",
+        "links": [
+          {
+            "to": "scheme.outline.light"
+          },
+          {
+            "to": "scheme.outline.dark"
+          }
+        ]
+      },
+      "component.button-outlined-border-color": {
+        "label": "Border",
+        "name": "--button-outlined-border-color",
+        "links": [
+          {
+            "to": "color.outline"
+          }
+        ]
+      },
+      "palette.ink-13": {
+        "label": "Palette",
+        "name": "--color-ink-13",
+        "links": [
+          {
+            "value": "#1c231e",
+            "swatch": "#1c231e"
+          }
+        ]
+      },
+      "scheme.on-surface.light": {
+        "label": "Light",
+        "name": "--color-on-surface-light",
+        "links": [
+          {
+            "to": "palette.ink-13"
+          }
+        ]
+      },
+      "palette.charcoal-90": {
+        "label": "Palette",
+        "name": "--color-charcoal-90",
+        "links": [
+          {
+            "value": "#e1e3e0",
+            "swatch": "#e1e3e0"
+          }
+        ]
+      },
+      "scheme.on-surface.dark": {
+        "label": "Dark",
+        "name": "--color-on-surface-dark",
+        "links": [
+          {
+            "to": "palette.charcoal-90"
+          }
+        ]
+      },
+      "color.on-surface": {
+        "label": "Role",
+        "name": "--color-on-surface",
+        "links": [
+          {
+            "to": "scheme.on-surface.light"
+          },
+          {
+            "to": "scheme.on-surface.dark"
+          }
+        ]
+      },
+      "component.button-outlined-label-color": {
+        "label": "Label",
+        "name": "--button-outlined-label-color",
+        "links": [
+          {
+            "to": "color.on-surface"
+          }
+        ]
+      },
+      "component.button-quiet-label-color": {
+        "label": "Label",
+        "name": "--button-quiet-label-color",
+        "links": [
+          {
+            "to": "color.primary"
+          }
+        ]
+      },
+      "palette.paper-92": {
+        "label": "Palette",
+        "name": "--color-paper-92",
+        "links": [
+          {
+            "value": "#e7eae2",
+            "swatch": "#e7eae2"
+          }
+        ]
+      },
+      "scheme.surface-container-high.light": {
+        "label": "Light",
+        "name": "--color-surface-container-high-light",
+        "links": [
+          {
+            "to": "palette.paper-92"
+          }
+        ]
+      },
+      "palette.charcoal-17": {
+        "label": "Palette",
+        "name": "--color-charcoal-17",
+        "links": [
+          {
+            "value": "#272b29",
+            "swatch": "#272b29"
+          }
+        ]
+      },
+      "scheme.surface-container-high.dark": {
+        "label": "Dark",
+        "name": "--color-surface-container-high-dark",
+        "links": [
+          {
+            "to": "palette.charcoal-17"
+          }
+        ]
+      },
+      "color.surface-container-high": {
+        "label": "Role",
+        "name": "--color-surface-container-high",
+        "links": [
+          {
+            "to": "scheme.surface-container-high.light"
+          },
+          {
+            "to": "scheme.surface-container-high.dark"
+          }
+        ]
+      },
+      "component.button-quiet-container-hovered-color": {
+        "label": "Container, hovered",
+        "name": "--button-quiet-container-hovered-color",
+        "links": [
+          {
+            "to": "color.surface-container-high"
+          }
+        ]
+      },
+      "palette.sage-90": {
+        "label": "Palette",
+        "name": "--color-sage-90",
+        "links": [
+          {
+            "value": "#d5e7df",
+            "swatch": "#d5e7df"
+          }
+        ]
+      },
+      "scheme.secondary-container.light": {
+        "label": "Light",
+        "name": "--color-secondary-container-light",
+        "links": [
+          {
+            "to": "palette.sage-90"
+          }
+        ]
+      },
+      "palette.sage-31": {
+        "label": "Palette",
+        "name": "--color-sage-31",
+        "links": [
+          {
+            "value": "#374e46",
+            "swatch": "#374e46"
+          }
+        ]
+      },
+      "scheme.secondary-container.dark": {
+        "label": "Dark",
+        "name": "--color-secondary-container-dark",
+        "links": [
+          {
+            "to": "palette.sage-31"
+          }
+        ]
+      },
+      "color.secondary-container": {
+        "label": "Role",
+        "name": "--color-secondary-container",
+        "links": [
+          {
+            "to": "scheme.secondary-container.light"
+          },
+          {
+            "to": "scheme.secondary-container.dark"
+          }
+        ]
+      },
+      "component.segmented-selected-container-color": {
+        "label": "Container",
+        "name": "--segmented-selected-container-color",
+        "links": [
+          {
+            "to": "color.secondary-container"
+          }
+        ]
+      },
+      "palette.sage-24": {
+        "label": "Palette",
+        "name": "--color-sage-24",
+        "links": [
+          {
+            "value": "#263d35",
+            "swatch": "#263d35"
+          }
+        ]
+      },
+      "scheme.on-secondary-container.light": {
+        "label": "Light",
+        "name": "--color-on-secondary-container-light",
+        "links": [
+          {
+            "to": "palette.sage-24"
+          }
+        ]
+      },
+      "palette.sage-89": {
+        "label": "Palette",
+        "name": "--color-sage-89",
+        "links": [
+          {
+            "value": "#d0e8de",
+            "swatch": "#d0e8de"
+          }
+        ]
+      },
+      "scheme.on-secondary-container.dark": {
+        "label": "Dark",
+        "name": "--color-on-secondary-container-dark",
+        "links": [
+          {
+            "to": "palette.sage-89"
+          }
+        ]
+      },
+      "color.on-secondary-container": {
+        "label": "Role",
+        "name": "--color-on-secondary-container",
+        "links": [
+          {
+            "to": "scheme.on-secondary-container.light"
+          },
+          {
+            "to": "scheme.on-secondary-container.dark"
+          }
+        ]
+      },
+      "component.segmented-selected-label-color": {
+        "label": "Label",
+        "name": "--segmented-selected-label-color",
+        "links": [
+          {
+            "to": "color.on-secondary-container"
+          }
+        ]
+      },
+      "component.segmented-border-color": {
+        "label": "Border",
+        "name": "--segmented-border-color",
+        "links": [
+          {
+            "to": "color.outline"
+          }
+        ]
+      },
+      "component.segmented-container-shape": {
+        "label": "Container",
+        "name": "--segmented-container-shape",
+        "links": [
+          {
+            "to": "radius.full"
+          }
+        ]
+      },
+      "component.segmented-state-duration": {
+        "label": "State",
+        "name": "--segmented-state-duration",
+        "links": [
+          {
+            "to": "motion.duration-effects"
+          }
+        ]
+      },
+      "component.segmented-state-easing": {
+        "label": "State",
+        "name": "--segmented-state-easing",
+        "links": [
+          {
+            "to": "motion.ease-effects"
+          }
+        ]
+      },
+      "component.field-resting-border-color": {
+        "label": "Border",
+        "name": "--field-resting-border-color",
+        "links": [
+          {
+            "to": "color.outline"
+          }
+        ]
+      },
+      "component.field-container-color": {
+        "label": "Container",
+        "name": "--field-container-color",
+        "links": [
+          {
+            "to": "color.surface-container-high"
+          }
+        ]
+      },
+      "component.field-text-color": {
+        "label": "Text",
+        "name": "--field-text-color",
+        "links": [
+          {
+            "to": "color.on-surface"
+          }
+        ]
+      },
+      "component.field-label-type": {
+        "label": "Label",
+        "name": "--field-label-type",
+        "links": [
+          {
+            "to": "type.label-large"
+          }
+        ]
+      },
+      "type.body-small.size": {
+        "label": "Size",
+        "name": "--text-body-small",
+        "links": [
+          {
+            "value": "14px"
+          }
+        ]
+      },
+      "type.body-small.line-height": {
+        "label": "Line height",
+        "name": "--text-body-small--line-height",
+        "links": [
+          {
+            "value": "16px"
+          }
+        ]
+      },
+      "type.body-small.font-weight": {
+        "label": "Weight",
+        "name": "--text-body-small--font-weight",
+        "links": [
+          {
+            "value": "400"
+          }
+        ]
+      },
+      "type.body-small.letter-spacing": {
+        "label": "Letter spacing",
+        "name": "--text-body-small--letter-spacing",
+        "links": [
+          {
+            "value": "0.04em"
+          }
+        ]
+      },
+      "type.body-small": {
+        "label": "Type style",
+        "name": "text-body-small",
+        "links": [
+          {
+            "to": "font.display"
+          },
+          {
+            "to": "type.body-small.size"
+          },
+          {
+            "to": "type.body-small.line-height"
+          },
+          {
+            "to": "type.body-small.font-weight"
+          },
+          {
+            "to": "type.body-small.letter-spacing"
+          }
+        ]
+      },
+      "component.field-help-text-type": {
+        "label": "Help text",
+        "name": "--field-help-text-type",
+        "links": [
+          {
+            "to": "type.body-small"
+          }
+        ]
+      },
+      "component.field-container-shape": {
+        "label": "Container",
+        "name": "--field-container-shape",
+        "links": [
+          {
+            "to": "radius.lg"
+          }
+        ]
+      },
+      "component.field-focus-duration": {
+        "label": "Focus",
+        "name": "--field-focus-duration",
+        "links": [
+          {
+            "to": "motion.duration-effects"
+          }
+        ]
+      },
+      "component.field-focus-easing": {
+        "label": "Focus",
+        "name": "--field-focus-easing",
+        "links": [
+          {
+            "to": "motion.ease-effects"
+          }
+        ]
+      },
+      "component.field-focused-border-color": {
+        "label": "Border",
+        "name": "--field-focused-border-color",
+        "links": [
+          {
+            "to": "color.primary"
+          }
+        ]
+      },
+      "scheme.surface-container-lowest.light": {
+        "label": "Light",
+        "name": "--color-surface-container-lowest-light",
+        "links": [
+          {
+            "to": "palette.paper-99"
+          }
+        ]
+      },
+      "palette.charcoal-4": {
+        "label": "Palette",
+        "name": "--color-charcoal-4",
+        "links": [
+          {
+            "value": "#0b0f0e",
+            "swatch": "#0b0f0e"
+          }
+        ]
+      },
+      "scheme.surface-container-lowest.dark": {
+        "label": "Dark",
+        "name": "--color-surface-container-lowest-dark",
+        "links": [
+          {
+            "to": "palette.charcoal-4"
+          }
+        ]
+      },
+      "color.surface-container-lowest": {
+        "label": "Role",
+        "name": "--color-surface-container-lowest",
+        "links": [
+          {
+            "to": "scheme.surface-container-lowest.light"
+          },
+          {
+            "to": "scheme.surface-container-lowest.dark"
+          }
+        ]
+      },
+      "component.menu-container-color": {
+        "label": "Container",
+        "name": "--menu-container-color",
+        "links": [
+          {
+            "to": "color.surface-container-lowest"
+          }
+        ]
+      },
+      "component.menu-text-color": {
+        "label": "Text",
+        "name": "--menu-text-color",
+        "links": [
+          {
+            "to": "color.on-surface"
+          }
+        ]
+      },
+      "palette.paper-89": {
+        "label": "Palette",
+        "name": "--color-paper-89",
+        "links": [
+          {
+            "value": "#dfe3da",
+            "swatch": "#dfe3da"
+          }
+        ]
+      },
+      "scheme.outline-variant.light": {
+        "label": "Light",
+        "name": "--color-outline-variant-light",
+        "links": [
+          {
+            "to": "palette.paper-89"
+          }
+        ]
+      },
+      "palette.stone-30": {
+        "label": "Palette",
+        "name": "--color-stone-30",
+        "links": [
+          {
+            "value": "#3f4945",
+            "swatch": "#3f4945"
+          }
+        ]
+      },
+      "scheme.outline-variant.dark": {
+        "label": "Dark",
+        "name": "--color-outline-variant-dark",
+        "links": [
+          {
+            "to": "palette.stone-30"
+          }
+        ]
+      },
+      "color.outline-variant": {
+        "label": "Role",
+        "name": "--color-outline-variant",
+        "links": [
+          {
+            "to": "scheme.outline-variant.light"
+          },
+          {
+            "to": "scheme.outline-variant.dark"
+          }
+        ]
+      },
+      "component.menu-border-color": {
+        "label": "Border",
+        "name": "--menu-border-color",
+        "links": [
+          {
+            "to": "color.outline-variant"
+          }
+        ]
+      },
+      "radius.xl": {
+        "label": "Radius",
+        "name": "--radius-xl",
+        "links": [
+          {
+            "value": "12px"
+          }
+        ]
+      },
+      "component.menu-container-shape": {
+        "label": "Container",
+        "name": "--menu-container-shape",
+        "links": [
+          {
+            "to": "radius.xl"
+          }
+        ]
+      },
+      "component.check-on-fill-color": {
+        "label": "Fill",
+        "name": "--check-on-fill-color",
+        "links": [
+          {
+            "to": "color.primary"
+          }
+        ]
+      },
+      "component.check-on-mark-color": {
+        "label": "Mark",
+        "name": "--check-on-mark-color",
+        "links": [
+          {
+            "to": "color.on-primary"
+          }
+        ]
+      },
+      "component.check-toggle-duration": {
+        "label": "Toggle",
+        "name": "--check-toggle-duration",
+        "links": [
+          {
+            "to": "motion.duration-effects"
+          }
+        ]
+      },
+      "component.check-toggle-easing": {
+        "label": "Toggle",
+        "name": "--check-toggle-easing",
+        "links": [
+          {
+            "to": "motion.ease-effects"
+          }
+        ]
+      },
+      "component.check-off-border-color": {
+        "label": "Border",
+        "name": "--check-off-border-color",
+        "links": [
+          {
+            "to": "color.outline"
+          }
+        ]
+      },
+      "palette.stone-42": {
+        "label": "Palette",
+        "name": "--color-stone-42",
+        "links": [
+          {
+            "value": "#5c665e",
+            "swatch": "#5c665e"
+          }
+        ]
+      },
+      "scheme.on-surface-variant.light": {
+        "label": "Light",
+        "name": "--color-on-surface-variant-light",
+        "links": [
+          {
+            "to": "palette.stone-42"
+          }
+        ]
+      },
+      "palette.stone-80": {
+        "label": "Palette",
+        "name": "--color-stone-80",
+        "links": [
+          {
+            "value": "#bfc9c4",
+            "swatch": "#bfc9c4"
+          }
+        ]
+      },
+      "scheme.on-surface-variant.dark": {
+        "label": "Dark",
+        "name": "--color-on-surface-variant-dark",
+        "links": [
+          {
+            "to": "palette.stone-80"
+          }
+        ]
+      },
+      "color.on-surface-variant": {
+        "label": "Role",
+        "name": "--color-on-surface-variant",
+        "links": [
+          {
+            "to": "scheme.on-surface-variant.light"
+          },
+          {
+            "to": "scheme.on-surface-variant.dark"
+          }
+        ]
+      },
+      "component.check-off-mark-color": {
+        "label": "Mark",
+        "name": "--check-off-mark-color",
+        "links": [
+          {
+            "to": "color.on-surface-variant"
+          }
+        ]
+      },
+      "component.chip-container-color": {
+        "label": "Container",
+        "name": "--chip-container-color",
+        "links": [
+          {
+            "to": "color.secondary-container"
+          }
+        ]
+      },
+      "component.chip-label-color": {
+        "label": "Label",
+        "name": "--chip-label-color",
+        "links": [
+          {
+            "to": "color.on-secondary-container"
+          }
+        ]
+      },
+      "type.label-medium.size": {
+        "label": "Size",
+        "name": "--text-label-medium",
+        "links": [
+          {
+            "value": "12px"
+          }
+        ]
+      },
+      "type.label-medium.line-height": {
+        "label": "Line height",
+        "name": "--text-label-medium--line-height",
+        "links": [
+          {
+            "value": "16px"
+          }
+        ]
+      },
+      "type.label-medium.font-weight": {
+        "label": "Weight",
+        "name": "--text-label-medium--font-weight",
+        "links": [
+          {
+            "value": "600"
+          }
+        ]
+      },
+      "type.label-medium.letter-spacing": {
+        "label": "Letter spacing",
+        "name": "--text-label-medium--letter-spacing",
+        "links": [
+          {
+            "value": "0.05em"
+          }
+        ]
+      },
+      "type.label-medium": {
+        "label": "Type style",
+        "name": "text-label-medium",
+        "links": [
+          {
+            "to": "font.display"
+          },
+          {
+            "to": "type.label-medium.size"
+          },
+          {
+            "to": "type.label-medium.line-height"
+          },
+          {
+            "to": "type.label-medium.font-weight"
+          },
+          {
+            "to": "type.label-medium.letter-spacing"
+          }
+        ]
+      },
+      "component.chip-label-type": {
+        "label": "Label",
+        "name": "--chip-label-type",
+        "links": [
+          {
+            "to": "type.label-medium"
+          }
+        ]
+      },
+      "component.chip-container-shape": {
+        "label": "Container",
+        "name": "--chip-container-shape",
+        "links": [
+          {
+            "to": "radius.full"
+          }
+        ]
+      },
+      "component.card-container-color": {
+        "label": "Container",
+        "name": "--card-container-color",
+        "links": [
+          {
+            "to": "color.surface-container-lowest"
+          }
+        ]
+      },
+      "component.card-text-color": {
+        "label": "Text",
+        "name": "--card-text-color",
+        "links": [
+          {
+            "to": "color.on-surface"
+          }
+        ]
+      },
+      "component.card-border-color": {
+        "label": "Border",
+        "name": "--card-border-color",
+        "links": [
+          {
+            "to": "color.outline-variant"
+          }
+        ]
+      },
+      "radius.2xl": {
+        "label": "Radius",
+        "name": "--radius-2xl",
+        "links": [
+          {
+            "value": "16px"
+          }
+        ]
+      },
+      "component.card-container-shape": {
+        "label": "Container",
+        "name": "--card-container-shape",
+        "links": [
+          {
+            "to": "radius.2xl"
+          }
+        ]
+      },
+      "space.xl": {
+        "label": "Step",
+        "name": "--spacing-xl",
+        "links": [
+          {
+            "value": "1.5rem"
+          }
+        ]
+      },
+      "space.panel": {
+        "label": "Role",
+        "name": "--spacing-panel",
+        "links": [
+          {
+            "to": "space.xl"
+          }
+        ]
+      },
+      "component.card-padding": {
+        "label": "Padding",
+        "name": "--card-padding",
+        "links": [
+          {
+            "to": "space.panel"
+          }
+        ]
+      },
+      "component.dialog-container-color": {
+        "label": "Container",
+        "name": "--dialog-container-color",
+        "links": [
+          {
+            "to": "color.surface-container-lowest"
+          }
+        ]
+      },
+      "component.dialog-text-color": {
+        "label": "Text",
+        "name": "--dialog-text-color",
+        "links": [
+          {
+            "to": "color.on-surface"
+          }
+        ]
+      },
+      "type.headline-small.size": {
+        "label": "Size",
+        "name": "--text-headline-small",
+        "links": [
+          {
+            "value": "24px"
+          }
+        ]
+      },
+      "type.headline-small.line-height": {
+        "label": "Line height",
+        "name": "--text-headline-small--line-height",
+        "links": [
+          {
+            "value": "32px"
+          }
+        ]
+      },
+      "type.headline-small.font-weight": {
+        "label": "Weight",
+        "name": "--text-headline-small--font-weight",
+        "links": [
+          {
+            "value": "600"
+          }
+        ]
+      },
+      "type.headline-small.letter-spacing": {
+        "label": "Letter spacing",
+        "name": "--text-headline-small--letter-spacing",
+        "links": [
+          {
+            "value": "-0.025em"
+          }
+        ]
+      },
+      "type.headline-small": {
+        "label": "Type style",
+        "name": "text-headline-small",
+        "links": [
+          {
+            "to": "font.display"
+          },
+          {
+            "to": "type.headline-small.size"
+          },
+          {
+            "to": "type.headline-small.line-height"
+          },
+          {
+            "to": "type.headline-small.font-weight"
+          },
+          {
+            "to": "type.headline-small.letter-spacing"
+          }
+        ]
+      },
+      "component.dialog-title-type": {
+        "label": "Title",
+        "name": "--dialog-title-type",
+        "links": [
+          {
+            "to": "type.headline-small"
+          }
+        ]
+      },
+      "component.dialog-container-shape": {
+        "label": "Container",
+        "name": "--dialog-container-shape",
+        "links": [
+          {
+            "to": "radius.2xl"
+          }
+        ]
+      },
+      "palette.paper-94": {
+        "label": "Palette",
+        "name": "--color-paper-94",
+        "links": [
+          {
+            "value": "#eef0e9",
+            "swatch": "#eef0e9"
+          }
+        ]
+      },
+      "scheme.surface-container.light": {
+        "label": "Light",
+        "name": "--color-surface-container-light",
+        "links": [
+          {
+            "to": "palette.paper-94"
+          }
+        ]
+      },
+      "palette.charcoal-12": {
+        "label": "Palette",
+        "name": "--color-charcoal-12",
+        "links": [
+          {
+            "value": "#1d201f",
+            "swatch": "#1d201f"
+          }
+        ]
+      },
+      "scheme.surface-container.dark": {
+        "label": "Dark",
+        "name": "--color-surface-container-dark",
+        "links": [
+          {
+            "to": "palette.charcoal-12"
+          }
+        ]
+      },
+      "color.surface-container": {
+        "label": "Role",
+        "name": "--color-surface-container",
+        "links": [
+          {
+            "to": "scheme.surface-container.light"
+          },
+          {
+            "to": "scheme.surface-container.dark"
+          }
+        ]
+      },
+      "component.panel-container-color": {
+        "label": "Container",
+        "name": "--panel-container-color",
+        "links": [
+          {
+            "to": "color.surface-container"
+          }
+        ]
+      },
+      "component.panel-text-color": {
+        "label": "Text",
+        "name": "--panel-text-color",
+        "links": [
+          {
+            "to": "color.on-surface"
+          }
+        ]
+      },
+      "component.panel-padding": {
+        "label": "Padding",
+        "name": "--panel-padding",
+        "links": [
+          {
+            "to": "space.panel"
+          }
+        ]
+      },
+      "component.table-container-color": {
+        "label": "Container",
+        "name": "--table-container-color",
+        "links": [
+          {
+            "to": "color.surface-container-lowest"
+          }
+        ]
+      },
+      "component.table-text-color": {
+        "label": "Text",
+        "name": "--table-text-color",
+        "links": [
+          {
+            "to": "color.on-surface"
+          }
+        ]
+      },
+      "component.table-header-text-color": {
+        "label": "Header text",
+        "name": "--table-header-text-color",
+        "links": [
+          {
+            "to": "color.on-surface-variant"
+          }
+        ]
+      },
+      "component.table-row-divider-color": {
+        "label": "Row divider",
+        "name": "--table-row-divider-color",
+        "links": [
+          {
+            "to": "color.outline-variant"
+          }
+        ]
+      },
+      "component.table-header-type": {
+        "label": "Header",
+        "name": "--table-header-type",
+        "links": [
+          {
+            "to": "type.label-medium"
+          }
+        ]
+      },
+      "component.table-container-shape": {
+        "label": "Container",
+        "name": "--table-container-shape",
+        "links": [
+          {
+            "to": "radius.2xl"
+          }
+        ]
+      },
+      "component.table-row-hovered-row-fill-color": {
+        "label": "Row fill",
+        "name": "--table-row-hovered-row-fill-color",
+        "links": [
+          {
+            "to": "color.surface-container-high"
+          }
+        ]
+      },
+      "component.code-container-color": {
+        "label": "Container",
+        "name": "--code-container-color",
+        "links": [
+          {
+            "to": "color.surface-container"
+          }
+        ]
+      },
+      "component.code-text-color": {
+        "label": "Text",
+        "name": "--code-text-color",
+        "links": [
+          {
+            "to": "color.on-surface"
+          }
+        ]
+      },
+      "component.code-container-shape": {
+        "label": "Container",
+        "name": "--code-container-shape",
+        "links": [
+          {
+            "to": "radius.lg"
+          }
+        ]
+      },
+      "component.tabs-active-label-color": {
+        "label": "Label",
+        "name": "--tabs-active-label-color",
+        "links": [
+          {
+            "to": "color.on-surface"
+          }
+        ]
+      },
+      "component.tabs-active-indicator-color": {
+        "label": "Indicator",
+        "name": "--tabs-active-indicator-color",
+        "links": [
+          {
+            "to": "color.primary"
+          }
+        ]
+      },
+      "type.title-small.size": {
+        "label": "Size",
+        "name": "--text-title-small",
+        "links": [
+          {
+            "value": "14px"
+          }
+        ]
+      },
+      "type.title-small.line-height": {
+        "label": "Line height",
+        "name": "--text-title-small--line-height",
+        "links": [
+          {
+            "value": "20px"
+          }
+        ]
+      },
+      "type.title-small.font-weight": {
+        "label": "Weight",
+        "name": "--text-title-small--font-weight",
+        "links": [
+          {
+            "value": "500"
+          }
+        ]
+      },
+      "type.title-small.letter-spacing": {
+        "label": "Letter spacing",
+        "name": "--text-title-small--letter-spacing",
+        "links": [
+          {
+            "value": "0.01em"
+          }
+        ]
+      },
+      "type.title-small": {
+        "label": "Type style",
+        "name": "text-title-small",
+        "links": [
+          {
+            "to": "font.display"
+          },
+          {
+            "to": "type.title-small.size"
+          },
+          {
+            "to": "type.title-small.line-height"
+          },
+          {
+            "to": "type.title-small.font-weight"
+          },
+          {
+            "to": "type.title-small.letter-spacing"
+          }
+        ]
+      },
+      "component.tabs-label-type": {
+        "label": "Label",
+        "name": "--tabs-label-type",
+        "links": [
+          {
+            "to": "type.title-small"
+          }
+        ]
+      },
+      "component.tabs-inactive-label-color": {
+        "label": "Label",
+        "name": "--tabs-inactive-label-color",
+        "links": [
+          {
+            "to": "color.on-surface-variant"
+          }
+        ]
+      },
+      "palette.paper-96": {
+        "label": "Palette",
+        "name": "--color-paper-96",
+        "links": [
+          {
+            "value": "#f4f5ef",
+            "swatch": "#f4f5ef"
+          }
+        ]
+      },
+      "scheme.surface.light": {
+        "label": "Light",
+        "name": "--color-surface-light",
+        "links": [
+          {
+            "to": "palette.paper-96"
+          }
+        ]
+      },
+      "palette.charcoal-6": {
+        "label": "Palette",
+        "name": "--color-charcoal-6",
+        "links": [
+          {
+            "value": "#111413",
+            "swatch": "#111413"
+          }
+        ]
+      },
+      "scheme.surface.dark": {
+        "label": "Dark",
+        "name": "--color-surface-dark",
+        "links": [
+          {
+            "to": "palette.charcoal-6"
+          }
+        ]
+      },
+      "color.surface": {
+        "label": "Role",
+        "name": "--color-surface",
+        "links": [
+          {
+            "to": "scheme.surface.light"
+          },
+          {
+            "to": "scheme.surface.dark"
+          }
+        ]
+      },
+      "component.top-bar-container-color": {
+        "label": "Container",
+        "name": "--top-bar-container-color",
+        "links": [
+          {
+            "to": "color.surface"
+          }
+        ]
+      },
+      "component.top-bar-text-color": {
+        "label": "Text",
+        "name": "--top-bar-text-color",
+        "links": [
+          {
+            "to": "color.on-surface"
+          }
+        ]
+      },
+      "type.title-large.size": {
+        "label": "Size",
+        "name": "--text-title-large",
+        "links": [
+          {
+            "value": "22px"
+          }
+        ]
+      },
+      "type.title-large.line-height": {
+        "label": "Line height",
+        "name": "--text-title-large--line-height",
+        "links": [
+          {
+            "value": "28px"
+          }
+        ]
+      },
+      "type.title-large.font-weight": {
+        "label": "Weight",
+        "name": "--text-title-large--font-weight",
+        "links": [
+          {
+            "value": "600"
+          }
+        ]
+      },
+      "type.title-large.letter-spacing": {
+        "label": "Letter spacing",
+        "name": "--text-title-large--letter-spacing",
+        "links": [
+          {
+            "value": "0em"
+          }
+        ]
+      },
+      "type.title-large": {
+        "label": "Type style",
+        "name": "text-title-large",
+        "links": [
+          {
+            "to": "font.display"
+          },
+          {
+            "to": "type.title-large.size"
+          },
+          {
+            "to": "type.title-large.line-height"
+          },
+          {
+            "to": "type.title-large.font-weight"
+          },
+          {
+            "to": "type.title-large.letter-spacing"
+          }
+        ]
+      },
+      "component.top-bar-title-type": {
+        "label": "Title",
+        "name": "--top-bar-title-type",
+        "links": [
+          {
+            "to": "type.title-large"
+          }
+        ]
+      },
+      "palette.success-90": {
+        "label": "Palette",
+        "name": "--color-success-90",
+        "links": [
+          {
+            "value": "#aff4a3",
+            "swatch": "#aff4a3"
+          }
+        ]
+      },
+      "scheme.success-container.light": {
+        "label": "Light",
+        "name": "--color-success-container-light",
+        "links": [
+          {
+            "to": "palette.success-90"
+          }
+        ]
+      },
+      "palette.success-30": {
+        "label": "Palette",
+        "name": "--color-success-30",
+        "links": [
+          {
+            "value": "#125214",
+            "swatch": "#125214"
+          }
+        ]
+      },
+      "scheme.success-container.dark": {
+        "label": "Dark",
+        "name": "--color-success-container-dark",
+        "links": [
+          {
+            "to": "palette.success-30"
+          }
+        ]
+      },
+      "color.success-container": {
+        "label": "Role",
+        "name": "--color-success-container",
+        "links": [
+          {
+            "to": "scheme.success-container.light"
+          },
+          {
+            "to": "scheme.success-container.dark"
+          }
+        ]
+      },
+      "component.badge-success-container-color": {
+        "label": "Container",
+        "name": "--badge-success-container-color",
+        "links": [
+          {
+            "to": "color.success-container"
+          }
+        ]
+      },
+      "palette.success-10": {
+        "label": "Palette",
+        "name": "--color-success-10",
+        "links": [
+          {
+            "value": "#002202",
+            "swatch": "#002202"
+          }
+        ]
+      },
+      "scheme.on-success-container.light": {
+        "label": "Light",
+        "name": "--color-on-success-container-light",
+        "links": [
+          {
+            "to": "palette.success-10"
+          }
+        ]
+      },
+      "scheme.on-success-container.dark": {
+        "label": "Dark",
+        "name": "--color-on-success-container-dark",
+        "links": [
+          {
+            "to": "palette.success-90"
+          }
+        ]
+      },
+      "color.on-success-container": {
+        "label": "Role",
+        "name": "--color-on-success-container",
+        "links": [
+          {
+            "to": "scheme.on-success-container.light"
+          },
+          {
+            "to": "scheme.on-success-container.dark"
+          }
+        ]
+      },
+      "component.badge-success-label-color": {
+        "label": "Label",
+        "name": "--badge-success-label-color",
+        "links": [
+          {
+            "to": "color.on-success-container"
+          }
+        ]
+      },
+      "type.label-small.size": {
+        "label": "Size",
+        "name": "--text-label-small",
+        "links": [
+          {
+            "value": "11px"
+          }
+        ]
+      },
+      "type.label-small.line-height": {
+        "label": "Line height",
+        "name": "--text-label-small--line-height",
+        "links": [
+          {
+            "value": "16px"
+          }
+        ]
+      },
+      "type.label-small.font-weight": {
+        "label": "Weight",
+        "name": "--text-label-small--font-weight",
+        "links": [
+          {
+            "value": "600"
+          }
+        ]
+      },
+      "type.label-small.letter-spacing": {
+        "label": "Letter spacing",
+        "name": "--text-label-small--letter-spacing",
+        "links": [
+          {
+            "value": "0.025em"
+          }
+        ]
+      },
+      "type.label-small": {
+        "label": "Type style",
+        "name": "text-label-small",
+        "links": [
+          {
+            "to": "font.display"
+          },
+          {
+            "to": "type.label-small.size"
+          },
+          {
+            "to": "type.label-small.line-height"
+          },
+          {
+            "to": "type.label-small.font-weight"
+          },
+          {
+            "to": "type.label-small.letter-spacing"
+          }
+        ]
+      },
+      "component.badge-label-type": {
+        "label": "Label",
+        "name": "--badge-label-type",
+        "links": [
+          {
+            "to": "type.label-small"
+          }
+        ]
+      },
+      "component.badge-container-shape": {
+        "label": "Container",
+        "name": "--badge-container-shape",
+        "links": [
+          {
+            "to": "radius.full"
+          }
+        ]
+      },
+      "palette.warning-90": {
+        "label": "Palette",
+        "name": "--color-warning-90",
+        "links": [
+          {
+            "value": "#ffdeac",
+            "swatch": "#ffdeac"
+          }
+        ]
+      },
+      "scheme.warning-container.light": {
+        "label": "Light",
+        "name": "--color-warning-container-light",
+        "links": [
+          {
+            "to": "palette.warning-90"
+          }
+        ]
+      },
+      "palette.warning-30": {
+        "label": "Palette",
+        "name": "--color-warning-30",
+        "links": [
+          {
+            "value": "#604100",
+            "swatch": "#604100"
+          }
+        ]
+      },
+      "scheme.warning-container.dark": {
+        "label": "Dark",
+        "name": "--color-warning-container-dark",
+        "links": [
+          {
+            "to": "palette.warning-30"
+          }
+        ]
+      },
+      "color.warning-container": {
+        "label": "Role",
+        "name": "--color-warning-container",
+        "links": [
+          {
+            "to": "scheme.warning-container.light"
+          },
+          {
+            "to": "scheme.warning-container.dark"
+          }
+        ]
+      },
+      "component.badge-warning-container-color": {
+        "label": "Container",
+        "name": "--badge-warning-container-color",
+        "links": [
+          {
+            "to": "color.warning-container"
+          }
+        ]
+      },
+      "palette.warning-10": {
+        "label": "Palette",
+        "name": "--color-warning-10",
+        "links": [
+          {
+            "value": "#281900",
+            "swatch": "#281900"
+          }
+        ]
+      },
+      "scheme.on-warning-container.light": {
+        "label": "Light",
+        "name": "--color-on-warning-container-light",
+        "links": [
+          {
+            "to": "palette.warning-10"
+          }
+        ]
+      },
+      "scheme.on-warning-container.dark": {
+        "label": "Dark",
+        "name": "--color-on-warning-container-dark",
+        "links": [
+          {
+            "to": "palette.warning-90"
+          }
+        ]
+      },
+      "color.on-warning-container": {
+        "label": "Role",
+        "name": "--color-on-warning-container",
+        "links": [
+          {
+            "to": "scheme.on-warning-container.light"
+          },
+          {
+            "to": "scheme.on-warning-container.dark"
+          }
+        ]
+      },
+      "component.badge-warning-label-color": {
+        "label": "Label",
+        "name": "--badge-warning-label-color",
+        "links": [
+          {
+            "to": "color.on-warning-container"
+          }
+        ]
+      },
+      "palette.info-90": {
+        "label": "Palette",
+        "name": "--color-info-90",
+        "links": [
+          {
+            "value": "#d5e3ff",
+            "swatch": "#d5e3ff"
+          }
+        ]
+      },
+      "scheme.info-container.light": {
+        "label": "Light",
+        "name": "--color-info-container-light",
+        "links": [
+          {
+            "to": "palette.info-90"
+          }
+        ]
+      },
+      "palette.info-30": {
+        "label": "Palette",
+        "name": "--color-info-30",
+        "links": [
+          {
+            "value": "#104783",
+            "swatch": "#104783"
+          }
+        ]
+      },
+      "scheme.info-container.dark": {
+        "label": "Dark",
+        "name": "--color-info-container-dark",
+        "links": [
+          {
+            "to": "palette.info-30"
+          }
+        ]
+      },
+      "color.info-container": {
+        "label": "Role",
+        "name": "--color-info-container",
+        "links": [
+          {
+            "to": "scheme.info-container.light"
+          },
+          {
+            "to": "scheme.info-container.dark"
+          }
+        ]
+      },
+      "component.badge-info-container-color": {
+        "label": "Container",
+        "name": "--badge-info-container-color",
+        "links": [
+          {
+            "to": "color.info-container"
+          }
+        ]
+      },
+      "palette.info-10": {
+        "label": "Palette",
+        "name": "--color-info-10",
+        "links": [
+          {
+            "value": "#001b3b",
+            "swatch": "#001b3b"
+          }
+        ]
+      },
+      "scheme.on-info-container.light": {
+        "label": "Light",
+        "name": "--color-on-info-container-light",
+        "links": [
+          {
+            "to": "palette.info-10"
+          }
+        ]
+      },
+      "scheme.on-info-container.dark": {
+        "label": "Dark",
+        "name": "--color-on-info-container-dark",
+        "links": [
+          {
+            "to": "palette.info-90"
+          }
+        ]
+      },
+      "color.on-info-container": {
+        "label": "Role",
+        "name": "--color-on-info-container",
+        "links": [
+          {
+            "to": "scheme.on-info-container.light"
+          },
+          {
+            "to": "scheme.on-info-container.dark"
+          }
+        ]
+      },
+      "component.badge-info-label-color": {
+        "label": "Label",
+        "name": "--badge-info-label-color",
+        "links": [
+          {
+            "to": "color.on-info-container"
+          }
+        ]
+      },
+      "palette.red-91": {
+        "label": "Palette",
+        "name": "--color-red-91",
+        "links": [
+          {
+            "value": "#f9dedc",
+            "swatch": "#f9dedc"
+          }
+        ]
+      },
+      "scheme.error-container.light": {
+        "label": "Light",
+        "name": "--color-error-container-light",
+        "links": [
+          {
+            "to": "palette.red-91"
+          }
+        ]
+      },
+      "palette.red-30": {
+        "label": "Palette",
+        "name": "--color-red-30",
+        "links": [
+          {
+            "value": "#93000a",
+            "swatch": "#93000a"
+          }
+        ]
+      },
+      "scheme.error-container.dark": {
+        "label": "Dark",
+        "name": "--color-error-container-dark",
+        "links": [
+          {
+            "to": "palette.red-30"
+          }
+        ]
+      },
+      "color.error-container": {
+        "label": "Role",
+        "name": "--color-error-container",
+        "links": [
+          {
+            "to": "scheme.error-container.light"
+          },
+          {
+            "to": "scheme.error-container.dark"
+          }
+        ]
+      },
+      "component.badge-error-container-color": {
+        "label": "Container",
+        "name": "--badge-error-container-color",
+        "links": [
+          {
+            "to": "color.error-container"
+          }
+        ]
+      },
+      "palette.red-12": {
+        "label": "Palette",
+        "name": "--color-red-12",
+        "links": [
+          {
+            "value": "#410e0b",
+            "swatch": "#410e0b"
+          }
+        ]
+      },
+      "scheme.on-error-container.light": {
+        "label": "Light",
+        "name": "--color-on-error-container-light",
+        "links": [
+          {
+            "to": "palette.red-12"
+          }
+        ]
+      },
+      "palette.red-90": {
+        "label": "Palette",
+        "name": "--color-red-90",
+        "links": [
+          {
+            "value": "#ffdad6",
+            "swatch": "#ffdad6"
+          }
+        ]
+      },
+      "scheme.on-error-container.dark": {
+        "label": "Dark",
+        "name": "--color-on-error-container-dark",
+        "links": [
+          {
+            "to": "palette.red-90"
+          }
+        ]
+      },
+      "color.on-error-container": {
+        "label": "Role",
+        "name": "--color-on-error-container",
+        "links": [
+          {
+            "to": "scheme.on-error-container.light"
+          },
+          {
+            "to": "scheme.on-error-container.dark"
+          }
+        ]
+      },
+      "component.badge-error-label-color": {
+        "label": "Label",
+        "name": "--badge-error-label-color",
+        "links": [
+          {
+            "to": "color.on-error-container"
+          }
+        ]
+      },
+      "component.notice-success-container-color": {
+        "label": "Container",
+        "name": "--notice-success-container-color",
+        "links": [
+          {
+            "to": "color.success-container"
+          }
+        ]
+      },
+      "component.notice-success-label-color": {
+        "label": "Label",
+        "name": "--notice-success-label-color",
+        "links": [
+          {
+            "to": "color.on-success-container"
+          }
+        ]
+      },
+      "component.notice-container-shape": {
+        "label": "Container",
+        "name": "--notice-container-shape",
+        "links": [
+          {
+            "to": "radius.xl"
+          }
+        ]
+      },
+      "component.notice-warning-container-color": {
+        "label": "Container",
+        "name": "--notice-warning-container-color",
+        "links": [
+          {
+            "to": "color.warning-container"
+          }
+        ]
+      },
+      "component.notice-warning-label-color": {
+        "label": "Label",
+        "name": "--notice-warning-label-color",
+        "links": [
+          {
+            "to": "color.on-warning-container"
+          }
+        ]
+      },
+      "component.notice-info-container-color": {
+        "label": "Container",
+        "name": "--notice-info-container-color",
+        "links": [
+          {
+            "to": "color.info-container"
+          }
+        ]
+      },
+      "component.notice-info-label-color": {
+        "label": "Label",
+        "name": "--notice-info-label-color",
+        "links": [
+          {
+            "to": "color.on-info-container"
+          }
+        ]
+      },
+      "component.notice-error-container-color": {
+        "label": "Container",
+        "name": "--notice-error-container-color",
+        "links": [
+          {
+            "to": "color.error-container"
+          }
+        ]
+      },
+      "component.notice-error-label-color": {
+        "label": "Label",
+        "name": "--notice-error-label-color",
+        "links": [
+          {
+            "to": "color.on-error-container"
+          }
+        ]
+      },
+      "component.loading-placeholder-color": {
+        "label": "Placeholder",
+        "name": "--loading-placeholder-color",
+        "links": [
+          {
+            "to": "color.surface-container-high"
+          }
+        ]
+      },
+      "component.loading-progress-bar-color": {
+        "label": "Progress bar",
+        "name": "--loading-progress-bar-color",
+        "links": [
+          {
+            "to": "color.primary"
+          }
+        ]
+      },
+      "component.loading-progress-track-color": {
+        "label": "Progress track",
+        "name": "--loading-progress-track-color",
+        "links": [
+          {
+            "to": "color.outline-variant"
+          }
+        ]
+      },
+      "component.loading-progress-track-shape": {
+        "label": "Progress track",
+        "name": "--loading-progress-track-shape",
+        "links": [
+          {
+            "to": "radius.full"
+          }
+        ]
+      },
+      "palette.green-38": {
+        "label": "Palette",
+        "name": "--color-green-38",
+        "links": [
+          {
+            "value": "#226453",
+            "swatch": "#226453"
+          }
+        ]
+      },
+      "scheme.chart-1.light": {
+        "label": "Light",
+        "name": "--color-chart-1-light",
+        "links": [
+          {
+            "to": "palette.green-38"
+          }
+        ]
+      },
+      "palette.green-82": {
+        "label": "Palette",
+        "name": "--color-green-82",
+        "links": [
+          {
+            "value": "#98d9c4",
+            "swatch": "#98d9c4"
+          }
+        ]
+      },
+      "scheme.chart-1.dark": {
+        "label": "Dark",
+        "name": "--color-chart-1-dark",
+        "links": [
+          {
+            "to": "palette.green-82"
+          }
+        ]
+      },
+      "color.chart-1": {
+        "label": "Role",
+        "name": "--color-chart-1",
+        "links": [
+          {
+            "to": "scheme.chart-1.light"
+          },
+          {
+            "to": "scheme.chart-1.dark"
+          }
+        ]
+      },
+      "component.chart-series-1-color": {
+        "label": "Series 1",
+        "name": "--chart-series-1-color",
+        "links": [
+          {
+            "to": "color.chart-1"
+          }
+        ]
+      },
+      "palette.clay-54": {
+        "label": "Palette",
+        "name": "--color-clay-54",
+        "links": [
+          {
+            "value": "#b96e4e",
+            "swatch": "#b96e4e"
+          }
+        ]
+      },
+      "scheme.chart-2.light": {
+        "label": "Light",
+        "name": "--color-chart-2-light",
+        "links": [
+          {
+            "to": "palette.clay-54"
+          }
+        ]
+      },
+      "palette.clay-66": {
+        "label": "Palette",
+        "name": "--color-clay-66",
+        "links": [
+          {
+            "value": "#dd8c6b",
+            "swatch": "#dd8c6b"
+          }
+        ]
+      },
+      "scheme.chart-2.dark": {
+        "label": "Dark",
+        "name": "--color-chart-2-dark",
+        "links": [
+          {
+            "to": "palette.clay-66"
+          }
+        ]
+      },
+      "color.chart-2": {
+        "label": "Role",
+        "name": "--color-chart-2",
+        "links": [
+          {
+            "to": "scheme.chart-2.light"
+          },
+          {
+            "to": "scheme.chart-2.dark"
+          }
+        ]
+      },
+      "component.chart-series-2-color": {
+        "label": "Series 2",
+        "name": "--chart-series-2-color",
+        "links": [
+          {
+            "to": "color.chart-2"
+          }
+        ]
+      },
+      "palette.blue-38": {
+        "label": "Palette",
+        "name": "--color-blue-38",
+        "links": [
+          {
+            "value": "#2b5a97",
+            "swatch": "#2b5a97"
+          }
+        ]
+      },
+      "scheme.chart-3.light": {
+        "label": "Light",
+        "name": "--color-chart-3-light",
+        "links": [
+          {
+            "to": "palette.blue-38"
+          }
+        ]
+      },
+      "palette.blue-82": {
+        "label": "Palette",
+        "name": "--color-blue-82",
+        "links": [
+          {
+            "value": "#b0cdff",
+            "swatch": "#b0cdff"
+          }
+        ]
+      },
+      "scheme.chart-3.dark": {
+        "label": "Dark",
+        "name": "--color-chart-3-dark",
+        "links": [
+          {
+            "to": "palette.blue-82"
+          }
+        ]
+      },
+      "color.chart-3": {
+        "label": "Role",
+        "name": "--color-chart-3",
+        "links": [
+          {
+            "to": "scheme.chart-3.light"
+          },
+          {
+            "to": "scheme.chart-3.dark"
+          }
+        ]
+      },
+      "component.chart-series-3-color": {
+        "label": "Series 3",
+        "name": "--chart-series-3-color",
+        "links": [
+          {
+            "to": "color.chart-3"
+          }
+        ]
+      },
+      "palette.ochre-54": {
+        "label": "Palette",
+        "name": "--color-ochre-54",
+        "links": [
+          {
+            "value": "#a97814",
+            "swatch": "#a97814"
+          }
+        ]
+      },
+      "scheme.chart-4.light": {
+        "label": "Light",
+        "name": "--color-chart-4-light",
+        "links": [
+          {
+            "to": "palette.ochre-54"
+          }
+        ]
+      },
+      "palette.ochre-66": {
+        "label": "Palette",
+        "name": "--color-ochre-66",
+        "links": [
+          {
+            "value": "#cd9734",
+            "swatch": "#cd9734"
+          }
+        ]
+      },
+      "scheme.chart-4.dark": {
+        "label": "Dark",
+        "name": "--color-chart-4-dark",
+        "links": [
+          {
+            "to": "palette.ochre-66"
+          }
+        ]
+      },
+      "color.chart-4": {
+        "label": "Role",
+        "name": "--color-chart-4",
+        "links": [
+          {
+            "to": "scheme.chart-4.light"
+          },
+          {
+            "to": "scheme.chart-4.dark"
+          }
+        ]
+      },
+      "component.chart-series-4-color": {
+        "label": "Series 4",
+        "name": "--chart-series-4-color",
+        "links": [
+          {
+            "to": "color.chart-4"
+          }
+        ]
+      },
+      "palette.plum-38": {
+        "label": "Palette",
+        "name": "--color-plum-38",
+        "links": [
+          {
+            "value": "#754981",
+            "swatch": "#754981"
+          }
+        ]
+      },
+      "scheme.chart-5.light": {
+        "label": "Light",
+        "name": "--color-chart-5-light",
+        "links": [
+          {
+            "to": "palette.plum-38"
+          }
+        ]
+      },
+      "palette.plum-82": {
+        "label": "Palette",
+        "name": "--color-plum-82",
+        "links": [
+          {
+            "value": "#efbafa",
+            "swatch": "#efbafa"
+          }
+        ]
+      },
+      "scheme.chart-5.dark": {
+        "label": "Dark",
+        "name": "--color-chart-5-dark",
+        "links": [
+          {
+            "to": "palette.plum-82"
+          }
+        ]
+      },
+      "color.chart-5": {
+        "label": "Role",
+        "name": "--color-chart-5",
+        "links": [
+          {
+            "to": "scheme.chart-5.light"
+          },
+          {
+            "to": "scheme.chart-5.dark"
+          }
+        ]
+      },
+      "component.chart-series-5-color": {
+        "label": "Series 5",
+        "name": "--chart-series-5-color",
+        "links": [
+          {
+            "to": "color.chart-5"
+          }
+        ]
+      },
+      "palette.slate-54": {
+        "label": "Palette",
+        "name": "--color-slate-54",
+        "links": [
+          {
+            "value": "#76838b",
+            "swatch": "#76838b"
+          }
+        ]
+      },
+      "scheme.chart-6.light": {
+        "label": "Light",
+        "name": "--color-chart-6-light",
+        "links": [
+          {
+            "to": "palette.slate-54"
+          }
+        ]
+      },
+      "palette.slate-66": {
+        "label": "Palette",
+        "name": "--color-slate-66",
+        "links": [
+          {
+            "value": "#95a3aa",
+            "swatch": "#95a3aa"
+          }
+        ]
+      },
+      "scheme.chart-6.dark": {
+        "label": "Dark",
+        "name": "--color-chart-6-dark",
+        "links": [
+          {
+            "to": "palette.slate-66"
+          }
+        ]
+      },
+      "color.chart-6": {
+        "label": "Role",
+        "name": "--color-chart-6",
+        "links": [
+          {
+            "to": "scheme.chart-6.light"
+          },
+          {
+            "to": "scheme.chart-6.dark"
+          }
+        ]
+      },
+      "component.chart-series-6-color": {
+        "label": "Series 6",
+        "name": "--chart-series-6-color",
+        "links": [
+          {
+            "to": "color.chart-6"
+          }
+        ]
+      },
+      "component.chart-gridline-color": {
+        "label": "Gridline",
+        "name": "--chart-gridline-color",
+        "links": [
+          {
+            "to": "color.outline-variant"
+          }
+        ]
+      },
+      "component.chart-axis-label-color": {
+        "label": "Axis label",
+        "name": "--chart-axis-label-color",
+        "links": [
+          {
+            "to": "color.on-surface-variant"
+          }
+        ]
+      },
+      "component.chart-axis-label-type": {
+        "label": "Axis label",
+        "name": "--chart-axis-label-type",
+        "links": [
+          {
+            "to": "type.label-medium"
+          }
+        ]
+      }
+    },
+    "components": [
+      {
+        "group": "Actions",
+        "name": "Button",
+        "variants": [
+          {
+            "name": "Primary",
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.button-primary-container-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.button-primary-label-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.button-focus-ring-color"
+              },
+              {
+                "kind": "type",
+                "token": "component.button-label-type"
+              },
+              {
+                "kind": "shape",
+                "token": "component.button-container-shape"
+              },
+              {
+                "kind": "shape",
+                "token": "component.button-container-pressed-shape"
+              },
+              {
+                "kind": "space",
+                "token": "component.button-inline-padding"
+              },
+              {
+                "kind": "space",
+                "token": "component.button-block-padding"
+              },
+              {
+                "kind": "space",
+                "token": "component.button-icon-to-label"
+              },
+              {
+                "kind": "motion",
+                "token": "component.button-state-duration"
+              },
+              {
+                "kind": "motion",
+                "token": "component.button-state-easing"
+              },
+              {
+                "kind": "motion",
+                "token": "component.button-pressed-shape-duration"
+              },
+              {
+                "kind": "motion",
+                "token": "component.button-pressed-shape-easing"
+              }
+            ]
+          },
+          {
+            "name": "Tonal",
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.button-tonal-container-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.button-tonal-label-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.button-focus-ring-color"
+              },
+              {
+                "kind": "type",
+                "token": "component.button-label-type"
+              },
+              {
+                "kind": "shape",
+                "token": "component.button-container-shape"
+              },
+              {
+                "kind": "shape",
+                "token": "component.button-container-pressed-shape"
+              },
+              {
+                "kind": "space",
+                "token": "component.button-inline-padding"
+              },
+              {
+                "kind": "space",
+                "token": "component.button-block-padding"
+              },
+              {
+                "kind": "space",
+                "token": "component.button-icon-to-label"
+              },
+              {
+                "kind": "motion",
+                "token": "component.button-state-duration"
+              },
+              {
+                "kind": "motion",
+                "token": "component.button-state-easing"
+              },
+              {
+                "kind": "motion",
+                "token": "component.button-pressed-shape-duration"
+              },
+              {
+                "kind": "motion",
+                "token": "component.button-pressed-shape-easing"
+              }
+            ]
+          },
+          {
+            "name": "Outlined",
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.button-outlined-border-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.button-outlined-label-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.button-focus-ring-color"
+              },
+              {
+                "kind": "type",
+                "token": "component.button-label-type"
+              },
+              {
+                "kind": "shape",
+                "token": "component.button-container-shape"
+              },
+              {
+                "kind": "shape",
+                "token": "component.button-container-pressed-shape"
+              },
+              {
+                "kind": "space",
+                "token": "component.button-inline-padding"
+              },
+              {
+                "kind": "space",
+                "token": "component.button-block-padding"
+              },
+              {
+                "kind": "space",
+                "token": "component.button-icon-to-label"
+              },
+              {
+                "kind": "motion",
+                "token": "component.button-state-duration"
+              },
+              {
+                "kind": "motion",
+                "token": "component.button-state-easing"
+              },
+              {
+                "kind": "motion",
+                "token": "component.button-pressed-shape-duration"
+              },
+              {
+                "kind": "motion",
+                "token": "component.button-pressed-shape-easing"
+              }
+            ]
+          },
+          {
+            "name": "Quiet",
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.button-quiet-label-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.button-quiet-container-hovered-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.button-focus-ring-color"
+              },
+              {
+                "kind": "type",
+                "token": "component.button-label-type"
+              },
+              {
+                "kind": "shape",
+                "token": "component.button-container-shape"
+              },
+              {
+                "kind": "shape",
+                "token": "component.button-container-pressed-shape"
+              },
+              {
+                "kind": "space",
+                "token": "component.button-inline-padding"
+              },
+              {
+                "kind": "space",
+                "token": "component.button-block-padding"
+              },
+              {
+                "kind": "space",
+                "token": "component.button-icon-to-label"
+              },
+              {
+                "kind": "motion",
+                "token": "component.button-state-duration"
+              },
+              {
+                "kind": "motion",
+                "token": "component.button-state-easing"
+              },
+              {
+                "kind": "motion",
+                "token": "component.button-pressed-shape-duration"
+              },
+              {
+                "kind": "motion",
+                "token": "component.button-pressed-shape-easing"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Actions",
+        "name": "Segmented button",
+        "variants": [
+          {
+            "name": "Selected",
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.segmented-selected-container-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.segmented-selected-label-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.segmented-border-color"
+              },
+              {
+                "kind": "shape",
+                "token": "component.segmented-container-shape"
+              },
+              {
+                "kind": "motion",
+                "token": "component.segmented-state-duration"
+              },
+              {
+                "kind": "motion",
+                "token": "component.segmented-state-easing"
+              }
+            ]
+          },
+          {
+            "name": "Unselected",
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.segmented-border-color"
+              },
+              {
+                "kind": "shape",
+                "token": "component.segmented-container-shape"
+              },
+              {
+                "kind": "motion",
+                "token": "component.segmented-state-duration"
+              },
+              {
+                "kind": "motion",
+                "token": "component.segmented-state-easing"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Text inputs",
+        "name": "Text field",
+        "variants": [
+          {
+            "name": "Resting",
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.field-resting-border-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.field-container-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.field-text-color"
+              },
+              {
+                "kind": "type",
+                "token": "component.field-label-type"
+              },
+              {
+                "kind": "type",
+                "token": "component.field-help-text-type"
+              },
+              {
+                "kind": "shape",
+                "token": "component.field-container-shape"
+              },
+              {
+                "kind": "motion",
+                "token": "component.field-focus-duration"
+              },
+              {
+                "kind": "motion",
+                "token": "component.field-focus-easing"
+              }
+            ]
+          },
+          {
+            "name": "Focused",
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.field-focused-border-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.field-container-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.field-text-color"
+              },
+              {
+                "kind": "type",
+                "token": "component.field-label-type"
+              },
+              {
+                "kind": "type",
+                "token": "component.field-help-text-type"
+              },
+              {
+                "kind": "shape",
+                "token": "component.field-container-shape"
+              },
+              {
+                "kind": "motion",
+                "token": "component.field-focus-duration"
+              },
+              {
+                "kind": "motion",
+                "token": "component.field-focus-easing"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Text inputs",
+        "name": "Menu",
+        "variants": [
+          {
+            "name": null,
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.menu-container-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.menu-text-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.menu-border-color"
+              },
+              {
+                "kind": "shape",
+                "token": "component.menu-container-shape"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Selection",
+        "name": "Checkbox, radio, switch",
+        "variants": [
+          {
+            "name": "On",
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.check-on-fill-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.check-on-mark-color"
+              },
+              {
+                "kind": "motion",
+                "token": "component.check-toggle-duration"
+              },
+              {
+                "kind": "motion",
+                "token": "component.check-toggle-easing"
+              }
+            ]
+          },
+          {
+            "name": "Off",
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.check-off-border-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.check-off-mark-color"
+              },
+              {
+                "kind": "motion",
+                "token": "component.check-toggle-duration"
+              },
+              {
+                "kind": "motion",
+                "token": "component.check-toggle-easing"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Selection",
+        "name": "Chip and tag",
+        "variants": [
+          {
+            "name": null,
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.chip-container-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.chip-label-color"
+              },
+              {
+                "kind": "type",
+                "token": "component.chip-label-type"
+              },
+              {
+                "kind": "shape",
+                "token": "component.chip-container-shape"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Containment",
+        "name": "Card",
+        "variants": [
+          {
+            "name": null,
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.card-container-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.card-text-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.card-border-color"
+              },
+              {
+                "kind": "shape",
+                "token": "component.card-container-shape"
+              },
+              {
+                "kind": "space",
+                "token": "component.card-padding"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Containment",
+        "name": "Dialog",
+        "variants": [
+          {
+            "name": null,
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.dialog-container-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.dialog-text-color"
+              },
+              {
+                "kind": "type",
+                "token": "component.dialog-title-type"
+              },
+              {
+                "kind": "shape",
+                "token": "component.dialog-container-shape"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Containment",
+        "name": "Side panel",
+        "variants": [
+          {
+            "name": null,
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.panel-container-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.panel-text-color"
+              },
+              {
+                "kind": "space",
+                "token": "component.panel-padding"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Containment",
+        "name": "Table",
+        "variants": [
+          {
+            "name": "Row, resting",
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.table-container-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.table-text-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.table-header-text-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.table-row-divider-color"
+              },
+              {
+                "kind": "type",
+                "token": "component.table-header-type"
+              },
+              {
+                "kind": "shape",
+                "token": "component.table-container-shape"
+              }
+            ]
+          },
+          {
+            "name": "Row, hovered",
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.table-row-hovered-row-fill-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.table-container-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.table-text-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.table-header-text-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.table-row-divider-color"
+              },
+              {
+                "kind": "type",
+                "token": "component.table-header-type"
+              },
+              {
+                "kind": "shape",
+                "token": "component.table-container-shape"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Containment",
+        "name": "Code",
+        "variants": [
+          {
+            "name": null,
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.code-container-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.code-text-color"
+              },
+              {
+                "kind": "shape",
+                "token": "component.code-container-shape"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Navigation",
+        "name": "Tabs",
+        "variants": [
+          {
+            "name": "Active",
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.tabs-active-label-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.tabs-active-indicator-color"
+              },
+              {
+                "kind": "type",
+                "token": "component.tabs-label-type"
+              }
+            ]
+          },
+          {
+            "name": "Inactive",
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.tabs-inactive-label-color"
+              },
+              {
+                "kind": "type",
+                "token": "component.tabs-label-type"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Navigation",
+        "name": "Top bar",
+        "variants": [
+          {
+            "name": null,
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.top-bar-container-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.top-bar-text-color"
+              },
+              {
+                "kind": "type",
+                "token": "component.top-bar-title-type"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Communication",
+        "name": "Badge and status",
+        "variants": [
+          {
+            "name": "Success",
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.badge-success-container-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.badge-success-label-color"
+              },
+              {
+                "kind": "type",
+                "token": "component.badge-label-type"
+              },
+              {
+                "kind": "shape",
+                "token": "component.badge-container-shape"
+              }
+            ]
+          },
+          {
+            "name": "Warning",
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.badge-warning-container-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.badge-warning-label-color"
+              },
+              {
+                "kind": "type",
+                "token": "component.badge-label-type"
+              },
+              {
+                "kind": "shape",
+                "token": "component.badge-container-shape"
+              }
+            ]
+          },
+          {
+            "name": "Info",
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.badge-info-container-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.badge-info-label-color"
+              },
+              {
+                "kind": "type",
+                "token": "component.badge-label-type"
+              },
+              {
+                "kind": "shape",
+                "token": "component.badge-container-shape"
+              }
+            ]
+          },
+          {
+            "name": "Error",
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.badge-error-container-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.badge-error-label-color"
+              },
+              {
+                "kind": "type",
+                "token": "component.badge-label-type"
+              },
+              {
+                "kind": "shape",
+                "token": "component.badge-container-shape"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Communication",
+        "name": "Notice",
+        "variants": [
+          {
+            "name": "Success",
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.notice-success-container-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.notice-success-label-color"
+              },
+              {
+                "kind": "shape",
+                "token": "component.notice-container-shape"
+              }
+            ]
+          },
+          {
+            "name": "Warning",
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.notice-warning-container-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.notice-warning-label-color"
+              },
+              {
+                "kind": "shape",
+                "token": "component.notice-container-shape"
+              }
+            ]
+          },
+          {
+            "name": "Info",
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.notice-info-container-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.notice-info-label-color"
+              },
+              {
+                "kind": "shape",
+                "token": "component.notice-container-shape"
+              }
+            ]
+          },
+          {
+            "name": "Error",
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.notice-error-container-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.notice-error-label-color"
+              },
+              {
+                "kind": "shape",
+                "token": "component.notice-container-shape"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Communication",
+        "name": "Loading",
+        "variants": [
+          {
+            "name": null,
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.loading-placeholder-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.loading-progress-bar-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.loading-progress-track-color"
+              },
+              {
+                "kind": "shape",
+                "token": "component.loading-progress-track-shape"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Communication",
+        "name": "Chart",
+        "variants": [
+          {
+            "name": null,
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.chart-series-1-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.chart-series-2-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.chart-series-3-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.chart-series-4-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.chart-series-5-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.chart-series-6-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.chart-gridline-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.chart-axis-label-color"
+              },
+              {
+                "kind": "type",
+                "token": "component.chart-axis-label-type"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "schemes": {
+    "light": {
+      "primary": "#2f6f5e",
+      "on-primary": "#fbfcf9",
+      "primary-container": "#c9e8db",
+      "on-primary-container": "#0f2b23",
+      "secondary": "#4c635b",
+      "on-secondary": "#fbfcf9",
+      "secondary-container": "#d5e7df",
+      "on-secondary-container": "#263d35",
+      "tertiary": "#a05a3c",
+      "on-tertiary": "#fbfcf9",
+      "tertiary-container": "#f3dfd4",
+      "on-tertiary-container": "#3b1e12",
+      "surface": "#f4f5ef",
+      "surface-dim": "#e1e3dc",
+      "surface-bright": "#fbfcf9",
+      "surface-container-lowest": "#fbfcf9",
+      "surface-container-low": "#f4f5ef",
+      "surface-container": "#eef0e9",
+      "surface-container-high": "#e7eae2",
+      "surface-container-highest": "#dfe3da",
+      "on-surface": "#1c231e",
+      "on-surface-variant": "#5c665e",
+      "outline": "#7f8981",
+      "outline-variant": "#dfe3da",
+      "error": "#b3261e",
+      "on-error": "#fbfcf9",
+      "error-container": "#f9dedc",
+      "on-error-container": "#410e0b",
+      "success": "#2d6b2a",
+      "on-success": "#f7ffef",
+      "success-container": "#aff4a3",
+      "on-success-container": "#002202",
+      "warning": "#7e5700",
+      "on-warning": "#fffbff",
+      "warning-container": "#ffdeac",
+      "on-warning-container": "#281900",
+      "info": "#315f9c",
+      "on-info": "#fdfbff",
+      "info-container": "#d5e3ff",
+      "on-info-container": "#001b3b",
+      "chart-1": "#226453",
+      "chart-2": "#b96e4e",
+      "chart-3": "#2b5a97",
+      "chart-4": "#a97814",
+      "chart-5": "#754981",
+      "chart-6": "#76838b",
+      "brand-cube-top": "#8fd1b8",
+      "brand-cube-left": "#2f6f5e",
+      "brand-cube-right": "#1c231e"
+    },
+    "dark": {
+      "primary": "#93d3bf",
+      "on-primary": "#00382c",
+      "primary-container": "#2f6f5e",
+      "on-primary-container": "#aeefda",
+      "secondary": "#b3ccc2",
+      "on-secondary": "#1e352e",
+      "secondary-container": "#374e46",
+      "on-secondary-container": "#d0e8de",
+      "tertiary": "#ffb4a8",
+      "on-tertiary": "#53211a",
+      "tertiary-container": "#72372f",
+      "on-tertiary-container": "#ffd9d2",
+      "surface": "#111413",
+      "surface-dim": "#111413",
+      "surface-bright": "#363a38",
+      "surface-container-lowest": "#0b0f0e",
+      "surface-container-low": "#191c1b",
+      "surface-container": "#1d201f",
+      "surface-container-high": "#272b29",
+      "surface-container-highest": "#323534",
+      "on-surface": "#e1e3e0",
+      "on-surface-variant": "#bfc9c4",
+      "outline": "#89938e",
+      "outline-variant": "#3f4945",
+      "error": "#ffb4ab",
+      "on-error": "#690005",
+      "error-container": "#93000a",
+      "on-error-container": "#ffdad6",
+      "success": "#94d789",
+      "on-success": "#003a06",
+      "success-container": "#125214",
+      "on-success-container": "#aff4a3",
+      "warning": "#f7bd56",
+      "on-warning": "#432c00",
+      "warning-container": "#604100",
+      "on-warning-container": "#ffdeac",
+      "info": "#a7c8ff",
+      "on-info": "#003060",
+      "info-container": "#104783",
+      "on-info-container": "#d5e3ff",
+      "chart-1": "#98d9c4",
+      "chart-2": "#dd8c6b",
+      "chart-3": "#b0cdff",
+      "chart-4": "#cd9734",
+      "chart-5": "#efbafa",
+      "chart-6": "#95a3aa",
+      "brand-cube-top": "#f4f5ef",
+      "brand-cube-left": "#8fd1b8",
+      "brand-cube-right": "#2f6f5e"
+    }
+  },
+  "chart": [
+    {
+      "key": "chart-1",
+      "name": "green",
+      "label": "Green",
+      "light": "#226453",
+      "dark": "#98d9c4"
+    },
+    {
+      "key": "chart-2",
+      "name": "clay",
+      "label": "Clay",
+      "light": "#b96e4e",
+      "dark": "#dd8c6b"
+    },
+    {
+      "key": "chart-3",
+      "name": "blue",
+      "label": "Blue",
+      "light": "#2b5a97",
+      "dark": "#b0cdff"
+    },
+    {
+      "key": "chart-4",
+      "name": "ochre",
+      "label": "Ochre",
+      "light": "#a97814",
+      "dark": "#cd9734"
+    },
+    {
+      "key": "chart-5",
+      "name": "plum",
+      "label": "Plum",
+      "light": "#754981",
+      "dark": "#efbafa"
+    },
+    {
+      "key": "chart-6",
+      "name": "slate",
+      "label": "Slate",
+      "light": "#76838b",
+      "dark": "#95a3aa"
+    }
+  ],
+  "spacing": [
+    {
+      "role": "related",
+      "value": "0.25rem",
+      "use": "Closely related metadata or items in a small group."
+    },
+    {
+      "role": "inline",
+      "value": "0.5rem",
+      "use": "Icon and label, adjacent controls, label to field."
+    },
+    {
+      "role": "stack",
+      "value": "1rem",
+      "use": "Content blocks within a group."
+    },
+    {
+      "role": "group",
+      "value": "1.5rem",
+      "use": "Groups within a section."
+    },
+    {
+      "role": "section",
+      "value": "2rem",
+      "use": "Sections."
+    },
+    {
+      "role": "control-block",
+      "value": "0.5rem",
+      "use": "Control padding along the block axis."
+    },
+    {
+      "role": "control-inline",
+      "value": "1rem",
+      "use": "Control padding along the inline axis."
+    },
+    {
+      "role": "panel",
+      "value": "1.5rem",
+      "use": "Content inset within a panel or card."
+    }
+  ],
+  "radius": [
+    {
+      "name": "sm",
+      "value": "4px",
+      "use": "Links, small tags."
+    },
+    {
+      "name": "lg",
+      "value": "8px",
+      "use": "Inputs and menus."
+    },
+    {
+      "name": "xl",
+      "value": "12px",
+      "use": "Tiles and nested panels."
+    },
+    {
+      "name": "2xl",
+      "value": "16px",
+      "use": "Cards, dialogs, figures."
+    },
+    {
+      "name": "full",
+      "value": "9999px",
+      "use": "Buttons, chips, avatars, progress tracks."
+    }
+  ],
+  "elevation": "Flat. Separate surfaces with a surface-container step or a 1px outline-variant border, not shadows. A shadow appears only on something floating above the page: a menu, popover, or dialog. Translucent blur is reserved for a sticky top bar.",
+  "motion": {
+    "easing": [
+      {
+        "name": "standard",
+        "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "use": "Moving or resizing an element."
+      },
+      {
+        "name": "theme",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "use": "Light and dark scheme changes."
+      },
+      {
+        "name": "effects",
+        "value": "cubic-bezier(0.2, 0, 0, 1)",
+        "use": "Color and opacity state changes."
+      }
+    ],
+    "duration": [
+      {
+        "name": "effects",
+        "value": "160ms",
+        "use": "Hover, press, and focus feedback."
+      },
+      {
+        "name": "shape",
+        "value": "350ms",
+        "use": "A control changing shape."
+      },
+      {
+        "name": "transition",
+        "value": "420ms",
+        "use": "An element moving between places."
+      },
+      {
+        "name": "theme",
+        "value": "520ms",
+        "use": "Scheme change."
+      }
+    ]
+  },
+  "modes": [
+    {
+      "key": "reading",
+      "name": "Reading",
+      "summary": "Hypertext people read: prose, links, figures, notes.",
+      "href": "/brand/examples/reading.html"
+    },
+    {
+      "key": "interactive",
+      "name": "Interactive",
+      "summary": "Surfaces people operate: controls, data, results.",
+      "href": "/brand/examples/interactive.html"
+    }
+  ],
+  "files": {
+    "system": [
+      {
+        "label": "Design system",
+        "href": "/brand.md",
+        "bytes": 15388,
+        "purpose": "Every rule on one page."
+      },
+      {
+        "label": "DESIGN.md",
+        "href": "/brand/DESIGN.md",
+        "bytes": 21538,
+        "purpose": "The same system in the DESIGN.md format."
+      }
+    ],
+    "tokens": [
+      {
+        "label": "CSS custom properties",
+        "href": "/brand/tokens/williecubed.css",
+        "bytes": 23625,
+        "purpose": "Every token as a custom property, light and dark."
+      },
+      {
+        "label": "Design tokens (DTCG JSON)",
+        "href": "/brand/tokens/williecubed.tokens.json",
+        "bytes": 34189,
+        "purpose": "The same tokens in the W3C format."
+      }
+    ]
+  }
+}

@@ -140,8 +140,9 @@ export function buildLlmsSummary(
   const sections = [
     `# ${SITE_NAME}\n\n> ${SITE_URL} is the personal website, writing archive, and IndieWeb home of ${SITE_NAME}.`,
     // The crawler policy holds the same line: agents reading for a person and AI
-    // search are welcome, training crawlers are disallowed site-wide.
-    `Assistants fetching pages for a reader and AI search engines are welcome to use this file, the pages it links, and the MCP server. AI training crawlers are not: [robots.txt](${SITE_URL}/robots.txt) disallows them across the whole site.`,
+    // search are welcome, training crawlers are disallowed site-wide except for
+    // Google-Extended on the brand pages, which Gemini needs to read a pasted link.
+    `Assistants fetching pages for a reader and AI search engines are welcome to use this file, the pages it links, and the MCP server. AI training crawlers are not: [robots.txt](${SITE_URL}/robots.txt) disallows them across the whole site, except that Google-Extended may read the design system under /brand.`,
   ];
 
   if (writings.length > 0) {

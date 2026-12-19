@@ -1,0 +1,45 @@
+import {
+  AndroidAppIcons,
+  AppleAppIcons,
+  PlatformRequirements,
+  SocialExamples,
+  WebExamples,
+} from '@/components/brand/ApplicationsSection';
+
+import { kit } from '@/lib/brand/kit';
+
+## Overview
+
+A browser tab allows 16 pixels, a Home Screen crops the icon to its own shape, and a link preview has room for a name. The artwork and colors are adapted to each constraint, and no single file is used everywhere.
+
+## Requirements
+
+Every app or site supplies these six things.
+
+<PlatformRequirements />
+
+## Platforms
+
+### Web
+
+The browser icon uses the small version of the cube, with wider gaps between the faces, so it holds up at 16px. A site saved to a Home Screen uses a larger icon.
+
+<WebExamples />
+
+### Social
+
+The avatar is the cube on green, and most platforms crop it to a circle. A link preview carries the name and a one-line description, so a reader doesn’t need to know the cube.
+
+<SocialExamples />
+
+### Apple
+
+The app icon is the cube in Liquid Glass. Its three faces are separate layers in Icon Composer, so the system lights each one, and the flat mark gains depth without changing shape. The PNGs are for mockups. The editable Icon Composer file is in the <a href={kit.archive.href} download>brand kit</a>.
+
+<AppleAppIcons />
+
+### Android
+
+Android launchers choose the outline, usually a circle or a rounded square. The artwork leaves room around the cube for either crop, and a separate monochrome layer follows the phone’s icon theme.
+
+<AndroidAppIcons />

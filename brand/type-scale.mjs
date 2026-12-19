@@ -127,7 +127,7 @@ export const typeScale = [
     weight: 600,
     letterSpacing: '0.05em',
     use: 'Categories and compact interface labels.',
-    sample: 'FIELD NOTES',
+    sample: 'Field notes',
   },
   {
     name: 'label-small',
@@ -136,7 +136,7 @@ export const typeScale = [
     weight: 600,
     letterSpacing: '0.025em',
     use: 'Tiny metadata with enough contrast and space.',
-    sample: 'SEPTEMBER 2026',
+    sample: 'Updated September 4, 2026',
   },
 ];
 

@@ -56,11 +56,11 @@ for (const width of [320, 390, 1440]) {
     const brandLinks = brandMenu
       .getByRole('navigation', { name: 'Brand destinations' })
       .getByRole('link');
-    await expect(brandLinks).toHaveCount(5);
+    await expect(brandLinks).toHaveCount(8);
     await expect(brandMenu.getByRole('heading')).toHaveCount(0);
     await expect(brandLinks.nth(0)).toHaveAttribute('href', '/brand');
-    await expect(brandLinks.nth(1)).toHaveAttribute('href', '#mark');
-    await expect(brandLinks.nth(4)).toHaveAttribute('href', '#in-use');
+    await expect(brandLinks.nth(1)).toHaveAttribute('href', '/brand/mark');
+    await expect(brandLinks.nth(7)).toHaveAttribute('href', '/brand/platforms');
     await expect(
       brandMenu.getByRole('link', { name: 'Initiatives' })
     ).toHaveCount(0);
@@ -185,7 +185,7 @@ test('the site name links home and the Writings crumb opens its menu', async ({
   }
 });
 
-test('breadcrumb menu supports keyboard navigation and hash links', async ({
+test('breadcrumb menu supports keyboard navigation and its links', async ({
   page,
 }) => {
   await page.goto('/brand');
@@ -202,8 +202,8 @@ test('breadcrumb menu supports keyboard navigation and hash links', async ({
     .getByRole('navigation', { name: 'Brand destinations' })
     .getByRole('link', { name: 'Colors' })
     .click();
-  await expect(page).toHaveURL(/#color$/);
-  await expect(page.locator('#color')).toBeFocused();
+  await expect(page).toHaveURL(/\/brand\/colors$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Colors');
 });
 
 test('an initiative crumb lists only its own children or parts', async ({

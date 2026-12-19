@@ -14,12 +14,7 @@ interface MediaProps {
 export function Media({ id, media, countdown }: MediaProps) {
   switch (media.kind) {
     case 'countdown':
-      return (
-        <div className="d-count">
-          <b data-morph={id}>{countdown}</b>
-          <span>{media.caption}</span>
-        </div>
-      );
+      return <div className="d-count">{countdown}</div>;
     case 'image':
       return (
         // eslint-disable-next-line @next/next/no-img-element

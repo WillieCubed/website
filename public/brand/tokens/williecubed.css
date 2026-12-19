@@ -9,56 +9,162 @@
   --wc-mint: #8fd1b8;
   --wc-tray: #e7eae2;
   --wc-muted: #69736b;
+  /* Tone palette: every literal color, named by family and tone. Roles point here. */
+  --wc-paper-99: #fbfcf9;
+  --wc-paper-96: #f4f5ef;
+  --wc-paper-94: #eef0e9;
+  --wc-paper-92: #e7eae2;
+  --wc-paper-90: #e1e3dc;
+  --wc-paper-89: #dfe3da;
+  --wc-ink-13: #1c231e;
+  --wc-charcoal-90: #e1e3e0;
+  --wc-charcoal-24: #363a38;
+  --wc-charcoal-22: #323534;
+  --wc-charcoal-17: #272b29;
+  --wc-charcoal-12: #1d201f;
+  --wc-charcoal-10: #191c1b;
+  --wc-charcoal-6: #111413;
+  --wc-charcoal-4: #0b0f0e;
+  --wc-stone-80: #bfc9c4;
+  --wc-stone-60: #89938e;
+  --wc-stone-56: #7f8981;
+  --wc-stone-42: #5c665e;
+  --wc-stone-30: #3f4945;
+  --wc-green-90: #aeefda;
+  --wc-green-89: #c9e8db;
+  --wc-green-80: #93d3bf;
+  --wc-green-79: #8fd1b8;
+  --wc-green-42: #2f6f5e;
+  --wc-green-20: #00382c;
+  --wc-green-15: #0f2b23;
+  --wc-sage-90: #d5e7df;
+  --wc-sage-89: #d0e8de;
+  --wc-sage-80: #b3ccc2;
+  --wc-sage-40: #4c635b;
+  --wc-sage-31: #374e46;
+  --wc-sage-24: #263d35;
+  --wc-sage-20: #1e352e;
+  --wc-clay-90: #f3dfd4;
+  --wc-clay-89: #ffd9d2;
+  --wc-clay-80: #ffb4a8;
+  --wc-clay-46: #a05a3c;
+  --wc-clay-31: #72372f;
+  --wc-clay-20: #53211a;
+  --wc-clay-15: #3b1e12;
+  --wc-red-91: #f9dedc;
+  --wc-red-90: #ffdad6;
+  --wc-red-80: #ffb4ab;
+  --wc-red-40: #b3261e;
+  --wc-red-30: #93000a;
+  --wc-red-20: #690005;
+  --wc-red-12: #410e0b;
+  --wc-success-40: #2d6b2a;
+  --wc-success-80: #94d789;
+  --wc-success-99: #f7ffef;
+  --wc-success-20: #003a06;
+  --wc-success-90: #aff4a3;
+  --wc-success-30: #125214;
+  --wc-success-10: #002202;
+  --wc-warning-40: #7e5700;
+  --wc-warning-80: #f7bd56;
+  --wc-warning-99: #fffbff;
+  --wc-warning-20: #432c00;
+  --wc-warning-90: #ffdeac;
+  --wc-warning-30: #604100;
+  --wc-warning-10: #281900;
+  --wc-info-40: #315f9c;
+  --wc-info-80: #a7c8ff;
+  --wc-info-99: #fdfbff;
+  --wc-info-20: #003060;
+  --wc-info-90: #d5e3ff;
+  --wc-info-30: #104783;
+  --wc-info-10: #001b3b;
+  --wc-green-38: #226453;
+  --wc-green-82: #98d9c4;
+  --wc-clay-54: #b96e4e;
+  --wc-clay-66: #dd8c6b;
+  --wc-blue-38: #2b5a97;
+  --wc-blue-82: #b0cdff;
+  --wc-ochre-54: #a97814;
+  --wc-ochre-66: #cd9734;
+  --wc-plum-38: #754981;
+  --wc-plum-82: #efbafa;
+  --wc-slate-54: #76838b;
+  --wc-slate-66: #95a3aa;
   /* Color roles: each follows the light or dark scheme. */
-  --wc-primary: light-dark(#2f6f5e, #93d3bf);
-  --wc-on-primary: light-dark(#fbfcf9, #00382c);
-  --wc-primary-container: light-dark(#c9e8db, #2f6f5e);
-  --wc-on-primary-container: light-dark(#0f2b23, #aeefda);
-  --wc-secondary: light-dark(#4c635b, #b3ccc2);
-  --wc-on-secondary: light-dark(#fbfcf9, #1e352e);
-  --wc-secondary-container: light-dark(#d5e7df, #374e46);
-  --wc-on-secondary-container: light-dark(#263d35, #d0e8de);
-  --wc-tertiary: light-dark(#a05a3c, #ffb4a8);
-  --wc-on-tertiary: light-dark(#fbfcf9, #53211a);
-  --wc-tertiary-container: light-dark(#f3dfd4, #72372f);
-  --wc-on-tertiary-container: light-dark(#3b1e12, #ffd9d2);
-  --wc-surface: light-dark(#f4f5ef, #111413);
-  --wc-surface-dim: light-dark(#e1e3dc, #111413);
-  --wc-surface-bright: light-dark(#fbfcf9, #363a38);
-  --wc-surface-container-lowest: light-dark(#fbfcf9, #0b0f0e);
-  --wc-surface-container-low: light-dark(#f4f5ef, #191c1b);
-  --wc-surface-container: light-dark(#eef0e9, #1d201f);
-  --wc-surface-container-high: light-dark(#e7eae2, #272b29);
-  --wc-surface-container-highest: light-dark(#dfe3da, #323534);
-  --wc-on-surface: light-dark(#1c231e, #e1e3e0);
-  --wc-on-surface-variant: light-dark(#5c665e, #bfc9c4);
-  --wc-outline: light-dark(#7f8981, #89938e);
-  --wc-outline-variant: light-dark(#dfe3da, #3f4945);
-  --wc-error: light-dark(#b3261e, #ffb4ab);
-  --wc-on-error: light-dark(#fbfcf9, #690005);
-  --wc-error-container: light-dark(#f9dedc, #93000a);
-  --wc-on-error-container: light-dark(#410e0b, #ffdad6);
-  --wc-success: light-dark(#2d6b2a, #94d789);
-  --wc-on-success: light-dark(#f7ffef, #003a06);
-  --wc-success-container: light-dark(#aff4a3, #125214);
-  --wc-on-success-container: light-dark(#002202, #aff4a3);
-  --wc-warning: light-dark(#7e5700, #f7bd56);
-  --wc-on-warning: light-dark(#fffbff, #432c00);
-  --wc-warning-container: light-dark(#ffdeac, #604100);
-  --wc-on-warning-container: light-dark(#281900, #ffdeac);
-  --wc-info: light-dark(#315f9c, #a7c8ff);
-  --wc-on-info: light-dark(#fdfbff, #003060);
-  --wc-info-container: light-dark(#d5e3ff, #104783);
-  --wc-on-info-container: light-dark(#001b3b, #d5e3ff);
-  --wc-chart-1: light-dark(#226453, #98d9c4);
-  --wc-chart-2: light-dark(#b96e4e, #dd8c6b);
-  --wc-chart-3: light-dark(#2b5a97, #b0cdff);
-  --wc-chart-4: light-dark(#a97814, #cd9734);
-  --wc-chart-5: light-dark(#754981, #efbafa);
-  --wc-chart-6: light-dark(#76838b, #95a3aa);
-  --wc-brand-cube-top: light-dark(#8fd1b8, #f4f5ef);
-  --wc-brand-cube-left: light-dark(#2f6f5e, #8fd1b8);
-  --wc-brand-cube-right: light-dark(#1c231e, #2f6f5e);
+  --wc-primary: light-dark(var(--wc-green-42), var(--wc-green-80));
+  --wc-on-primary: light-dark(var(--wc-paper-99), var(--wc-green-20));
+  --wc-primary-container: light-dark(var(--wc-green-89), var(--wc-green-42));
+  --wc-on-primary-container: light-dark(var(--wc-green-15), var(--wc-green-90));
+  --wc-secondary: light-dark(var(--wc-sage-40), var(--wc-sage-80));
+  --wc-on-secondary: light-dark(var(--wc-paper-99), var(--wc-sage-20));
+  --wc-secondary-container: light-dark(var(--wc-sage-90), var(--wc-sage-31));
+  --wc-on-secondary-container: light-dark(var(--wc-sage-24), var(--wc-sage-89));
+  --wc-tertiary: light-dark(var(--wc-clay-46), var(--wc-clay-80));
+  --wc-on-tertiary: light-dark(var(--wc-paper-99), var(--wc-clay-20));
+  --wc-tertiary-container: light-dark(var(--wc-clay-90), var(--wc-clay-31));
+  --wc-on-tertiary-container: light-dark(var(--wc-clay-15), var(--wc-clay-89));
+  --wc-surface: light-dark(var(--wc-paper-96), var(--wc-charcoal-6));
+  --wc-surface-dim: light-dark(var(--wc-paper-90), var(--wc-charcoal-6));
+  --wc-surface-bright: light-dark(var(--wc-paper-99), var(--wc-charcoal-24));
+  --wc-surface-container-lowest: light-dark(
+    var(--wc-paper-99),
+    var(--wc-charcoal-4)
+  );
+  --wc-surface-container-low: light-dark(
+    var(--wc-paper-96),
+    var(--wc-charcoal-10)
+  );
+  --wc-surface-container: light-dark(var(--wc-paper-94), var(--wc-charcoal-12));
+  --wc-surface-container-high: light-dark(
+    var(--wc-paper-92),
+    var(--wc-charcoal-17)
+  );
+  --wc-surface-container-highest: light-dark(
+    var(--wc-paper-89),
+    var(--wc-charcoal-22)
+  );
+  --wc-on-surface: light-dark(var(--wc-ink-13), var(--wc-charcoal-90));
+  --wc-on-surface-variant: light-dark(var(--wc-stone-42), var(--wc-stone-80));
+  --wc-outline: light-dark(var(--wc-stone-56), var(--wc-stone-60));
+  --wc-outline-variant: light-dark(var(--wc-paper-89), var(--wc-stone-30));
+  --wc-error: light-dark(var(--wc-red-40), var(--wc-red-80));
+  --wc-on-error: light-dark(var(--wc-paper-99), var(--wc-red-20));
+  --wc-error-container: light-dark(var(--wc-red-91), var(--wc-red-30));
+  --wc-on-error-container: light-dark(var(--wc-red-12), var(--wc-red-90));
+  --wc-success: light-dark(var(--wc-success-40), var(--wc-success-80));
+  --wc-on-success: light-dark(var(--wc-success-99), var(--wc-success-20));
+  --wc-success-container: light-dark(
+    var(--wc-success-90),
+    var(--wc-success-30)
+  );
+  --wc-on-success-container: light-dark(
+    var(--wc-success-10),
+    var(--wc-success-90)
+  );
+  --wc-warning: light-dark(var(--wc-warning-40), var(--wc-warning-80));
+  --wc-on-warning: light-dark(var(--wc-warning-99), var(--wc-warning-20));
+  --wc-warning-container: light-dark(
+    var(--wc-warning-90),
+    var(--wc-warning-30)
+  );
+  --wc-on-warning-container: light-dark(
+    var(--wc-warning-10),
+    var(--wc-warning-90)
+  );
+  --wc-info: light-dark(var(--wc-info-40), var(--wc-info-80));
+  --wc-on-info: light-dark(var(--wc-info-99), var(--wc-info-20));
+  --wc-info-container: light-dark(var(--wc-info-90), var(--wc-info-30));
+  --wc-on-info-container: light-dark(var(--wc-info-10), var(--wc-info-90));
+  --wc-chart-1: light-dark(var(--wc-green-38), var(--wc-green-82));
+  --wc-chart-2: light-dark(var(--wc-clay-54), var(--wc-clay-66));
+  --wc-chart-3: light-dark(var(--wc-blue-38), var(--wc-blue-82));
+  --wc-chart-4: light-dark(var(--wc-ochre-54), var(--wc-ochre-66));
+  --wc-chart-5: light-dark(var(--wc-plum-38), var(--wc-plum-82));
+  --wc-chart-6: light-dark(var(--wc-slate-54), var(--wc-slate-66));
+  --wc-brand-cube-top: light-dark(var(--wc-green-79), var(--wc-paper-96));
+  --wc-brand-cube-left: light-dark(var(--wc-green-42), var(--wc-green-79));
+  --wc-brand-cube-right: light-dark(var(--wc-ink-13), var(--wc-green-42));
   --wc-font-display: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
   --wc-font-sans: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
   --wc-font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;

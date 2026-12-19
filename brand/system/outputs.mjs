@@ -4,12 +4,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { allRoles, chartColors } from './derive.mjs';
+import { allRoles, chartColors, paletteTokens, roleRefs } from './derive.mjs';
 import {
   COLOR,
   VERSION,
   breakpoints,
-  componentRoles,
+  componentTokens,
   components,
   elevation,
   fonts,
@@ -35,8 +35,11 @@ const stamp = `Version ${VERSION}. Generated from brand/system/source.mjs; canon
 
 /** Custom properties, `light-dark()` pairs, for any page. Prefix `--wc-`. */
 export function tokensCss() {
-  const color = Object.entries(allRoles()).map(
-    ([k, [l, d]]) => `  --wc-${k}: light-dark(${l}, ${d});`
+  const tones = Object.entries(paletteTokens()).map(
+    ([k, hex]) => `  --wc-${k}: ${hex};`
+  );
+  const color = Object.entries(roleRefs()).map(
+    ([k, [l, d]]) => `  --wc-${k}: light-dark(var(--wc-${l}), var(--wc-${d}));`
   );
   const base = Object.entries(COLOR).map(([k, v]) => `  --wc-${k}: ${v.hex};`);
   const space = [
@@ -70,6 +73,8 @@ export function tokensCss() {
     '  color-scheme: light dark;',
     '  /* Base palette: for the logo and illustration. Interfaces use the roles below. */',
     ...base,
+    '  /* Tone palette: every literal color, named by family and tone. Roles point here. */',
+    ...tones,
     '  /* Color roles: each follows the light or dark scheme. */',
     ...color,
     `  --wc-font-display: ${fonts.sans.stack};`,
@@ -89,9 +94,13 @@ export function tokensCss() {
 export function tokensJson() {
   const role = (i) =>
     Object.fromEntries(
-      Object.entries(allRoles()).map(([k, v]) => [
+      Object.entries(roleRefs()).map(([k, v]) => [
         k,
-        { $type: 'color', $value: v[i], $description: v[2] },
+        {
+          $type: 'color',
+          $value: `{color.palette.${v[i]}}`,
+          $description: v[2],
+        },
       ])
     );
   const dim = (v) => ({
@@ -106,6 +115,12 @@ export function tokensJson() {
         Object.entries(COLOR).map(([k, v]) => [
           k,
           { $type: 'color', $value: v.hex, $description: v.role },
+        ])
+      ),
+      palette: Object.fromEntries(
+        Object.entries(paletteTokens()).map(([k, hex]) => [
+          k,
+          { $type: 'color', $value: hex },
         ])
       ),
       light: role(0),
@@ -475,6 +490,124 @@ const ROLE_GROUPS = [
   ],
 ];
 
+/** The token kinds a component part can use, in the order pages list them. */
+const KINDS = ['color', 'type', 'shape', 'space', 'motion'];
+
+/**
+ * Every token a component reaches, as a graph: `tokens` maps an id to its
+ * name, its literal value when it has one, and its links to other tokens.
+ * A link may carry a label (a scheme, or a property of a type style).
+ * `components` lists each component's variants and their parts.
+ */
+function tokenGraph() {
+  const refs = roleRefs();
+  const hexes = paletteTokens();
+  const tokens = {};
+  const need = (found, what) => {
+    if (found === undefined) throw new Error(`Unknown token: ${what}`);
+    return found;
+  };
+  const add = {
+    color(name) {
+      const [light, dark] = need(refs[name], `color role ${name}`);
+      for (const tone of [light, dark])
+        tokens[`palette.${tone}`] = {
+          name: tone,
+          value: hexes[tone],
+          swatch: hexes[tone],
+        };
+      tokens[`color.${name}`] = {
+        name,
+        links: [
+          { label: 'Light', to: `palette.${light}` },
+          { label: 'Dark', to: `palette.${dark}` },
+        ],
+      };
+      return `color.${name}`;
+    },
+    type(name) {
+      const style = need(
+        typeScale.find((entry) => entry.name === name),
+        `type style ${name}`
+      );
+      tokens['font.display'] = {
+        name: 'font-display',
+        value: fonts.sans.family,
+      };
+      tokens[`type.${name}`] = {
+        name: `text-${name}`,
+        links: [
+          { label: 'Family', to: 'font.display' },
+          { label: 'Size', value: `${style.size}px` },
+          { label: 'Line height', value: `${style.lineHeight}px` },
+          { label: 'Weight', value: String(style.weight) },
+          { label: 'Letter spacing', value: style.letterSpacing },
+        ],
+      };
+      return `type.${name}`;
+    },
+    shape(name) {
+      const [, value] = need(
+        radius.find(([key]) => key === name),
+        `radius ${name}`
+      );
+      tokens[`radius.${name}`] = { name: `radius-${name}`, value };
+      return `radius.${name}`;
+    },
+    space(name) {
+      const [step] = need(spacing.roles[name], `spacing role ${name}`);
+      tokens[`space.${step}`] = {
+        name: `space-${step}`,
+        value: spacing.steps[step],
+      };
+      tokens[`space.${name}`] = {
+        name: `space-${name}`,
+        links: [{ to: `space.${step}` }],
+      };
+      return `space.${name}`;
+    },
+    motion(name) {
+      const [set, key] = name.startsWith('duration-')
+        ? ['duration', name.slice(9)]
+        : ['easing', name.slice(5)];
+      const [value] = need(motion[set][key], `motion token ${name}`);
+      tokens[`motion.${name}`] = {
+        name,
+        // An easing is a cubic-bezier; its four numbers are the value.
+        value: value.replace(/^cubic-bezier\((.*)\)$/, '$1'),
+      };
+      return `motion.${name}`;
+    },
+  };
+  const parts = (shared = {}, variant = {}) =>
+    KINDS.flatMap((kind) =>
+      // A variant's own parts come first, then the shared ones it keeps.
+      Object.entries({
+        ...variant[kind],
+        ...Object.fromEntries(
+          Object.entries(shared[kind] ?? {}).filter(
+            ([name]) => variant[kind]?.[name] === undefined
+          )
+        ),
+      }).map(([name, value]) => ({
+        kind,
+        name: name[0].toUpperCase() + name.slice(1),
+        tokens: [value].flat().map((token) => add[kind](token)),
+      }))
+    );
+  const list = componentTokens.map(({ group, name, shared, variants }) => ({
+    group,
+    name,
+    variants: variants
+      ? Object.entries(variants).map(([variant, own]) => ({
+          name: variant,
+          parts: parts(shared, own),
+        }))
+      : [{ name: null, parts: parts(shared) }],
+  }));
+  return { tokens, components: list };
+}
+
 /**
  * What the brand page renders beyond the logo kit: color roles, spacing,
  * shape, motion, the two modes, and the system's files with their sizes.
@@ -510,15 +643,7 @@ export function systemJson(sizes) {
       dark: all[name][1],
       use: all[name][2],
     })),
-    // Each component with the roles it is drawn with.
-    components: Object.entries(componentRoles).map(([name, roles]) => {
-      if (!components.some(([known]) => known === name))
-        throw new Error(`componentRoles names an unknown component: ${name}`);
-      for (const role of roles)
-        if (!all[role])
-          throw new Error(`${name} uses an unknown role: ${role}`);
-      return { name, roles };
-    }),
+    tokenGraph: tokenGraph(),
     // Every role in each scheme, for specimens that show both at once.
     schemes: {
       light: Object.fromEntries(

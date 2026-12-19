@@ -150,7 +150,7 @@
       "outline-variant": {
         "$type": "color",
         "$value": "#dfe3da",
-        "$description": "Hairline borders on cards and tables."
+        "$description": "Dividers, and borders on cards and tables."
       },
       "error": {
         "$type": "color",
@@ -397,7 +397,7 @@
       "outline-variant": {
         "$type": "color",
         "$value": "#3f4945",
-        "$description": "Hairline borders on cards and tables."
+        "$description": "Dividers, and borders on cards and tables."
       },
       "error": {
         "$type": "color",

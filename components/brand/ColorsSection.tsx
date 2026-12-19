@@ -17,5 +17,5 @@ const BASIS = [
 
 /** What the color system is built on, what was added, and what it is for. */
 export function ColorBasis() {
-  return <Rules items={BASIS} />;
+  return <Rules items={BASIS} surface="card" />;
 }

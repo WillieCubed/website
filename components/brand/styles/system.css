@@ -3,7 +3,7 @@
 .brand-roles + .brand-roles {
   margin-top: var(--spacing-xl);
 }
-.brand-roles h3 {
+.brand-roles > h4 {
   margin: 0 0 var(--spacing-md);
   color: var(--color-muted);
   font-size: var(--text-label-large);
@@ -553,11 +553,21 @@
 .brand-copy-value[data-status='copied'] svg {
   color: var(--color-accent);
 }
+/* An outline role is shown as the edge of a box on the page surface. */
+.brand-role-line {
+  align-items: stretch;
+  background: var(--color-surface);
+}
+.brand-role-line > span {
+  flex: 1;
+  border: 2px solid;
+  border-radius: var(--radius-lg);
+}
 .brand-copy-value:focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 2px;
 }
-.brand-page :is(.brand-roles h4, .brand-chart-colors h3) {
+.brand-page :is(.brand-roles h5, .brand-chart-colors h4) {
   margin-block: 0;
   color: var(--color-ink);
   font-size: var(--text-title-medium);
@@ -691,7 +701,7 @@
 /* A chapter's title block: the page name, then one sentence, above all
    of the page's sections. */
 .brand-chapter-title {
-  margin-bottom: var(--spacing-2xl);
+  min-width: 0;
 }
 .brand-chapter-title h1 {
   margin: 0;
@@ -710,7 +720,7 @@
   line-height: var(--text-title-large--line-height);
   text-wrap: balance;
 }
-.brand-chapter > .brand-chapter-title + section {
+.brand-chapter > section:first-child {
   margin-top: 0;
 }
 
@@ -741,41 +751,6 @@
   line-height: var(--text-title-medium--line-height);
   font-weight: 600;
   letter-spacing: normal;
-}
-
-/* Rules: a title and a sentence or two each. */
-.brand-principles {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--spacing-md);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-/* Rows stay full: two across, or three when the count divides by three. */
-@media (min-width: 640px) {
-  .brand-principles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (min-width: 1000px) {
-  .brand-principles[data-columns='3'] {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-.brand-principles li {
-  padding: var(--spacing-lg);
-  border-radius: var(--radius-xl);
-  background: var(--color-tray);
-}
-.brand-page .brand-principles h3 {
-  font-size: var(--text-title-medium);
-}
-.brand-principles p {
-  margin: var(--spacing-xs) 0 0;
-  color: var(--color-muted);
-  font-size: var(--text-body-small);
-  line-height: 1.5;
 }
 
 /* The four surfaces, each nested in the one before. */
@@ -815,6 +790,242 @@
 }
 .brand-surface-tray {
   background: var(--scene-surface-container-high);
+}
+
+/* The color path: components, the roles each one uses, and each role's
+   literal colors. Rows have a fixed pitch so the joining curves can be
+   drawn without measuring. */
+.brand-graph {
+  display: grid;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-2xl);
+  background: var(--color-card);
+}
+.brand-graph ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.brand-graph-level > p,
+.brand-graph-heads p {
+  margin: 0 0 var(--spacing-sm);
+  color: var(--color-muted);
+  font-size: var(--text-label-medium);
+  font-weight: 600;
+  line-height: 20px;
+}
+.brand-graph-heads p:not(:first-child) {
+  display: none;
+}
+.brand-graph button[aria-pressed] {
+  display: flex;
+  align-items: center;
+  height: calc(var(--graph-pitch) - 4px);
+  padding: 0 var(--spacing-md);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-tray);
+  color: var(--color-muted);
+  font: inherit;
+  font-size: var(--text-label-large);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.brand-graph button[aria-pressed]:hover {
+  color: var(--color-ink);
+}
+.brand-graph button[aria-pressed='true'] {
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+.brand-graph button[aria-pressed]:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.brand-graph-join {
+  display: none;
+}
+.brand-graph-branch ul {
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+.brand-graph-branch li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--spacing-md);
+  min-height: calc(var(--graph-pitch) - 4px);
+}
+.brand-graph-branch li > .brand-copy-value {
+  flex: 0 0 auto;
+  margin-inline-end: 100%;
+}
+.brand-graph .brand-copy-value {
+  justify-self: start;
+}
+.brand-graph .brand-copy-value code {
+  font-size: var(--text-label-medium);
+  white-space: nowrap;
+}
+.brand-graph-scheme {
+  color: var(--color-muted);
+  font-size: var(--text-label-medium);
+}
+.brand-graph-link {
+  display: none;
+}
+.brand-graph-value {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+.brand-graph-swatch {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-sm);
+}
+@media (min-width: 900px) {
+  .brand-graph {
+    grid-template-columns: max-content var(--graph-join) minmax(0, 1fr);
+    gap: 0;
+  }
+  .brand-graph ul {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+  .brand-graph button[aria-pressed] {
+    width: 100%;
+    background: none;
+  }
+  .brand-graph button[aria-pressed='true'] {
+    background: var(--color-primary-container);
+  }
+  .brand-graph-join {
+    display: block;
+    width: var(--graph-join);
+    height: calc(var(--graph-rows) * var(--graph-pitch));
+    margin-top: 28px;
+    fill: none;
+    stroke: var(--color-outline);
+    stroke-width: 1.5;
+  }
+  .brand-graph-heads,
+  .brand-graph-branch li {
+    display: grid;
+    grid-template-columns: 13.5rem minmax(1rem, 1fr) 7rem 7rem;
+    align-items: center;
+    column-gap: var(--spacing-md);
+  }
+  .brand-graph-heads p:not(:first-child) {
+    display: block;
+  }
+  .brand-graph-heads p:nth-child(2) {
+    grid-column: 3;
+  }
+  .brand-graph-branch li {
+    height: calc(var(--graph-pitch) - 4px);
+    min-height: 0;
+  }
+  .brand-graph-branch ul {
+    translate: 0 calc(var(--graph-first) * var(--graph-pitch));
+    transition: translate var(--graph-duration) var(--graph-easing);
+  }
+  .brand-graph-branch li > .brand-copy-value {
+    margin-inline-end: 0;
+  }
+  .brand-graph-scheme {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .brand-graph-link {
+    display: block;
+    height: 0;
+    border-top: 1.5px solid var(--color-outline);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-graph-branch ul {
+    transition: none;
+  }
+}
+
+/* Color principles: one drawn example above each rule. */
+.brand-principle-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 700px) {
+  .brand-principle-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.brand-principle {
+  display: grid;
+  height: 220px;
+  background: var(--scene-surface);
+  color: var(--scene-on-surface);
+}
+.brand-principle p {
+  margin: 0;
+}
+.brand-principle-swatches {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-content: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-xl);
+}
+.brand-principle-swatches > div {
+  display: grid;
+  gap: var(--spacing-sm);
+}
+.brand-principle-swatches span {
+  height: 88px;
+  border: 1px solid var(--scene-outline-variant);
+  border-radius: var(--radius-xl);
+}
+.brand-principle-swatches p {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: var(--text-label-medium);
+  font-weight: 600;
+}
+.brand-principle-swatches [data-used='false'] p {
+  color: var(--scene-on-surface-variant);
+  font-weight: 400;
+}
+.brand-principle-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.brand-principle-tones,
+.brand-principle-content {
+  display: grid;
+  align-content: center;
+  padding: var(--spacing-xl);
+}
+.brand-principle-tones .brand-surface-card {
+  gap: var(--spacing-sm);
+}
+.brand-principle-content {
+  gap: var(--spacing-sm);
+  margin: var(--spacing-xl);
+  border-radius: var(--radius-xl);
+  background: var(--scene-surface-container-lowest);
+}
+.brand-principle-content .brand-scene-bars {
+  height: 96px;
 }
 
 /* Content that brings its own color: to the edges, or framed on a tone. */
@@ -946,6 +1157,16 @@
   color: var(--color-muted);
   font-size: var(--text-body-medium);
   line-height: 1.5;
+}
+/* A summary on the card surface, like a table: no rule above or below. */
+.brand-rules[data-surface='card'] {
+  padding: var(--spacing-xs) var(--spacing-xl);
+  border-top: 0;
+  border-radius: var(--radius-2xl);
+  background: var(--color-card);
+}
+.brand-rules[data-surface='card'] > div:last-child {
+  border-bottom: 0;
 }
 @media (min-width: 700px) {
   .brand-rules > div {

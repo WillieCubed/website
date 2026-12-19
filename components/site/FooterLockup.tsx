@@ -102,6 +102,7 @@ export default function FooterLockup({ name }: FooterLockupProps) {
           }}
         >
           <Mark
+            assemble
             key={spinSequence}
             className={`site-footer__mark${
               spinSequence > 0 ? ' site-footer__mark--spinning' : ''

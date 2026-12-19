@@ -23,6 +23,8 @@ interface TileProps {
   hint: string;
   brand: BrandKey;
   size: string;
+  /** Custom properties for the tile's own scene, laid over its brand's. */
+  palette?: Record<string, string>;
   children: React.ReactNode;
 }
 
@@ -37,13 +39,17 @@ export function Tile({
   hint,
   brand,
   size,
+  palette,
   children,
 }: TileProps) {
   const { matches, openDetail, brands } = useHome();
   const handlers = usePreviewHandlers({ id });
   const ref = useRef<HTMLElement>(null);
   const [hover, setHover] = useState(false);
-  const style = brandStyle(brands, brand);
+  const brandVars = brandStyle(brands, brand);
+  const style = palette
+    ? ({ ...brandVars, ...palette } as React.CSSProperties)
+    : brandVars;
 
   const className = [
     'tile',
@@ -59,7 +65,7 @@ export function Tile({
       ref={ref}
       className={className}
       data-brand={brand}
-      data-branded={style ? '' : undefined}
+      data-branded={brandVars ? '' : undefined}
       id={id}
       data-id={id}
       style={style}

@@ -35,7 +35,7 @@ export async function getFeaturedTiles(): Promise<InitiativeTile[]> {
         hint: feature.hint,
         href: initiative.href,
         tagline: act
-          ? `${initiative.partLabel} ${act.number} · ${act.title}`
+          ? `${initiative.partLabel} ${act.number}: ${act.title}`
           : initiative.tagline,
         focuses: feature.focuses,
         brandVars:

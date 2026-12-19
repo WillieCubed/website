@@ -67,7 +67,6 @@ export function InitiativeTile({ tile, children }: InitiativeTileProps) {
       />
       <div className="head">
         <span className="label">
-          {tile.parent && `${tile.parent} · `}
           {/* Inline, not inline-block: the label never wraps, and an
               atomic box would lose the label's ellipsis. */}
           <SharedTitle id={tile.id} size="small">

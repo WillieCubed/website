@@ -46,10 +46,27 @@ jobs:
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # Playwright shards slice the test list in order, and the slowest
+    # files sit together, so they get jobs of their own and the rest of
+    # the suite splits four ways. SLOW_FILES below must name exactly the
+    # files the first two jobs run, or tests are skipped or run twice.
+    name: browser (${{ matrix.name }})
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        include:
+          - name: footer contracts
+            args: site/footer-row-contract.spec site/footer-webrings.spec
+          - name: interactions
+            args: site/interactions.spec
+          - name: 1 of 4
+            args: --shard=1/4
+          - name: 2 of 4
+            args: --shard=2/4
+          - name: 3 of 4
+            args: --shard=3/4
+          - name: 4 of 4
+            args: --shard=4/4
     steps:
       - uses: actions/checkout@v7
 
@@ -76,13 +93,19 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
       - run: pnpm exec playwright install --with-deps chromium
-      - name: Browser tests (shard ${{ matrix.shard }} of 4)
-        run: pnpm test:e2e --shard=${{ matrix.shard }}/4
+      - name: Browser tests
+        env:
+          SLOW_FILES: site/(footer-row-contract|footer-webrings|interactions)\.spec
+        run: |
+          case "${{ matrix.args }}" in
+            --shard=*) pnpm test:e2e --grep-invert "$SLOW_FILES" ${{ matrix.args }} ;;
+            *) pnpm test:e2e ${{ matrix.args }} ;;
+          esac
 
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() && hashFiles('playwright-report/**') != '' }}
         with:
-          name: playwright-report-${{ matrix.shard }}
+          name: playwright-report-${{ strategy.job-index }}
           path: playwright-report/
           retention-days: 14
 

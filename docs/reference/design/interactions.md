@@ -122,15 +122,18 @@ pressed shape and focus treatment.
 Webrings form one compact toolbar under the contact row, anchored to its end
 edge: a quiet `surface-container` pill holding the label and one
 [connected button group](https://m3.material.io/components/button-groups/specs)
-per ring. Each group is extra-small: 32px-tall surfaces, 2px gaps, 4px inner
-corners and round ends, with a 44px-wide tonal directory between 32px-wide
-arrows. Every target is 44px tall. Compact footer link sizing meets
+per ring. Each group is extra-small: 32px-square surfaces, 2px gaps, 4px inner
+corners and round ends. The tonal directory differs from its arrows by color,
+not size. Every target is 32px wide and 44px tall. Compact footer link sizing meets
 [WCAG's enhanced target-size criterion](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html)
 while remaining below [Material's recommended 48dp target](https://support.google.com/accessibility/android/answer/7101858?hl=en);
-the webring arrows are the exception and meet
+the webring segments are the exception and meet
 [WCAG's minimum target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
 so the toolbar stays on one row. Keep targets separate and their full padding
-clickable. Below 360px the label is announced but not shown; the toolbar and
+clickable. Painted containers in the footer share the end edge of the
+container above them: the toolbar's pill ends where Feeds ends, and its segments
+sit the same distance from every edge of the pill so the end corners stay
+concentric. Below 360px the label is announced but not shown; the toolbar and
 the contact/status/Feeds row must not stack.
 
 Playlist navigation uses small connected surfaces; Create a series and New writing are prominent

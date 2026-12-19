@@ -13,12 +13,36 @@
           "use": "The page background."
         },
         {
+          "fill": "surface-dim",
+          "text": "on-surface",
+          "label": "Dim",
+          "light": "#e1e3dc",
+          "dark": "#111413",
+          "use": "A recessed page area."
+        },
+        {
+          "fill": "surface-bright",
+          "text": "on-surface",
+          "label": "Bright",
+          "light": "#fbfcf9",
+          "dark": "#363a38",
+          "use": "A raised page area."
+        },
+        {
           "fill": "surface-container-lowest",
           "text": "on-surface",
           "label": "Card",
           "light": "#fbfcf9",
           "dark": "#0b0f0e",
           "use": "Cards on the page."
+        },
+        {
+          "fill": "surface-container-low",
+          "text": "on-surface",
+          "label": "Quiet section",
+          "light": "#f4f5ef",
+          "dark": "#191c1b",
+          "use": "Quiet sections."
         },
         {
           "fill": "surface-container",
@@ -35,6 +59,14 @@
           "light": "#e7eae2",
           "dark": "#272b29",
           "use": "Trays, inputs, hovered rows."
+        },
+        {
+          "fill": "surface-container-highest",
+          "text": "on-surface",
+          "label": "Strong fill",
+          "light": "#dfe3da",
+          "dark": "#323534",
+          "use": "The strongest neutral fill."
         }
       ]
     },
@@ -116,17 +148,119 @@
   "lines": [
     {
       "name": "outline",
-      "label": "Border",
+      "label": "Outline",
       "light": "#7f8981",
       "dark": "#89938e",
       "use": "Input borders and dividers that must be seen."
     },
     {
       "name": "outline-variant",
-      "label": "Hairline",
+      "label": "Outline variant",
       "light": "#dfe3da",
       "dark": "#3f4945",
-      "use": "Hairline borders on cards and tables."
+      "use": "Dividers, and borders on cards and tables."
+    }
+  ],
+  "components": [
+    {
+      "name": "Button, primary",
+      "roles": ["primary", "on-primary"]
+    },
+    {
+      "name": "Button, tonal",
+      "roles": ["primary-container", "on-primary-container"]
+    },
+    {
+      "name": "Button, outlined",
+      "roles": ["outline", "on-surface"]
+    },
+    {
+      "name": "Button, quiet",
+      "roles": ["primary", "surface-container-high"]
+    },
+    {
+      "name": "Text field",
+      "roles": ["surface-container-high", "on-surface", "outline", "primary"]
+    },
+    {
+      "name": "Select and menu",
+      "roles": ["surface-container-lowest", "on-surface", "outline-variant"]
+    },
+    {
+      "name": "Checkbox, radio, switch",
+      "roles": ["primary", "on-primary", "outline", "on-surface-variant"]
+    },
+    {
+      "name": "Card",
+      "roles": ["surface-container-lowest", "on-surface", "outline-variant"]
+    },
+    {
+      "name": "Table",
+      "roles": [
+        "surface-container-lowest",
+        "on-surface",
+        "on-surface-variant",
+        "outline-variant",
+        "surface-container-high"
+      ]
+    },
+    {
+      "name": "Tabs",
+      "roles": ["on-surface", "on-surface-variant", "primary"]
+    },
+    {
+      "name": "Segmented button",
+      "roles": ["outline", "secondary-container", "on-secondary-container"]
+    },
+    {
+      "name": "Chip and tag",
+      "roles": ["secondary-container", "on-secondary-container"]
+    },
+    {
+      "name": "Badge and status",
+      "roles": [
+        "success-container",
+        "on-success-container",
+        "error-container",
+        "on-error-container"
+      ]
+    },
+    {
+      "name": "Notice",
+      "roles": ["info-container", "on-info-container"]
+    },
+    {
+      "name": "Dialog",
+      "roles": ["surface-container-lowest", "on-surface"]
+    },
+    {
+      "name": "Top bar",
+      "roles": ["surface", "on-surface"]
+    },
+    {
+      "name": "Side panel",
+      "roles": ["surface-container", "on-surface"]
+    },
+    {
+      "name": "Loading",
+      "roles": ["surface-container-high", "primary", "outline-variant"]
+    },
+    {
+      "name": "Code",
+      "roles": ["surface-container", "on-surface"]
+    },
+    {
+      "name": "Chart",
+      "roles": [
+        "chart-1",
+        "chart-2",
+        "chart-3",
+        "chart-4",
+        "chart-5",
+        "chart-6",
+        "outline-variant",
+        "on-surface-variant"
+      ]
     }
   ],
   "schemes": {
@@ -407,13 +541,13 @@
       {
         "label": "Design system",
         "href": "/brand.md",
-        "bytes": 15387,
+        "bytes": 15388,
         "purpose": "Every rule on one page."
       },
       {
         "label": "DESIGN.md",
         "href": "/brand/DESIGN.md",
-        "bytes": 21541,
+        "bytes": 21538,
         "purpose": "The same system in the DESIGN.md format."
       }
     ],
@@ -427,7 +561,7 @@
       {
         "label": "Design tokens (DTCG JSON)",
         "href": "/brand/tokens/williecubed.tokens.json",
-        "bytes": 25750,
+        "bytes": 25760,
         "purpose": "The same tokens in the W3C format."
       }
     ]

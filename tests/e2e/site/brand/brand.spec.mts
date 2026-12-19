@@ -499,3 +499,35 @@ test('motion examples stay still until played', async ({ page }) => {
   await alerts.click();
   await expect(alerts).toHaveAttribute('aria-checked', 'true');
 });
+
+test('the section list marks the section being read', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/brand/colors');
+  const list = page.getByRole('navigation', { name: 'On this page' });
+  await expect(list.locator('[aria-current]')).toHaveText('Overview');
+  // The list starts level with the first section heading, under the title.
+  const top = (selector: string) =>
+    page.locator(selector).evaluate((el) => el.getBoundingClientRect().top);
+  expect(
+    Math.abs((await top('.brand-nav')) - (await top('#overview')))
+  ).toBeLessThan(8);
+  await page.locator('#key-colors').scrollIntoViewIfNeeded();
+  await page.mouse.wheel(0, 400);
+  await expect(list.locator('[aria-current]')).toHaveText('Key colors');
+});
+
+test('the color path follows a component to its roles and colors', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/brand/colors');
+  const graph = page.locator('.brand-graph');
+  await graph.getByRole('button', { name: 'Card', exact: true }).click();
+  const roles = graph.getByRole('list', { name: 'Roles and colors of Card' });
+  await expect(roles.getByRole('listitem')).toHaveCount(3);
+  await expect(
+    roles.getByRole('button', { name: 'Copy outline-variant' })
+  ).toBeVisible();
+  await expect(graph.locator('.brand-graph-join path')).toHaveCount(3);
+  await expect(page.getByText(/hairline/i)).toHaveCount(0);
+});

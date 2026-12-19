@@ -1,6 +1,6 @@
 # WillieCubed design system
 
-Warm paper, deep green ink, one typeface family, flat surfaces with hairline borders, and generous space. Calm by default, with small moments of play.
+Warm paper, deep green ink, one typeface family, flat surfaces with thin borders, and generous space. Calm by default, with small moments of play.
 
 Version 1.0.0. Generated from brand/system/source.mjs; canonical copy at https://willie.page/brand.md. Tokens: [CSS](https://willie.page/brand/tokens/williecubed.css), [JSON](https://willie.page/brand/tokens/williecubed.tokens.json). Example pages: [reading](https://willie.page/brand/examples/reading.html), [interactive](https://willie.page/brand/examples/interactive.html). Logo rules: [guidelines](https://willie.page/brand/guidelines.md).
 
@@ -65,7 +65,7 @@ Use roles, not the base palette. Each role has a light and a dark value; with CS
 | `on-surface` | `#1c231e` | `#e1e3e0` | Body text and icons. |
 | `on-surface-variant` | `#5c665e` | `#bfc9c4` | Secondary text. Meets 4.5:1 on every surface container. |
 | `outline` | `#7f8981` | `#89938e` | Input borders and dividers that must be seen. |
-| `outline-variant` | `#dfe3da` | `#3f4945` | Hairline borders on cards and tables. |
+| `outline-variant` | `#dfe3da` | `#3f4945` | Dividers, and borders on cards and tables. |
 | `error` | `#b3261e` | `#ffb4ab` | Errors and destructive actions. |
 | `on-error` | `#ffffff` | `#690005` | Text on error. |
 | `error-container` | `#f9dedc` | `#93000a` | Error messages and banners. |

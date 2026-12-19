@@ -57,6 +57,14 @@
   font-size: var(--text-label-large);
   font-weight: 600;
   text-decoration: none;
+  transition:
+    background-color var(--effects-duration) var(--effects-easing),
+    color var(--effects-duration) var(--effects-easing);
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-nav a {
+    transition: none;
+  }
 }
 .brand-nav ul ul {
   gap: 0;
@@ -71,9 +79,12 @@
   background: var(--color-tray);
   color: var(--color-ink);
 }
-.brand-nav a[aria-current='page'] {
-  background: var(--color-tray);
+.brand-nav a[aria-current],
+.brand-nav a[data-open] {
   color: var(--color-ink);
+}
+.brand-nav a[aria-current] {
+  background: var(--color-tray);
 }
 .brand-nav a:focus-visible {
   outline: 3px solid var(--color-accent);
@@ -87,10 +98,18 @@
     /* The page list takes width from the lockups, so they step down. */
     --lockup-cap: 24px;
   }
+  /* The title sits over the content column, so the section list starts
+     level with the first section heading. */
+  .brand-body > .brand-chapter-title,
+  .brand-body > .brand-sections {
+    grid-column: 2;
+  }
   .brand-nav {
     display: block;
     position: sticky;
     top: 96px;
+    max-height: calc(100dvh - 96px - var(--spacing-xl));
+    overflow-y: auto;
   }
 }
 
@@ -279,13 +298,13 @@
   border-radius: 14px;
   background: var(--color-tray);
 }
-.brand-swatch h3,
+.brand-swatch h4,
 .brand-swatch p,
 .brand-swatch .brand-copy {
   margin-inline: 16px;
 }
-.brand-page .brand-swatch h3 {
-  margin-block: 12px 0;
+.brand-page .brand-swatch h4 {
+  margin: 12px 16px 0;
   font-size: var(--text-title-medium);
 }
 .brand-swatch .brand-copy code {

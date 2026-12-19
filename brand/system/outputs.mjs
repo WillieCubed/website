@@ -9,6 +9,7 @@ import {
   COLOR,
   VERSION,
   breakpoints,
+  componentRoles,
   components,
   elevation,
   fonts,
@@ -445,9 +446,13 @@ const ROLE_GROUPS = [
     'Surfaces',
     [
       ['surface', 'on-surface', 'Page'],
+      ['surface-dim', 'on-surface', 'Dim'],
+      ['surface-bright', 'on-surface', 'Bright'],
       ['surface-container-lowest', 'on-surface', 'Card'],
+      ['surface-container-low', 'on-surface', 'Quiet section'],
       ['surface-container', 'on-surface', 'Panel'],
       ['surface-container-high', 'on-surface-variant', 'Tray'],
+      ['surface-container-highest', 'on-surface', 'Strong fill'],
     ],
   ],
   [
@@ -496,8 +501,8 @@ export function systemJson(sizes) {
       })),
     })),
     lines: [
-      ['outline', 'Border'],
-      ['outline-variant', 'Hairline'],
+      ['outline', 'Outline'],
+      ['outline-variant', 'Outline variant'],
     ].map(([name, label]) => ({
       name,
       label,
@@ -505,6 +510,15 @@ export function systemJson(sizes) {
       dark: all[name][1],
       use: all[name][2],
     })),
+    // Each component with the roles it is drawn with.
+    components: Object.entries(componentRoles).map(([name, roles]) => {
+      if (!components.some(([known]) => known === name))
+        throw new Error(`componentRoles names an unknown component: ${name}`);
+      for (const role of roles)
+        if (!all[role])
+          throw new Error(`${name} uses an unknown role: ${role}`);
+      return { name, roles };
+    }),
     // Every role in each scheme, for specimens that show both at once.
     schemes: {
       light: Object.fromEntries(

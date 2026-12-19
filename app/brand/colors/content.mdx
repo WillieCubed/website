@@ -1,6 +1,7 @@
 import {
   ColorCharts,
   ColorPalette,
+  ColorPath,
   ColorRoles,
   ColorTokens,
 } from '@/components/brand/ColorParts';
@@ -39,7 +40,7 @@ Most of a page is paper and ink. Green is the one accent, and it marks the actio
 
 ### Surfaces and containers
 
-A view is built from four surfaces. They nest in this order, and the difference in tone does the separating.
+There are eight surface roles. Page, panel, card, and tray do most of the work and nest in this order. The difference in tone does the separating.
 
 <ColorSurfaces />
 
@@ -60,6 +61,12 @@ The same colors work off the screen. On a poster, a cover, or a slide, one key c
 <ColorGraphics />
 
 ## Color system
+
+### How the system works
+
+A component names color roles, and each role resolves to one literal color in light and one in dark. Select a component to follow its colors from role to value.
+
+<ColorPath />
 
 ### Key colors
 

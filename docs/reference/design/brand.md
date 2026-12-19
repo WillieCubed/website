@@ -137,6 +137,18 @@ to itself and copies its address. Tables are a
 [`DataTable`](../../../components/brand/DataTable.tsx): the name first, then
 what the value is for, then the token and value.
 
+On a wide window [`SectionNav`](../../../components/brand/SectionNav.tsx)
+lists a page's sections beside its content. It starts level with the first
+section heading, stays in view, and marks the section being read as the page
+scrolls. Its color change uses the effects duration and easing.
+
+The Colors page draws the path from a component to its color roles to each
+role's light and dark value with
+[`ColorGraph`](../../../components/brand/ColorGraph.tsx). The roles of each
+component are `componentRoles` in `brand/system/source.mjs`. The two outline
+roles are called Outline and Outline variant, and are used for dividers and
+borders.
+
 The site's stylesheet is an output like the others, so the site cannot use a
 color the published system does not describe. `tests/unit/brand/brand-system.test.mts`
 fails when any output differs from the source, when a text role drops below

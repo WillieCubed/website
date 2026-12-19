@@ -55,16 +55,18 @@ export interface WideInput extends GraphInput {
 const NODE = 44;
 const PITCH = 52;
 const GAP = 32;
-/** The tree: each level is indented under the one above, rows 4px apart. */
-const INDENT = 16;
+/** The tree: each level is indented under the one above, rows 4px apart.
+ * A narrow window indents less, so a token and its value stay on one row. */
+const INDENT = { narrow: 8, wide: 16 };
 const ROW_GAP = 4;
-/** A second line of a long token name adds this much to a tree row. */
-const LINE = 16;
+/** Each extra line of text in a tree row adds this much to its height. */
+const LINE = 20;
 /** Widths used to size a node to its text: a character, and the fixed parts. */
-const CHAR = 8;
+const CHAR = 7.6;
 const LABEL_CHAR = 6.5;
-const PADDING = 26;
-const ICON = 24;
+const PADDING = 30;
+const ICON = 22;
+const VALUE_GAP = 8;
 
 const ON = 'brand-flow-on';
 const mark = (on: boolean) => (on ? ON : undefined);
@@ -139,17 +141,34 @@ function walk(
   return { steps, links };
 }
 
-/** The width a step needs to show its text on one line. */
-const fit = (step: Step, pressable: boolean) =>
-  Math.ceil(
-    PADDING +
-      Math.max(
-        step.label.length * LABEL_CHAR +
-          (step.value === undefined ? 0 : 16 + step.value.length * CHAR) +
-          (step.swatch === undefined ? 0 : ICON),
-        step.text.length * CHAR + (step.token && !pressable ? ICON : 0)
-      )
+/** The widths of a step's token name and of its value, with their icons. */
+const measure = (step: Step, pressable: boolean) => ({
+  name: step.text.length * CHAR + (step.token && !pressable ? ICON : 0),
+  value:
+    step.value === undefined
+      ? 0
+      : VALUE_GAP +
+        step.value.length * CHAR +
+        ICON +
+        (step.swatch === undefined ? 0 : ICON),
+});
+
+/** The width a step needs to show its name and value on one row. */
+const fit = (step: Step, pressable: boolean) => {
+  const { name, value } = measure(step, pressable);
+  return Math.ceil(
+    PADDING + Math.max(step.label.length * LABEL_CHAR, name + value)
   );
+};
+
+/** How many rows of text a step needs below its label in a given width. */
+const lines = (step: Step, room: number) => {
+  const { name, value } = measure(step, false);
+  const inner = room - PADDING;
+  if (name + value <= inner) return 1;
+  // The value moves to its own row, and a long name wraps onto a second.
+  return (name > inner ? 2 : 1) + (value > 0 ? 1 : 0);
+};
 
 interface Entry {
   step: Step;
@@ -315,17 +334,17 @@ export function treeGraph(input: GraphInput, available: number): Graph {
   ];
   const sources = new Set(links.map(([source]) => source));
   const width = Math.min(Math.max(available, 272), 520);
+  const indent = available < 400 ? INDENT.narrow : INDENT.wide;
   const labels = new Map(steps.map((step) => [step.id, step.text]));
   let y = 0;
   const nodes = steps.map((step) => {
-    const room = width - step.depth * INDENT;
-    // A node is as wide as its text. A name too long for the row wraps
-    // onto a second line.
+    const room = width - step.depth * indent;
+    // A node is as wide as its text, up to the room left in the row.
     const box = Math.min(fit(step, false), room);
-    const height = fit(step, false) > room ? NODE + LINE : NODE;
+    const height = NODE + (lines(step, room) - 1) * LINE;
     const placed = {
       ...node({ step, on: false }, sources.has(step.id) ? 'bottom' : undefined),
-      position: { x: step.depth * INDENT, y },
+      position: { x: step.depth * indent, y },
       width: box,
       height,
     } as FlowNode;

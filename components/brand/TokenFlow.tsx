@@ -50,7 +50,7 @@ export type FlowNode = Node<
 
 /** In a tree, a link runs down from near a node's left edge, then turns
  * right into the node below, which is indented past it. */
-const TREE_HANDLE = { left: 8 };
+const TREE_HANDLE = { left: 4 };
 
 function Handles({ ends }: HandlesProps) {
   return (
@@ -70,8 +70,15 @@ function Handles({ ends }: HandlesProps) {
 function StepBox({ data }: NodeProps<FlowNode>) {
   const content = (
     <>
-      <span className="brand-flow-kind">
-        {data.label}
+      <span className="brand-flow-kind">{data.label}</span>
+      <span className="brand-flow-main">
+        {data.copy ? (
+          <CopyValue value={data.text} />
+        ) : (
+          <span className="brand-flow-label" data-code={data.code || undefined}>
+            {data.text}
+          </span>
+        )}
         {data.value !== undefined && (
           <span className="brand-flow-value">
             {data.swatch !== undefined && (
@@ -81,16 +88,7 @@ function StepBox({ data }: NodeProps<FlowNode>) {
                 aria-hidden="true"
               />
             )}
-            {data.value}
-          </span>
-        )}
-      </span>
-      <span className="brand-flow-main">
-        {data.copy ? (
-          <CopyValue value={data.text} />
-        ) : (
-          <span className="brand-flow-label" data-code={data.code || undefined}>
-            {data.text}
+            <CopyValue value={data.value} />
           </span>
         )}
       </span>

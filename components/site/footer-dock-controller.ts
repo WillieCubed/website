@@ -27,11 +27,26 @@ function dockElements(footer: HTMLElement) {
 type DockElements = ReturnType<typeof dockElements>;
 
 /** Measurements change on layout, while progress changes on every scroll frame. */
-function dockGeometry({ footer, root, rings, row, contact }: DockElements) {
+/** Moves the webrings under the row when they would push a profile out of it. */
+function placeRings({ footer, row }: DockElements) {
+  const inline = footer.querySelector<HTMLElement>(
+    '.site-webrings[data-placement="inline"]'
+  );
+  const profiles = row?.querySelector<HTMLElement>('.site-footer__profiles');
+  if (!inline || !profiles) return;
+  delete footer.dataset.ringsStacked;
+  if (inline.offsetWidth === 0) return;
+  if (profiles.scrollWidth > profiles.clientWidth + 1)
+    footer.dataset.ringsStacked = '';
+}
+
+function dockGeometry(elements: DockElements) {
+  const { footer, root, rings, row, contact } = elements;
   let footerHeight = 0;
   let scrollHeight = 0;
   return {
     measure() {
+      placeRings(elements);
       root.style.setProperty('--footer-row-h', `${row?.offsetHeight ?? 48}px`);
       root.style.setProperty(
         '--footer-contact-h',
@@ -183,6 +198,7 @@ function resetDock(elements: DockElements) {
     if (element) element.inert = false;
   });
   footer.removeAttribute('style');
+  delete footer.dataset.ringsStacked;
   delete footer.dataset.dock;
   delete footer.dataset.flow;
   root.style.removeProperty('--footer-row-h');
@@ -214,6 +230,9 @@ function observeDock(
   const { schedule, remeasure, keepOpen, onFocusOut, onKey, release } = events;
   const resize = new ResizeObserver(remeasure);
   resize.observe(document.body);
+  // A new city name changes the row without resizing the page.
+  const status = footer.querySelector('.microstatus');
+  if (status) resize.observe(status);
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', remeasure);
   compact.addEventListener('change', remeasure);

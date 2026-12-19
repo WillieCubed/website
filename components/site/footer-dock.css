@@ -422,6 +422,20 @@
 .site-footer__profiles {
   padding-inline-start: var(--footer-profile-pad, var(--footer-content-pad));
 }
+/* The footer spans the sheet's wide frame, but its text starts on the page's
+   own text line. A narrower page column leaves this much room on each side
+   of the frame (container units resolve against the footer's frame). */
+.site-footer {
+  --footer-column-shift: max(
+    0px,
+    (100cqw + 2 * var(--footer-panel-edge) - var(--page-frame-max)) / 2
+  );
+}
+.site-footer__brand,
+.site-footer .site-footer__pages,
+.site-footer__row .site-footer__profiles {
+  margin-inline-start: var(--footer-column-shift);
+}
 .site-footer[data-dock] .site-footer__lockup {
   left: var(--footer-text-edge);
 }
@@ -745,7 +759,10 @@
    Feeds. Wide footers show the one in the row, with Feeds as a circle so
    every profile still fits; narrower footers show the one under it. The
    choice reads the whole footer's width, which the lifted sheet never
-   changes, so the toolbar can't jump between places while the page scrolls. */
+   changes, so the toolbar can't jump between places while the page scrolls.
+   The width is in rem so enlarged text moves the toolbar under the row, and
+   the controller sets data-rings-stacked when a long status would push a
+   profile out of the row. */
 .site-footer {
   container-name: footer-frame;
   container-type: inline-size;
@@ -753,49 +770,39 @@
 .site-webrings[data-placement='inline'] {
   display: none;
 }
-@container footer-frame (min-width: 900px) {
-  .site-webrings[data-placement='stacked'] {
+@container footer-frame (min-width: 56.25rem) {
+  .site-footer:not([data-rings-stacked])
+    .site-webrings[data-placement='stacked'] {
     display: none;
   }
-  .site-footer__row {
+  .site-footer:not([data-rings-stacked]) .site-footer__row {
     --footer-rings-offset: 0px;
   }
-  .site-webrings[data-placement='inline'] {
+  .site-footer:not([data-rings-stacked])
+    .site-webrings[data-placement='inline'] {
     display: flex;
     flex-shrink: 0;
     margin: 0;
     padding-inline-start: var(--spacing-md);
   }
   /* The collapsed homepage rail holds no space for a toolbar it hides. */
-  .site-footer[data-dock] .site-webrings[data-placement='inline'] {
+  .site-footer[data-dock]:not([data-rings-stacked])
+    .site-webrings[data-placement='inline'] {
     max-width: calc(var(--ring-shown) * 24rem);
     overflow: clip;
     /* It moves with the row, so it stays on the row's line. */
     translate: none;
   }
-  /* With the toolbar in the row, a long city name shortens before any
-     profile leaves the row. */
-  .site-footer__row .site-footer__profiles {
-    flex-shrink: 0;
-  }
-  .site-footer__row .site-footer__utilities,
-  .site-footer__utilities .microstatus,
-  .site-footer__utilities .microstatus-place {
-    flex-shrink: 1;
-    min-width: 0;
-  }
-  .site-footer .microstatus .status-city {
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .site-footer__utilities .feeds-button {
+  .site-footer:not([data-rings-stacked]) .site-footer__utilities .feeds-button {
     inline-size: 48px;
     block-size: 48px;
     justify-content: center;
     padding: 0;
     gap: 0;
   }
-  .site-footer__utilities .feeds-button__label {
+  .site-footer:not([data-rings-stacked])
+    .site-footer__utilities
+    .feeds-button__label {
     position: absolute;
     width: 1px;
     height: 1px;

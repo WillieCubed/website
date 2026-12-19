@@ -5,7 +5,7 @@ description: "Warm paper, deep green ink, one typeface family, flat surfaces wit
 colors:
   primary: "#2f6f5e"
   dark-primary: "#93d3bf"
-  on-primary: "#ffffff"
+  on-primary: "#fbfcf9"
   dark-on-primary: "#00382c"
   primary-container: "#c9e8db"
   dark-primary-container: "#2f6f5e"
@@ -13,7 +13,7 @@ colors:
   dark-on-primary-container: "#aeefda"
   secondary: "#4c635b"
   dark-secondary: "#b3ccc2"
-  on-secondary: "#ffffff"
+  on-secondary: "#fbfcf9"
   dark-on-secondary: "#1e352e"
   secondary-container: "#d5e7df"
   dark-secondary-container: "#374e46"
@@ -21,7 +21,7 @@ colors:
   dark-on-secondary-container: "#d0e8de"
   tertiary: "#a05a3c"
   dark-tertiary: "#ffb4a8"
-  on-tertiary: "#ffffff"
+  on-tertiary: "#fbfcf9"
   dark-on-tertiary: "#53211a"
   tertiary-container: "#f3dfd4"
   dark-tertiary-container: "#72372f"
@@ -53,7 +53,7 @@ colors:
   dark-outline-variant: "#3f4945"
   error: "#b3261e"
   dark-error: "#ffb4ab"
-  on-error: "#ffffff"
+  on-error: "#fbfcf9"
   dark-on-error: "#690005"
   error-container: "#f9dedc"
   dark-error-container: "#93000a"
@@ -61,7 +61,7 @@ colors:
   dark-on-error-container: "#ffdad6"
   success: "#2d6b2a"
   dark-success: "#94d789"
-  on-success: "#ffffff"
+  on-success: "#f7ffef"
   dark-on-success: "#003a06"
   success-container: "#aff4a3"
   dark-success-container: "#125214"
@@ -69,7 +69,7 @@ colors:
   dark-on-success-container: "#aff4a3"
   warning: "#7e5700"
   dark-warning: "#f7bd56"
-  on-warning: "#ffffff"
+  on-warning: "#fffbff"
   dark-on-warning: "#432c00"
   warning-container: "#ffdeac"
   dark-warning-container: "#604100"
@@ -77,7 +77,7 @@ colors:
   dark-on-warning-container: "#ffdeac"
   info: "#315f9c"
   dark-info: "#a7c8ff"
-  on-info: "#ffffff"
+  on-info: "#fdfbff"
   dark-on-info: "#003060"
   info-container: "#d5e3ff"
   dark-info-container: "#104783"
@@ -276,15 +276,15 @@ Use roles, not the base palette. Each role has a light and a dark value; with CS
 | Role | Light | Dark | Use |
 | --- | --- | --- | --- |
 | `primary` | `#2f6f5e` | `#93d3bf` | Main actions, links, focus rings, the one accent on a surface. |
-| `on-primary` | `#ffffff` | `#00382c` | Text and icons on primary. |
+| `on-primary` | `#fbfcf9` | `#00382c` | Text and icons on primary. |
 | `primary-container` | `#c9e8db` | `#2f6f5e` | Selected states, highlighted panels, tonal buttons. |
 | `on-primary-container` | `#0f2b23` | `#aeefda` | Text on primary-container. |
 | `secondary` | `#4c635b` | `#b3ccc2` | Less prominent actions and filters. |
-| `on-secondary` | `#ffffff` | `#1e352e` | Text on secondary. |
+| `on-secondary` | `#fbfcf9` | `#1e352e` | Text on secondary. |
 | `secondary-container` | `#d5e7df` | `#374e46` | Chips, tags, quiet selected states. |
 | `on-secondary-container` | `#263d35` | `#d0e8de` | Text on secondary-container. |
 | `tertiary` | `#a05a3c` | `#ffb4a8` | A warm counterpoint, used sparingly for emphasis. |
-| `on-tertiary` | `#ffffff` | `#53211a` | Text on tertiary. |
+| `on-tertiary` | `#fbfcf9` | `#53211a` | Text on tertiary. |
 | `tertiary-container` | `#f3dfd4` | `#72372f` | Warm callouts. |
 | `on-tertiary-container` | `#3b1e12` | `#ffd9d2` | Text on tertiary-container. |
 | `surface` | `#f4f5ef` | `#111413` | The page background. |
@@ -300,7 +300,7 @@ Use roles, not the base palette. Each role has a light and a dark value; with CS
 | `outline` | `#7f8981` | `#89938e` | Input borders and dividers that must be seen. |
 | `outline-variant` | `#dfe3da` | `#3f4945` | Dividers, and borders on cards and tables. |
 | `error` | `#b3261e` | `#ffb4ab` | Errors and destructive actions. |
-| `on-error` | `#ffffff` | `#690005` | Text on error. |
+| `on-error` | `#fbfcf9` | `#690005` | Text on error. |
 | `error-container` | `#f9dedc` | `#93000a` | Error messages and banners. |
 | `on-error-container` | `#410e0b` | `#ffdad6` | Text on error-container. |
 

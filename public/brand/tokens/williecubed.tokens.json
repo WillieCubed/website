@@ -39,7 +39,7 @@
       },
       "on-primary": {
         "$type": "color",
-        "$value": "#ffffff",
+        "$value": "#fbfcf9",
         "$description": "Text and icons on primary."
       },
       "primary-container": {
@@ -59,7 +59,7 @@
       },
       "on-secondary": {
         "$type": "color",
-        "$value": "#ffffff",
+        "$value": "#fbfcf9",
         "$description": "Text on secondary."
       },
       "secondary-container": {
@@ -79,7 +79,7 @@
       },
       "on-tertiary": {
         "$type": "color",
-        "$value": "#ffffff",
+        "$value": "#fbfcf9",
         "$description": "Text on tertiary."
       },
       "tertiary-container": {
@@ -159,7 +159,7 @@
       },
       "on-error": {
         "$type": "color",
-        "$value": "#ffffff",
+        "$value": "#fbfcf9",
         "$description": "Text on error."
       },
       "error-container": {
@@ -179,7 +179,7 @@
       },
       "on-success": {
         "$type": "color",
-        "$value": "#ffffff",
+        "$value": "#f7ffef",
         "$description": "Text on success."
       },
       "success-container": {
@@ -199,7 +199,7 @@
       },
       "on-warning": {
         "$type": "color",
-        "$value": "#ffffff",
+        "$value": "#fffbff",
         "$description": "Text on warning."
       },
       "warning-container": {
@@ -219,7 +219,7 @@
       },
       "on-info": {
         "$type": "color",
-        "$value": "#ffffff",
+        "$value": "#fdfbff",
         "$description": "Text on info."
       },
       "info-container": {

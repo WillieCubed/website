@@ -61,9 +61,11 @@
   stroke-dasharray: 4 3;
   vector-effect: non-scaling-stroke;
 }
-.brand-clear-space-unit {
-  fill: color-mix(in srgb, var(--brand-green) 22%, transparent);
-  stroke: var(--brand-green);
+/* Guides from the measured face up to its line in the band. */
+.brand-clear-space-guide {
+  fill: none;
+  stroke: var(--brand-ink);
+  stroke-dasharray: 2 3;
   vector-effect: non-scaling-stroke;
 }
 .brand-clear-space > span {
@@ -86,18 +88,10 @@
   stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
 }
-/* A lockup keeps a readable band on a phone by scrolling in its card, like
-   the lockup previews above, instead of shrinking. */
-.brand-clear-space-wide .brand-preview {
-  display: flex;
-  justify-content: safe center;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-}
+/* A lockup is drawn 150px tall where it fits, and scales down to the card's
+   width on a phone so the whole drawing stays in view. */
 .brand-clear-space-wide .brand-clear-space {
-  flex: none;
-  width: auto;
-  height: 150px;
+  width: min(100%, calc(150px * var(--clear-space-ratio)));
 }
 
 .brand-min-sizes {

@@ -4,21 +4,21 @@ The rules for using Willie Chalmers III’s WillieCubed logo. The page is https:
 
 ## Clear space
 
-x is 25% of the cube’s drawn height. It is the same space that separates the cube from the name in every lockup. Every file ends where its drawing ends, so leave x clear outside the file’s edge on all four sides.
+x is the width of one side face of the cube, which is 42.9% of the cube’s drawn height. Every file ends where its drawing ends, so leave x clear outside the file’s edge on all four sides.
 
 | File                                                      | x, as a share of the file’s width | x, as a share of its height |
 | --------------------------------------------------------- | --------------------------------- | --------------------------- |
-| The cube (`williecubed-mark`)                             | 17.4%                             | 17.4%                       |
-| Cube on light (`williecubed-cube-on-light`)               | 27%                               | 25%                         |
-| Cube on dark (`williecubed-cube-on-dark`)                 | 27%                               | 25%                         |
-| One color, black (`williecubed-cube-black`)               | 27%                               | 25%                         |
-| One color, white (`williecubed-cube-white`)               | 27%                               | 25%                         |
-| Wordmark, on light (`williecubed-wordmark-ink`)           | 4.7%                              | 32.9%                       |
-| Wordmark, on dark (`williecubed-wordmark-paper`)          | 4.7%                              | 32.9%                       |
-| williecubed lockup, on light (`williecubed-lockup-ink`)   | 3.9%                              | 25%                         |
-| williecubed lockup, on dark (`williecubed-lockup-paper`)  | 3.9%                              | 25%                         |
-| Name lockup, on light (`willie-chalmers-iii-lockup-ink`)  | 2.5%                              | 25%                         |
-| Name lockup, on dark (`willie-chalmers-iii-lockup-paper`) | 2.5%                              | 25%                         |
+| The cube (`williecubed-mark`)                             | 29.8%                             | 29.8%                       |
+| Cube on light (`williecubed-cube-on-light`)               | 46.3%                             | 42.9%                       |
+| Cube on dark (`williecubed-cube-on-dark`)                 | 46.3%                             | 42.9%                       |
+| One color, black (`williecubed-cube-black`)               | 46.3%                             | 42.9%                       |
+| One color, white (`williecubed-cube-white`)               | 46.3%                             | 42.9%                       |
+| Wordmark, on light (`williecubed-wordmark-ink`)           | 8.1%                              | 56.4%                       |
+| Wordmark, on dark (`williecubed-wordmark-paper`)          | 8.1%                              | 56.4%                       |
+| williecubed lockup, on light (`williecubed-lockup-ink`)   | 6.6%                              | 42.9%                       |
+| williecubed lockup, on dark (`williecubed-lockup-paper`)  | 6.6%                              | 42.9%                       |
+| Name lockup, on light (`willie-chalmers-iii-lockup-ink`)  | 4.3%                              | 42.9%                       |
+| Name lockup, on dark (`willie-chalmers-iii-lockup-paper`) | 4.3%                              | 42.9%                       |
 
 ## Minimum size
 

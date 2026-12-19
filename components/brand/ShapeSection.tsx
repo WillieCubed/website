@@ -1,6 +1,5 @@
-import { ChapterOverview, Rules } from '@/components/brand/Chapter';
-import CopyValue from '@/components/brand/CopyValue';
-import SectionHeading from '@/components/brand/SectionHeading';
+import { Rules } from '@/components/brand/Chapter';
+import DataTable from '@/components/brand/DataTable';
 import { sceneVars } from '@/components/brand/scene';
 
 import { system } from '@/lib/brand/system';
@@ -32,85 +31,61 @@ const RULES = [
   },
 ];
 
-export default function ShapeSection() {
+export function ShapeScale() {
   return (
-    <section className="brand-chapter" aria-labelledby="shape">
-      <h1 id="shape" tabIndex={-1}>
-        Shape
-      </h1>
-      <ChapterOverview chapter="shape">
-        <p className="brand-section-note">
-          Every corner is rounded, and how much depends on the element’s size
-          and what it does. Round corners keep interfaces soft and a little
-          playful.
-        </p>
-        <p className="brand-section-note">
-          Shape also carries meaning. Anything fully round can be pressed, so a
-          control is recognizable before its label is read.
-        </p>
-      </ChapterOverview>
+    <DataTable
+      caption="Corner radius tokens"
+      noun="steps"
+      searchable={false}
+      columns={[
+        { key: 'name', label: 'Step' },
+        { key: 'use', label: 'Use', prose: true },
+        { key: 'token', label: 'Token', kind: 'copy' },
+        { key: 'radius', label: 'Radius', kind: 'corner' },
+      ]}
+      rows={system.radius.map((radius) => ({
+        values: {
+          name: NAMES[radius.name] ?? radius.name,
+          use: radius.use,
+          token: `--wc-radius-${radius.name}`,
+          radius: radius.value,
+        },
+      }))}
+    />
+  );
+}
 
-      <section aria-labelledby="shape-scale">
-        <SectionHeading id="shape-scale">Scale</SectionHeading>
-        <p className="brand-section-note">
-          Five steps, from a 4px corner to fully round. Select a token to copy
-          it.
-        </p>
-        <ul className="brand-rows brand-shape-rows">
-          {system.radius.map((radius) => (
-            <li key={radius.name}>
-              <span
-                className="brand-shape-specimen"
-                style={{ borderRadius: radius.value }}
-              />
-              <h3>{NAMES[radius.name] ?? radius.name}</h3>
-              <CopyValue value={`--wc-radius-${radius.name}`} />
-              <span className="brand-spec">
-                {radius.name === 'full' ? 'Fully round' : radius.value}
-              </span>
-              <p>{radius.use}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
+export function ShapeRules() {
+  return <Rules items={RULES} />;
+}
 
-      <section aria-labelledby="shape-rules">
-        <SectionHeading id="shape-rules">Rules</SectionHeading>
-        <Rules items={RULES} />
-      </section>
-
-      <section aria-labelledby="shape-use">
-        <SectionHeading id="shape-use">In use</SectionHeading>
-        <p className="brand-section-note">
-          One card that uses every step. Each element is labelled with its own
-          radius.
+/** One card that uses every step, each element labelled with its radius. */
+export function ShapeExample() {
+  return (
+    <figure className="brand-asset brand-shape-figure">
+      <div className="brand-preview">
+        <div
+          className="brand-shape-demo"
+          style={sceneVars('light')}
+          aria-hidden="true"
+        >
+          <p className="brand-shape-label">Card, 16px</p>
+          <div className="brand-shape-tile">Tile, 12px</div>
+          <div className="brand-shape-field">Field, 8px</div>
+          <p className="brand-shape-row">
+            <span className="brand-shape-tag">Tag, 4px</span>
+            <span className="brand-shape-chip">Chip, full</span>
+            <span className="brand-shape-button">Button, full</span>
+          </p>
+        </div>
+      </div>
+      <figcaption>
+        <h4>A card with every radius</h4>
+        <p>
+          The tile is one step tighter than the card that holds it. The field is
+          square enough to read as a place to type.
         </p>
-        <figure className="brand-asset brand-shape-figure">
-          <div className="brand-preview">
-            <div
-              className="brand-shape-demo"
-              style={sceneVars('light')}
-              aria-hidden="true"
-            >
-              <p className="brand-shape-label">Card, 16px</p>
-              <div className="brand-shape-tile">Tile, 12px</div>
-              <div className="brand-shape-field">Field, 8px</div>
-              <p className="brand-shape-row">
-                <span className="brand-shape-tag">Tag, 4px</span>
-                <span className="brand-shape-chip">Chip, full</span>
-                <span className="brand-shape-button">Button, full</span>
-              </p>
-            </div>
-          </div>
-          <figcaption>
-            <h3>A card with every radius</h3>
-            <p>
-              The tile is one step tighter than the card that holds it. The
-              field is square enough to read as a place to type.
-            </p>
-          </figcaption>
-        </figure>
-      </section>
-    </section>
+      </figcaption>
+    </figure>
   );
 }

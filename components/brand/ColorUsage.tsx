@@ -1,7 +1,6 @@
 import Image from 'next/image';
 
-import { Principles } from '@/components/brand/Chapter';
-import SectionHeading from '@/components/brand/SectionHeading';
+import { Rules } from '@/components/brand/Chapter';
 import { sceneColors } from '@/components/brand/scene';
 
 import { kitColor } from '@/lib/brand/kit';
@@ -84,55 +83,53 @@ const SCENES = [
   },
 ];
 
-/** The colors used together, in two small scenes in each scheme. */
-export function ColorInPractice() {
+/** Roughly how much of a page each color covers. */
+export function ColorProportions() {
   return (
-    <section aria-labelledby="color-use">
-      <SectionHeading id="color-use">In practice</SectionHeading>
-      <p className="brand-section-note">
-        Most of a page is paper and ink. Green is the one accent, and it marks
-        the action or link that matters most. Tray and mint sit behind things.
-        Status and chart colors appear only with data.
-      </p>
-      <figure className="brand-color-shares">
-        <div aria-hidden="true">
-          {SHARES.map((color) => (
-            <span
-              key={color.token}
-              style={{
-                flexGrow: color.share,
-                background: `var(--color-${color.token})`,
-              }}
-            />
-          ))}
-        </div>
-        <figcaption>
-          Roughly how much of a page each color covers:{' '}
-          {SHARES.map((color) => color.name.toLowerCase()).join(', ')}.
-        </figcaption>
-      </figure>
-      <div className="brand-grid brand-grid-wide">
-        {SCENES.map(({ title, note, Scene }) => (
-          <figure className="brand-asset brand-color-figure" key={title}>
-            <div className="brand-color-scenes" aria-hidden="true">
-              {SCHEMES.map((scheme) => (
-                <div
-                  key={scheme}
-                  className="brand-color-scene"
-                  style={sceneColors(scheme)}
-                >
-                  <Scene />
-                </div>
-              ))}
-            </div>
-            <figcaption>
-              <h3>{title}</h3>
-              <p>{note}</p>
-            </figcaption>
-          </figure>
+    <figure className="brand-color-shares">
+      <div aria-hidden="true">
+        {SHARES.map((color) => (
+          <span
+            key={color.token}
+            style={{
+              flexGrow: color.share,
+              background: `var(--color-${color.token})`,
+            }}
+          />
         ))}
       </div>
-    </section>
+      <figcaption>
+        Roughly how much of a page each color covers:{' '}
+        {SHARES.map((color) => color.name.toLowerCase()).join(', ')}.
+      </figcaption>
+    </figure>
+  );
+}
+
+/** The colors used together, in two small scenes in each scheme. */
+export function ColorScenes() {
+  return (
+    <div className="brand-grid brand-grid-wide">
+      {SCENES.map(({ title, note, Scene }) => (
+        <figure className="brand-asset brand-color-figure" key={title}>
+          <div className="brand-color-scenes" aria-hidden="true">
+            {SCHEMES.map((scheme) => (
+              <div
+                key={scheme}
+                className="brand-color-scene"
+                style={sceneColors(scheme)}
+              >
+                <Scene />
+              </div>
+            ))}
+          </div>
+          <figcaption>
+            <h4>{title}</h4>
+            <p>{note}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
   );
 }
 
@@ -156,13 +153,8 @@ const GUIDELINES = [
 ];
 
 /** The rules that hold wherever the colors are used. */
-export function ColorGuidelines() {
-  return (
-    <section aria-labelledby="color-guidelines">
-      <SectionHeading id="color-guidelines">Guidelines</SectionHeading>
-      <Principles items={GUIDELINES} />
-    </section>
-  );
+export function ColorPrinciples() {
+  return <Rules items={GUIDELINES} />;
 }
 
 const SURFACE_RULES = [
@@ -220,14 +212,7 @@ function SurfaceStack() {
 /** Which surface goes where, and how containers nest. */
 export function ColorSurfaces() {
   return (
-    <section aria-labelledby="color-surfaces">
-      <SectionHeading id="color-surfaces">
-        Surfaces and containers
-      </SectionHeading>
-      <p className="brand-section-note">
-        A view is built from four surfaces. They nest in this order, and the
-        difference in tone does the separating.
-      </p>
+    <>
       <figure className="brand-asset brand-color-figure brand-surface-figure">
         <div className="brand-color-scenes" aria-hidden="true">
           {SCHEMES.map((scheme) => (
@@ -241,17 +226,18 @@ export function ColorSurfaces() {
           ))}
         </div>
         <figcaption>
-          <h3>The four surfaces, nested</h3>
+          <h4>The four surfaces, nested</h4>
           <p>Light on the left, dark on the right, from the same roles.</p>
         </figcaption>
       </figure>
-      <Principles items={SURFACE_RULES} />
-      <div className="brand-rule">
-        <h3>Depth</h3>
-        <p>{system.elevation}</p>
-      </div>
-    </section>
+      <Rules items={SURFACE_RULES} />
+    </>
   );
+}
+
+/** How depth is shown, from the system's own rule. */
+export function ElevationNote() {
+  return <p className="brand-text">{system.elevation}</p>;
 }
 
 const CONTENT_EXAMPLES = [
@@ -272,40 +258,32 @@ const CONTENT_EXAMPLES = [
 /** Content supplies the color; the interface around it stays tonal. */
 export function ColorContent() {
   return (
-    <section aria-labelledby="color-content">
-      <SectionHeading id="color-content">Content as color</SectionHeading>
-      <p className="brand-section-note">
-        Photos, covers, maps, and artwork bring their own color, and that color
-        is the point. Give them the room, run them to the edges where it fits,
-        and keep everything around them tonal so the two don’t compete.
-      </p>
-      <div className="brand-grid brand-grid-wide">
-        {CONTENT_EXAMPLES.map((example) => (
-          <figure className="brand-asset" key={example.title}>
-            <div
-              className="brand-content-example"
-              data-bleed={example.bleed || undefined}
-              aria-hidden="true"
-            >
-              <div>
-                <Image
-                  src={example.src}
-                  alt=""
-                  aria-hidden="true"
-                  fill
-                  sizes="(min-width: 1200px) 480px, 90vw"
-                />
-                {example.bleed && <span>Week Without Driving</span>}
-              </div>
+    <div className="brand-grid brand-grid-wide">
+      {CONTENT_EXAMPLES.map((example) => (
+        <figure className="brand-asset" key={example.title}>
+          <div
+            className="brand-content-example"
+            data-bleed={example.bleed || undefined}
+            aria-hidden="true"
+          >
+            <div>
+              <Image
+                src={example.src}
+                alt=""
+                aria-hidden="true"
+                fill
+                sizes="(min-width: 1200px) 480px, 90vw"
+              />
+              {example.bleed && <span>Week Without Driving</span>}
             </div>
-            <figcaption>
-              <h3>{example.title}</h3>
-              <p>{example.note}</p>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
+          </div>
+          <figcaption>
+            <h4>{example.title}</h4>
+            <p>{example.note}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
   );
 }
 
@@ -347,39 +325,30 @@ const POSTERS = [
 /** The palette at full strength, for posters, covers, and slides. */
 export function ColorGraphics() {
   return (
-    <section aria-labelledby="color-graphics">
-      <SectionHeading id="color-graphics">Graphic style</SectionHeading>
-      <p className="brand-section-note">
-        The same colors work off the screen. On a poster, a cover, or a slide,
-        one palette color fills the whole sheet, the type is large, and the cube
-        sits small in a corner. The four fields are green, mint, ink, and paper.
-        Pure black and white are not among them.
-      </p>
-      <ul className="brand-posters">
-        {POSTERS.map((poster) => (
-          <li key={poster.name}>
-            <div
-              className="brand-poster"
+    <ul className="brand-posters">
+      {POSTERS.map((poster) => (
+        <li key={poster.name}>
+          <div
+            className="brand-poster"
+            aria-hidden="true"
+            style={{
+              background: kitColor(poster.field),
+              color: kitColor(poster.ink),
+            }}
+          >
+            <span>{poster.line}</span>
+            <span>{poster.detail}</span>
+            <Image
+              src={poster.mark}
+              alt=""
               aria-hidden="true"
-              style={{
-                background: kitColor(poster.field),
-                color: kitColor(poster.ink),
-              }}
-            >
-              <span>{poster.line}</span>
-              <span>{poster.detail}</span>
-              <Image
-                src={poster.mark}
-                alt=""
-                aria-hidden="true"
-                width={32}
-                height={32}
-              />
-            </div>
-            <p>{poster.name}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
+              width={32}
+              height={32}
+            />
+          </div>
+          <p>{poster.name}</p>
+        </li>
+      ))}
+    </ul>
   );
 }

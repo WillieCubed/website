@@ -95,17 +95,23 @@ test('logo files end where their drawing ends', () => {
   }
 });
 
-test('a lockup’s cube-to-name gap is its clear space', () => {
+test('clear space is one side face wide, and a lockup’s gap is a quarter of its cube', () => {
   for (const { name, preview, usage } of kit.lockups) {
     if (usage.kind !== 'lockup' || !usage.cube || !usage.clearSpace) continue;
+    // x is the drawn width of one side face: 42.9% of the cube’s height.
+    const face = usage.cube.height * kit.usage.clearSpace;
+    assert.ok(
+      Math.abs(face - usage.clearSpace.x) < 0.1,
+      `${name}: face ${face}, x ${usage.clearSpace.x}`
+    );
     // The name is the one path without a stroke; its pairs are x, y.
     const d = read(preview).match(/<path d="([^"]+)" fill="[^"]+"\/>/)![1];
     const numbers = d.match(/-?\d+(?:\.\d+)?/g)!.map(Number);
     const left = Math.min(...numbers.filter((_, i) => i % 2 === 0));
     const gap = left - (usage.cube.x + usage.cube.width);
     assert.ok(
-      Math.abs(gap - usage.clearSpace.x) < 0.1,
-      `${name}: gap ${gap}, x ${usage.clearSpace.x}`
+      Math.abs(gap - usage.cube.height * 0.25) < 0.1,
+      `${name}: gap ${gap}, cube ${usage.cube.height}`
     );
   }
 });

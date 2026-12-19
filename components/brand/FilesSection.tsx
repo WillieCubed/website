@@ -37,7 +37,7 @@ export default function FilesSection() {
       <SectionHeading id="files" level="page">
         Files
       </SectionHeading>
-      <p className="brand-section-note">
+      <p className="brand-text">
         The whole brand comes from one source, and these are its files.
       </p>
       <div className="brand-files">

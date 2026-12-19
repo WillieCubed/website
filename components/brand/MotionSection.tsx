@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 
-import { ChapterOverview, Rules } from '@/components/brand/Chapter';
+import { Rules } from '@/components/brand/Chapter';
 import DataTable from '@/components/brand/DataTable';
 import {
   DurationDemo,
@@ -8,7 +8,6 @@ import {
   MotionInterface,
   type MotionTiming,
 } from '@/components/brand/MotionDemos';
-import SectionHeading from '@/components/brand/SectionHeading';
 import { sceneVars } from '@/components/brand/scene';
 
 import { system } from '@/lib/brand/system';
@@ -121,191 +120,122 @@ const AVOID = [
   },
 ];
 
-const REDUCED = [
-  {
-    change: 'Hover, press, and focus',
-    standard: 'Color changes over 160ms',
-    reduced: 'Color changes at once',
-  },
-  {
-    change: 'A control changing shape',
-    standard: 'Resizes over 350ms',
-    reduced: 'Shown at its final size',
-  },
-  {
-    change: 'An element moving',
-    standard: 'Travels over 420ms',
-    reduced: 'Shown in its final place',
-  },
-  {
-    change: 'Light and dark',
-    standard: 'Colors blend over 520ms',
-    reduced: 'Colors switch at once',
-  },
-];
+export function MotionPrinciples() {
+  return <Rules items={PRINCIPLES} />;
+}
 
-function Examples() {
+export function MotionAvoid() {
+  return <Rules items={AVOID} />;
+}
+
+/** Each duration on the kind of change it is for. */
+export function DurationExamples() {
   return (
-    <>
-      <section aria-labelledby="motion-durations">
-        <SectionHeading id="motion-durations">Durations</SectionHeading>
-        <p className="brand-section-note">
-          Four durations, each tied to one kind of change. Press Play to run an
-          example, and press it again to run it back.
-        </p>
-        <div className="brand-grid brand-grid-wide" style={EXAMPLE_COLORS}>
-          {DURATION_DEMOS.map((demo) => (
-            <DurationDemo key={demo.kind} {...demo} />
-          ))}
-        </div>
-      </section>
-
-      <section aria-labelledby="motion-easing">
-        <SectionHeading id="motion-easing">Easing</SectionHeading>
-        <p className="brand-section-note">
-          Three curves. Each graph plots progress against time, and the marker
-          under it travels on that curve over {durationOf('transition').value}.
-        </p>
-        <div className="brand-grid" style={EXAMPLE_COLORS}>
-          {EASINGS.map((easing) => (
-            <EasingDemo
-              key={easing.name}
-              title={EASING_TITLES[easing.name] ?? easing.name}
-              use={easing.use}
-              timing={{
-                name: easing.name,
-                duration: durationOf('transition').value,
-                easing: easing.value,
-              }}
-            />
-          ))}
-        </div>
-      </section>
-
-      <section aria-labelledby="motion-interface">
-        <SectionHeading id="motion-interface">In an interface</SectionHeading>
-        <p className="brand-section-note">
-          Working controls. The selection slides on the shape duration, the
-          switch does the same, and the button’s color answers on the effects
-          duration.
-        </p>
-        <figure className="brand-asset">
-          <div
-            className="brand-preview brand-motion-interface-stage"
-            style={EXAMPLE_COLORS}
-          >
-            <MotionInterface
-              effects={timing('effects', 'effects')}
-              shape={timing('shape', 'standard')}
-            />
-          </div>
-          <figcaption>
-            <h3>Three controls</h3>
-            <p>
-              Each one moves only when it is used, and only the part that
-              changed moves.
-            </p>
-          </figcaption>
-        </figure>
-      </section>
-    </>
+    <div className="brand-grid brand-grid-wide" style={EXAMPLE_COLORS}>
+      {DURATION_DEMOS.map((demo) => (
+        <DurationDemo key={demo.kind} {...demo} />
+      ))}
+    </div>
   );
 }
 
-function Reference() {
+/** Each easing curve, drawn and played over the transition duration. */
+export function EasingExamples() {
   return (
-    <section aria-labelledby="motion-reference">
-      <SectionHeading id="motion-reference">Reference</SectionHeading>
-      <p className="brand-section-note">
-        Every motion value. Filter by group or sort a column. Select a value to
-        copy it.
-      </p>
-      <DataTable
-        caption="Motion values"
-        noun="values"
-        searchable={false}
-        columns={[
-          { key: 'name', label: 'Name' },
-          { key: 'token', label: 'Token', kind: 'copy' },
-          { key: 'value', label: 'Value', kind: 'copy' },
-          { key: 'use', label: 'Use', prose: true },
-        ]}
-        rows={[
-          ...DURATIONS.map((item) => ({
-            group: 'Durations',
-            values: {
-              name: `${item.name} duration`,
-              token: `--wc-duration-${item.name}`,
-              value: item.value,
-              use: item.use,
-            },
-          })),
-          ...EASINGS.map((item) => ({
-            group: 'Easing',
-            values: {
-              name: `${item.name} easing`,
-              token: `--wc-ease-${item.name}`,
-              value: item.value,
-              use: item.use,
-            },
-          })),
-        ]}
-      />
-    </section>
-  );
-}
-
-export default function MotionSection() {
-  return (
-    <section className="brand-chapter" aria-labelledby="motion">
-      <h1 id="motion" tabIndex={-1}>
-        Motion
-      </h1>
-      <ChapterOverview chapter="motion">
-        <p className="brand-section-note">
-          Motion shows what an action did. A control changes when it is pressed,
-          and an element travels from where it was to where it ends up. Nothing
-          moves until someone acts, so movement on screen always means something
-          happened.
-        </p>
-        <p className="brand-section-note">
-          Four durations and three easing curves cover every case.
-        </p>
-      </ChapterOverview>
-
-      <section aria-labelledby="motion-principles">
-        <SectionHeading id="motion-principles">Principles</SectionHeading>
-        <Rules items={PRINCIPLES} />
-      </section>
-
-      <Examples />
-
-      <section aria-labelledby="motion-reduced">
-        <SectionHeading id="motion-reduced">Reduced motion</SectionHeading>
-        <p className="brand-section-note">
-          Some people ask their device to reduce motion. For them every change
-          still happens, with the movement removed. The examples on this page
-          follow the same rule.
-        </p>
-        <DataTable
-          caption="With and without motion"
-          noun="changes"
-          searchable={false}
-          columns={[
-            { key: 'change', label: 'Change' },
-            { key: 'standard', label: 'Standard', prose: true },
-            { key: 'reduced', label: 'Reduced motion', prose: true },
-          ]}
-          rows={REDUCED.map((values) => ({ values }))}
+    <div className="brand-grid" style={EXAMPLE_COLORS}>
+      {EASINGS.map((easing) => (
+        <EasingDemo
+          key={easing.name}
+          title={EASING_TITLES[easing.name] ?? easing.name}
+          use={easing.use}
+          timing={{
+            name: easing.name,
+            duration: durationOf('transition').value,
+            easing: easing.value,
+          }}
         />
-      </section>
+      ))}
+    </div>
+  );
+}
 
-      <section aria-labelledby="motion-avoid">
-        <SectionHeading id="motion-avoid">What to avoid</SectionHeading>
-        <Rules items={AVOID} />
-      </section>
+/** Working controls that use the durations as an interface would. */
+export function ComponentExample() {
+  const shape = timing('shape', 'standard');
+  const effects = timing('effects', 'effects');
+  return (
+    <figure className="brand-asset">
+      <div
+        className="brand-preview brand-motion-interface-stage"
+        style={EXAMPLE_COLORS}
+      >
+        <MotionInterface effects={effects} shape={shape} />
+      </div>
+      <figcaption>
+        <h4>Segmented button, switch, and button</h4>
+        <p>
+          The selection and the switch move over {shape.duration} on the
+          standard curve. The button changes color over {effects.duration} on
+          the effects curve.
+        </p>
+      </figcaption>
+    </figure>
+  );
+}
 
-      <Reference />
-    </section>
+/** The same move with motion and with reduced motion, to play side by side. */
+export function ReducedMotionExample() {
+  const standard = timing('transition', 'standard');
+  return (
+    <div className="brand-grid brand-grid-wide" style={EXAMPLE_COLORS}>
+      <DurationDemo
+        kind="transition"
+        title="Standard"
+        timing={standard}
+        use={`The tile travels to its new place over ${standard.duration}.`}
+      />
+      <DurationDemo
+        kind="transition"
+        title="Reduced motion"
+        timing={{ ...standard, duration: '0ms' }}
+        use="The tile appears in its new place at once."
+      />
+    </div>
+  );
+}
+
+export function MotionTokens() {
+  return (
+    <DataTable
+      caption="Motion tokens"
+      noun="tokens"
+      searchable={false}
+      columns={[
+        { key: 'name', label: 'Name' },
+        { key: 'use', label: 'Use', prose: true },
+        { key: 'token', label: 'Token', kind: 'copy' },
+        { key: 'value', label: 'Value', kind: 'copy' },
+      ]}
+      rows={[
+        ...DURATIONS.map((item) => ({
+          group: 'Duration',
+          values: {
+            name: `${item.name} duration`,
+            token: `--wc-duration-${item.name}`,
+            value: item.value,
+            use: item.use,
+          },
+        })),
+        ...EASINGS.map((item) => ({
+          group: 'Easing',
+          values: {
+            name: `${item.name} easing`,
+            token: `--wc-ease-${item.name}`,
+            value: item.value,
+            use: item.use,
+          },
+        })),
+      ]}
+    />
   );
 }

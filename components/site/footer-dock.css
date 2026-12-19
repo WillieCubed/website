@@ -424,8 +424,15 @@
 }
 /* The footer spans the sheet's wide frame, but its text starts on the page's
    own text line. A narrower page column leaves this much room on each side
-   of the frame (container units resolve against the footer's frame). */
-.site-footer {
+   of the frame. It is registered as a length and set on the frame's
+   children, so container units resolve against the footer's frame even
+   inside the row, which is a container too. */
+@property --footer-column-shift {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+.site-footer__inner > * {
   --footer-column-shift: max(
     0px,
     (100cqw + 2 * var(--footer-panel-edge) - var(--page-frame-max)) / 2

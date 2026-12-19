@@ -120,11 +120,12 @@ circular shape when icon-only and a capsule when labelled, with the shared
 pressed shape and focus treatment.
 
 Contact profiles are plain icons at every width; their names stay in the
-accessibility tree. Webrings form one compact toolbar. Where the footer's
-content is at least 760px wide it joins the contact row between status and
+accessibility tree. Webrings form one compact toolbar. Where the footer is at
+least 900px wide it joins the contact row between status and
 Feeds, and Feeds becomes its icon-only circle so every profile still fits; Feeds
 closes the row. Narrower footers place the toolbar under the row, anchored to
-the row's end edge. It is
+the row's end edge. The choice reads the full footer width, which the lifted
+sheet doesn't change, so the toolbar never moves mid-scroll. It is
 a quiet `surface-container` pill holding the label and one
 [connected button group](https://m3.material.io/components/button-groups/specs)
 per ring. Each group is extra-small: 32px-square surfaces, 2px gaps, 4px inner

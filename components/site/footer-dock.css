@@ -343,7 +343,6 @@
 /* The sheet and footer inherit the active page's shared width and gutter. */
 :root {
   --frame-gutter: var(--page-frame-gutter);
-  --surface-frame-max: var(--page-frame-max);
 }
 :root[data-footer-motion] body > .grow {
   width: calc(100% - 2 * var(--sheet-side));
@@ -385,7 +384,7 @@
 }
 .site-footer__inner {
   width: calc(100% - 2 * var(--sheet-side, 0px));
-  max-width: var(--page-frame-max);
+  max-width: var(--surface-frame-max);
   min-height: 0;
   grid-template-areas:
     'brand'
@@ -744,11 +743,17 @@
 }
 /* The footer holds a toolbar under the contact row and one inside it, before
    Feeds. Wide footers show the one in the row, with Feeds as a circle so
-   every profile still fits; narrower footers show the one under it. */
+   every profile still fits; narrower footers show the one under it. The
+   choice reads the whole footer's width, which the lifted sheet never
+   changes, so the toolbar can't jump between places while the page scrolls. */
+.site-footer {
+  container-name: footer-frame;
+  container-type: inline-size;
+}
 .site-webrings[data-placement='inline'] {
   display: none;
 }
-@container footer (min-width: 760px) {
+@container footer-frame (min-width: 900px) {
   .site-webrings[data-placement='stacked'] {
     display: none;
   }
@@ -767,6 +772,21 @@
     overflow: clip;
     /* It moves with the row, so it stays on the row's line. */
     translate: none;
+  }
+  /* With the toolbar in the row, a long city name shortens before any
+     profile leaves the row. */
+  .site-footer__row .site-footer__profiles {
+    flex-shrink: 0;
+  }
+  .site-footer__row .site-footer__utilities,
+  .site-footer__utilities .microstatus,
+  .site-footer__utilities .microstatus-place {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+  .site-footer .microstatus .status-city {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .site-footer__utilities .feeds-button {
     inline-size: 48px;

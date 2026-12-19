@@ -673,8 +673,8 @@
 ::view-transition-group(.title-large),
 ::view-transition-group(.title-small),
 ::view-transition-group(.top-bar) {
-  animation-duration: 420ms;
-  animation-timing-function: var(--ease-site);
+  animation-duration: var(--motion-duration-transition);
+  animation-timing-function: var(--motion-easing-standard);
 }
 /* Growing into a page's heading: the heading's own snapshot, shrunk to the
    tile or card at first, so the words never grow out of a small raster. */
@@ -699,6 +699,16 @@
   height: 100%;
   object-fit: none;
   object-position: left top;
+}
+/* A bar with no partner on the next page leaves the way the page does. */
+::view-transition-old(.page-exit) {
+  animation: page-exit var(--motion-duration-effects)
+    var(--motion-easing-effects) both;
+}
+@keyframes page-exit {
+  to {
+    opacity: 0;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),

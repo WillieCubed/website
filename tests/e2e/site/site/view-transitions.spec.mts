@@ -159,6 +159,32 @@ test('the top bar and an index card’s title move to the next page', async ({
   expect(record.running).toBeGreaterThan(0);
 });
 
+test('the top bar’s name grows into the homepage headline', async ({
+  page,
+}) => {
+  await recordTransitions(page);
+  await page.goto('/writings');
+  await settle(page);
+  await page
+    .getByRole('banner')
+    .getByRole('link', { name: 'Willie Chalmers III' })
+    .click();
+  await expect(page).toHaveURL('/');
+  await expect
+    .poll(async () => (await transitions(page)).at(-1)?.groups)
+    .toContain('::view-transition-group(title-site-name)');
+
+  const [record] = await transitions(page);
+  expect(record.before).toEqual(
+    expect.arrayContaining([
+      'HEADER:site-top-bar:page-exit',
+      'SPAN:title-site-name:title-small',
+    ])
+  );
+  expect(record.after).toContain('B:title-site-name:title-large');
+  expect(record.running).toBeGreaterThan(0);
+});
+
 test.describe('with reduced motion', () => {
   test.use({ reducedMotion: 'reduce' });
 

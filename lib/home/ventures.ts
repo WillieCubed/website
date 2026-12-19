@@ -295,7 +295,8 @@ export const ventures: Venture[] = [
     body: {
       kind: 'lead',
       title: 'Las Vegans for Better Transit',
-      tagline: 'Building the public transit movement Las Vegas has never had.',
+      tagline:
+        'Organizing riders and neighbors to build the public transit movement Las Vegas has never had.',
     },
     detail: {
       media: { kind: 'countdown' },

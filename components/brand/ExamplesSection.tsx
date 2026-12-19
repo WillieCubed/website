@@ -8,7 +8,7 @@ export default function ExamplesSection() {
       <SectionHeading id="examples" level="page">
         Examples
       </SectionHeading>
-      <p className="brand-section-note">
+      <p className="brand-text">
         The colors, type, and spacing, put together twice. Both pages are single
         files that use only the tokens, so they’re safe to copy from.
       </p>

@@ -178,12 +178,18 @@ const GAP = 0.25;
 // ---------- Usage rules ----------
 
 // Every rule on the brand page and in its downloadable guidelines comes from here.
-// Clear space is one unit, x: the lockup's cube-to-name gap, so x is a
-// quarter of the cube's drawn height in every file. At or below
-// SMALL_MAX_PX, each mark switches to its -small cut with wider gaps.
-// Minimum sizes measure the file's height, which the trimmed artwork makes
-// the drawing's height too.
-const CLEAR_SPACE = GAP;
+// Clear space is one unit, x: the drawn width of one side face of the cube,
+// so it can be measured on the artwork. It is stored as a share of the
+// cube's drawn height. At or below SMALL_MAX_PX, each mark switches to its
+// -small cut with wider gaps. Minimum sizes measure the file's height, which
+// the trimmed artwork makes the drawing's height too.
+const CLEAR_SPACE = (() => {
+  const cube = facets({ cx: 0, cy: 0, r: 100 });
+  const box = cubeBounds(cube);
+  const xs = cube.left.map((point) => point[0]);
+  const face = Math.max(...xs) - Math.min(...xs) + cube.stroke;
+  return Number((face / (box.y2 - box.y1)).toFixed(3));
+})();
 const SMALL_MAX_PX = 48;
 const MIN_SIZE = {
   tile: { px: 16, mm: 5 },
@@ -1027,7 +1033,7 @@ const markFiles = (base, sizes) => ({
     sizes.map((s) => [s, siteUrl(`mark/png/${base}-${s}.png`)])
   ),
 });
-const CLEAR_SPACE_RULE = `x is ${CLEAR_SPACE * 100}% of the cube’s drawn height. It is the same space that separates the cube from the name in every lockup. Every file ends where its drawing ends, so leave x clear outside the file’s edge on all four sides.`;
+const CLEAR_SPACE_RULE = `x is the width of one side face of the cube, which is ${Number((CLEAR_SPACE * 100).toFixed(1))}% of the cube’s drawn height. Every file ends where its drawing ends, so leave x clear outside the file’s edge on all four sides.`;
 const SMALL_RULE = `At ${SMALL_MAX_PX}px tall or smaller, use a mark’s -small version, whose gaps are wider so the faces stay apart. Above ${SMALL_MAX_PX}px, use the regular version.`;
 
 const guidelines = {

@@ -8,8 +8,11 @@ import Icon from '@/components/icons/Icon';
 export interface DataTableColumn {
   key: string;
   label: string;
-  /** How a cell is drawn: plain text, a value that copies, or a hex chip. */
-  kind?: 'text' | 'copy' | 'hex';
+  /**
+   * How a cell is drawn: plain text, a value that copies, a hex chip, a bar
+   * as wide as a length, or a corner with a radius.
+   */
+  kind?: 'text' | 'copy' | 'hex' | 'bar' | 'corner';
   /** Right-aligns the column and sorts it by number. */
   numeric?: boolean;
   /** A long description: it wraps and is left out of sorting. */
@@ -25,7 +28,7 @@ export interface DataTableRow {
 interface DataTableProps {
   /** Names the table, on the page and for assistive technology. */
   caption: string;
-  /** What one row is, in the plural, for the count: "roles", "colors". */
+  /** What one row is, in the plural, for the search field: "roles". */
   noun: string;
   columns: DataTableColumn[];
   rows: DataTableRow[];
@@ -60,7 +63,7 @@ function TableTools({
   onGroup,
 }: TableToolsProps) {
   return (
-    <div className="brand-table-tools">
+    <>
       {searchable && (
         <label className="brand-table-search">
           <Icon name="search" size={16} />
@@ -92,7 +95,7 @@ function TableTools({
           ))}
         </div>
       )}
-    </div>
+    </>
   );
 }
 
@@ -141,6 +144,24 @@ function BodyCell({ column, value, heading }: BodyCellProps) {
         <span style={{ backgroundColor: String(value) }} aria-hidden="true" />
         <CopyValue value={String(value)} />
       </span>
+    ) : column.kind === 'bar' ? (
+      <span className="brand-table-sample">
+        <span
+          className="brand-table-bar"
+          style={{ inlineSize: String(value) }}
+          aria-hidden="true"
+        />
+        {value}
+      </span>
+    ) : column.kind === 'corner' ? (
+      <span className="brand-table-sample">
+        <span
+          className="brand-table-corner"
+          style={{ borderRadius: String(value) }}
+          aria-hidden="true"
+        />
+        {parseFloat(String(value)) > 999 ? 'Fully round' : value}
+      </span>
     ) : column.kind === 'copy' ? (
       <CopyValue value={String(value)} />
     ) : (
@@ -159,8 +180,8 @@ function BodyCell({ column, value, heading }: BodyCellProps) {
 }
 
 /**
- * The brand's table. A search field and a filter by group sit above it, the
- * column headers sort, and values that get pasted elsewhere copy on press.
+ * The brand's table. Its name, a search field, and a filter by group share
+ * one row above it, the column headers sort, and values that get pasted elsewhere copy on press.
  * A long table is split by its groups, never by length.
  */
 export default function DataTable({
@@ -216,25 +237,22 @@ export default function DataTable({
   return (
     <div className="brand-table">
       <div className="brand-table-head">
-        <h3 id={`${id}-caption`}>{caption}</h3>
-        <p role="status">
-          {shown.length === rows.length
-            ? `${rows.length} ${noun}`
-            : `${shown.length} of ${rows.length} ${noun}`}
+        <p id={`${id}-caption`} className="brand-table-caption">
+          {caption}
         </p>
+        {(searchable || groups.length > 0) && (
+          <TableTools
+            caption={caption}
+            noun={noun}
+            searchable={searchable}
+            query={query}
+            onQuery={setQuery}
+            groups={groups}
+            group={group}
+            onGroup={setGroup}
+          />
+        )}
       </div>
-      {(searchable || groups.length > 0) && (
-        <TableTools
-          caption={caption}
-          noun={noun}
-          searchable={searchable}
-          query={query}
-          onQuery={setQuery}
-          groups={groups}
-          group={group}
-          onGroup={setGroup}
-        />
-      )}
       <div
         className="brand-table-scroll scroller"
         tabIndex={0}

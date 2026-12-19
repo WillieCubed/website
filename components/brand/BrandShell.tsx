@@ -97,9 +97,18 @@ export default function BrandShell({ page, intro, children }: BrandShellProps) {
         <div className="brand-body">
           <nav className="brand-nav" aria-label="On this page">
             <ul>
-              {page.sections.map((item) => (
+              {(page.sections ?? []).map((item) => (
                 <li key={item.id}>
                   <a href={`#${item.id}`}>{item.label}</a>
+                  {item.children && item.children.length > 0 && (
+                    <ul>
+                      {item.children.map((child) => (
+                        <li key={child.id}>
+                          <a href={`#${child.id}`}>{child.label}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </li>
               ))}
             </ul>

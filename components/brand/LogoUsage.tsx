@@ -2,7 +2,6 @@ import Image from 'next/image';
 
 import ClearSpace from '@/components/brand/ClearSpace';
 import { AssetDownloads } from '@/components/brand/Downloads.tsx';
-import SectionHeading from '@/components/brand/SectionHeading';
 import Icon from '@/components/icons/Icon';
 
 import { type KitUsage, kit } from '@/lib/brand/kit';
@@ -72,103 +71,66 @@ function AvoidExample({ id }: AvoidExampleProps) {
       );
   }
 }
-/**
- * Clear space, minimum sizes, and what to avoid. The generated kit supplies
- * both this section and the downloadable guidelines, so the page and the
- * files use the same measurements.
- */
-export function LogoUsage() {
-  return (
-    <section aria-labelledby="usage">
-      <SectionHeading id="usage">Rules</SectionHeading>
-      <p className="brand-section-note">
-        Three rules keep the logo legible: leave room around it, don’t shrink it
-        past its minimum, and don’t alter it. The numbers come straight from the
-        files.
-      </p>
-
-      <LogoClearSpace />
-      <LogoMinimumSizes />
-      <LogoMistakes />
-    </section>
-  );
-}
-
-function LogoClearSpace() {
+/** The logo inside its clear space, for the tile, the bare cube, and a lockup. */
+export function LogoClearSpace() {
   const tile = kitEntry('williecubed-mark');
   const cube = kitEntry('williecubed-cube-on-light');
   const lockup = kitEntry('williecubed-lockup-ink');
   return (
-    <section className="brand-rule" aria-labelledby="clear-space">
-      <h3 id="clear-space">Clear space</h3>
-      <p>
-        <em>x</em> is a quarter of the cube’s height. Keep at least <em>x</em>{' '}
-        of empty space on every side of the logo. In each drawing the green band
-        is that space, and the four squares show <em>x</em> stacked against the
-        cube. In a lockup, <em>x</em> is also the gap between the cube and the
-        name. Every file ends where its drawing ends, so the space starts at the
-        file’s edge.
-      </p>
-      <div className="brand-clear-space-grid">
-        {[
-          {
-            entry: tile,
-            title: 'With the tile',
-            rule: 'x comes from the cube inside the tile, not from the tile’s edge.',
-          },
-          {
-            entry: cube,
-            title: 'Without the tile',
-            rule: 'x is a quarter of the file’s height.',
-          },
-          {
-            entry: lockup,
-            title: 'Lockups',
-            rule: 'x is also the gap between the cube and the name.',
-            gap: true,
-          },
-        ].map(({ entry, title, rule, gap }) => (
-          <figure
-            key={entry.name}
-            className={`brand-asset${gap ? ' brand-clear-space-wide' : ''}`}
-          >
-            {/* The lockup keeps a readable band by scrolling on a phone,
+    <div className="brand-clear-space-grid">
+      {[
+        {
+          entry: tile,
+          title: 'With the tile',
+          rule: 'The space starts at the tile’s edge.',
+        },
+        {
+          entry: cube,
+          title: 'Without the tile',
+          rule: 'The space starts at the cube’s outermost points.',
+        },
+        {
+          entry: lockup,
+          title: 'Lockups',
+          rule: 'The space surrounds the cube and the name together.',
+          wide: true,
+        },
+      ].map(({ entry, title, rule, wide }) => (
+        <figure
+          key={entry.name}
+          className={`brand-asset${wide ? ' brand-clear-space-wide' : ''}`}
+        >
+          {/* The lockup keeps a readable band by scrolling on a phone,
                 so its preview takes focus like the lockup cards above. */}
-            <div
-              className={`brand-preview${gap ? ' scroller' : ''}`}
-              {...(gap && {
-                tabIndex: 0,
-                role: 'region',
-                'aria-label': `${title} clear space`,
-              })}
-            >
-              <ClearSpace src={entry.preview} usage={entry.usage} gap={gap} />
-            </div>
-            <figcaption>
-              <h4>{title}</h4>
-              <p>{rule}</p>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
+          <div
+            className={`brand-preview${wide ? ' scroller' : ''}`}
+            {...(wide && {
+              tabIndex: 0,
+              role: 'region',
+              'aria-label': `${title} clear space`,
+            })}
+          >
+            <ClearSpace src={entry.preview} usage={entry.usage} />
+          </div>
+          <figcaption>
+            <h4>{title}</h4>
+            <p>{rule}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
   );
 }
 
-function LogoMinimumSizes() {
+/** The smallest size of each version, and the small versions to download. */
+export function LogoMinimumSizes() {
   const { usage } = kit;
   const tile = kit.marks.find((mark) => mark.name === 'williecubed-mark');
   if (!tile) throw new Error('The brand kit has no williecubed-mark');
   const smallMarks = kit.marks.filter((mark) => mark.small);
   const small16 = tile.small?.downloads.find((file) => file.label === 'PNG 16');
   return (
-    <section className="brand-rule" aria-labelledby="minimum-size">
-      <h3 id="minimum-size">Minimum size</h3>
-      <p>
-        Sizes measure the logo’s height. At {usage.smallMaxPx}px or smaller, use
-        the small version, which has wider gaps so the faces don’t blur
-        together.
-      </p>
+    <>
       <dl className="brand-min-sizes">
         {SIZE_GROUPS.map(({ label, kind }) => {
           const min = [...kit.marks, ...kit.lockups].find(
@@ -253,39 +215,33 @@ function LogoMinimumSizes() {
           </figure>
         ))}
       </div>
-    </section>
+    </>
   );
 }
 
-function LogoMistakes() {
+/** Each change the rules forbid, shown on the real mark. */
+export function LogoMisuse() {
   const { usage } = kit;
   return (
-    <section className="brand-rule" aria-labelledby="avoid">
-      <h3 id="avoid">What to avoid</h3>
-      <p>
-        The files already look the way they should. Most mistakes come from
-        changing them.
-      </p>
-      <ul className="brand-avoid">
-        {usage.prohibited.map((item) => (
-          <li key={item.id}>
-            <div
-              className="brand-avoid-preview"
-              role="img"
-              aria-label={`Incorrect: ${item.rule}`}
-            >
-              <AvoidExample id={item.id} />
-            </div>
-            <p>
-              <span className="brand-avoid-label">
-                <Icon name="x" size={14} />
-                Avoid
-              </span>
-              {item.rule} <span>{item.why}</span>
-            </p>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <ul className="brand-avoid">
+      {usage.prohibited.map((item) => (
+        <li key={item.id}>
+          <div
+            className="brand-avoid-preview"
+            role="img"
+            aria-label={`Incorrect: ${item.rule}`}
+          >
+            <AvoidExample id={item.id} />
+          </div>
+          <p>
+            <span className="brand-avoid-label">
+              <Icon name="x" size={14} />
+              Avoid
+            </span>
+            {item.rule} <span>{item.why}</span>
+          </p>
+        </li>
+      ))}
+    </ul>
   );
 }

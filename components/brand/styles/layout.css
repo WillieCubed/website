@@ -58,6 +58,15 @@
   font-weight: 600;
   text-decoration: none;
 }
+.brand-nav ul ul {
+  gap: 0;
+  padding-inline-start: var(--spacing-md);
+}
+.brand-nav ul ul a {
+  padding-block: var(--spacing-xs);
+  font-size: var(--text-label-medium);
+  font-weight: 400;
+}
 .brand-nav a:hover {
   background: var(--color-tray);
   color: var(--color-ink);
@@ -85,7 +94,6 @@
   }
 }
 
-.brand-chapter > h1,
 .brand-page h2 {
   margin: 0 0 20px;
   color: var(--color-ink);
@@ -96,11 +104,6 @@
   scroll-margin-top: 88px;
 }
 /* A chapter's title is its page's title, so it matches the overview's. */
-.brand-chapter > h1 {
-  font-size: var(--text-display-small);
-  line-height: var(--text-display-small--line-height);
-  letter-spacing: var(--text-display-small--letter-spacing);
-}
 .brand-page h3:where(:not([class*='text-'])) {
   margin: 0;
   color: var(--color-ink);

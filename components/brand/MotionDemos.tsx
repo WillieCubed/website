@@ -79,7 +79,7 @@ export function DurationDemo({ timing, kind, title, use }: DurationDemoProps) {
         )}
       </div>
       <figcaption>
-        <h3>{title}</h3>
+        <h4>{title}</h4>
         <p>{use}</p>
         <div className="brand-motion-controls">
           <PlayButton label={title} onPlay={() => setOn((value) => !value)} />
@@ -130,7 +130,7 @@ export function EasingDemo({ timing, title, use }: EasingDemoProps) {
         </span>
       </div>
       <figcaption>
-        <h3>{title}</h3>
+        <h4>{title}</h4>
         <p>{use}</p>
         <div className="brand-motion-controls">
           <PlayButton label={title} onPlay={() => setOn((value) => !value)} />

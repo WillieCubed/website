@@ -1,14 +1,12 @@
 import Image from 'next/image';
 import type { CSSProperties } from 'react';
 
-import { ChapterOverview } from '@/components/brand/Chapter';
 import DataTable from '@/components/brand/DataTable';
 import {
   Downloads,
   PlatformFiles,
   capitalize,
 } from '@/components/brand/Downloads.tsx';
-import SectionHeading from '@/components/brand/SectionHeading';
 
 import { iosIconMask, kit } from '@/lib/brand/kit';
 
@@ -54,60 +52,27 @@ const HOME_SLOTS = Array.from({ length: 8 }, (_, index) =>
   index === 5 ? 'cube' : `app-${index}`
 );
 
-export default function ApplicationsSection() {
+/** What an app or site supplies, and where each item appears. */
+export function PlatformRequirements() {
   return (
-    <section className="brand-chapter" aria-labelledby="in-use">
-      <h1 id="in-use" tabIndex={-1}>
-        Platform adaptation
-      </h1>
-      <ChapterOverview chapter="platform">
-        <p className="brand-section-note">
-          Each platform shows a brand under its own constraints.
-        </p>
-        <p className="brand-section-note">
-          A browser tab allows 16 pixels, a Home Screen crops the icon to its
-          own shape, and a link preview has room for a name. The artwork and
-          colors are adapted to each constraint, and no single file is used
-          everywhere. The requirements apply to any app or site, and the files
-          for each platform follow as reference.
-        </p>
-      </ChapterOverview>
-      <section aria-labelledby="platform-rules">
-        <SectionHeading id="platform-rules">Requirements</SectionHeading>
-        <p className="brand-section-note">
-          What an app or site supplies, and where each item appears.
-        </p>
-        <DataTable
-          caption="Platform requirements"
-          noun="requirements"
-          searchable={false}
-          columns={[
-            { key: 'need', label: 'Requirement' },
-            { key: 'where', label: 'Where it appears', prose: true },
-            { key: 'supply', label: 'What to supply', prose: true },
-          ]}
-          rows={REQUIREMENTS.map((values) => ({ values }))}
-        />
-      </section>
-      <BrowserApplications />
-      <SocialApplications />
-      <AppleAppIcons />
-      <AndroidAppIcons />
-    </section>
+    <DataTable
+      caption="Platform requirements"
+      noun="requirements"
+      searchable={false}
+      columns={[
+        { key: 'need', label: 'Requirement' },
+        { key: 'where', label: 'Where it appears', prose: true },
+        { key: 'supply', label: 'What to supply', prose: true },
+      ]}
+      rows={REQUIREMENTS.map((values) => ({ values }))}
+    />
   );
 }
 
-function BrowserApplications() {
+/** The tab icon and the Home Screen icon, with the web files. */
+export function WebExamples() {
   return (
-    <section aria-labelledby="browser-icons" id="platforms">
-      <SectionHeading id="browser-icons">
-        Browser and Home Screen
-      </SectionHeading>
-      <p className="brand-section-note">
-        The browser icon uses the small version of the cube, with wider gaps
-        between the faces, so it holds up at 16px. A site saved to a Home Screen
-        uses a larger icon.
-      </p>
+    <>
       <div className="brand-grid brand-grid-wide">
         <figure className="brand-asset">
           <div className="brand-preview brand-use-preview">
@@ -121,7 +86,7 @@ function BrowserApplications() {
             />
           </div>
           <figcaption>
-            <h3>Browser tab</h3>
+            <h4>Browser tab</h4>
             <p>
               The icon at 16px beside the page title, captured from a Chromium
               window.
@@ -154,7 +119,7 @@ function BrowserApplications() {
             </div>
           </div>
           <figcaption>
-            <h3>Home Screen</h3>
+            <h4>Home Screen</h4>
             <p>
               The larger icon, among other apps once the site is saved. The grey
               tiles stand in for those apps.
@@ -163,19 +128,14 @@ function BrowserApplications() {
         </figure>
       </div>
       <PlatformFiles title="Web and PWA" />
-    </section>
+    </>
   );
 }
 
-function SocialApplications() {
+/** The avatar and the link preview, with their files. */
+export function SocialExamples() {
   return (
-    <section aria-labelledby="social">
-      <SectionHeading id="social">Profiles and link previews</SectionHeading>
-      <p className="brand-section-note">
-        The avatar is the cube on green, and most platforms crop it to a circle.
-        A link preview carries the name and a one-line description, so a reader
-        doesn’t need to know the cube.
-      </p>
+    <>
       <div className="brand-grid brand-grid-wide">
         {[
           {
@@ -210,7 +170,7 @@ function SocialApplications() {
               />
             </div>
             <figcaption>
-              <h3>{asset.title}</h3>
+              <h4>{asset.title}</h4>
               <Downloads
                 files={(
                   kit.platforms.find((group) => group.title === 'Social')
@@ -230,25 +190,15 @@ function SocialApplications() {
           </figure>
         ))}
       </div>
-    </section>
+    </>
   );
 }
 
-function AppleAppIcons() {
+/** The app icon in each appearance, with the Apple files. */
+export function AppleAppIcons() {
   if (kit.appIcons.length === 0) return null;
   return (
-    <section aria-labelledby="app-icon">
-      <SectionHeading id="app-icon">Apple app icons</SectionHeading>
-      <p className="brand-section-note">
-        The app icon is the cube in Liquid Glass. Its three faces are separate
-        layers in Icon Composer, so the system lights each one, and the flat
-        mark gains depth without changing shape. The PNGs are for mockups. The
-        editable Icon Composer file is in the{' '}
-        <a href={kit.archive.href} download>
-          brand kit
-        </a>
-        .
-      </p>
+    <>
       {/* The renders are opaque squares because iOS applies its own
                 mask. The previews borrow that outline so the glass rim
                 shows whole; the downloads stay unmasked. */}
@@ -274,26 +224,21 @@ function AppleAppIcons() {
               />
             </div>
             <figcaption>
-              <h3>{capitalize(icon.appearance)}</h3>
+              <h4>{capitalize(icon.appearance)}</h4>
               <Downloads files={icon.downloads} />
             </figcaption>
           </figure>
         ))}
       </div>
       <PlatformFiles title="Apple platforms" />
-    </section>
+    </>
   );
 }
 
-function AndroidAppIcons() {
+/** The launcher crops, with the Android files. */
+export function AndroidAppIcons() {
   return (
-    <section aria-labelledby="android-icons">
-      <SectionHeading id="android-icons">Android app icons</SectionHeading>
-      <p className="brand-section-note">
-        Android launchers choose the outline, usually a circle or a rounded
-        square. The artwork leaves room around the cube for either crop, and a
-        separate monochrome layer follows the phone’s icon theme.
-      </p>
+    <>
       <div className="brand-grid brand-grid-wide">
         {[
           { title: 'Circle', crop: 'circular', shape: 'circle' },
@@ -312,12 +257,12 @@ function AndroidAppIcons() {
               />
             </div>
             <figcaption>
-              <h3>{title}</h3>
+              <h4>{title}</h4>
             </figcaption>
           </figure>
         ))}
       </div>
       <PlatformFiles title="Android" />
-    </section>
+    </>
   );
 }

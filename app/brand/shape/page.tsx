@@ -1,17 +1,14 @@
-import BrandShell from '@/components/brand/BrandShell';
-import ShapeSection from '@/components/brand/ShapeSection';
+import BrandChapter from '@/components/brand/BrandChapter';
 
 import { brandChapter } from '@/lib/brand/pages';
 import { pageMetadata } from '@/lib/seo/metadata';
+
+import Content from './content.mdx';
 
 const PAGE = brandChapter('/brand/shape');
 
 export const metadata = pageMetadata(PAGE);
 
 export default function BrandShapePage() {
-  return (
-    <BrandShell page={PAGE}>
-      <ShapeSection />
-    </BrandShell>
-  );
+  return <BrandChapter page={PAGE} Content={Content} />;
 }

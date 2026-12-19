@@ -4,42 +4,30 @@ import type { FlowNode } from '@/components/brand/TokenFlow';
 
 /** A link from a token: to another token, or to a literal value. */
 export interface GraphLink {
-  /** What the link is for: a scheme, or a property of a type style. */
+  /** The property of a type style this link is for. */
   label?: string;
   to?: string;
   value?: string;
+  /** The color to draw beside a literal color. */
+  swatch?: string;
 }
 
 export interface GraphToken {
   name: string;
-  value?: string;
-  swatch?: string;
-  links?: readonly GraphLink[];
-}
-
-export interface GraphPart {
-  name: string;
-  /** Ids of the tokens this part of the component is drawn with. */
-  tokens: readonly string[];
+  links: readonly GraphLink[];
 }
 
 export interface GraphVariant {
   /** Null when the component has one form only. */
   name: string | null;
-  parts: readonly GraphPart[];
+  /** Ids of the component tokens of this variant. */
+  parts: readonly string[];
 }
 
 export interface GraphComponent {
   group: string;
   name: string;
   variants: readonly GraphVariant[];
-}
-
-/** Column names below the part: the token, what splits it, what it ends in. */
-export interface GraphHeads {
-  system: string;
-  via?: string;
-  ref?: string;
 }
 
 export interface Graph {
@@ -51,14 +39,15 @@ export interface Graph {
 
 export interface GraphInput {
   component: GraphComponent;
-  /** Index of the variant whose parts are shown. */
+  /** Index of the variant whose tokens are shown. */
   variant: number;
   tokens: Readonly<Record<string, GraphToken>>;
-  heads: GraphHeads;
+  /** Column names, from the component token down to the literal value. */
+  heads: readonly string[];
 }
 
 export interface WideInput extends GraphInput {
-  /** Index of the part whose path is marked. */
+  /** Index of the component token whose path is marked. */
   part: number;
   onVariant: (index: number) => void;
   onPart: (index: number) => void;
@@ -69,209 +58,239 @@ const NODE = 28;
 const PITCH = 34;
 const HEAD = 28;
 const GAP = 32;
-const WIDTH = { variant: 108, part: 140, system: 232, ref: 216 };
-/** A scheme name is short; a type property carries its value. */
-const viaWidth = (tokens: GraphInput['tokens']) =>
-  Object.values(tokens).some((token) =>
-    token.links?.some((link) => link.value !== undefined)
-  )
-    ? 188
-    : 72;
-/** The tree: each level is indented under the one above. */
-const INDENT = 12;
+/** The tree: each level is indented under the one above, rows 4px apart. */
+const INDENT = 16;
+const ROW_GAP = 4;
+/** A second line of a long token name adds this much to a tree row. */
+const LINE = 16;
+/** Widths used to size a node to its text: a character, and the fixed parts. */
+const CHAR = 8;
+const PADDING = 26;
+const ICON = 24;
 
 const ON = 'brand-flow-on';
 const mark = (on: boolean) => (on ? ON : undefined);
 
-interface Entry {
-  node: FlowNode;
+/** What a step shows, before it has an id or a place. */
+interface StepContent {
+  depth: number;
+  kind: 'token' | 'item';
   label: string;
-  on: boolean;
+  /** A token's id in the token set, when the step is a token. */
+  token?: string;
+  value?: string;
+  swatch?: string;
 }
 
-interface Column {
-  head: string;
-  width: number;
-  entries: Entry[];
+/** One node of the graph before it has a place. */
+interface Step extends StepContent {
+  id: string;
+  parent?: string;
 }
 
-const tokenEntry = (
-  id: string,
-  token: GraphToken,
-  on: boolean,
-  out: boolean
-): Entry => ({
-  label: token.name,
-  on,
-  node: {
-    id: `t:${id}`,
-    type: 'token',
-    position: { x: 0, y: 0 },
-    data: {
-      name: token.name,
-      value: token.value,
-      swatch: token.swatch,
-      in: true,
-      out: out ? 'right' : undefined,
-    },
-  },
-});
+interface Start {
+  parent?: string;
+  depth: number;
+}
 
-/** A labelled step between a token and what it points to. */
-const viaEntry = (id: string, link: GraphLink, on: boolean): Entry => ({
-  label: link.label ?? '',
-  on,
-  node: {
-    id,
-    type: 'item',
-    position: { x: 0, y: 0 },
-    data: {
-      label: link.label ?? '',
-      value: link.value,
-      in: true,
-      out: link.to === undefined ? undefined : 'right',
-    },
-  },
-});
-
-/** The token, scheme or property, and reference columns for some parts. */
-function tokenColumns(input: WideInput, parts: readonly GraphPart[]) {
-  const { tokens, heads } = input;
-  const system: Column = {
-    head: heads.system,
-    width: WIDTH.system,
-    entries: [],
-  };
-  const via: Column = {
-    head: heads.via ?? '',
-    width: viaWidth(tokens),
-    entries: [],
-  };
-  const ref: Column = { head: heads.ref ?? '', width: WIDTH.ref, entries: [] };
+/**
+ * Every step below some component tokens, depth first. With `unique`, a
+ * token reached twice is one step with two links; otherwise it is repeated
+ * under each parent, as a tree needs.
+ */
+function walk(
+  parts: readonly string[],
+  tokens: GraphInput['tokens'],
+  start: Start,
+  unique: boolean
+) {
+  const steps: Step[] = [];
   const links: [string, string][] = [];
-  const marked = new Set(parts[input.part]?.tokens);
   const seen = new Set<string>();
-  const reach = (id: string, on: boolean) => {
-    const known = ref.entries.find((entry) => entry.node.id === `t:${id}`);
-    if (known) known.on ||= on;
-    else ref.entries.push(tokenEntry(id, tokens[id], on, false));
-  };
-  for (const id of parts.flatMap((part) => part.tokens)) {
-    if (seen.has(id)) continue;
+  const add = (key: string, parent: string | undefined, step: StepContent) => {
+    const id = unique || parent === undefined ? key : `${parent}/${key}`;
+    if (parent !== undefined) links.push([parent, id]);
+    if (seen.has(id)) return undefined;
     seen.add(id);
-    const token = tokens[id];
-    const on = marked.has(id);
-    system.entries.push(tokenEntry(id, token, on, Boolean(token.links)));
-    for (const link of token.links ?? []) {
-      let from = `t:${id}`;
-      if (link.label !== undefined) {
-        const step = `l:${id}:${link.label}`;
-        via.entries.push(viaEntry(step, link, on));
-        links.push([from, step]);
-        from = step;
-      }
-      if (link.to !== undefined) {
-        reach(link.to, on);
-        links.push([from, `t:${link.to}`]);
-      }
+    steps.push({ ...step, id, parent });
+    return id;
+  };
+  const follow = (key: string, link: GraphLink, id: string, depth: number) => {
+    let from = id;
+    let next = depth + 1;
+    if (link.label !== undefined) {
+      const step = add(`l:${key}:${link.label}`, id, {
+        depth: next,
+        kind: 'item',
+        label: link.label,
+        value: link.to === undefined ? link.value : undefined,
+      });
+      if (step === undefined) return;
+      from = step;
+      next += 1;
+    } else if (link.value !== undefined) {
+      add(`v:${key}`, id, {
+        depth: next,
+        kind: 'item',
+        label: link.value,
+        swatch: link.swatch,
+      });
     }
+    if (link.to !== undefined) token(link.to, from, next);
+  };
+  function token(key: string, parent: string | undefined, depth: number) {
+    const id = add(`t:${key}`, parent, {
+      depth,
+      kind: 'token',
+      label: tokens[key].name,
+      token: key,
+    });
+    if (id === undefined) return;
+    for (const link of tokens[key].links) follow(key, link, id, depth);
   }
-  return { columns: [system, via, ref], links };
+  for (const part of parts) token(part, start.parent, start.depth);
+  return { steps, links };
 }
 
-/** The variant and part columns, with their links. */
-function partColumns(input: WideInput) {
-  const { component } = input;
+/** The width a step needs to show its text on one line. */
+const fit = (step: Step, pressable: boolean) =>
+  Math.ceil(
+    PADDING +
+      step.label.length * CHAR +
+      (step.kind === 'token' && !pressable ? ICON : 0) +
+      (step.swatch === undefined ? 0 : ICON) +
+      (step.value === undefined ? 0 : 16 + step.value.length * CHAR)
+  );
+
+interface Entry {
+  step: Step;
+  on: boolean;
+  onSelect?: () => void;
+}
+
+const node = (entry: Entry, out: 'right' | 'bottom' | undefined): FlowNode => {
+  const { step } = entry;
+  const ends = { in: step.parent !== undefined, out };
+  return step.kind === 'token' && !entry.onSelect
+    ? {
+        id: step.id,
+        type: 'token',
+        position: { x: 0, y: 0 },
+        data: { ...ends, name: step.label },
+      }
+    : {
+        id: step.id,
+        type: 'item',
+        position: { x: 0, y: 0 },
+        data: {
+          ...ends,
+          label: step.label,
+          value: step.value,
+          swatch: step.swatch,
+          code: step.kind === 'token' || /(^|\/)v:/.test(step.id),
+          ...(entry.onSelect && {
+            pressed: entry.on,
+            onSelect: entry.onSelect,
+          }),
+        },
+      };
+};
+
+/** The steps a link leads to from one step, directly or further on. */
+function reach(from: string, links: readonly [string, string][]) {
+  const found = new Set([from]);
+  // A shared token's links come before a later link to it, so repeat.
+  for (let size = 0; size !== found.size; ) {
+    size = found.size;
+    for (const [source, target] of links)
+      if (found.has(source)) found.add(target);
+  }
+  return found;
+}
+
+/** The columns of the wide graph: variants, then one per level of tokens. */
+function columns(input: WideInput) {
+  const { component, tokens } = input;
   const variant = component.variants[input.variant];
   const named = component.variants.some((entry) => entry.name !== null);
-  const links: [string, string][] = [];
-  const item = (
-    id: string,
-    label: string,
-    on: boolean,
-    onSelect?: () => void
-  ): Entry => ({
-    label,
-    on,
-    node: {
-      id,
-      type: 'item',
-      position: { x: 0, y: 0 },
-      data: {
-        label,
-        in: named && id.startsWith('p:'),
-        out: 'right',
-        ...(onSelect && { pressed: on, onSelect }),
-      },
-    },
-  });
-  const variants: Column = {
-    head: 'Variant',
-    width: WIDTH.variant,
-    entries: [],
-  };
+  const base = named ? 1 : 0;
+  const { steps, links } = walk(
+    variant.parts,
+    tokens,
+    { parent: named ? `v:${input.variant}` : undefined, depth: base },
+    true
+  );
+  const marked = reach(`t:${variant.parts[input.part]}`, links);
+  const entries: Entry[] = steps.map((step) => ({
+    step,
+    on: marked.has(step.id),
+    ...(step.depth === base && {
+      onSelect: () => input.onPart(variant.parts.indexOf(step.token ?? '')),
+    }),
+  }));
   if (named)
-    component.variants.forEach((entry, index) => {
-      variants.entries.push(
-        item(`v:${index}`, entry.name ?? '', index === input.variant, () =>
-          input.onVariant(index)
-        )
-      );
-    });
-  const parts: Column = { head: 'Part', width: WIDTH.part, entries: [] };
-  variant.parts.forEach((part, index) => {
-    parts.entries.push(
-      item(`p:${index}`, part.name, index === input.part, () =>
-        input.onPart(index)
-      )
+    component.variants.forEach((entry, index) =>
+      entries.push({
+        step: {
+          id: `v:${index}`,
+          depth: 0,
+          kind: 'item',
+          label: entry.name ?? '',
+        },
+        on: index === input.variant,
+        onSelect: () => input.onVariant(index),
+      })
     );
-    if (named) links.push([`v:${input.variant}`, `p:${index}`]);
-    for (const token of part.tokens) links.push([`p:${index}`, `t:${token}`]);
-  });
-  return { columns: [variants, parts], links, parts: variant.parts };
+  const heads = named ? ['Variant', ...input.heads] : input.heads;
+  const sources = new Set(links.map(([source]) => source));
+  return { entries, links, heads, sources };
 }
 
 /**
  * Every level below the component as a column, left to right: its variants,
- * the parts of the selected variant, then the tokens each part reaches.
- * The path from the selected part is marked.
+ * the component tokens of the selected variant, then every token and value
+ * those reach. The path from the selected component token is marked.
  */
 export function wideGraph(input: WideInput): Graph {
-  const upper = partColumns(input);
-  const lower = tokenColumns(input, upper.parts);
-  const columns = [...upper.columns, ...lower.columns].filter(
-    (column) => column.entries.length > 0
+  const { entries, links, heads, sources } = columns(input);
+  const depths = [...new Set(entries.map((entry) => entry.step.depth))].sort();
+  const rows = Math.max(
+    ...depths.map(
+      (depth) => entries.filter((entry) => entry.step.depth === depth).length
+    )
   );
-  const rows = Math.max(...columns.map((column) => column.entries.length));
   const nodes: FlowNode[] = [];
-  const found = new Map<string, Entry>();
+  const found = new Map(entries.map((entry) => [entry.step.id, entry]));
   let x = 0;
-  for (const column of columns) {
+  for (const depth of depths) {
+    const column = entries.filter((entry) => entry.step.depth === depth);
+    const width = Math.max(
+      ...column.map((entry) => fit(entry.step, Boolean(entry.onSelect)))
+    );
     nodes.push({
-      id: `head:${column.head}`,
+      id: `head:${depth}`,
       type: 'head',
       position: { x, y: 0 },
-      width: column.width,
+      width,
       height: 20,
-      data: { label: column.head },
+      data: { label: heads[depth] ?? '' },
     });
-    column.entries.forEach((entry, index) => {
-      found.set(entry.node.id, entry);
+    column.forEach((entry, index) => {
       nodes.push({
-        ...entry.node,
+        ...node(entry, sources.has(entry.step.id) ? 'right' : undefined),
         // A shorter column is centered against the tallest one.
         position: {
           x,
-          y: HEAD + ((rows - column.entries.length) / 2 + index) * PITCH,
+          y: HEAD + ((rows - column.length) / 2 + index) * PITCH,
         },
-        width: column.width,
+        width,
         height: NODE,
         className: mark(entry.on),
       } as FlowNode);
     });
-    x += column.width + GAP;
+    x += width + GAP;
   }
-  const edges = [...upper.links, ...lower.links].map(([from, to]): Edge => {
+  const edges = links.map(([from, to]): Edge => {
     const [source, target] = [found.get(from), found.get(to)];
     const on = source?.on === true && target?.on === true;
     return {
@@ -280,120 +299,65 @@ export function wideGraph(input: WideInput): Graph {
       target: to,
       className: mark(on),
       zIndex: on ? 1 : 0,
-      ariaLabel: `${source?.label} to ${target?.label}`,
+      ariaLabel: `${source?.step.label} to ${target?.step.label}`,
     };
   });
   return { nodes, edges, width: x - GAP, height: HEAD + rows * PITCH };
 }
 
-/** What a tree row draws, before it has a place. */
-interface RowNode {
-  type: FlowNode['type'];
-  data: FlowNode['data'];
-}
-
-interface Row {
-  id: string;
-  parent?: string;
-  depth: number;
-  label: string;
-  node: RowNode;
-}
-
-/** The rows of the tree, depth first, for one variant of a component. */
-function treeRows({ component, variant, tokens }: GraphInput): Row[] {
-  const rows: Row[] = [];
-  const item = (
-    id: string,
-    depth: number,
-    label: string,
-    parent?: string,
-    value?: string
-  ) => {
-    rows.push({
-      id,
-      parent,
-      depth,
-      label,
-      node: {
-        type: 'item',
-        data: { label, value, in: parent !== undefined, out: 'bottom' },
-      },
-    });
-    return id;
-  };
-  const token = (id: string, depth: number, parent: string) => {
-    const { name, value, swatch, links } = tokens[id];
-    const own = `${parent}/${id}`;
-    rows.push({
-      id: own,
-      parent,
-      depth,
-      label: name,
-      node: {
-        type: 'token',
-        data: { name, value, swatch, in: true, out: 'bottom' },
-      },
-    });
-    for (const link of links ?? []) {
-      const step =
-        link.label === undefined
-          ? own
-          : item(
-              `${own}/${link.label}`,
-              depth + 1,
-              link.label,
-              own,
-              link.value
-            );
-      if (link.to !== undefined)
-        token(link.to, depth + (step === own ? 1 : 2), step);
-    }
-  };
-  const current = component.variants[variant];
-  let parent = item('c', 0, component.name);
-  if (current.name !== null) parent = item('v', 1, current.name, parent);
-  const depth = current.name === null ? 1 : 2;
-  current.parts.forEach((part, index) => {
-    const own = item(`p:${index}`, depth, part.name, parent);
-    for (const id of part.tokens) token(id, depth + 1, own);
-  });
-  return rows;
-}
-
 /** One variant as a tree: each level sits indented under the one above. */
 export function treeGraph(input: GraphInput, available: number): Graph {
-  const rows = treeRows(input);
-  const width = Math.min(Math.max(available, 272), 420);
-  const labels = new Map(rows.map((row) => [row.id, row.label]));
-  const nodes = rows.map(
-    (row, index) =>
-      ({
-        ...row.node,
-        id: row.id,
-        position: { x: row.depth * INDENT, y: index * PITCH },
-        // Every node ends at the same right edge.
-        width: width - row.depth * INDENT,
-        height: NODE,
-      }) as FlowNode
-  );
+  const { component, tokens } = input;
+  const variant = component.variants[input.variant];
+  const top: Step[] = [
+    { id: 'c', depth: 0, kind: 'item', label: component.name },
+  ];
+  if (variant.name !== null)
+    top.push({
+      id: 'v',
+      parent: 'c',
+      depth: 1,
+      kind: 'item',
+      label: variant.name,
+    });
+  const start = { parent: top[top.length - 1].id, depth: top.length };
+  const walked = walk(variant.parts, tokens, start, false);
+  const steps = [...top, ...walked.steps];
+  const links = [
+    ...top.slice(1).map((step): [string, string] => ['c', step.id]),
+    ...walked.links,
+  ];
+  const sources = new Set(links.map(([source]) => source));
+  const width = Math.min(Math.max(available, 272), 520);
+  const labels = new Map(steps.map((step) => [step.id, step.label]));
+  let y = 0;
+  const nodes = steps.map((step) => {
+    const box = width - step.depth * INDENT;
+    // A name too long for its row wraps onto a second line.
+    const height = fit(step, false) > box ? NODE + LINE : NODE;
+    const placed = {
+      ...node({ step, on: false }, sources.has(step.id) ? 'bottom' : undefined),
+      position: { x: step.depth * INDENT, y },
+      // Every node ends at the same right edge.
+      width: box,
+      height,
+    } as FlowNode;
+    y += height + ROW_GAP;
+    return placed;
+  });
   // A link runs down from the parent, then turns into the child.
-  const step = {
+  const elbow = {
     type: 'smoothstep',
     pathOptions: { offset: 0, borderRadius: 6 },
   };
-  const edges = rows.flatMap((row): Edge[] =>
-    row.parent === undefined
-      ? []
-      : [
-          {
-            ...step,
-            id: `${row.parent}>${row.id}`,
-            source: row.parent,
-            target: row.id,
-            ariaLabel: `${labels.get(row.parent)} to ${row.label}`,
-          },
-        ]
+  const edges = links.map(
+    ([from, to]): Edge => ({
+      ...elbow,
+      id: `${from}>${to}`,
+      source: from,
+      target: to,
+      ariaLabel: `${labels.get(from)} to ${labels.get(to)}`,
+    })
   );
-  return { nodes, edges, width, height: (rows.length - 1) * PITCH + NODE };
+  return { nodes, edges, width, height: y - ROW_GAP };
 }

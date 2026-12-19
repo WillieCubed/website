@@ -793,6 +793,107 @@
   background: var(--scene-surface-container-high);
 }
 
+/* The surface picker: a button per surface, in that surface's own color,
+   over the details of the one selected. */
+.brand-surface-picker {
+  display: grid;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-2xl);
+  background: var(--color-card);
+}
+.brand-surface-picks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-sm);
+}
+@media (min-width: 700px) {
+  .brand-surface-picks {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.brand-surface-picks button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  min-height: 48px;
+  padding: 0 var(--spacing-lg);
+  border: 1px solid var(--color-outline);
+  border-radius: 999px;
+  font: inherit;
+  font-size: var(--text-label-large);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color var(--effects-duration, 160ms)
+    var(--effects-easing, ease);
+}
+.brand-surface-picks button[aria-pressed='true'] {
+  border-color: var(--color-primary);
+  outline: 1px solid var(--color-primary);
+}
+.brand-surface-picks button:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+.brand-surface-detail {
+  display: grid;
+  gap: var(--spacing-md);
+}
+.brand-page .brand-surface-detail h4 {
+  margin: 0;
+  font-size: var(--text-title-medium);
+  line-height: var(--text-title-medium--line-height);
+  font-weight: 600;
+  letter-spacing: normal;
+}
+.brand-surface-detail > p {
+  /* Two lines on a phone, so the card keeps its height between surfaces. */
+  min-height: calc(3 * var(--text-body-medium--line-height));
+  margin: 0;
+  color: var(--color-muted);
+}
+@media (min-width: 700px) {
+  .brand-surface-detail > p {
+    min-height: 0;
+  }
+}
+.brand-surface-detail dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: var(--spacing-sm) var(--spacing-xl);
+  margin: 0;
+}
+.brand-surface-detail dl > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+.brand-surface-detail dt {
+  color: var(--color-muted);
+  font-size: var(--text-label-large);
+}
+.brand-surface-detail dd {
+  margin: 0;
+}
+.brand-surface-previews {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-sm);
+}
+.brand-surface-previews p {
+  margin: 0;
+  padding: var(--spacing-lg);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-xl);
+  font-size: var(--text-label-large);
+  font-weight: 600;
+}
+
 /* The color path, drawn as a graph with xyflow: a node for each component,
    role, and pair of values. The frame holds the graph's height before the
    graph loads, so nothing below it moves. */
@@ -932,14 +1033,23 @@ button.brand-flow-box:focus-visible {
 .brand-flow-on .brand-flow-note {
   color: inherit;
 }
-/* The token name is never cut; a long value gives way instead. */
-.brand-flow-token .brand-copy-value {
-  flex: 1 0 auto;
+.brand-flow-label[data-code] {
+  font-family: var(--font-mono);
+  font-weight: 400;
 }
-.brand-flow-token .brand-flow-note {
-  flex: 0 1 auto;
-  min-width: 0;
-  max-width: none;
+/* In a tree, a name too long for its row wraps instead of being cut. */
+.brand-graph[data-layout='tree'] .brand-flow-box {
+  white-space: normal;
+}
+.brand-graph[data-layout='tree'] .brand-flow-box .brand-copy-value code {
+  overflow-wrap: anywhere;
+  line-height: 16px;
+  text-align: start;
+  white-space: normal;
+}
+.brand-flow-box .brand-flow-swatch + .brand-flow-label {
+  flex: 1;
+  text-align: start;
 }
 .brand-flow-swatch {
   flex: none;

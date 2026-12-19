@@ -144,11 +144,13 @@ scrolls. Its color change uses the effects duration and easing.
 
 Each token page has a graph from a component to literal values, drawn by
 [`TokenGraph`](../../../components/brand/TokenGraph.tsx) on xyflow
-([`TokenFlow`](../../../components/brand/TokenFlow.tsx)). The levels are
-component, variant, part, token, then what the token points to: for color, a
-role, its light and dark scheme, and a palette token. The data is
-`componentTokens` and `palette` in `brand/system/source.mjs`; roles name
-palette tokens, never literal colors. When the columns don't fit, the
+([`TokenFlow`](../../../components/brand/TokenFlow.tsx)). Every level is a
+named token: a component token (`--button-primary-container-color`), a
+role (`--color-primary`), a scheme token (`--color-primary-light`), a
+palette token (`--color-green-42`), then the literal. The data is
+`componentTokens` and `palette` in `brand/system/source.mjs`, and the same
+tokens are generated into `app/globals.css` and the published CSS. Roles
+name palette tokens, never literal colors. When the columns don't fit, the
 selected variant is drawn as a tree.
 
 The site's stylesheet is an output like the others, so the site cannot use a

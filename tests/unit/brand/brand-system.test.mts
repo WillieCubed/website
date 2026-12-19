@@ -77,3 +77,12 @@ test('no brand file names what it will be used for', () => {
     }
   }
 });
+
+test('no role is pure white or pure black', () => {
+  for (const [name, [light, dark]] of Object.entries(allRoles())) {
+    for (const value of [light, dark]) {
+      assert.notEqual(value.toLowerCase(), '#ffffff', name);
+      assert.notEqual(value.toLowerCase(), '#000000', name);
+    }
+  }
+});

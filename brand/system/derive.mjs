@@ -25,7 +25,8 @@ export function statusRoles() {
     // Keep enough chroma for a status to read as its hue in both schemes.
     const p = palette(statusSeeds[name].seed, 36);
     out[name] = [tone(p, 40), tone(p, 80), use];
-    out[`on-${name}`] = [tone(p, 100), tone(p, 20), `Text on ${name}.`];
+    // Tone 99, not 100: no role is pure white.
+    out[`on-${name}`] = [tone(p, 99), tone(p, 20), `Text on ${name}.`];
     out[`${name}-container`] = [
       tone(p, 90),
       tone(p, 30),

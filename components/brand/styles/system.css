@@ -30,6 +30,7 @@
 .brand-radii li {
   min-width: 0;
   overflow: hidden;
+  border: 1px solid var(--color-outline-variant);
   padding-bottom: var(--spacing-lg);
   border-radius: var(--radius-xl);
   background: var(--color-tray);
@@ -792,9 +793,9 @@
   background: var(--scene-surface-container-high);
 }
 
-/* The color path: components, the roles each one uses, and each role's
-   literal colors. Rows have a fixed pitch so the joining curves can be
-   drawn without measuring. */
+/* The color path, drawn as a graph with xyflow: a node for each component,
+   role, and pair of values. The frame holds the graph's height before the
+   graph loads, so nothing below it moves. */
 .brand-graph {
   display: grid;
   gap: var(--spacing-lg);
@@ -802,162 +803,152 @@
   border-radius: var(--radius-2xl);
   background: var(--color-card);
 }
-.brand-graph ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-xs);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.brand-graph-frame {
+  min-height: var(--graph-height);
+  overflow-x: auto;
 }
-.brand-graph-level > p,
-.brand-graph-heads p {
-  margin: 0 0 var(--spacing-sm);
+.brand-flow {
+  margin-inline: auto;
+}
+/* The graph sits on its card, not on xyflow's own background. */
+.brand-flow .react-flow {
+  background: none;
+}
+.brand-graph[data-layout='tree'] .brand-flow {
+  margin-inline: 0;
+}
+/* Nothing drags or pans, so only the controls inside nodes take the pointer
+   and the page scrolls and selects text as usual. */
+.brand-flow .react-flow__pane {
+  pointer-events: none;
+}
+.brand-flow .react-flow__node {
+  /* xyflow turns the pointer off inline on nodes that can't be dragged. */
+  pointer-events: auto !important;
+  cursor: default;
+}
+.brand-flow .react-flow__handle {
+  width: 1px;
+  height: 1px;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  background: none;
+  pointer-events: none;
+}
+.brand-flow .react-flow__edge-path {
+  stroke: var(--color-outline-variant);
+  stroke-width: 1;
+}
+.brand-graph[data-layout='tree'] .react-flow__edge-path {
+  stroke: var(--color-outline);
+  stroke-width: 1.5;
+}
+.brand-flow .react-flow__edge.brand-flow-on .react-flow__edge-path {
+  stroke: var(--color-primary);
+  stroke-width: 2;
+}
+.brand-flow-head {
+  display: block;
   color: var(--color-muted);
   font-size: var(--text-label-medium);
   font-weight: 600;
   line-height: 20px;
 }
-.brand-graph-heads p:not(:first-child) {
-  display: none;
-}
-.brand-graph button[aria-pressed] {
+/* A node: the same box for a component, a role, and a pair of values. */
+.brand-flow-box {
+  box-sizing: border-box;
   display: flex;
   align-items: center;
-  height: calc(var(--graph-pitch) - 4px);
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  width: 100%;
+  height: 100%;
   padding: 0 var(--spacing-md);
-  border: 0;
-  border-radius: var(--radius-lg);
-  background: var(--color-tray);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
   color: var(--color-muted);
   font: inherit;
-  font-size: var(--text-label-large);
+  font-size: var(--text-label-medium);
   font-weight: 600;
   white-space: nowrap;
+}
+button.brand-flow-box {
   cursor: pointer;
 }
-.brand-graph button[aria-pressed]:hover {
+button.brand-flow-box:hover {
+  border-color: var(--color-outline);
   color: var(--color-ink);
 }
-.brand-graph button[aria-pressed='true'] {
-  background: var(--color-primary-container);
-  color: var(--color-on-primary-container);
-}
-.brand-graph button[aria-pressed]:focus-visible {
+button.brand-flow-box:focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 2px;
 }
-.brand-graph-join {
-  display: none;
+.brand-flow-on .brand-flow-box {
+  border-color: var(--color-primary);
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
 }
-.brand-graph-branch ul {
-  flex-direction: column;
-  flex-wrap: nowrap;
+.brand-flow-box .brand-copy-value {
+  flex: 1;
+  justify-content: space-between;
+  min-height: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  color: inherit;
 }
-.brand-graph-branch li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  column-gap: var(--spacing-md);
-  min-height: calc(var(--graph-pitch) - 4px);
+.brand-flow-box .brand-copy-value:hover {
+  background: none;
 }
-.brand-graph-branch li > .brand-copy-value {
-  flex: 0 0 auto;
-  margin-inline-end: 100%;
-}
-.brand-graph .brand-copy-value {
-  justify-self: start;
-}
-.brand-graph .brand-copy-value code {
+.brand-flow-box .brand-copy-value code {
+  color: inherit;
   font-size: var(--text-label-medium);
+  font-weight: 400;
   white-space: nowrap;
 }
-.brand-graph-scheme {
-  color: var(--color-muted);
-  font-size: var(--text-label-medium);
+.brand-flow-on .brand-copy-value svg {
+  color: inherit;
 }
-.brand-graph-link {
-  display: none;
-}
-.brand-graph-value {
+.brand-flow-value {
   display: inline-flex;
+  flex: 1;
   align-items: center;
-  gap: var(--spacing-md);
+  gap: var(--spacing-sm);
+  height: 100%;
 }
-.brand-graph-swatch {
+.brand-flow-swatch {
   flex: none;
-  width: 16px;
-  height: 16px;
-  border: 1px solid var(--color-outline-variant);
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--color-outline);
   border-radius: var(--radius-sm);
 }
-@media (min-width: 900px) {
-  .brand-graph {
-    grid-template-columns: max-content var(--graph-join) minmax(0, 1fr);
-    gap: 0;
-  }
-  .brand-graph ul {
-    flex-direction: column;
-    flex-wrap: nowrap;
-  }
-  .brand-graph button[aria-pressed] {
-    width: 100%;
-    background: none;
-  }
-  .brand-graph button[aria-pressed='true'] {
-    background: var(--color-primary-container);
-  }
-  .brand-graph-join {
-    display: block;
-    width: var(--graph-join);
-    height: calc(var(--graph-rows) * var(--graph-pitch));
-    margin-top: 28px;
-    fill: none;
-    stroke: var(--color-outline);
-    stroke-width: 1.5;
-  }
-  .brand-graph-heads,
-  .brand-graph-branch li {
-    display: grid;
-    grid-template-columns: 13.5rem minmax(1rem, 1fr) 7rem 7rem;
-    align-items: center;
-    column-gap: var(--spacing-md);
-  }
-  .brand-graph-heads p:not(:first-child) {
-    display: block;
-  }
-  .brand-graph-heads p:nth-child(2) {
-    grid-column: 3;
-  }
-  .brand-graph-branch li {
-    height: calc(var(--graph-pitch) - 4px);
-    min-height: 0;
-  }
-  .brand-graph-branch ul {
-    translate: 0 calc(var(--graph-first) * var(--graph-pitch));
-    transition: translate var(--graph-duration) var(--graph-easing);
-  }
-  .brand-graph-branch li > .brand-copy-value {
-    margin-inline-end: 0;
-  }
-  .brand-graph-scheme {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  .brand-graph-link {
-    display: block;
-    height: 0;
-    border-top: 1.5px solid var(--color-outline);
-  }
+/* The component picker on a narrow window: a text field with a menu. */
+.brand-graph-pick {
+  display: grid;
+  gap: var(--spacing-xs);
+  margin: 0;
 }
-@media (prefers-reduced-motion: reduce) {
-  .brand-graph-branch ul {
-    transition: none;
-  }
+.brand-graph-pick label {
+  color: var(--color-ink);
+  font-size: var(--text-label-large);
+  font-weight: 600;
+}
+.brand-graph-pick select {
+  min-height: 48px;
+  padding: 0 var(--spacing-md);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-container-high);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--text-body-large);
+}
+.brand-graph-pick select:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 0;
 }
 
 /* Color principles: one drawn example above each rule. */

@@ -222,7 +222,7 @@ function ContentExample() {
 const GUIDELINES = [
   {
     title: 'Never pure black or white',
-    text: 'Paper is the lightest color and ink is the darkest, and both carry a little green. Pure white or black appears only where a platform requires it.',
+    text: 'No color in the system is pure white or pure black. The lightest and darkest tones both carry a little green.',
     Example: PureExample,
   },
   {

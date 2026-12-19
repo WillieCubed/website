@@ -12,15 +12,15 @@
      (the theme boundary below). */
   /* @generated brand:colors start: edit the brand system source, then run pnpm brand:system */
   --color-primary: light-dark(#2f6f5e, #93d3bf);
-  --color-on-primary: light-dark(#ffffff, #00382c);
+  --color-on-primary: light-dark(#fbfcf9, #00382c);
   --color-primary-container: light-dark(#c9e8db, #2f6f5e);
   --color-on-primary-container: light-dark(#0f2b23, #aeefda);
   --color-secondary: light-dark(#4c635b, #b3ccc2);
-  --color-on-secondary: light-dark(#ffffff, #1e352e);
+  --color-on-secondary: light-dark(#fbfcf9, #1e352e);
   --color-secondary-container: light-dark(#d5e7df, #374e46);
   --color-on-secondary-container: light-dark(#263d35, #d0e8de);
   --color-tertiary: light-dark(#a05a3c, #ffb4a8);
-  --color-on-tertiary: light-dark(#ffffff, #53211a);
+  --color-on-tertiary: light-dark(#fbfcf9, #53211a);
   --color-tertiary-container: light-dark(#f3dfd4, #72372f);
   --color-on-tertiary-container: light-dark(#3b1e12, #ffd9d2);
   --color-surface: light-dark(#f4f5ef, #111413);
@@ -36,19 +36,19 @@
   --color-outline: light-dark(#7f8981, #89938e);
   --color-outline-variant: light-dark(#dfe3da, #3f4945);
   --color-error: light-dark(#b3261e, #ffb4ab);
-  --color-on-error: light-dark(#ffffff, #690005);
+  --color-on-error: light-dark(#fbfcf9, #690005);
   --color-error-container: light-dark(#f9dedc, #93000a);
   --color-on-error-container: light-dark(#410e0b, #ffdad6);
   --color-success: light-dark(#2d6b2a, #94d789);
-  --color-on-success: light-dark(#ffffff, #003a06);
+  --color-on-success: light-dark(#f7ffef, #003a06);
   --color-success-container: light-dark(#aff4a3, #125214);
   --color-on-success-container: light-dark(#002202, #aff4a3);
   --color-warning: light-dark(#7e5700, #f7bd56);
-  --color-on-warning: light-dark(#ffffff, #432c00);
+  --color-on-warning: light-dark(#fffbff, #432c00);
   --color-warning-container: light-dark(#ffdeac, #604100);
   --color-on-warning-container: light-dark(#281900, #ffdeac);
   --color-info: light-dark(#315f9c, #a7c8ff);
-  --color-on-info: light-dark(#ffffff, #003060);
+  --color-on-info: light-dark(#fdfbff, #003060);
   --color-info-container: light-dark(#d5e3ff, #104783);
   --color-on-info-container: light-dark(#001b3b, #d5e3ff);
   --color-chart-1: light-dark(#226453, #98d9c4);

@@ -29,7 +29,7 @@ async function surfaceEdges(page: Page) {
   });
 }
 
-/** The footer's text starts on the page's text line; its frame ends on the surface frame. */
+/** The footer sits on the surface frame, centered on the page's column. */
 function expectFooterFrame(
   main: { left: number; right: number },
   footer: { left: number; right: number },
@@ -37,7 +37,7 @@ function expectFooterFrame(
   label: string
 ) {
   expect(
-    Math.abs(footer.left - main.left),
+    Math.abs(footer.left - surface.left),
     `${label} footer left`
   ).toBeLessThan(1);
   expect(
@@ -45,9 +45,14 @@ function expectFooterFrame(
     `${label} footer right`
   ).toBeLessThan(1);
   expect(
-    main.right,
+    Math.abs(main.left + main.right - footer.left - footer.right),
+    `${label} shared center`
+  ).toBeLessThan(2);
+  expect(
+    main.left,
     `${label} page inside the footer frame`
-  ).toBeLessThanOrEqual(footer.right + 1);
+  ).toBeGreaterThanOrEqual(footer.left - 1);
+  expect(main.right).toBeLessThanOrEqual(footer.right + 1);
 }
 
 for (const width of [390, 1440, 1920]) {

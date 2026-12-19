@@ -52,15 +52,15 @@ export interface WideInput extends GraphInput {
 }
 
 /** Node height and the distance from one row to the next, in pixels. */
-const NODE = 44;
-const PITCH = 52;
+const NODE = 48;
+const PITCH = 56;
 const GAP = 32;
 /** The tree: each level is indented under the one above, rows 4px apart.
  * A narrow window indents less, so a token and its value stay on one row. */
 const INDENT = { narrow: 8, wide: 16 };
 const ROW_GAP = 4;
 /** Each extra line of text in a tree row adds this much to its height. */
-const LINE = 20;
+const LINE = 24;
 /** Widths used to size a node to its text: a character, and the fixed parts. */
 const CHAR = 7.6;
 const LABEL_CHAR = 6.5;

@@ -1059,13 +1059,14 @@ button.brand-flow-box:focus-visible {
 .brand-graph[data-layout='tree'] .brand-flow-box {
   white-space: normal;
 }
+/* A name and its value are two targets side by side, so each is 24px tall. */
 .brand-flow-box .brand-flow-main .brand-copy-value {
   height: auto;
-  min-height: 20px;
+  min-height: 24px;
 }
 .brand-flow-box .brand-copy-value code,
 .brand-flow-label {
-  line-height: 20px;
+  line-height: 24px;
 }
 .brand-graph[data-layout='tree'] .brand-flow-box .brand-copy-value code {
   overflow-wrap: anywhere;

@@ -166,8 +166,8 @@
     margin: 8px 0 0;
     max-width: 44ch;
     color: var(--color-muted);
-    /* Short taglines read best with their lines about even. */
-    text-wrap: balance;
+    /* No single word stranded on the last line. */
+    text-wrap: pretty;
   }
   .count {
     display: flex;

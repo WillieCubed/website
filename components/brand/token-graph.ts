@@ -65,6 +65,8 @@ const LINE = 20;
 const CHAR = 7.6;
 const LABEL_CHAR = 6.5;
 const PADDING = 30;
+/** A node's real padding and border, which its text can't use. */
+const BOX = 26;
 const ICON = 22;
 const VALUE_GAP = 8;
 
@@ -164,7 +166,7 @@ const fit = (step: Step, pressable: boolean) => {
 /** How many rows of text a step needs below its label in a given width. */
 const lines = (step: Step, room: number) => {
   const { name, value } = measure(step, false);
-  const inner = room - PADDING;
+  const inner = room - BOX;
   if (name + value <= inner) return 1;
   // The value moves to its own row, and a long name wraps onto a second.
   return (name > inner ? 2 : 1) + (value > 0 ? 1 : 0);

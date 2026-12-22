@@ -56,8 +56,13 @@ function makeRoom() {
       ],
       { ...timing, pseudoElement }
     );
-  leave('::view-transition-old(site-top-bar)', across, level);
-  leave('::view-transition-old(root)', 0, down);
+  const moves = [
+    leave('::view-transition-old(site-top-bar)', across, level),
+    leave('::view-transition-old(root)', 0, down),
+  ];
+  // They hold their last frame, so they must not outlive this transition
+  // and fade the next one's pages from the start.
+  return () => moves.forEach((animation) => animation.cancel());
 }
 
 /** The site's name, shared by the top bar's crumb and the homepage headline. */

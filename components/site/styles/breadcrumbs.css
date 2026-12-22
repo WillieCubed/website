@@ -34,13 +34,24 @@
 }
 /* The name's hover surface is its own snapshot during a transition, so on
    the way home it fades where it was while the trail moves aside and the
-   name grows out of it. */
+   name grows out of it. Between two pages with a bar it travels with the
+   bar, on the bar's timing. */
 :root:active-view-transition .site-breadcrumb-name > .site-control__surface {
   view-transition-name: site-name-surface;
+}
+::view-transition-group(site-name-surface) {
+  animation-duration: var(--motion-duration-transition);
+  animation-timing-function: var(--motion-easing-standard);
 }
 ::view-transition-old(site-name-surface) {
   animation: page-exit var(--motion-duration-effects)
     var(--motion-easing-effects) both;
+}
+/* Between two pages with a bar, the next page's surface moves with its bar
+   and fades in where it lands. */
+::view-transition-new(site-name-surface) {
+  animation: page-exit var(--motion-duration-effects)
+    var(--motion-easing-effects) reverse both;
 }
 .site-breadcrumb-name__mark {
   display: none;

@@ -185,10 +185,38 @@ test('the top bar’s name grows into the homepage headline', async ({
   expect(record.running).toBeGreaterThan(0);
 });
 
-test('Back fades between pages and still restores the scroll position', async ({
-  page,
-}) => {
+test('Back moves the name the way a click does', async ({ page }) => {
   await recordTransitions(page);
+  await page.goto('/writings');
+  await settle(page);
+  await page
+    .getByRole('banner')
+    .getByRole('link', { name: 'Willie Chalmers III' })
+    .click();
+  await expect(page).toHaveURL('/');
+  await settle(page);
+  const before = (await transitions(page)).length;
+
+  // Leaving home, the headline's name shrinks back into the top bar.
+  await page.goBack();
+  await expect(page).toHaveURL('/writings');
+  await expect
+    .poll(async () => (await transitions(page)).at(before)?.groups)
+    .toContain('::view-transition-group(title-site-name)');
+  const back = (await transitions(page))[before];
+  expect(back.before).toContain('B:title-site-name:title-large');
+  expect(back.after).toContain('SPAN:title-site-name:title-small');
+
+  // And Forward grows it into the headline again.
+  await settle(page);
+  await page.goForward();
+  await expect(page).toHaveURL('/');
+  await expect
+    .poll(async () => (await transitions(page)).at(before + 1)?.groups)
+    .toContain('::view-transition-group(title-site-name)');
+});
+
+test('Back still restores the scroll position', async ({ page }) => {
   await page.goto('/sitemap');
   await settle(page);
   await page.evaluate(() => window.scrollTo(0, 600));
@@ -200,17 +228,10 @@ test('Back fades between pages and still restores the scroll position', async ({
     .evaluate((link: HTMLElement) => link.click());
   await expect(page).toHaveURL('/');
   await settle(page);
-  const before = (await transitions(page)).length;
 
   await page.goBack();
   await expect(page).toHaveURL('/sitemap');
-  await expect
-    .poll(async () => (await transitions(page)).length)
-    .toBe(before + 1);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(scrolled);
-  const back = (await transitions(page)).at(-1);
-  expect(back?.groups).toContain('::view-transition-group(root)');
-  expect(back?.running).toBeGreaterThan(0);
 });
 
 test.describe('with reduced motion', () => {

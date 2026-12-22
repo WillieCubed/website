@@ -700,20 +700,15 @@
   object-fit: none;
   object-position: left top;
 }
-/* Back and Forward fade through: the page leaving clears before the page
-   arriving shows, so two pages' words never sit on top of each other. */
-html[data-traverse-transition]::view-transition-old(root) {
-  animation: page-exit var(--motion-duration-effects)
-    var(--motion-easing-effects) both;
-}
-html[data-traverse-transition]::view-transition-new(root) {
-  animation: page-exit var(--motion-duration-effects)
-    var(--motion-easing-effects) var(--motion-duration-effects) reverse both;
-}
-/* A bar with no partner on the next page leaves the way the page does. */
+/* A bar with no partner on the other page leaves or arrives the way its
+   page does. */
 ::view-transition-old(.page-exit) {
   animation: page-exit var(--motion-duration-effects)
     var(--motion-easing-effects) both;
+}
+::view-transition-new(.page-enter) {
+  animation: page-exit var(--motion-duration-effects)
+    var(--motion-easing-effects) reverse both;
 }
 @keyframes page-exit {
   to {

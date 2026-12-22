@@ -54,7 +54,9 @@ export default function BreadcrumbMenu({
           <Mark className="site-breadcrumb-name__mark" />
           {/* Grows into the homepage headline's name on the way home. */}
           <SiteNameTitle size="small">
-            <span className="site-breadcrumb-name__label">{label}</span>
+            <span className="site-breadcrumb-name__label" data-site-name>
+              {label}
+            </span>
           </SiteNameTitle>
         </span>
       </SiteLink>

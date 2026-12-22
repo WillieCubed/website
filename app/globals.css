@@ -665,9 +665,8 @@
   color: var(--color-ink);
 }
 
-/* Page transitions. React
-   leaves everything it does not name out of a navigation's transition, so
-   the page itself cuts over and only the named pairs move. Each pair draws
+/* Page transitions. The named pairs move, the page between them clears
+   before the next one shows, and the footer travels on its own. Each pair draws
    one snapshot, never both fading, and the group carries it from the old
    place to the new one. */
 ::view-transition-group(.title-large),
@@ -714,6 +713,59 @@
   to {
     opacity: 0;
   }
+}
+/* The old page clears before the new one shows, so their words never
+   overlap. When the site's name moves between them it sets --page-move-y,
+   how far the page under the name goes to keep its distance, and both pages
+   ride along with it. */
+::view-transition-old(.page-leave) {
+  animation:
+    page-exit var(--motion-duration-effects) var(--motion-easing-effects) both,
+    page-leave var(--motion-duration-transition) var(--motion-easing-standard)
+      both;
+}
+::view-transition-new(.page-arrive) {
+  animation:
+    page-show var(--motion-duration-effects) var(--motion-easing-effects)
+      var(--motion-duration-effects) both,
+    page-arrive var(--motion-duration-transition) var(--motion-easing-standard)
+      both;
+}
+/* A bar with no partner is captured as part of its page. It still needs its
+   own name, because its trail follows the site's name sideways. */
+header[style*='page-leave'],
+header[style*='page-arrive'] {
+  view-transition-name: site-top-bar !important;
+}
+header[style*='page-leave'] {
+  view-transition-class: page-exit !important;
+}
+header[style*='page-arrive'] {
+  view-transition-class: page-enter !important;
+}
+@keyframes page-show {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes page-leave {
+  to {
+    translate: 0 var(--page-move-y, 0px);
+  }
+}
+@keyframes page-arrive {
+  from {
+    translate: 0 calc(-1 * var(--page-move-y, 0px));
+  }
+}
+/* The footer is drawn live in its transition, so the new page passes under
+   it while it opens or folds. */
+::view-transition-group(site-footer),
+::view-transition-new(site-footer) {
+  animation: none;
+}
+::view-transition-old(site-footer) {
+  display: none;
 }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),

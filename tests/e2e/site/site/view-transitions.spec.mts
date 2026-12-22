@@ -27,10 +27,10 @@ async function recordTransitions(page: Page) {
     const named = () =>
       [...document.querySelectorAll<HTMLElement>('*')]
         .filter((element) => element.style.viewTransitionName)
-        .map(
-          (element) =>
-            `${element.tagName}:${element.style.viewTransitionName}:${element.style.viewTransitionClass}`
-        );
+        .map((element) => {
+          const style = getComputedStyle(element);
+          return `${element.tagName}:${style.viewTransitionName}:${style.viewTransitionClass}`;
+        });
     const recorded: Recorded[] = [];
     window.__transitions = recorded;
     const start = Document.prototype.startViewTransition;
@@ -214,6 +214,52 @@ test('Back moves the name the way a click does', async ({ page }) => {
   await expect
     .poll(async () => (await transitions(page)).at(before + 1)?.groups)
     .toContain('::view-transition-group(title-site-name)');
+});
+
+test('the footer folds into the homepage row and opens back out', async ({
+  page,
+}) => {
+  await page.goto('/writings');
+  await settle(page);
+  // Every distinct step of how open the footer is while a page changes.
+  await page.evaluate(() => {
+    const root = document.documentElement;
+    const steps: number[] = [];
+    Object.assign(window, { footerSteps: steps });
+    new MutationObserver(() => {
+      const step = root.style.getPropertyValue('--footer-travel');
+      if (step !== '') steps.push(Number(step));
+    }).observe(root, { attributeFilter: ['style'] });
+  });
+  const steps = () =>
+    page.evaluate(() =>
+      (window as unknown as { footerSteps: number[] }).footerSteps.splice(0)
+    );
+  const partway = (step: number) => step > 0.05 && step < 0.95;
+
+  await page
+    .getByRole('banner')
+    .getByRole('link', { name: 'Willie Chalmers III' })
+    .click();
+  await expect(page).toHaveURL('/');
+  await settle(page);
+  const root = page.locator('html');
+  await expect(root).not.toHaveAttribute('data-footer-travel');
+  await expect(root).toHaveAttribute('data-footer-dock');
+  const folding = await steps();
+  expect(folding[0]).toBeGreaterThan(0.95);
+  expect(folding.some(partway)).toBe(true);
+  expect(folding).toEqual([...folding].sort((a, b) => b - a));
+
+  await page.goBack();
+  await expect(page).toHaveURL('/writings');
+  await settle(page);
+  await expect(root).not.toHaveAttribute('data-footer-travel');
+  await expect(root).not.toHaveAttribute('data-footer-dock');
+  const opening = await steps();
+  expect(opening[0]).toBeLessThan(0.05);
+  expect(opening.some(partway)).toBe(true);
+  expect(opening).toEqual([...opening].sort((a, b) => a - b));
 });
 
 test('Back still restores the scroll position', async ({ page }) => {

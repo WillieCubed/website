@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useLayoutEffect } from 'react';
 
 import { setFooterDocked } from '@/lib/site/footer/docked';
 
@@ -11,7 +11,10 @@ import { setFooterDocked } from '@/lib/site/footer/docked';
  * work out from the markup which page is on screen.
  */
 export default function DockFooter() {
-  useEffect(() => {
+  // A layout effect, so a page change into the homepage docks the footer
+  // before the change is captured, and the contact row is shown moving
+  // into the dock rather than to the foot of the page.
+  useLayoutEffect(() => {
     setFooterDocked(true);
     return () => setFooterDocked(false);
   }, []);

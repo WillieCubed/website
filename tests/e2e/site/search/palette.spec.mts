@@ -97,8 +97,21 @@ test('the search button still navigates when JavaScript is unavailable', async (
 for (const path of ['/', '/writings']) {
   test(`⌘K opens the palette on ${path}`, async ({ page }) => {
     await page.goto(path);
-    // The shortcut is registered once the page hydrates, as the trigger is.
-    await expect(page.locator('.palette-trigger').first()).toBeVisible();
+    // The server renders the trigger, so seeing it does not mean the page
+    // has hydrated. The shortcut is registered in an effect once it has.
+    await page.waitForFunction(() => {
+      const trigger = document.querySelector('.palette-trigger');
+      return (
+        !!trigger &&
+        Object.keys(trigger).some((key) => key.startsWith('__reactProps'))
+      );
+    });
+    await page.evaluate(
+      () =>
+        new Promise((resolve) =>
+          requestAnimationFrame(() => setTimeout(resolve))
+        )
+    );
     await page.keyboard.press('ControlOrMeta+k');
     await expect(palette(page)).toBeVisible();
     await expect(combobox(page)).toBeFocused();

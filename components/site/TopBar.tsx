@@ -74,11 +74,12 @@ export default function TopBar({
 }: TopBarProps) {
   return (
     // Each page renders its own bar, so navigation pairs the old and new bars.
-    // A page without one, such as the homepage, still gets a transition: the
-    // bar fades out with the page it belonged to instead of cutting away.
+    // Coming from or going to a page without one, such as the homepage, the
+    // bar fades in or out with its page instead of cutting.
     <ViewTransition
       name="site-top-bar"
       share="top-bar"
+      enter="page-enter"
       exit="page-exit"
       default="none"
     >

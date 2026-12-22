@@ -109,6 +109,9 @@ const nextConfig: NextConfig = {
   experimental: {
     cpus: 2,
     mdxRs: true,
+    // A build that starts from another commit's cache can ship that commit's
+    // stylesheet, so every production build compiles from scratch.
+    turbopackFileSystemCacheForBuild: false,
   },
 };
 

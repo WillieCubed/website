@@ -6,6 +6,7 @@ import PaletteProvider from '@/components/search/palette/PaletteProvider';
 import Fragmention from '@/components/site/Fragmention';
 import SiteFooter from '@/components/site/SiteFooter';
 import SkipLink from '@/components/site/SkipLink';
+import TraverseTransition from '@/components/site/TraverseTransition';
 
 import { PUBLICATION_URI } from '@/lib/atproto/config';
 import { ENDPOINT_DISCOVERY_LINKS } from '@/lib/indieweb/discovery-links';
@@ -190,6 +191,7 @@ export default async function RootLayout({
           <SiteFooter />
         </PaletteProvider>
         <Fragmention />
+        <TraverseTransition />
       </body>
     </html>
   );

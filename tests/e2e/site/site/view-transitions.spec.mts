@@ -185,6 +185,34 @@ test('the top bar’s name grows into the homepage headline', async ({
   expect(record.running).toBeGreaterThan(0);
 });
 
+test('Back fades between pages and still restores the scroll position', async ({
+  page,
+}) => {
+  await recordTransitions(page);
+  await page.goto('/sitemap');
+  await settle(page);
+  await page.evaluate(() => window.scrollTo(0, 600));
+  const scrolled = await page.evaluate(() => window.scrollY);
+  // A script click, since a pointer click scrolls the link into view first.
+  await page
+    .getByRole('banner')
+    .getByRole('link', { name: 'Willie Chalmers III' })
+    .evaluate((link: HTMLElement) => link.click());
+  await expect(page).toHaveURL('/');
+  await settle(page);
+  const before = (await transitions(page)).length;
+
+  await page.goBack();
+  await expect(page).toHaveURL('/sitemap');
+  await expect
+    .poll(async () => (await transitions(page)).length)
+    .toBe(before + 1);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(scrolled);
+  const back = (await transitions(page)).at(-1);
+  expect(back?.groups).toContain('::view-transition-group(root)');
+  expect(back?.running).toBeGreaterThan(0);
+});
+
 test.describe('with reduced motion', () => {
   test.use({ reducedMotion: 'reduce' });
 

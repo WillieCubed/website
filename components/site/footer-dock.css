@@ -56,7 +56,7 @@
             100% - var(--footer-inset) - var(--footer-contact-h) / 2 -
               (var(--footer-contact-h) / 2 + var(--pill-y)) * var(--appear)
           ) *
-          (1 - var(--p))
+          (1 - var(--p)) - var(--lip, 0px)
       )
       calc(
         (50% - (50% - var(--pill-r) + var(--pill-x)) * var(--appear)) *
@@ -253,6 +253,53 @@
   --sheet-r: 28px;
   /* The collapsed row's surface reaches this far past the row (--pill-y). */
   --footer-pill-y: var(--spacing-sm);
+}
+/* ---------- Between pages ----------
+   A page change opens the homepage's row into the next page's footer, or
+   folds it back, over the page surface. The controller writes how open the
+   footer is as --p and --footer-travel. The page behind is one plain
+   surface for the trip, and the footer carries the rounded corners the
+   sheet has when it is open, so both ends match the page at rest. */
+:root[data-footer-travel][data-footer-motion]:not([data-footer-sheet]) {
+  background: color-mix(
+    in srgb,
+    var(--color-tray) calc(var(--footer-travel) * 100%),
+    var(--color-ground)
+  );
+}
+:root[data-footer-travel][data-footer-motion] body {
+  background: var(--color-ground);
+}
+:root[data-footer-travel] .site-footer {
+  /* The sides of the footer stay full width over this stretch of --p. */
+  --lip: calc(var(--sheet-r) * clamp(0, (var(--footer-travel) - 0.6) / 0.4, 1));
+  position: sticky;
+  bottom: 0;
+  background: var(--color-tray);
+  overflow: clip;
+  overflow-clip-margin: var(--sheet-r);
+}
+:root[data-footer-travel]:active-view-transition .site-footer {
+  view-transition-name: site-footer;
+}
+:root[data-footer-travel] .site-footer::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--lip)) 0 auto;
+  height: var(--lip);
+  background:
+    radial-gradient(
+        circle at 100% 0,
+        transparent var(--lip),
+        var(--color-tray) var(--lip)
+      )
+      left / var(--lip) 100% no-repeat,
+    radial-gradient(
+        circle at 0 0,
+        transparent var(--lip),
+        var(--color-tray) var(--lip)
+      )
+      right / var(--lip) 100% no-repeat;
 }
 /* Reserved scrollbar gutters blend into the full-width resting surface. */
 :root[data-footer-motion]:not([data-footer-sheet]) {

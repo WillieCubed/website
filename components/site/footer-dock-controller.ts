@@ -1,6 +1,9 @@
 import { visibleElement } from '@/lib/dom/visible';
 import { footerProgress } from '@/lib/site/footer/dock';
+import { getFooterDocked } from '@/lib/site/footer/docked';
 import { createNameReveal, waveProgress } from '@/lib/site/footer/name-reveal';
+
+import type { FooterTravel } from './footer-travel';
 
 function dockElements(footer: HTMLElement) {
   return {
@@ -142,9 +145,9 @@ function dockPresentation(elements: DockElements, reduce: MediaQueryList) {
   elements.root.dataset.footerDock = '';
   const names = dockNames(elements, reduce);
   return {
-    paint(p: number, compact: boolean, height: number) {
+    paint(p: number, compact: boolean, height: number, nameP: number) {
       setFocusAvailability(elements, p, compact);
-      names.set(p, compact, height);
+      names.set(nameP, compact, height);
     },
     destroy: () => names.destroy(),
   };
@@ -171,6 +174,19 @@ function paintDock(
   const stationary = scrollRange <= 1 && p > 0;
   root.toggleAttribute('data-footer-static', stationary);
   root.toggleAttribute('data-footer-sheet', sheet > 0 || stationary);
+}
+
+/** Between pages the page is one plain surface under the moving footer. */
+function paintTravel(root: HTMLElement, travelled: number | null) {
+  root.toggleAttribute('data-footer-travel', travelled !== null);
+  if (travelled === null) {
+    root.style.removeProperty('--footer-travel');
+    return;
+  }
+  root.style.setProperty('--footer-travel', travelled.toFixed(4));
+  root.style.setProperty('--sheet-p', '0');
+  root.removeAttribute('data-footer-static');
+  root.removeAttribute('data-footer-sheet');
 }
 
 function resetDock(elements: DockElements) {
@@ -258,8 +274,21 @@ function observeDock(
   };
 }
 
+/** Scrolls a keyboard-focused control back in when layout moved it out. */
+function revealFocus(footer: HTMLElement) {
+  const focused = footer.querySelector<HTMLElement>(':focus-visible');
+  if (!focused) return;
+  const bounds = focused.getBoundingClientRect();
+  if (bounds.top < 0 || bounds.bottom > window.innerHeight)
+    focused.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+
 /** One animation lifetime owns progress, keyboard pinning and frame scheduling. */
-export function startFooterMotion(footer: HTMLElement, dockContacts: boolean) {
+export function startFooterMotion(
+  footer: HTMLElement,
+  dockContacts: boolean,
+  travel: FooterTravel | null = null
+) {
   const elements = dockElements(footer);
   const compact = window.matchMedia('(max-width: 839px)');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -273,7 +302,8 @@ export function startFooterMotion(footer: HTMLElement, dockContacts: boolean) {
   const update = () => {
     frame = 0;
     const progress = geometry.progress(keyboardDockOpen);
-    p = progress.p;
+    const travelled = travel?.progress() ?? null;
+    p = travelled ?? progress.p;
     paintDock(
       elements,
       p,
@@ -281,15 +311,18 @@ export function startFooterMotion(footer: HTMLElement, dockContacts: boolean) {
       progress.footerHeight,
       progress.scrollRange
     );
-    dock?.paint(p, compact.matches, progress.footerHeight);
+    paintTravel(elements.root, travelled);
+    // The names follow the page's own scroll, not the trip into it.
+    dock?.paint(
+      p,
+      compact.matches,
+      progress.footerHeight,
+      getFooterDocked() ? progress.p : 0
+    );
+    if (travelled !== null) schedule();
     if (revealFocusAfterLayout) {
       revealFocusAfterLayout = false;
-      const focused = footer.querySelector<HTMLElement>(':focus-visible');
-      if (focused) {
-        const bounds = focused.getBoundingClientRect();
-        if (bounds.top < 0 || bounds.bottom > window.innerHeight)
-          focused.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-      }
+      revealFocus(footer);
     }
   };
   const schedule = () => {
@@ -338,6 +371,7 @@ export function startFooterMotion(footer: HTMLElement, dockContacts: boolean) {
     cancelAnimationFrame(frame);
     unobserve();
     dock?.destroy();
+    paintTravel(elements.root, null);
     resetDock(elements);
   };
 }

@@ -5,8 +5,8 @@
  * rendering DockFooter, and the footer listens here.
  *
  * This is a plain store rather than context because the footer is not
- * inside the page's React tree, and it is read with useSyncExternalStore,
- * so it never renders anything on the server.
+ * inside the page's React tree. The footer reads it in a layout effect, so
+ * it never renders anything on the server.
  */
 
 let docked = false;
@@ -25,9 +25,4 @@ export function subscribeFooterDocked(listener: () => void): () => void {
 
 export function getFooterDocked(): boolean {
   return docked;
-}
-
-/** The server renders the plain footer; docking is a client-side change. */
-export function getFooterDockedOnServer(): boolean {
-  return false;
 }

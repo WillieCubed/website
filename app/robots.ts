@@ -5,7 +5,7 @@ import { absoluteUrl } from '@/lib/site/urls';
 import { isPrivatePreview } from '@/lib/studio/config';
 
 /** The design system: the brand page, its files, and the one-page brief. */
-const BRAND_PATHS = ['/brand$', '/brand.md', '/brand/'];
+const BRAND_PATHS = ['/brand$', '/brand?', '/brand.md', '/brand/'];
 
 /**
  * Return crawler rules that allow public indexing and MCP access while

@@ -104,24 +104,56 @@ test('training crawlers can open nothing llms.txt links', async () => {
   }
 });
 
-test('Gemini can open the design system and nothing else', async () => {
-  const brand = [
+test('Google-Extended has no site-wide disallow and blocks only non-training paths', async () => {
+  const rules = await robotsRules();
+  const group = rules.find((rule) =>
+    [rule.userAgent].flat().includes('Google-Extended')
+  );
+  assert.ok(group, 'a Google-Extended group exists');
+  assert.ok(
+    ![group.disallow].flat().includes('/'),
+    'Google-Extended must not have a site-wide Disallow: /'
+  );
+
+  const open = [
+    '/',
     '/brand',
     '/brand?v=1',
     '/brand.md',
     '/brand/guidelines.md',
     '/brand/tokens/williecubed.css',
+    '/brand/colors',
+    '/projects',
+    '/music',
+    '/media',
+    '/colophon',
+    '/status',
   ];
   const closed = [
-    '/llms.txt',
+    '/writings',
     '/writings/hello',
-    '/brands',
-    '/brand-new',
-    '/',
+    '/writings/tags/note',
+    '/writings/feed.xml',
+    '/initiatives',
+    '/initiatives/fall-tour-2026',
+    '/llms.txt',
     '/search',
+    '/search-index.json',
+    '/pagefind/pagefind.js',
+    '/feed.xml',
+    '/feed/atom',
+    '/feed/json',
+    '/activity/feed.xml',
+    '/entities.json',
+    '/webmentions',
+    '/media/example.jpg',
+    '/api/mcp',
+    '/api/search',
+    '/studio',
+    '/admin',
   ];
   assert.ok(llmsPaths().includes('/brand.md'));
-  for (const path of brand) {
+  for (const path of open) {
     assert.ok(await allows('Google-Extended', path), `blocked from ${path}`);
   }
   for (const path of closed) {

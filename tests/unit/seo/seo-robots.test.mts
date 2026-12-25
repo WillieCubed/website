@@ -19,7 +19,6 @@ const blockedSiteWide = rules
 test('training crawlers are kept off the whole site under their real tokens', () => {
   for (const token of [
     'GPTBot',
-    'Google-Extended',
     'ClaudeBot',
     'anthropic-ai',
     'Applebot-Extended',
@@ -29,6 +28,13 @@ test('training crawlers are kept off the whole site under their real tokens', ()
   ]) {
     assert.ok(blockedSiteWide.includes(token), `${token} is not blocked`);
   }
+});
+
+test('Google-Extended uses a path-level blocklist rather than a site-wide disallow', () => {
+  assert.ok(!blockedSiteWide.includes('Google-Extended'));
+  const rule = rules.find((entry) => agents(entry).includes('Google-Extended'));
+  assert.ok(rule, 'Google-Extended has its own group');
+  assert.ok([rule.disallow ?? []].flat().includes('/writings'));
 });
 
 test('the invented Googlebot-Extended token is gone', () => {

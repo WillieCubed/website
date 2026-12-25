@@ -107,6 +107,7 @@ test('training crawlers can open nothing llms.txt links', async () => {
 test('Gemini can open the design system and nothing else', async () => {
   const brand = [
     '/brand',
+    '/brand?v=1',
     '/brand.md',
     '/brand/guidelines.md',
     '/brand/tokens/williecubed.css',

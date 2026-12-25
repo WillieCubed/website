@@ -4,8 +4,26 @@ import { MCP_ENDPOINT } from '@/lib/mcp/constants';
 import { absoluteUrl } from '@/lib/site/urls';
 import { isPrivatePreview } from '@/lib/studio/config';
 
-/** The design system: the brand page, its files, and the one-page brief. */
-const BRAND_PATHS = ['/brand$', '/brand?', '/brand.md', '/brand/'];
+/**
+ * Paths kept out of Google-Extended (Gemini training and grounding) so the
+ * site root and brand system stay open without a site-wide Disallow: /.
+ */
+const GOOGLE_EXTENDED_DISALLOW = [
+  '/writings',
+  '/initiatives',
+  '/llms.txt',
+  '/search',
+  '/pagefind/',
+  '/feed.xml',
+  '/feed/',
+  '/activity/',
+  '/entities.json',
+  '/webmentions',
+  '/media/',
+  '/api/',
+  '/studio',
+  '/admin',
+];
 
 /**
  * Return crawler rules that allow public indexing and MCP access while
@@ -32,7 +50,7 @@ export default function robots(): MetadataRoute.Robots {
       // crawlers and link-preview bots (Slackbot, LinkedInBot,
       // facebookexternalhit, Twitterbot) are not listed, so results and
       // unfurls work. Applebot-Extended opts out of training only; Applebot
-      // still indexes the site. Google-Extended has its own group below.
+      // still indexes the site. Google-Extended has its own blocklist below.
       {
         userAgent: [
           'GPTBot',
@@ -49,14 +67,15 @@ export default function robots(): MetadataRoute.Robots {
         ],
         disallow: ['/'],
       },
-      // Gemini honors Google-Extended even for a URL a person pastes into a
-      // chat, so the brand pages that exist to be reused are open to it.
-      // Everything else, including the writings and the summary that lists
-      // them, stays out of training.
+      // Gemini honors Google-Extended even when a person pastes a link into a
+      // chat, and a site-wide Disallow: / blocks URL fetches on the origin.
+      // Use a path-level blocklist instead so writings, initiatives, feeds,
+      // search artifacts, and private routes stay out of training while the
+      // root and brand pages stay open.
       {
         userAgent: ['Google-Extended'],
-        allow: BRAND_PATHS,
-        disallow: ['/'],
+        allow: ['/'],
+        disallow: GOOGLE_EXTENDED_DISALLOW,
       },
     ],
     sitemap: absoluteUrl('/sitemap.xml'),

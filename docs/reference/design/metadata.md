@@ -109,12 +109,15 @@ that displays less text. Until then, keep the complete contextual title.
 ## Crawler access
 
 `app/robots.ts` welcomes search engines and assistants that fetch a page for
-a reader, and keeps AI training crawlers off the whole site. One exception:
-`Google-Extended` may read `/brand` (with or without query parameters),
-`/brand.md`, and everything under `/brand/`. Gemini honors that token even
-when a person pastes a link into a chat, so without the exception it refuses
-to read the published design system. `/llms.txt` stays closed to it because
-it lists every writing's title and description.
+a reader, and keeps most AI training crawlers off the whole site.
+`Google-Extended` does not use a site-wide `Disallow: /` because Gemini
+honors that token even when a person pastes a link into a chat. Instead,
+`Google-Extended` allows `/` and disallows the paths that carry writings or
+private data: `/writings`, `/initiatives`, `/llms.txt`, `/search` (and
+`/search-index.json`), `/pagefind/`, `/feed.xml`, `/feed/`, `/activity/`,
+`/entities.json`, `/webmentions`, `/media/`, `/api/`, `/studio`, and `/admin`.
+The brand pages (`/brand`, `/brand.md`, `/brand/`) and other public pages
+remain open.
 
 On the `willie.page` Cloudflare zone (Free plan), keep Bot Fight Mode
 (`fight_mode`) and AI Labyrinth (`crawler_protection`) disabled. On the Free

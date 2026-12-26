@@ -1,7 +1,7 @@
 /* The command palette and its triggers. Parts are told apart by tonal
-   surfaces alone, as Material 3 Expressive does it: no divider lines and no
-   divider borders. The card is a floating surface, the input sits in a
-   recessed container, and the active row takes the secondary container. Only
+   surfaces alone, as Material 3 Expressive does it: no dividers. The card is a floating surface, the input sits in a
+   recessed container, the hints sit in a strip of the same color that the
+   list scrolls under, and the active row takes the secondary container. Only
    things a visitor acts on sit in a container. */
 
 /* Triggers */
@@ -40,6 +40,15 @@
   .palette-hints,
   .search-shortcut-hint {
     display: none;
+  }
+  /* With no strip of hints under it, the list runs to the window's edge. */
+  .palette-body {
+    margin-bottom: calc(-1 * var(--spacing-md));
+  }
+}
+@media (hover: none) and (pointer: coarse) and (max-width: 599px) {
+  .palette-body {
+    margin-bottom: calc(-1 * var(--spacing-sm));
   }
 }
 

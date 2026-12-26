@@ -804,11 +804,15 @@ test('a shadow changes only the component whose token points to it', async ({
       );
     expect(new Set(shadows).size).toBe(2);
     // Every choice is in view, with none scrolled past the edge.
-    for (const choice of await picker
-      .getByRole('group', { name: 'Shadow of menu' })
-      .getByRole('button')
-      .all())
-      await expect(choice).toBeInViewport({ ratio: 1 });
+    // Measured against the group, not the viewport: the group can sit
+    // below the fold at 1440x900, which says nothing about clipping.
+    const group = picker.getByRole('group', { name: 'Shadow of menu' });
+    const edge = (await group.boundingBox())!;
+    for (const choice of await group.getByRole('button').all()) {
+      const box = (await choice.boundingBox())!;
+      expect(box.x).toBeGreaterThanOrEqual(edge.x - 0.5);
+      expect(box.x + box.width).toBeLessThanOrEqual(edge.x + edge.width + 0.5);
+    }
     await choose(picker, 'Component', 'Dialog');
     await expect(chosen('dialog')).toHaveText('shadow-1');
     expect(

@@ -14,6 +14,8 @@ MUST:
 - Respect prefers-reduced-motion: no movement, only instant or opacity changes.
 - Core content and navigation work without JavaScript where the medium allows.
 - Every interactive element is reachable and visible with the keyboard.
+- Never let buttons, tabs, filters, labels, numbers, or dates wrap by default, above all on a phone. When a row stops fitting, tighten its gaps, close the labels of widely known icons, then stack it, scroll it, or move extra actions into a menu. Paragraphs, headings, and error messages wrap. A label at an enlarged text size may take a second line, and is never cut off.
+- Size components from their content and container, so they adapt without a fixed width for each one.
 - Use the logo files as supplied; follow the logo guidelines.
 
 SHOULD:

@@ -5,6 +5,12 @@ export const imageDimensions: Record<
 > = {
   '/apple-touch-icon.png': { width: 180, height: 180 },
   '/assets/brand/browser-tab.png': { width: 1120, height: 560 },
+  '/assets/brand/examples/downtown-day.webp': { width: 840, height: 560 },
+  '/assets/brand/examples/downtown-night.webp': { width: 840, height: 560 },
+  '/assets/brand/examples/red-rock-day.webp': { width: 840, height: 560 },
+  '/assets/brand/examples/red-rock-night.webp': { width: 840, height: 560 },
+  '/assets/brand/examples/strip-day.webp': { width: 840, height: 560 },
+  '/assets/brand/examples/strip-night.webp': { width: 840, height: 560 },
   '/assets/headshot.jpg': { width: 1157, height: 1157 },
   '/assets/home/curfew-lockout.webp': { width: 1544, height: 960 },
   '/assets/home/curfew-today.webp': { width: 1080, height: 532 },

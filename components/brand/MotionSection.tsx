@@ -22,6 +22,7 @@ const EXAMPLE_COLORS = {
   '--scene-dark-surface': system.schemes.dark.surface,
   '--scene-dark-on-surface': system.schemes.dark['on-surface'],
   '--scene-dark-primary': system.schemes.dark.primary,
+  '--scene-dark-on-primary': system.schemes.dark['on-primary'],
 } as CSSProperties;
 
 function durationOf(name: string) {
@@ -60,7 +61,7 @@ const DURATION_DEMOS = [
     kind: 'transition',
     title: 'Transition',
     timing: timing('transition', 'standard'),
-    use: 'An element that moves from one place to another, like a title carried between two pages.',
+    use: 'An element that moves from one place to another, like a task moved to Done.',
   },
   {
     kind: 'theme',
@@ -238,13 +239,13 @@ export function ReducedMotionExample() {
         kind="transition"
         title="Standard"
         timing={standard}
-        use={`The tile travels to its new place over ${standard.duration}.`}
+        use={`The card travels to its new column over ${standard.duration}.`}
       />
       <DurationDemo
         kind="transition"
         title="Reduced motion"
         timing={{ ...standard, duration: '0ms' }}
-        use="The tile appears in its new place at once."
+        use="The card appears in its new column at once."
       />
     </div>
   );

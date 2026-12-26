@@ -2,12 +2,14 @@
 
 import {
   type CSSProperties,
+  type ReactNode,
   useEffect,
   useLayoutEffect,
   useRef,
   useState,
 } from 'react';
 
+import { type SceneName, ScenePicture } from '@/components/brand/ExampleParts';
 import ResizeStage from '@/components/brand/ResizeStage';
 import Icon, { type IconName } from '@/components/icons/Icon';
 
@@ -102,7 +104,7 @@ function Row({ form, actions = ACTIONS, onMeasure }: RowProps) {
   return (
     <div ref={row} className="brand-row" data-form={form}>
       <span className="brand-row-title">
-        <span data-measure>Notes</span>
+        <span data-measure>Packing</span>
       </span>
       {actions.map(({ icon, label }, index) => (
         <span
@@ -127,7 +129,38 @@ function Row({ form, actions = ACTIONS, onMeasure }: RowProps) {
   );
 }
 
-const UNMEASURED: RowParts = { title: 44, labels: 150, count: ACTIONS.length };
+const UNMEASURED: RowParts = { title: 57, labels: 150, count: ACTIONS.length };
+
+const PACKING = [
+  { name: 'Passport', packed: true },
+  { name: 'Phone charger', packed: true },
+  { name: 'Rain jacket', packed: false },
+];
+
+interface ListScreenProps {
+  children: ReactNode;
+}
+
+/** A packing list under its row of actions. */
+function ListScreen({ children }: ListScreenProps) {
+  return (
+    <div className="brand-window">
+      {children}
+      {PACKING.map(({ name, packed }) => (
+        <span
+          key={name}
+          className="brand-check-row"
+          data-checked={packed || undefined}
+        >
+          <span className="brand-check">
+            {packed && <Icon name="check" size={14} />}
+          </span>
+          {name}
+        </span>
+      ))}
+    </div>
+  );
+}
 
 /** A row of actions that changes form as its container narrows. */
 export function RowResize() {
@@ -139,7 +172,11 @@ export function RowResize() {
       max={520}
       describe={(width) => ROW_FORMS[rowForm(width, parts)] ?? ''}
     >
-      {(width) => <Row form={rowForm(width, parts)} onMeasure={setParts} />}
+      {(width) => (
+        <ListScreen>
+          <Row form={rowForm(width, parts)} onMeasure={setParts} />
+        </ListScreen>
+      )}
     </ResizeStage>
   );
 }
@@ -170,11 +207,13 @@ export function RowAtTextSize({ scale }: RowAtTextSizeProps) {
       style={{ '--row-text-scale': scale } as CSSProperties}
       aria-hidden="true"
     >
-      <Row
-        form={rowForm(width, parts)}
-        actions={TWO_ACTIONS}
-        onMeasure={setParts}
-      />
+      <ListScreen>
+        <Row
+          form={rowForm(width, parts)}
+          actions={TWO_ACTIONS}
+          onMeasure={setParts}
+        />
+      </ListScreen>
     </div>
   );
 }
@@ -211,10 +250,23 @@ const place = (left: number, top: number, width: number): CSSProperties => ({
   width,
 });
 
-/** Three full rows at every number of columns the example reaches. */
-const CARDS = Array.from({ length: 12 }, (_, index) => index);
-const CARD_HEIGHT = 104;
-const CARD_ROWS = 3;
+interface EventCard {
+  name: string;
+  time: string;
+  picture: SceneName;
+}
+
+/** Two full rows at every number of columns the example reaches. */
+const CARDS: readonly EventCard[] = [
+  { name: 'Hike', time: 'Sat 8 AM', picture: 'red-rock-day' },
+  { name: 'Art walk', time: 'Sat 2 PM', picture: 'downtown-day' },
+  { name: 'Fountains', time: 'Sat 9 PM', picture: 'strip-night' },
+  { name: 'Photo walk', time: 'Sun 9 AM', picture: 'strip-day' },
+  { name: 'Concert', time: 'Sun 7 PM', picture: 'downtown-night' },
+  { name: 'Stargazing', time: 'Sun 9 PM', picture: 'red-rock-night' },
+];
+const CARD_HEIGHT = 168;
+const CARD_ROWS = 2;
 
 const columnsAt = (width: number) =>
   Math.max(1, Math.floor((width + GAP) / (PANEL_MIN + GAP)));
@@ -236,9 +288,9 @@ function Cards({ width, scale }: ScaledProps) {
       data-settling={settling || undefined}
       style={{ height: CARD_ROWS * (CARD_HEIGHT + gap) - gap }}
     >
-      {CARDS.map((index) => (
+      {CARDS.map(({ name, time, picture }, index) => (
         <span
-          key={index}
+          key={name}
           className="brand-cards-item"
           style={place(
             (index % columns) * (card + gap),
@@ -246,16 +298,22 @@ function Cards({ width, scale }: ScaledProps) {
             card
           )}
         >
-          <strong>{lineLength(card / scale)}</strong>
-          characters
+          <ScenePicture name={picture} />
+          <strong>{name}</strong>
+          <span>{time}</span>
         </span>
       ))}
     </div>
   );
 }
 
-const plural = (count: number) =>
-  count === 1 ? 'One column' : `${count} columns`;
+/** The number of columns, and how much text a card's line holds. */
+function describeGrid(width: number) {
+  const columns = columnsAt(width);
+  const card = (width - GAP * (columns - 1)) / columns;
+  const count = columns === 1 ? 'One column' : `${columns} columns`;
+  return `${count}, ${lineLength(card)} characters a line`;
+}
 
 /** A grid that adds a column as soon as every column can hold a line. */
 export function GridResize() {
@@ -263,17 +321,27 @@ export function GridResize() {
     <ResizeStage
       label="the grid"
       min={PANEL_MIN}
-      max={1200}
+      max={900}
       scaled
-      describe={(width) => plural(columnsAt(width))}
+      describe={describeGrid}
     >
       {(width, scale) => <Cards width={width} scale={scale} />}
     </ResizeStage>
   );
 }
 
-const ROWS = ['Red Line', 'Night bus', 'Harbor ferry', 'Airport link'];
+const ROUTES: readonly { icon: IconName; name: string }[] = [
+  { icon: 'train', name: 'Red Line' },
+  { icon: 'bus', name: 'Night bus' },
+  { icon: 'ship', name: 'Ferry' },
+  { icon: 'bike', name: 'Bike share' },
+];
 const SELECTED = 1;
+const DEPARTURES = [
+  { time: '11:40 PM', wait: '6 min' },
+  { time: '12:10 AM', wait: '36 min' },
+  { time: '12:40 AM', wait: '1 hr' },
+];
 
 const hasTwoPanes = (width: number) => width >= 2 * PANEL_MIN + GAP;
 
@@ -293,8 +361,9 @@ function Panes({ width, scale }: ScaledProps) {
         className="brand-panes-list"
         style={place(two ? 0 : -list - gap, 0, list)}
       >
-        {ROWS.map((name, index) => (
+        {ROUTES.map(({ icon, name }, index) => (
           <span key={name} data-selected={index === SELECTED || undefined}>
+            <Icon name={icon} size={18} />
             {name}
           </span>
         ))}
@@ -307,13 +376,18 @@ function Panes({ width, scale }: ScaledProps) {
           <span className="brand-panes-back">
             <Icon name="arrow-left" size={18} />
           </span>
-          {ROWS[SELECTED]}
+          {ROUTES[SELECTED]?.name}
         </span>
-        <span className="brand-lines">
-          <span />
-          <span />
-          <span />
+        <span className="brand-panes-picture">
+          <ScenePicture name="strip-night" />
         </span>
+        {DEPARTURES.map(({ time, wait }) => (
+          <span key={time} className="brand-panes-departure">
+            <Icon name="clock" size={16} />
+            {time}
+            <span>{wait}</span>
+          </span>
+        ))}
       </div>
     </div>
   );
@@ -325,7 +399,7 @@ export function PanesResize() {
     <ResizeStage
       label="the panes"
       min={320}
-      max={960}
+      max={640}
       scaled
       describe={(width) =>
         hasTwoPanes(width) ? 'List and detail' : 'Detail, with a way back'

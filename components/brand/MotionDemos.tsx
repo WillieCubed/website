@@ -74,23 +74,42 @@ export function DurationDemo({ timing, kind, title, use }: DurationDemoProps) {
     <figure className="brand-asset brand-motion-card">
       <PlayStage label={title} timing={timing} kind={kind}>
         {kind === 'effects' && (
-          <span className="brand-motion-button">Save</span>
+          <span className="brand-motion-button">
+            <Icon name="bookmark" size={18} />
+            Save
+          </span>
         )}
         {kind === 'shape' && (
-          <span className="brand-motion-morph">
-            <Icon name="search" size={16} />
-            <span>Search</span>
+          <span className="brand-motion-bar">
+            <span>Places</span>
+            <span className="brand-motion-morph">
+              <Icon name="search" size={18} />
+              <span>Search places</span>
+            </span>
           </span>
         )}
         {kind === 'transition' && (
-          <span className="brand-motion-track">
-            <span className="brand-motion-tile" />
+          <span className="brand-motion-board">
+            <span>To do</span>
+            <span>Done</span>
+            <span className="brand-motion-tile">
+              <Icon name="ship" size={18} />
+              Book ferry
+            </span>
           </span>
         )}
         {kind === 'theme' && (
           <span className="brand-motion-scheme">
-            <span>Aa</span>
-            <span />
+            <span>
+              Saturday
+              <Icon name="sun" size={18} />
+              <Icon name="moon" size={18} />
+            </span>
+            <span>Ferry at 10:40, then lunch.</span>
+            <span>
+              <Icon name="map-pin" size={16} />
+              Directions
+            </span>
           </span>
         )}
       </PlayStage>
@@ -202,6 +221,7 @@ export function MotionInterface({ effects, shape }: MotionInterfaceProps) {
         Delay alerts
       </button>
       <Button type="button" size="small" className="brand-motion-action">
+        <Icon name="check" size={18} />
         Save
       </Button>
     </div>

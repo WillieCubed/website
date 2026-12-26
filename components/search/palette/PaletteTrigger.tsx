@@ -3,6 +3,7 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 
 import Icon from '@/components/icons/Icon';
+import '@/components/site/styles/buttons.css';
 
 import { usePalette } from './PaletteProvider';
 import './palette.css';

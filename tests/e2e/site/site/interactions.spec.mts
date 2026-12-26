@@ -146,3 +146,13 @@ test('a button pads its icon side less and curves with its container', async ({
   await place('24px', '20px');
   await expect(button).toHaveCSS('border-top-left-radius', pill);
 });
+
+test('the top bar search button keeps its padding on pages with no other button', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/projects');
+  const search = page.locator('header .palette-trigger');
+  await expect(search).toHaveCSS('padding-left', '12px');
+  await expect(search).toHaveCSS('padding-right', '16px');
+});

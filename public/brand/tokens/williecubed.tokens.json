@@ -1308,6 +1308,11 @@
       "$type": "cubicBezier",
       "$value": [0.2, 0, 0, 1],
       "$description": "Color and opacity state changes."
+    },
+    "bounce": {
+      "$type": "cubicBezier",
+      "$value": [0.34, 1.56, 0.64, 1],
+      "$description": "A small reward, like a heart filling."
     }
   }
 }

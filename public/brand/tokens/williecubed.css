@@ -440,6 +440,7 @@
   --wc-motion-easing-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
   --wc-motion-easing-theme: cubic-bezier(0.22, 1, 0.36, 1);
   --wc-motion-easing-effects: cubic-bezier(0.2, 0, 0, 1);
+  --wc-motion-easing-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
   --wc-motion-duration-effects: 160ms;
   --wc-motion-duration-shape: 350ms;
   --wc-motion-duration-transition: 420ms;
@@ -448,6 +449,7 @@
   --wc-ease-standard: var(--wc-motion-easing-standard);
   --wc-ease-theme: var(--wc-motion-easing-theme);
   --wc-ease-effects: var(--wc-motion-easing-effects);
+  --wc-ease-bounce: var(--wc-motion-easing-bounce);
   --wc-duration-effects: var(--wc-motion-duration-effects);
   --wc-duration-shape: var(--wc-motion-duration-shape);
   --wc-duration-transition: var(--wc-motion-duration-transition);

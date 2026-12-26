@@ -79,12 +79,13 @@ const EASING_TITLES: Record<string, string> = {
   standard: 'Standard',
   theme: 'Theme',
   effects: 'Effects',
+  bounce: 'Bounce',
 };
 
 const PRINCIPLES = [
   {
-    title: 'Motion follows an action',
-    text: 'Something moves because a person pressed, hovered, focused, navigated, or changed a setting. Nothing loops, pulses, or plays when a page loads.',
+    title: 'Motion should explain or delight',
+    text: 'Most motion shows what an action did. Some is there for fun, like the cube coming together on a first visit.',
   },
   {
     title: 'Time matches the size of the change',
@@ -95,31 +96,27 @@ const PRINCIPLES = [
     text: 'When the same element appears before and after a change, it moves between the two positions. It does not fade out in one place and fade in at another.',
   },
   {
-    title: 'Every curve settles',
-    text: 'All three curves start quickly and slow into place. None of them bounces or overshoots.',
+    title: 'Playful motion should be small',
+    text: 'A bounce suits a reward, like a heart filling. Things people use all day, like menus and tabs, should settle without one.',
   },
 ];
 
 const AVOID = [
   {
-    title: 'Looping or ambient animation',
-    text: 'Movement that never ends competes with the content for attention.',
+    title: 'Motion people have to wait for',
+    text: 'People should be able to read and use the page while an entrance plays.',
   },
   {
-    title: 'Animation on page load',
-    text: 'Content appears in place. An entrance animation delays reading and carries no information.',
+    title: 'Loops that mean nothing',
+    text: 'A loop should show something happening now, like music playing or a page loading. It should stop when that does.',
   },
   {
-    title: 'Bounce, spring, and overshoot',
-    text: 'An element that passes its target and returns reads as playful once and slow every time after.',
+    title: 'Interface changes longer than 520ms',
+    text: 'The scheme change is the upper limit. An entrance can take longer because nobody waits for it.',
   },
   {
-    title: 'Anything longer than 520ms',
-    text: 'The scheme change is the upper limit. A longer animation makes the interface wait for itself.',
-  },
-  {
-    title: 'Scroll-driven effects',
-    text: 'Parallax and scroll-triggered reveals take control of something the reader is steering.',
+    title: 'Motion that takes over scrolling',
+    text: 'The page should move exactly as far as the reader scrolls it.',
   },
   {
     title: 'Unrelated things moving at once',
@@ -215,6 +212,12 @@ export function TransitionPatterns() {
 /** Slower than any real change, so the moment it turns around can be seen. */
 const SLOWED = { ...timing('transition', 'standard'), duration: '1400ms' };
 
+/** The examples that don’t run at the pace of a transition. */
+const PACES: Partial<Record<TransitionKind, MotionTiming>> = {
+  reverse: SLOWED,
+  bounce: timing('shape', 'bounce'),
+};
+
 interface TransitionExamplesProps {
   scenes: readonly TransitionKind[];
 }
@@ -224,8 +227,7 @@ export function TransitionExamples({ scenes }: TransitionExamplesProps) {
   return (
     <div className="brand-transition-pairs" style={EXAMPLE_COLORS}>
       {scenes.map((scene) => {
-        const pace =
-          scene === 'reverse' ? SLOWED : timing('transition', 'standard');
+        const pace = PACES[scene] ?? timing('transition', 'standard');
         return (
           <VerdictPair key={scene}>
             <TransitionDemo kind="do" scene={scene} timing={pace} />

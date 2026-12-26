@@ -115,7 +115,7 @@ export const brandChapters = [
     description:
       'How WillieCubed interfaces move: principles, durations, easing curves, live examples, and reduced motion.',
     summary:
-      'Four durations and three easing curves, with live examples and the reduced motion rule.',
+      'Four durations and four easing curves, with live examples and the reduced motion rule.',
   },
   {
     path: '/brand/platforms',

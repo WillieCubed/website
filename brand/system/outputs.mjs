@@ -315,7 +315,7 @@ Motion: ${Object.entries(motion.duration)
     .map(([_k, [v, use]]) => `${v} for ${use.replace(/\.$/, '').toLowerCase()}`)
     .join(
       '; '
-    )}. Easing \`${motion.easing.standard[0]}\` for movement, \`${motion.easing.effects[0]}\` for state changes.
+    )}. Easing \`${motion.easing.standard[0]}\` for movement, \`${motion.easing.effects[0]}\` for state changes, \`${motion.easing.bounce[0]}\` for small rewards.
 
 Breakpoints: ${Object.entries(breakpoints)
     .map(([k, v]) => `${k} ${v}`)

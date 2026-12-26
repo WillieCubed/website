@@ -15,7 +15,7 @@ import TokenPath from '@/components/brand/TokenPath';
 
 ## Overview
 
-A control changes when it is pressed, and an element travels from where it was to where it ends up. Nothing moves until someone acts, so movement on screen always means something happened.
+A control changes when it is pressed, and an element travels from where it was to where it ends up. Some motion is there for fun, like the cube coming together on a first visit.
 
 ## Principles
 
@@ -23,7 +23,7 @@ A control changes when it is pressed, and an element travels from where it was t
 
 ## Easing and duration
 
-Every change uses one of four durations and one of three easing curves.
+Every change uses one of four durations and one of four easing curves.
 
 ### Duration
 
@@ -41,7 +41,7 @@ Easing sets how a change speeds up and slows down. Each graph plots progress aga
 
 ### Components
 
-A component moves only when it is used, and only the part that changed moves.
+When someone uses a component, only the part that changed moves.
 
 <ComponentExample />
 
@@ -74,6 +74,12 @@ When an item arrives, leaves, or grows, the items around it should move aside fo
 A person should be able to undo, close, or go back without waiting for a change to finish. This example runs slowly so the turn is easy to see.
 
 <TransitionExamples scenes={['reverse']} />
+
+### Playful motion
+
+Motion can be there for fun. An entrance, a loop, or a bounce should never make someone wait.
+
+<TransitionExamples scenes={['entrance', 'loop', 'bounce']} />
 
 ### Layout stability
 

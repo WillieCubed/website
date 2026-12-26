@@ -17,6 +17,13 @@
   --control-ink: var(--color-muted);
 }
 
+/* On a phone the top bar's button is its icon alone. */
+@media (max-width: 599px) {
+  .palette-trigger--compact.site-button {
+    padding: 0;
+  }
+}
+
 /* The sticky rail cannot scroll, so hide this row before it reaches the
    docked contact links. The keyboard shortcut still opens the palette. */
 @media (min-width: 840px) and (max-height: 900px) {

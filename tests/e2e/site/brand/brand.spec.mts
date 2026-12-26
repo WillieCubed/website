@@ -3,13 +3,14 @@ import { type Locator, expect, test } from '@playwright/test';
 
 import kit from '../../../../lib/brand/kit.json' with { type: 'json' };
 
-/** The brand's pages: the overview, then its seven chapters. */
+/** The brand's pages: the overview, then its eight chapters. */
 const BRAND_PATHS = [
   '/brand',
   '/brand/mark',
   '/brand/colors',
   '/brand/typography',
   '/brand/spacing',
+  '/brand/layout',
   '/brand/shape',
   '/brand/motion',
   '/brand/platforms',
@@ -429,6 +430,7 @@ for (const width of [390, 1440]) {
         ['colors', '/colors', 'Colors'],
         ['type', '/typography', 'Typography'],
         ['spacing', '/spacing', 'Spacing'],
+        ['layout', '/layout', 'Layout'],
         ['shape', '/shape', 'Shape'],
         ['motion', '/motion', 'Motion'],
         ['glass', '/platforms#apple', 'Platform adaptation'],
@@ -500,6 +502,88 @@ test('motion examples stay still until played', async ({ page }) => {
   const alerts = page.getByRole('switch', { name: 'Delay alerts' });
   await alerts.click();
   await expect(alerts).toHaveAttribute('aria-checked', 'true');
+});
+
+test('a row changes form when it stops fitting and never wraps', async ({
+  page,
+}) => {
+  for (const width of [320, 390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/brand/layout');
+    const handle = page.getByRole('slider', { name: 'Width of the row' });
+    const stage = page.locator('.brand-resize').filter({ has: handle });
+    const row = stage.locator('.brand-row');
+    await handle.focus();
+    await page.keyboard.press('End');
+    const height = (await row.boundingBox())!.height;
+    const [min, max] = await handle.evaluate((input: HTMLInputElement) => [
+      Number(input.min),
+      Number(input.max),
+    ]);
+    const forms = new Set<string>();
+    for (let next = max!; next >= min!; next -= 6) {
+      await handle.fill(String(next));
+      forms.add((await row.getAttribute('data-form'))!);
+      expect((await row.boundingBox())!.height, `${next}px`).toBe(height);
+    }
+    await handle.fill(String(min));
+    await expect(row).toHaveAttribute('data-form', '3');
+    await expect(handle).toHaveAttribute('aria-valuetext', /into a menu$/);
+    // Once the change settles, every visible part is inside the container.
+    await expect
+      .poll(() => row.evaluate((el) => el.scrollWidth - el.clientWidth))
+      .toBeLessThanOrEqual(0);
+    if (width === 1440) expect([...forms].sort()).toEqual(['0', '1', '2', '3']);
+  }
+});
+
+test('a grid adds a column as soon as every card holds a line', async ({
+  page,
+}) => {
+  await page.goto('/brand/layout');
+  const handle = page.getByRole('slider', { name: 'Width of the grid' });
+  const cards = page.locator('.brand-cards-item strong');
+  for (const [width, columns] of [
+    ['559', 'One column'],
+    ['560', '2 columns'],
+    ['848', '3 columns'],
+  ]) {
+    await handle.fill(width!);
+    await expect(handle).toHaveAttribute(
+      'aria-valuetext',
+      `${width} pixels. ${columns}`
+    );
+    for (const count of await cards.allTextContents()) {
+      expect(Number(count)).toBeGreaterThanOrEqual(30);
+      expect(Number(count)).toBeLessThanOrEqual(65);
+    }
+  }
+});
+
+test('stable examples hold their layout and unstable ones move', async ({
+  page,
+}) => {
+  await page.goto('/brand/motion');
+  const figures = page
+    .locator('figure')
+    .filter({ has: page.locator('.brand-stable') });
+  await expect(figures).toHaveCount(6);
+  for (const figure of await figures.all()) {
+    const example = figure.locator('.brand-stable');
+    const verdict = await figure.getAttribute('data-verdict');
+    const still = example.locator('[data-still]');
+    const position = () =>
+      still.evaluate((el) => {
+        const stage = el.closest('.brand-stable')!.getBoundingClientRect();
+        const box = el.getBoundingClientRect();
+        return [box.left - stage.left, box.top - stage.top].map(Math.round);
+      });
+    const before = await position();
+    await figure.getByRole('button').click();
+    await expect(example).toHaveAttribute('data-on', 'true');
+    if (verdict === 'do') expect(await position()).toEqual(before);
+    else expect(await position()).not.toEqual(before);
+  }
 });
 
 test('the section list marks the section being read', async ({ page }) => {

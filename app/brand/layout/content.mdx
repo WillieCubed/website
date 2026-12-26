@@ -1,0 +1,56 @@
+import {
+  GridExample,
+  LargerTextExample,
+  PanesExample,
+  RowAnatomy,
+  RowExample,
+  WrappingExamples,
+} from '@/components/brand/LayoutSection';
+
+## Overview
+
+Nobody sets a width for a component. Its content decides how narrow it can be, and it changes form when its parts stop fitting. The same component then works in a page, a panel, or a phone, in any language and at any text size.
+
+Labels, numbers, and dates stay on one line. A line of reading text holds 30 to 65 characters. Those two rules set the size of almost everything.
+
+## Anatomy
+
+One part of a row stretches, and the rest are as wide as their content. When space runs out, the parts give it up in order of importance.
+
+<RowAnatomy />
+
+## Adapting to width
+
+Drag the handle under an example to resize its container. The component responds to the container, not the window.
+
+### Rows
+
+A row tightens its gaps, closes its labels, then moves extra actions into a menu. Only a widely known icon can stand without its label.
+
+<RowExample />
+
+### Grids
+
+A grid sets no number of columns. It fits as many as can each hold a line of text, and the cards always fill the row.
+
+<GridExample />
+
+### Panes
+
+Panes follow the same rule as cards. When only one fits, the item a person has open is the one that stays.
+
+<PanesExample />
+
+## Wrapping
+
+Paragraphs, headings, and error messages wrap. Controls don’t, because a second line of buttons or filters moves everything below it and looks like a mistake.
+
+<WrappingExamples />
+
+## Accessibility
+
+### Larger text
+
+Some people double the size of their text. A row measures its text, so it moves to a compact form sooner. If a label still doesn’t fit, it takes a second line and is never cut off.
+
+<LargerTextExample />

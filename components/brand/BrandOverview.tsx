@@ -43,6 +43,13 @@ const SPECIMENS: Record<BrandChapterPath, ReactNode> = {
       ))}
     </div>
   ),
+  '/brand/layout': (
+    <div className="brand-overview-layout">
+      <span />
+      <span />
+      <span />
+    </div>
+  ),
   '/brand/shape': (
     <div className="brand-overview-shapes">
       {system.radius.map((radius) => (

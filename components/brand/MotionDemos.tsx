@@ -18,7 +18,7 @@ interface PlayButtonProps {
   onPlay: () => void;
 }
 
-function PlayButton({ label, onPlay }: PlayButtonProps) {
+export function PlayButton({ label, onPlay }: PlayButtonProps) {
   return (
     <button type="button" className="brand-motion-play" onClick={onPlay}>
       <Icon name="play" size={14} />
@@ -28,7 +28,7 @@ function PlayButton({ label, onPlay }: PlayButtonProps) {
   );
 }
 
-const timingStyle = (timing: MotionTiming) =>
+export const timingStyle = (timing: MotionTiming) =>
   ({
     '--demo-duration': timing.duration,
     '--demo-easing': timing.easing,

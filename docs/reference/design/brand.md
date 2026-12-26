@@ -113,12 +113,12 @@ writing rules. Edit it, then run `pnpm brand:system`. That command writes:
   roles, chart colors, spacing, corners, motion, the two examples, and each
   file's size.
 
-The brand has eight pages, listed in `lib/brand/pages.ts`. `/brand` is the
+The brand has nine pages, listed in `lib/brand/pages.ts`. `/brand` is the
 overview: the kit download, the two examples, and every file once, under Files.
-Brand mark, colors, typography, spacing, shape, motion, and platform adaptation
+Brand mark, colors, typography, spacing, layout, shape, motion, and platform adaptation
 each have a page under `/brand/`.
 
-Each of those seven pages is a chapter. Its title and one-sentence subtitle
+Each of those eight pages is a chapter. Its title and one-sentence subtitle
 come from `lib/brand/pages.ts`, and its body is the `content.mdx` beside its
 `page.tsx`. [`BrandChapter`](../../../components/brand/BrandChapter.tsx) reads
 the MDX's second and third-level headings and draws the sections, their ids,
@@ -130,12 +130,18 @@ generated data and contain no section headings or introductions of their own.
 Section names follow Material Design 3's guidelines where the subject matches:
 Overview, Principles, a scale, Applying, Accessibility, Tokens.
 
-`components/brand/BrandShell.tsx` gives all eight pages the same top bar,
+`components/brand/BrandShell.tsx` gives all nine pages the same top bar,
 whose menu moves between pages. Every section heading is a
 [`SectionHeading`](../../../components/brand/SectionHeading.tsx), which links
 to itself and copies its address. Tables are a
 [`DataTable`](../../../components/brand/DataTable.tsx): the name first, then
 what the value is for, then the token and value.
+
+Layout and motion show each rule as a drawing. A right way and a wrong way sit
+side by side in a [`VerdictPair`](../../../components/brand/Verdict.tsx), and a
+[`ResizeStage`](../../../components/brand/ResizeStage.tsx) lets the reader set a
+component's container width. The resizable examples measure their own text to
+choose a form, so they hold no width for a component.
 
 On a wide window [`SectionNav`](../../../components/brand/SectionNav.tsx)
 lists a page's sections beside its content. It starts level with the first

@@ -8,12 +8,10 @@ interface VerdictProps {
   /** One sentence on what the drawing gets right or wrong. */
   text: string;
   children: ReactNode;
-  /** A control that runs the drawing. */
-  action?: ReactNode;
 }
 
 /** One side of a comparison: a drawing, then Do or Don't and the reason. */
-export function Verdict({ kind, text, children, action }: VerdictProps) {
+export function Verdict({ kind, text, children }: VerdictProps) {
   return (
     <figure className="brand-asset brand-verdict" data-verdict={kind}>
       {children}
@@ -23,7 +21,6 @@ export function Verdict({ kind, text, children, action }: VerdictProps) {
           {kind === 'do' ? 'Do' : 'Don’t'}
         </p>
         <p>{text}</p>
-        {action}
       </figcaption>
     </figure>
   );

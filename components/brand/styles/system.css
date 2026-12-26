@@ -1561,8 +1561,15 @@ button.brand-flow-box:focus-visible {
 
 /* Motion examples. Each stage is still until its Play button is pressed. */
 .brand-motion-stage {
-  min-height: 200px;
+  align-content: center;
+  gap: var(--spacing-lg);
+  min-height: 14rem;
   color: var(--scene-on-surface);
+}
+.brand-motion-drawing {
+  display: grid;
+  place-items: center;
+  width: 100%;
 }
 .brand-motion-controls {
   display: flex;
@@ -1589,23 +1596,24 @@ button.brand-flow-box:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-sm);
-  min-height: 40px;
+  min-height: 44px;
   padding: var(--spacing-sm) var(--spacing-lg);
-  border: 1px solid var(--color-outline-variant);
+  border: 1px solid var(--scene-outline-variant);
   border-radius: var(--radius-3xl);
-  background: var(--color-card);
-  color: var(--color-ink);
+  background: var(--scene-surface-container-lowest);
+  color: var(--scene-on-surface);
   font: inherit;
   font-size: var(--text-label-large);
   font-weight: 600;
   cursor: pointer;
 }
 .brand-motion-play:hover {
-  background: var(--color-primary-container);
+  background: var(--scene-primary-container);
+  color: var(--scene-on-primary-container);
 }
 .brand-motion-play:focus-visible,
 .brand-motion-interface button:focus-visible {
-  outline: 3px solid var(--color-accent);
+  outline: 3px solid var(--scene-primary);
   outline-offset: 2px;
 }
 .brand-motion-button,
@@ -1696,7 +1704,7 @@ button.brand-flow-box:focus-visible {
 [data-on] > .brand-motion-scheme span:last-child {
   background: var(--scene-dark-primary);
 }
-.brand-motion-stage[data-kind='easing'] {
+[data-kind='easing'] > .brand-motion-drawing {
   gap: var(--spacing-lg);
 }
 .brand-motion-curve {

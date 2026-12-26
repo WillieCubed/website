@@ -140,7 +140,8 @@ what the value is for, then the token and value.
 Layout and motion show each rule as a drawing. A right way and a wrong way sit
 side by side in a [`VerdictPair`](../../../components/brand/Verdict.tsx), and a
 [`ResizeStage`](../../../components/brand/ResizeStage.tsx) lets the reader set a
-component's container width. The resizable examples measure their own text to
+component's container width. An example's Play button or handle sits on its
+drawing, because a control belongs in or next to what it changes. The resizable examples measure their own text to
 choose a form, so they hold no width for a component.
 
 On a wide window [`SectionNav`](../../../components/brand/SectionNav.tsx)

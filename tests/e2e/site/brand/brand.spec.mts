@@ -487,7 +487,7 @@ test('every section is listed, links to itself, and copies its address', async (
 test('motion examples stay still until played', async ({ page }) => {
   await page.goto('/brand/motion');
   const stage = page
-    .locator('.brand-motion-stage[data-kind="transition"]')
+    .locator('[data-kind="transition"] > .brand-motion-drawing')
     .first();
   await expect(stage).not.toHaveAttribute('data-on');
   await page
@@ -580,7 +580,10 @@ test('stable examples hold their layout and unstable ones move', async ({
       });
     const before = await position();
     await figure.getByRole('button').click();
-    await expect(example).toHaveAttribute('data-on', 'true');
+    await expect(figure.locator('.brand-motion-drawing')).toHaveAttribute(
+      'data-on',
+      'true'
+    );
     if (verdict === 'do') expect(await position()).toEqual(before);
     else expect(await position()).not.toEqual(before);
   }

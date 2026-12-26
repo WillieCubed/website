@@ -89,5 +89,12 @@
     "property": "inset",
     "value": "10px 4px 18px",
     "reason": "Balances the rotated organic specimen silhouette around its upright letterforms; these insets define the artwork rather than spacing between content blocks."
+  },
+  {
+    "file": "components/brand/styles/elevation.css",
+    "selector": ".brand-float-device[data-device='phone'] .brand-float-place",
+    "property": "bottom",
+    "value": "34px",
+    "reason": "Matches the bottom safe area of a phone with a Home indicator, which the example shows."
   }
 ]

@@ -74,12 +74,12 @@ function InterfaceScene() {
 const SCENES = [
   {
     title: 'Reading',
-    note: 'Paper and ink carry the page. Green fills the main action, and the second action is green text.',
+    note: 'Paper and ink carry reading pages. Green fills the main action, and secondary actions are green text.',
     Scene: ReadingScene,
   },
   {
     title: 'Interface',
-    note: 'Tray panels and a mint selection sit behind the content. Status and chart colors appear only on the data.',
+    note: 'Panels use tray and selections use mint, behind the content. Status and chart colors appear only on data.',
     Scene: InterfaceScene,
   },
 ];
@@ -233,7 +233,7 @@ const GUIDELINES = [
   },
   {
     title: 'Tonal before colorful',
-    text: 'A view is built from neighboring tones of its surface. Green is kept for the one action that matters most.',
+    text: 'A view is built from neighboring tones of its surface. Green is kept for one main action.',
     Example: TonalExample,
   },
   {
@@ -372,13 +372,13 @@ export function ElevationNote() {
 const CONTENT_EXAMPLES = [
   {
     title: 'Full bleed',
-    note: 'The picture fills its container to the edges. A label sits on a scrim over the picture, never in a white box.',
+    note: 'Pictures fill their container to the edges. Labels sit on a scrim, never in a white box.',
     src: '/assets/home/week-without-driving-las-vegas.webp',
     bleed: true,
   },
   {
     title: 'Framed on a tone',
-    note: 'When a picture can’t bleed, it sits on a tone from the palette, and the frame stays quiet.',
+    note: 'Pictures that can’t bleed sit on a palette tone in a quiet frame.',
     src: '/assets/home/transit-mapper.webp',
     bleed: false,
   },

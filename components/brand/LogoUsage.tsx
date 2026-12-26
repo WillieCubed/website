@@ -13,8 +13,8 @@ function kitEntry(name: string) {
   return entry;
 }
 const SIZE_GROUPS: Array<{ label: string; kind: KitUsage['kind'] }> = [
-  { label: 'Cube with the tile', kind: 'tile' },
-  { label: 'Cube without the tile', kind: 'cube' },
+  { label: 'Brand mark with a tile', kind: 'tile' },
+  { label: 'Brand mark without a tile', kind: 'cube' },
   { label: 'Lockups', kind: 'lockup' },
   { label: 'Wordmark', kind: 'wordmark' },
 ];
@@ -81,18 +81,18 @@ export function LogoClearSpace() {
       {[
         {
           entry: tile,
-          title: 'With the tile',
-          rule: 'The space starts at the tile’s edge.',
+          title: 'With a tile',
+          rule: 'Clear space starts at a tile’s edge.',
         },
         {
           entry: cube,
-          title: 'Without the tile',
-          rule: 'The space starts at the cube’s outermost points.',
+          title: 'Without a tile',
+          rule: 'Clear space starts at the outermost points.',
         },
         {
           entry: lockup,
           title: 'Lockups',
-          rule: 'The space surrounds the cube and the name together.',
+          rule: 'Clear space surrounds a brand mark and name together.',
           wide: true,
         },
       ].map(({ entry, title, rule, wide }) => (

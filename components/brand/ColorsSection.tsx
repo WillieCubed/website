@@ -7,7 +7,7 @@ const BASIS = [
   },
   {
     title: 'Additions',
-    text: 'Status colors, six chart colors, and the three faces of the cube.',
+    text: 'Status colors, six chart colors, and the three faces of the WillieCubed brand mark.',
   },
   {
     title: 'Used for',

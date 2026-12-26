@@ -14,19 +14,19 @@ downloads from `/brand`.
 
 ### Geometry and clear space
 
-A lockup combines the cube and a name into one supplied drawing. The empty
-space around any finished logo is measured in one unit: _x_ is the drawn width
-of one side face of the cube, 42.9% of the cube's drawn height. Someone placing
-a logo can measure that unit on the artwork itself.
+A lockup combines a brand mark and a name into one supplied drawing. The empty
+space around any finished file is measured in one unit: _x_ is the drawn width
+of one side face, 42.9% of a brand mark's drawn height. Someone placing a file
+can measure that unit on the artwork itself.
 
-In the generator, `CLEAR_SPACE` is computed from the cube's own geometry, and
-`GAP` sets the space between the cube and name in a lockup. These “Usage rules”
-constants sit beside the geometry they measure, so a change to the cube updates
+In the generator, `CLEAR_SPACE` is computed from the brand mark's own geometry, and
+`GAP` sets the space between a mark and name in a lockup. These “Usage rules”
+constants sit beside the geometry they measure, so a change to the geometry updates
 both the drawing and its instructions.
 
-Every logo file is trimmed to its drawing. Measure clear space outward from
+Every file is trimmed to its drawing. Measure clear space outward from
 the file's edge on all four sides; there is no invisible padding in the file
-that already satisfies the rule. Cube-only files use the same crop as
+that already satisfies the rule. Files without a tile use the same crop as
 [`components/brand/Mark.tsx`](../../../components/brand/Mark.tsx), keeping the
 site's rendered mark and the downloadable mark aligned.
 
@@ -34,28 +34,28 @@ site's rendered mark and the downloadable mark aligned.
 
 `SMALL_MAX_PX` defines the height at or below which a mark uses its `-small`
 cut. The current threshold is 48px. Those cuts widen the gaps between faces so
-the cube remains legible at small sizes. The favicon, ICO, 48px manifest icon,
+brand marks remain legible at small sizes. The favicon, ICO, 48px manifest icon,
 and Android mdpi icon use the same constant; updating the threshold therefore
 changes both the rule and the files selected for those uses.
 
 `MIN_SIZE` holds the smallest screen and print heights for each kind of file.
 These values measure the file's height in pixels or millimeters. Read the
 specific asset's generated `minSize` entry rather than borrowing a value from
-another kind of mark. Lockups and the wordmark have no small cut, so their
+another kind of mark. Lockups and wordmarks have no small cut, so their
 minimum sizes remain the constraint.
 
 ### Selection and prohibited treatments
 
 `SELECTION`, `PROHIBITED`, and `EXCEPTIONS` generate “Choosing a version,”
 “What to avoid,” and the platform-file exception. Use a name lockup when
-introducing Willie to someone who may not recognize the cube, a WillieCubed
-lockup when crediting work made under that name, and a wordmark when the cube
-is already nearby. Choose the provided light, dark, or one-color variant for
+introducing Willie to someone who may not recognize a brand mark, a WillieCubed
+lockup when crediting work made under that name, and a wordmark when a brand
+mark is already nearby. Choose the provided light, dark, or one-color variant for
 the placement rather than recoloring an asset.
 
 Use the supplied drawings without rotating, stretching, skewing, redrawing,
-rearranging, or adding effects. The cube's angles make it read as a cube;
-changing them alters the mark rather than fitting it into a layout. The
+rearranging, or adding effects. Their angles make them read as a cube;
+changing those alters a mark rather than fitting it into a layout. The
 provided variants solve placement problems without changing that geometry.
 For a photograph or a one-ink print, choose the one-color version rather than
 recoloring faces or adding an outline. Keep the supplied type and face order.
@@ -173,7 +173,7 @@ will make with them. The same rules then apply to anything built in the
 brand. Instructions about when to use the brand belong wherever that work is
 set up, not in the brief.
 
-### Rebuilding the logo kit
+### Rebuilding the brand kit
 
 `pnpm brand:build` also writes the `public/brand/` files above and puts them,
 with `DESIGN.md` and the example pages, in `williecubed-brand.zip`.
@@ -183,14 +183,14 @@ the brand page prints.
 
 ## The site's own exception
 
-The cube on willie.page's footer shifts between one color and the full-color
+The brand mark in willie.page's footer shifts between one color and the full-color
 mark on hover, focus, and activation. The implementation lives in
 [`components/site/FooterLockup.tsx`](../../../components/site/FooterLockup.tsx).
 Its color change belongs to that object's interactive state on the personal
 site.
 
 Keep this exception here, outside `/brand` and the generated guidelines. A
-visitor downloading a logo needs a rule for placing the supplied asset, and
+visitor downloading a file needs a rule for placing the supplied asset, and
 must not infer that the footer grants general permission to recolor the faces.
 The exception does not alter the geometry or the selection rules for other
 uses.
@@ -201,9 +201,9 @@ The Apple renders in `public/brand/apple/` come from the local Xcode's Icon
 Composer tooling. A newer Xcode can therefore change those outputs even when
 the source is unchanged. Review generated differences with that dependency in
 mind instead of assuming every changed render reflects an intentional edit to
-the logo.
+the artwork.
 
 Prefer the newer renders because they match what current Apple platforms draw.
 Name the Xcode or Icon Composer change in the commit that ships them, so someone
 reviewing the generated files can understand why they changed without searching
-for a nonexistent logo edit.
+for a nonexistent artwork edit.

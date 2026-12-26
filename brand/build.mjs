@@ -350,8 +350,8 @@ const MARKS = {
     small: mark.tile(true),
     kind: 'tile',
     background: 'any',
-    label: 'The cube',
-    note: 'Default. Use wherever the mark stands alone.',
+    label: 'Default',
+    note: 'For any place a brand mark stands alone.',
   },
   'williecubed-mark-square': {
     svg: mark.square(),
@@ -365,16 +365,16 @@ const MARKS = {
     small: mark.cube(ON_LIGHT, true),
     kind: 'cube',
     background: 'light',
-    label: 'Cube on light',
-    note: 'For light backgrounds without the tile.',
+    label: 'Without a tile, on light',
+    note: 'For light backgrounds that a tile would clash with.',
   },
   'williecubed-cube-on-dark': {
     svg: mark.cube(ON_DARK),
     small: mark.cube(ON_DARK, true),
     kind: 'cube',
     background: 'dark',
-    label: 'Cube on dark',
-    note: 'For dark backgrounds without the tile.',
+    label: 'Without a tile, on dark',
+    note: 'For dark backgrounds that a tile would clash with.',
     dark: true,
   },
   'williecubed-cube-black': {
@@ -418,9 +418,10 @@ for (const [name, m] of Object.entries(MARKS)) {
 }
 
 // Lockups and wordmark
-const WORDMARK_NOTE = 'The name alone, for when the cube is already nearby.';
+const WORDMARK_NOTE = 'A name alone, for when a brand mark is already nearby.';
 const HANDLE_NOTE = 'For projects I make as WillieCubed.';
-const NAME_NOTE = 'For introducing me to people who might not know the cube.';
+const NAME_NOTE =
+  'For introducing me to people who might not know my brand mark.';
 const LOCKUPS = {
   'williecubed-wordmark-ink': {
     ...wordmark(C.ink),
@@ -932,7 +933,7 @@ const SELECTION = [
     note: 'Use the platform files in web/, apple/, android/, and social/. They follow each platform’s template, so leave their artwork as it is.',
   },
   {
-    when: 'Introducing me to people who might not know the cube',
+    when: 'Introducing me to people who might not know my brand mark',
     use: ['willie-chalmers-iii-lockup-ink', 'willie-chalmers-iii-lockup-paper'],
   },
   {
@@ -940,15 +941,15 @@ const SELECTION = [
     use: ['williecubed-lockup-ink', 'williecubed-lockup-paper'],
   },
   {
-    when: 'Naming WillieCubed where the cube is already nearby',
+    when: 'Naming WillieCubed where a brand mark is already nearby',
     use: ['williecubed-wordmark-ink', 'williecubed-wordmark-paper'],
   },
   {
-    when: 'Showing the cube on its own',
+    when: 'Showing a brand mark on its own',
     use: ['williecubed-mark'],
   },
   {
-    when: 'Placing the cube where the tile would clash with the background',
+    when: 'Placing a brand mark where a tile would clash with its background',
     use: ['williecubed-cube-on-light', 'williecubed-cube-on-dark'],
   },
   {
@@ -958,7 +959,7 @@ const SELECTION = [
   {
     when: `Showing a mark at ${SMALL_MAX_PX}px tall or smaller`,
     use: [],
-    note: 'Use that file’s small version, whose name ends in -small. Its wider gaps keep the faces apart. Lockups and the wordmark have no small version, so keep them at or above their minimum size.',
+    note: 'Use that file’s small version, whose name ends in -small. Its wider gaps keep the faces apart. Lockups and wordmarks have no small version, so keep them at or above their minimum size.',
   },
 ];
 
@@ -966,43 +967,43 @@ const SELECTION = [
 const PROHIBITED = [
   {
     id: 'rotate',
-    rule: 'Don’t rotate or tilt the logo.',
-    why: 'The cube’s angles are what make it read as a cube.',
+    rule: 'Don’t rotate or tilt brand marks.',
+    why: 'Their angles are what make them read as a cube.',
   },
   {
     id: 'stretch',
-    rule: 'Don’t stretch, squash, or skew it.',
-    why: 'Scale it evenly, from a corner.',
+    rule: 'Don’t stretch, squash, or skew brand marks.',
+    why: 'Scale them evenly, from a corner.',
   },
   {
     id: 'recolor',
-    rule: 'Don’t recolor the faces or change their order.',
+    rule: 'Don’t recolor faces or change their order.',
     why: 'Use a one-color version when you need a single color.',
   },
   {
     id: 'effects',
     rule: 'Don’t add shadows, glows, outlines, gradients, or bevels.',
-    why: 'The logo is flat on purpose.',
+    why: 'Brand marks are flat on purpose.',
   },
   {
     id: 'crowd',
-    rule: 'Don’t put text or other graphics inside the clear space.',
+    rule: 'Don’t put text or other graphics inside clear space.',
     why: 'Leave x clear on every side.',
   },
   {
     id: 'too-small',
-    rule: `Don’t use a regular version at ${SMALL_MAX_PX}px or smaller.`,
-    why: 'Its gaps close up. Use its small version instead.',
+    rule: `Don’t use regular versions at ${SMALL_MAX_PX}px or smaller.`,
+    why: 'Their gaps close up. Use small versions instead.',
   },
   {
     id: 'rebuild',
-    rule: 'Don’t redraw the cube, rearrange a lockup, or set my name in another typeface.',
-    why: 'Use the files as they are.',
+    rule: 'Don’t redraw brand marks, rearrange lockups, or set my name in another typeface.',
+    why: 'Use brand files as they are.',
   },
 ];
 
 const EXCEPTIONS = [
-  'Platform icon files in web/, apple/, android/, and social/ follow each platform’s own template. Clear space and minimum sizes apply to the logo files in mark/ and lockups/.',
+  'Platform icon files in web/, apple/, android/, and social/ follow each platform’s own template. Clear space and minimum sizes apply to the files in mark/ and lockups/.',
 ];
 
 const ENTRIES = {
@@ -1033,7 +1034,7 @@ const markFiles = (base, sizes) => ({
     sizes.map((s) => [s, siteUrl(`mark/png/${base}-${s}.png`)])
   ),
 });
-const CLEAR_SPACE_RULE = `x is the width of one side face of the cube, which is ${Number((CLEAR_SPACE * 100).toFixed(1))}% of the cube’s drawn height. Every file ends where its drawing ends, so leave x clear outside the file’s edge on all four sides.`;
+const CLEAR_SPACE_RULE = `x is the width of one side face, which is ${Number((CLEAR_SPACE * 100).toFixed(1))}% of a brand mark’s drawn height. Files end where their drawing ends, so leave x clear outside a file’s edge on all four sides.`;
 const SMALL_RULE = `At ${SMALL_MAX_PX}px tall or smaller, use a mark’s -small version, whose gaps are wider so the faces stay apart. Above ${SMALL_MAX_PX}px, use the regular version.`;
 
 const guidelines = {
@@ -1085,7 +1086,7 @@ const percent = (n) => `${Math.round(n * 1000) / 10}%`;
 const placeable = guidelines.files.filter((f) => !f.platformOnly);
 const guidelinesMd = [
   `# ${guidelines.name}`,
-  `The rules for using ${guidelines.owner}’s WillieCubed logo. The page is ${guidelines.source}; the same rules as JSON are at ${siteUrl('guidelines.json')}, and every file is in ${guidelines.kit}.`,
+  `The rules for using ${guidelines.owner}’s WillieCubed brand mark. The page is ${guidelines.source}; the same rules as JSON are at ${siteUrl('guidelines.json')}, and every file is in ${guidelines.kit}.`,
   '## Clear space',
   CLEAR_SPACE_RULE,
   '| File | x, as a share of the file’s width | x, as a share of its height |\n| --- | --- | --- |\n' +

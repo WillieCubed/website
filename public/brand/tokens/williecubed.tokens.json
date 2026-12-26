@@ -591,17 +591,17 @@
       "brand-cube-top": {
         "$type": "color",
         "$value": "{color.palette.green-79}",
-        "$description": "A face of the cube mark."
+        "$description": "A face of the WillieCubed brand mark."
       },
       "brand-cube-left": {
         "$type": "color",
         "$value": "{color.palette.green-42}",
-        "$description": "A face of the cube mark."
+        "$description": "A face of the WillieCubed brand mark."
       },
       "brand-cube-right": {
         "$type": "color",
         "$value": "{color.palette.ink-13}",
-        "$description": "A face of the cube mark."
+        "$description": "A face of the WillieCubed brand mark."
       }
     },
     "dark": {
@@ -838,17 +838,17 @@
       "brand-cube-top": {
         "$type": "color",
         "$value": "{color.palette.paper-96}",
-        "$description": "A face of the cube mark."
+        "$description": "A face of the WillieCubed brand mark."
       },
       "brand-cube-left": {
         "$type": "color",
         "$value": "{color.palette.green-79}",
-        "$description": "A face of the cube mark."
+        "$description": "A face of the WillieCubed brand mark."
       },
       "brand-cube-right": {
         "$type": "color",
         "$value": "{color.palette.green-42}",
-        "$description": "A face of the cube mark."
+        "$description": "A face of the WillieCubed brand mark."
       }
     }
   },

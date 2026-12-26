@@ -843,6 +843,11 @@
 .brand-days {
   height: 10.5rem;
 }
+.brand-days-name {
+  position: absolute;
+  inset: var(--spacing-md) 0 auto;
+  padding-inline: var(--spacing-lg);
+}
 .brand-days-bar {
   position: absolute;
   inset-block-start: var(--spacing-md);
@@ -851,34 +856,45 @@
   display: flex;
   gap: var(--spacing-lg);
   padding-inline: var(--spacing-md) var(--spacing-lg);
-  /* The day's name slides under the arrows, which stay in place. */
+  /* In the wrong way, the day's name slides under the arrows. */
   background: var(--scene-surface-container-lowest);
 }
 .brand-days-page {
   position: absolute;
-  inset: var(--spacing-md) 0 auto;
+  inset: calc(var(--spacing-md) + 1lh + var(--spacing-sm)) 0 auto;
   display: grid;
   gap: var(--spacing-sm);
   padding-inline: var(--spacing-lg);
-  transition:
-    translate var(--demo-duration) var(--demo-easing),
-    opacity var(--demo-duration) var(--demo-easing);
 }
-[data-side='do'] .brand-days-page:last-child {
+.brand-days-page,
+[data-side='dont'] .brand-days-name {
+  transition: translate var(--demo-duration) var(--demo-easing);
+}
+.brand-days-page:last-child,
+[data-side='dont'] .brand-days-name:nth-child(2) {
   translate: 100%;
 }
-[data-on] > [data-side='do'] .brand-days-page:nth-child(2) {
+[data-on] .brand-days-page:nth-last-child(2),
+[data-on] > [data-side='dont'] .brand-days-name:first-child {
   translate: -100%;
 }
-[data-on] > [data-side='do'] .brand-days-page:last-child {
+[data-on] .brand-days-page:last-child,
+[data-on] > [data-side='dont'] .brand-days-name:nth-child(2) {
   translate: 0;
 }
-[data-side='dont'] .brand-days-page:last-child,
-[data-on] > [data-side='dont'] .brand-days-page:nth-child(2) {
-  opacity: 0;
+/* One name fades out before the other fades in, so they never overlap. */
+[data-side='do'] .brand-days-name {
+  --name-fade: calc(var(--demo-duration) / 2);
+  transition: opacity var(--name-fade) var(--demo-easing) var(--name-fade);
 }
-[data-on] > [data-side='dont'] .brand-days-page:last-child {
+[data-side='do'] .brand-days-name:nth-child(2),
+[data-on] > [data-side='do'] .brand-days-name:first-child {
+  opacity: 0;
+  transition-delay: 0s;
+}
+[data-on] > [data-side='do'] .brand-days-name:nth-child(2) {
   opacity: 1;
+  transition-delay: var(--name-fade);
 }
 
 .brand-menu,

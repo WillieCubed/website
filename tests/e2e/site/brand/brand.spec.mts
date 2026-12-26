@@ -139,7 +139,7 @@ test('brand downloads, navigation, and disclosures work', async ({ page }) => {
   }
 
   const mark = page.locator('figure').filter({
-    has: page.getByRole('heading', { name: 'The cube', exact: true }),
+    has: page.getByRole('heading', { name: 'Default', exact: true }),
   });
   await expect(
     mark.getByRole('link', { name: 'Download PNG', exact: true })
@@ -235,7 +235,7 @@ test('logo usage is drawn and listed from the kit', async ({ page }) => {
   await expect(usage.locator('.brand-clear-space')).toHaveCount(3);
   await expect(usage.locator('.brand-clear-space > span')).toHaveCount(3 * 4);
   await expect(usage.locator('#clear-space ~ p').first()).toContainText(
-    'the width of one side face of the cube'
+    'the width of one side face'
   );
   const avoid = usage.locator('.brand-avoid > li');
   await expect(avoid).toHaveCount(kit.usage.prohibited.length);
@@ -484,16 +484,25 @@ test('every section is listed, links to itself, and copies its address', async (
   );
 });
 
-test('motion examples stay still until played', async ({ page }) => {
+test('motion examples loop on screen until paused', async ({ page }) => {
   await page.goto('/brand/motion');
   const stage = page
     .locator('[data-kind="transition"] > .brand-motion-drawing')
     .first();
+  // Off screen, nothing runs.
   await expect(stage).not.toHaveAttribute('data-on');
-  await page
-    .getByRole('button', { name: 'Play Transition', exact: true })
-    .click();
+  await stage.scrollIntoViewIfNeeded();
   await expect(stage).toHaveAttribute('data-on', 'true');
+  await expect(stage).not.toHaveAttribute('data-on');
+  await expect(stage).toHaveAttribute('data-on', 'true');
+  await page
+    .getByRole('button', { name: 'Pause Transition', exact: true })
+    .click();
+  await page.waitForTimeout(2000);
+  await expect(stage).toHaveAttribute('data-on', 'true');
+  await expect(
+    page.getByRole('button', { name: 'Play Transition', exact: true })
+  ).toBeVisible();
   const days = page.getByRole('group', { name: 'Service day' });
   await days.getByRole('button', { name: 'Sunday', exact: true }).click();
   await expect(
@@ -578,20 +587,18 @@ test('stable examples hold their layout and unstable ones move', async ({
         const box = el.getBoundingClientRect();
         return [box.left - stage.left, box.top - stage.top].map(Math.round);
       });
+    const drawing = figure.locator('.brand-motion-drawing');
+    await figure.scrollIntoViewIfNeeded();
+    // Each example loops, so compare its rest state with its changed state.
+    await expect(drawing).toHaveAttribute('data-turned', 'true');
     const before = await position();
-    await figure.getByRole('button').click();
-    await expect(figure.locator('.brand-motion-drawing')).toHaveAttribute(
-      'data-on',
-      'true'
-    );
+    await expect(drawing).toHaveAttribute('data-on', 'true');
     if (verdict === 'do') expect(await position()).toEqual(before);
-    else expect(await position()).not.toEqual(before);
+    else await expect.poll(position).not.toEqual(before);
   }
 });
 
-test('transition examples run, and the undo example turns around', async ({
-  page,
-}) => {
+test('transition examples each run and turn around', async ({ page }) => {
   await page.goto('/brand/motion');
   const figures = page
     .locator('figure')
@@ -599,19 +606,69 @@ test('transition examples run, and the undo example turns around', async ({
   await expect(figures).toHaveCount(14);
   for (const figure of await figures.all()) {
     const drawing = figure.locator('.brand-motion-drawing');
-    const scene = await figure
-      .locator('.brand-transition')
-      .getAttribute('data-scene');
-    await figure.getByRole('button').click();
-    if (scene === 'reverse') {
-      await expect(drawing).toHaveAttribute('data-turned', 'true');
-      await expect(drawing).not.toHaveAttribute('data-on');
-    } else {
-      await expect(drawing).toHaveAttribute('data-on', 'true');
-      // The entrance comes to rest by itself, so Play can run it again.
-      if (scene === 'entrance') {
-        await expect(drawing).not.toHaveAttribute('data-on');
+    await figure.scrollIntoViewIfNeeded();
+    await expect(drawing).toHaveAttribute('data-turned', 'true');
+  }
+});
+
+test('reduced motion keeps examples still until played', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/brand/motion');
+  const play = page.getByRole('button', { name: 'Play Shape', exact: true });
+  await play.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(1000);
+  await expect(
+    page.locator('[data-kind="shape"] > .brand-motion-drawing')
+  ).not.toHaveAttribute('data-on');
+});
+
+test('a link within a page scrolls smoothly', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+    await page.emulateMedia({ reducedMotion });
+    // Load it fresh: only the hash differs from where the last pass ended.
+    await page.goto('about:blank');
+    await page.goto('/brand/motion');
+    // The list marks a section once scripts are running.
+    await expect(page.locator('.brand-nav [aria-current]')).toHaveCount(1);
+    // Every position between the start and the section, as the page paints.
+    const steps = await page.evaluate(async () => {
+      const seen = new Set<number>();
+      document
+        .querySelector<HTMLAnchorElement>('.brand-nav a[href="#tokens"]')!
+        .click();
+      const until = performance.now() + 1500;
+      while (performance.now() < until) {
+        await new Promise(requestAnimationFrame);
+        seen.add(Math.round(scrollY));
       }
+      return seen.size;
+    });
+    if (reducedMotion === 'reduce') expect(steps).toBeLessThanOrEqual(2);
+    else expect(steps).toBeGreaterThan(5);
+    await expect(page.locator('#tokens')).toBeInViewport();
+  }
+});
+
+test('token graphs keep their height as they load', async ({ browser }) => {
+  test.slow();
+  for (const width of [1440, 768, 390, 360]) {
+    for (const path of ['colors', 'typography', 'motion']) {
+      const heights: number[] = [];
+      for (const javaScriptEnabled of [false, true]) {
+        const context = await browser.newContext({
+          javaScriptEnabled,
+          viewport: { width, height: 900 },
+        });
+        const page = await context.newPage();
+        await page.goto(`/brand/${path}`);
+        if (javaScriptEnabled)
+          await expect(page.locator('.react-flow__node').first()).toBeVisible();
+        const box = await page.locator('.brand-graph').first().boundingBox();
+        heights.push(Math.round(box!.height));
+        await context.close();
+      }
+      expect.soft(heights[1], `${path} at ${width}px`).toBe(heights[0]);
     }
   }
 });
@@ -630,6 +687,15 @@ test('the section list marks the section being read', async ({ page }) => {
   await page.locator('#key-colors').scrollIntoViewIfNeeded();
   await page.mouse.wheel(0, 400);
   await expect(list.locator('[aria-current]')).toHaveText('Key colors');
+  // Every row is tall enough to press, on one line, and in view when marked.
+  await page.setViewportSize({ width: 1200, height: 500 });
+  await page.goto('/brand/motion');
+  for (const link of await list.getByRole('link').all()) {
+    expect((await link.boundingBox())!.height).toBe(44);
+  }
+  await page.locator('#tokens').evaluate((el) => el.scrollIntoView());
+  await expect(list.locator('[aria-current]')).toHaveText('Tokens');
+  await expect(list.locator('[aria-current]')).toBeInViewport({ ratio: 1 });
 });
 
 /** Opens a graph menu from its trigger and presses one of its options. */

@@ -76,16 +76,16 @@ type StabilityKind = 'label' | 'picture' | 'error';
 
 const STABILITY_TEXT: Record<StabilityKind, Record<VerdictKind, string>> = {
   label: {
-    do: 'Size a button for its longest label. Its neighbor stays put.',
-    dont: 'Don’t let a new label push the button beside it.',
+    do: 'Size a control for its longest label, so the elements around it stay in place.',
+    dont: 'Don’t let a label change move other elements.',
   },
   picture: {
-    do: 'Hold the picture’s space while it loads.',
-    dont: 'Don’t let a picture push down what someone is reading.',
+    do: 'Reserve space for media while it loads.',
+    dont: 'Don’t let loading media push content down.',
   },
   error: {
-    do: 'Keep a line under the field for its error.',
-    dont: 'Don’t let an error move the button someone is about to press.',
+    do: 'Reserve space for messages that may appear.',
+    dont: 'Don’t let a message move controls. People can press the wrong one.',
   },
 };
 

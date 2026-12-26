@@ -18,7 +18,7 @@ export type TransitionKind =
   | 'bounce';
 
 interface TransitionScene {
-  /** What Play runs, for the button's accessible name. */
+  /** What the example shows, for the button's accessible name. */
   label: string;
   do: string;
   dont: string;
@@ -95,17 +95,21 @@ const HOME = (
 const SCENES: Record<TransitionKind, TransitionScene> = {
   neighbor: {
     label: 'next day',
-    do: 'Slide to the next day in the direction the person pressed. Going back slides the other way.',
-    dont: 'Don’t fade one day into another. The words overlap, and nothing shows which day came first.',
+    do: 'Slide the content that changes. Fade headings that stay in place to their new words.',
+    dont: 'Don’t move elements that both views share, like headings and controls.',
     drawing: (
       <span className="brand-window brand-days">
+        {DAYS.map(({ name }) => (
+          <strong key={name} className="brand-days-name">
+            {name}
+          </strong>
+        ))}
         <span className="brand-days-bar">
           <Icon name="arrow-left" size={18} />
           <Icon name="arrow-right" size={18} />
         </span>
         {DAYS.map(({ name, stops }) => (
           <span key={name} className="brand-days-page">
-            <strong>{name}</strong>
             {stops.map((stop) => (
               <ListRow key={stop.name} icon={stop.icon} name={stop.name}>
                 <span className="brand-list-end">{stop.time}</span>
@@ -118,14 +122,14 @@ const SCENES: Record<TransitionKind, TransitionScene> = {
   },
   menu: {
     label: 'menu',
-    do: 'Grow a menu out of the button that opens it, and close it back into the button.',
-    dont: 'Don’t bring a menu in from somewhere else. It hides which item it belongs to.',
+    do: 'Open menus, sheets, and dialogs from the control that triggers them, and close them back into it.',
+    dont: 'Don’t bring a surface in from an unrelated direction. It hides what the surface belongs to.',
     drawing: MENU_DRAWING,
   },
   remove: {
     label: 'removed item',
-    do: 'Move the rest of the list into the space.',
-    dont: 'Don’t let the list jump. It’s hard to tell which row left.',
+    do: 'When an item leaves, move the remaining items into its space.',
+    dont: 'Don’t let items jump to new positions. It’s hard to tell what changed.',
     drawing: (
       <span className="brand-window brand-remove">
         <ListRow icon="bus" name="Night bus">
@@ -147,8 +151,8 @@ const SCENES: Record<TransitionKind, TransitionScene> = {
   },
   reverse: {
     label: 'undo halfway',
-    do: 'Turn around from where the card is when someone presses Undo.',
-    dont: 'Don’t jump to the end and run back from there.',
+    do: 'When someone reverses a change partway, turn it around from its current position.',
+    dont: 'Don’t finish a change before reversing it.',
     drawing: (
       <span className="brand-motion-board">
         <span>To do</span>
@@ -162,8 +166,8 @@ const SCENES: Record<TransitionKind, TransitionScene> = {
   },
   entrance: {
     label: 'first visit',
-    do: 'Let the cube come together in the top bar while the page is ready to read.',
-    dont: 'Don’t cover the page with an animation. People came for what’s behind it.',
+    do: 'Play an entrance while content is already readable.',
+    dont: 'Don’t cover content with an entrance.',
     drawing: <span className="brand-window brand-entrance">{HOME}</span>,
     wrong: (
       <span className="brand-window brand-entrance">
@@ -177,8 +181,8 @@ const SCENES: Record<TransitionKind, TransitionScene> = {
   },
   loop: {
     label: 'loop',
-    do: 'Loop while something is happening. The bars move while the song plays and stop when it’s paused.',
-    dont: 'Don’t loop a button to get attention. It pulls the eye away from everything else.',
+    do: 'Loop to show ongoing activity, and stop when the activity stops.',
+    dont: 'Don’t loop an element to get attention. It distracts from the content.',
     drawing: (
       <span className="brand-window brand-songs">
         {SONGS.map((song, index) => (
@@ -201,11 +205,12 @@ const SCENES: Record<TransitionKind, TransitionScene> = {
         <span className="brand-songs-tickets">Get tickets</span>
       </span>
     ),
+    rest: { do: 3000, dont: 3000 },
   },
   bounce: {
     label: 'bounce',
-    do: 'Give a small reward a bounce, like a heart filling.',
-    dont: 'Don’t bounce a menu. People open it many times a day, and its words are hard to read until it settles.',
+    do: 'Use a small bounce to celebrate an action.',
+    dont: 'Don’t bounce elements people use often. Text is hard to read until it settles.',
     drawing: (
       <span className="brand-window brand-photo">
         <ScenePicture name="strip-night" eager />

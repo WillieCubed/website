@@ -14,7 +14,7 @@ export type SceneName =
 
 interface ScenePictureProps {
   name: SceneName;
-  /** Loads at once, for a picture that is hidden until Play is pressed. */
+  /** Loads at once, for a picture that is hidden when its example starts. */
   eager?: boolean;
 }
 

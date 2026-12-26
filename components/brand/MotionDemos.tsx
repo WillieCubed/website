@@ -6,6 +6,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
 } from 'react';
 
 import CopyValue from '@/components/brand/CopyValue';
@@ -26,21 +27,44 @@ const timingStyle = (timing: MotionTiming) =>
     '--demo-easing': timing.easing,
   }) as CSSProperties;
 
+const REDUCED = '(prefers-reduced-motion: reduce)';
+
+function useReducedMotion() {
+  return useSyncExternalStore(
+    (changed) => {
+      const media = matchMedia(REDUCED);
+      media.addEventListener('change', changed);
+      return () => media.removeEventListener('change', changed);
+    },
+    () => matchMedia(REDUCED).matches,
+    () => false
+  );
+}
+
+/** Milliseconds a finished change stays on screen before it runs back. */
+const HOLD = 1200;
+
+/** Milliseconds before an example first moves, once it is on screen. */
+const LEAD = 400;
+
 interface PlayStageProps {
-  /** What Play runs, for the button's accessible name. */
+  /** What the example shows, for the button's accessible name. */
   label: string;
   timing: MotionTiming;
   kind?: string;
-  /** Milliseconds before the change reverses by itself, for an example of undoing one. */
+  /**
+   * Milliseconds before the change runs back, for an example that is
+   * momentary or is interrupted. Otherwise it finishes and holds first.
+   */
   turnAfter?: number;
   /** The drawing. Its styles read `data-on` from the element around it. */
   children: ReactNode;
 }
 
 /**
- * A drawing with Play in the corner of its stage, as on a video. The drawing
- * stays still until Play is pressed, and each press runs the change the other
- * way.
+ * A drawing that runs its change forward and back in a loop while it is on
+ * screen, with a pause control in the corner as on a video. It starts paused
+ * for people who ask for reduced motion.
  */
 export function PlayStage({
   label,
@@ -49,26 +73,47 @@ export function PlayStage({
   turnAfter,
   children,
 }: PlayStageProps) {
+  const stage = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const [choice, setChoice] = useState<boolean | undefined>(undefined);
+  const [inView, setInView] = useState(false);
   const [on, setOn] = useState(false);
   const [turned, setTurned] = useState(false);
-  const turn = useRef<ReturnType<typeof setTimeout>>(undefined);
-  useEffect(() => () => clearTimeout(turn.current), []);
+  const playing = choice ?? !reduced;
+  const settled = parseFloat(timing.duration) + HOLD;
 
-  const play = () => {
-    if (turnAfter === undefined) {
-      setOn((value) => !value);
-      return;
-    }
-    clearTimeout(turn.current);
-    setOn(true);
-    turn.current = setTimeout(() => {
-      setOn(false);
-      setTurned(true);
-    }, turnAfter);
+  useEffect(() => {
+    if (!stage.current) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry?.isIntersecting ?? false),
+      { threshold: 0.5 }
+    );
+    observer.observe(stage.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!playing || !inView) return;
+    const wait = on ? (turnAfter ?? settled) : turned ? settled : LEAD;
+    const timer = setTimeout(() => {
+      setOn(!on);
+      if (on) setTurned(true);
+    }, wait);
+    return () => clearTimeout(timer);
+  }, [playing, inView, on, turned, turnAfter, settled]);
+
+  const toggle = () => {
+    // A momentary change has no finished state to rest in.
+    if (playing && turnAfter !== undefined) setOn(false);
+    setChoice(!playing);
   };
 
   return (
-    <div className="brand-preview brand-motion-stage" data-kind={kind}>
+    <div
+      ref={stage}
+      className="brand-preview brand-motion-stage"
+      data-kind={kind}
+    >
       <div
         className="brand-motion-drawing"
         data-on={on || undefined}
@@ -83,10 +128,12 @@ export function PlayStage({
         size="extra-small"
         iconOnly
         className="brand-motion-play"
-        onClick={play}
+        onClick={toggle}
       >
-        <Icon name="play" size={16} />
-        <span className="sr-only">Play {label}</span>
+        <Icon name={playing ? 'pause' : 'play'} size={16} />
+        <span className="sr-only">
+          {playing ? 'Pause' : 'Play'} {label}
+        </span>
       </Button>
     </div>
   );
@@ -172,7 +219,7 @@ function controlPoints(easing: string) {
 
 /**
  * One easing curve: its graph of progress over time, and a marker that
- * travels with that curve when Play is pressed.
+ * travels with that curve.
  */
 export function EasingDemo({ timing, title, use }: EasingDemoProps) {
   const { x1, y1, x2, y2 } = controlPoints(timing.easing);

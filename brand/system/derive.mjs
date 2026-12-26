@@ -89,7 +89,7 @@ export function roleRefs() {
     ...Object.fromEntries(
       Object.entries(cube).map(([k, [l, d]]) => [
         k,
-        [l, d, 'A face of the cube mark.'],
+        [l, d, 'A face of the WillieCubed brand mark.'],
       ])
     ),
   };

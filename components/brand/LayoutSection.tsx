@@ -38,14 +38,14 @@ function Example({ title, text, children }: ExampleProps) {
 const ANATOMY = [
   {
     part: 'Title',
-    text: 'Stretches to fill the row. Every other part is as wide as its content.',
+    text: 'Stretches to fill its row. Every other part is as wide as its content.',
   },
   {
     part: 'Secondary action',
     text: 'Closes its label, then moves into a menu.',
   },
   { part: 'Gap', text: 'Tightens before anything else changes.' },
-  { part: 'Main action', text: 'Always stays in the row.' },
+  { part: 'Main action', text: 'Always stays visible.' },
 ];
 
 interface MarkerProps {
@@ -99,7 +99,7 @@ export function RowExample() {
   return (
     <Example
       title="Actions in a row"
-      text="The row takes the first form that fits. Each icon keeps its size and place in the button while the label closes beside it."
+      text="Rows take the first form that fits. Icons keep their size and place in a button while its label closes."
     >
       <RowResize />
     </Example>
@@ -121,7 +121,7 @@ export function PanesExample() {
   return (
     <Example
       title="A list and its detail"
-      text="Both show while each can hold 30 characters. Below that, the list slides away and the open item stays."
+      text="Panes show together while each can hold 30 characters on a line. Below that, only an open item stays."
     >
       <PanesResize />
     </Example>
@@ -262,13 +262,13 @@ export function WrappingExamples() {
       <VerdictPair>
         <Verdict
           kind="do"
-          text="When buttons don’t fit side by side, give each one a full row."
+          text="Stack buttons at full width when they don’t fit side by side."
         >
           <Editor stacked />
         </Verdict>
         <Verdict
           kind="dont"
-          text="Don’t let one button fall onto a second line."
+          text="Don’t let buttons wrap onto a second line at uneven widths."
         >
           <Editor />
         </Verdict>
@@ -276,13 +276,13 @@ export function WrappingExamples() {
       <VerdictPair>
         <Verdict
           kind="do"
-          text="Let a row of filters scroll, and show part of the next one."
+          text="Let long rows of options scroll, and cut off the last visible one to show there are more."
         >
           <Arrivals />
         </Verdict>
         <Verdict
           kind="dont"
-          text="Don’t stack filters into lines that push the content down."
+          text="Don’t wrap options onto several lines. They push the content down."
         >
           <Arrivals wrapped />
         </Verdict>
@@ -290,13 +290,13 @@ export function WrappingExamples() {
       <VerdictPair>
         <Verdict
           kind="do"
-          text="Use a shorter date that stays on one line. The name takes the rest of the row."
+          text="Shorten dates, prices, and numbers so they stay on one line."
         >
           <Trips />
         </Verdict>
         <Verdict
           kind="dont"
-          text="Don’t break a date, a price, or a number across lines."
+          text="Don’t break dates, prices, or numbers across lines."
         >
           <Trips wrapped />
         </Verdict>
@@ -336,7 +336,10 @@ export function PlacementExamples() {
   return (
     <>
       <VerdictPair>
-        <Verdict kind="do" text="Put Change beside the photo it changes.">
+        <Verdict
+          kind="do"
+          text="Place a control beside the content it changes."
+        >
           <Drawing>
             <div className="brand-place">
               <span className="brand-place-row">
@@ -349,7 +352,7 @@ export function PlacementExamples() {
         </Verdict>
         <Verdict
           kind="dont"
-          text="Don’t put it after other fields, where it looks like it changes them too."
+          text="Don’t separate a control from its content. It’s unclear what it changes."
         >
           <Drawing>
             <div className="brand-place">
@@ -361,7 +364,7 @@ export function PlacementExamples() {
         </Verdict>
       </VerdictPair>
       <VerdictPair>
-        <Verdict kind="do" text="Give each item in a list its own control.">
+        <Verdict kind="do" text="Give each item its own controls.">
           <Drawing>
             <div className="brand-place">
               {alerts.map(({ icon, name }) => (
@@ -377,7 +380,7 @@ export function PlacementExamples() {
         </Verdict>
         <Verdict
           kind="dont"
-          text="Don’t collect the controls in one place, away from their items."
+          text="Don’t group controls away from the items they change."
         >
           <Drawing>
             <div className="brand-place">
@@ -402,12 +405,12 @@ const TEXT_SIZES = [
   {
     scale: 1,
     title: 'Text at 100%',
-    text: 'The row at the browser’s normal text size.',
+    text: 'A row at normal text size.',
   },
   {
     scale: 2,
     title: 'Text at 200%',
-    text: 'The same container. Larger text needs more room, so the labels close.',
+    text: 'The same container width. Larger text needs more room, so labels close.',
   },
 ];
 

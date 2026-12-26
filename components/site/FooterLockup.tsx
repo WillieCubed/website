@@ -95,7 +95,7 @@ export default function FooterLockup({ name }: FooterLockupProps) {
           ref={markButton}
           type="button"
           className="site-footer__mark-button site-control"
-          aria-label="Toggle cube color"
+          aria-label="Toggle brand mark color"
           aria-pressed={colorPinned}
           aria-haspopup="menu"
           aria-expanded={menuOpen}
@@ -250,7 +250,7 @@ function CubeMenu({
       id={id}
       popover="manual"
       role="menu"
-      aria-label="Cube actions"
+      aria-label="Brand mark actions"
       className="site-popover cube-context-popover"
       onToggle={(event) => onOpenChange(event.newState === 'open')}
       onKeyDown={(event) => navigateMenu(event, closeMenu)}

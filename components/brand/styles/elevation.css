@@ -152,12 +152,17 @@
   --control-fill: var(--color-card);
 }
 /* All four choices fit at any width, so none is hidden past the edge. The
-   desktop group was 1.5px short in CI's fonts and scrolled sideways. */
+   desktop group was 1.5px short in CI's fonts and scrolled sideways, so the
+   buttons take equal columns that can shrink. */
 .brand-shadow-choices .brand-shadow-steps {
   width: 100%;
 }
+.brand-shadow-steps.site-choices {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
 .brand-shadow-steps.site-choices > button {
-  flex: 1 0 auto;
   padding-inline: var(--spacing-xs);
 }
 .brand-page .brand-shadow-choices p {

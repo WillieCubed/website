@@ -248,19 +248,14 @@
   max-width: 100%;
   overflow-x: auto;
 }
-.brand-page :is(.brand-asset, .brand-files) .brand-downloads a {
-  --control-fill: var(--color-card);
-  --control-ink: var(--color-ink);
-  --control-rest-radius: 24px;
-  --control-border: 1px solid var(--color-outline-variant);
-  gap: var(--spacing-inline);
-  padding: var(--spacing-md) 20px;
-  font-size: 13px;
-  font-weight: 600;
+/* The caption shares the button's own fill, so a button on it takes the
+   card's. */
+.brand-page .brand-asset .site-button-outlined {
+  --button-fill: var(--color-card);
 }
 .brand-size {
   color: var(--color-muted);
-  font: 400 11px/1 var(--font-mono);
+  font: 400 var(--text-label-small) / 1 var(--font-mono);
   transition:
     color var(--control-effects-duration) var(--control-effects-ease),
     opacity var(--control-effects-duration) var(--control-effects-ease);
@@ -271,13 +266,6 @@
 }
 .brand-page .brand-intro .brand-downloads {
   margin-top: 16px;
-}
-.brand-intro .brand-downloads a {
-  gap: var(--spacing-inline);
-  padding: var(--spacing-md) 20px;
-  --control-fill: var(--color-accent);
-  --control-ink: var(--color-on-primary);
-  font-size: 15px;
 }
 .brand-intro .brand-downloads .brand-size {
   color: inherit;
@@ -381,11 +369,4 @@
 .brand-page section,
 .brand-page h2 {
   scroll-margin-top: 100px;
-}
-.brand-page summary {
-  --control-ink: var(--color-ink);
-  --control-rest-radius: 8px;
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
 }

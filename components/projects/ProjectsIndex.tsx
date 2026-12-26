@@ -63,7 +63,7 @@ function CardGrid({ cards }: CardGridProps) {
           <SiteLink
             href={card.href}
             preview={false}
-            className={`projects-card${card.image ? '' : ' projects-card-text'}`}
+            className={`projects-card tinted-shadow${card.image ? '' : ' projects-card-text'}`}
             style={schemeStyleFromHex(card.brand)}
           >
             {card.image && (

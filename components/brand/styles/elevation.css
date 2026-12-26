@@ -148,30 +148,23 @@
   gap: var(--spacing-md);
   padding: var(--spacing-lg);
 }
-.brand-page .brand-shadow-choices .brand-table-groups {
-  width: max-content;
-  margin: 0;
-  padding: 0;
-}
-.brand-shadow-choices .brand-table-groups button {
-  min-height: 44px;
+.brand-shadow-steps.site-choices > button:not([aria-pressed='true']) {
+  --control-fill: var(--color-card);
 }
 @media (max-width: 599px) {
   /* All four choices fit a phone, so none is hidden past the edge. */
-  .brand-page .brand-shadow-choices .brand-table-groups {
+  .brand-shadow-steps {
     width: 100%;
   }
-  .brand-shadow-choices .brand-table-groups button {
+  .brand-shadow-steps.site-choices > button {
     flex: 1 0 auto;
-    justify-content: center;
     padding-inline: var(--spacing-xs);
-    font-size: var(--text-label-medium);
   }
 }
 .brand-page .brand-shadow-choices p {
   margin: 0;
 }
-.brand-shadow-choices > :not(p, .brand-table-groups) {
+.brand-shadow-choices > :not(p, .site-choices) {
   font-size: var(--text-label-large);
 }
 .brand-elevation-scene[data-scrim]::before {

@@ -27,7 +27,7 @@ test('brand actions keep separate focus and press states with usable targets', a
   await action.scrollIntoViewIfNeeded();
   await action.focus();
   await expect(action).toHaveCSS('outline-width', '3px');
-  await expect(action).toHaveCSS('border-radius', '24px');
+  await expect(action).toHaveCSS('border-radius', '20px');
   const before = (await action.boundingBox())!;
   expect(before.width).toBeGreaterThanOrEqual(48);
   expect(before.height).toBeGreaterThanOrEqual(48);
@@ -198,20 +198,16 @@ test('brand navigation surfaces appear only after scrolling', async ({
 
   await expect(crumbs).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
   await expect(search).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
-  await expect(crumbs).toHaveCSS('box-shadow', 'none');
-  await expect(search).toHaveCSS('box-shadow', 'none');
 
   await page.evaluate(() => window.scrollTo(0, 600));
   await expect(header).toHaveAttribute('data-scrolled', '');
-  await expect(crumbs).not.toHaveCSS('box-shadow', 'none');
-  await expect(search).not.toHaveCSS('box-shadow', 'none');
+  await expect(crumbs).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await expect(search).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 
   await page.evaluate(() => window.scrollTo(0, 0));
   await expect(header).not.toHaveAttribute('data-scrolled', '');
   await expect(crumbs).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
   await expect(search).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
-  await expect(crumbs).toHaveCSS('box-shadow', 'none');
-  await expect(search).toHaveCSS('box-shadow', 'none');
 });
 
 test('brand format popovers move focus into their links and restore it', async ({
@@ -844,4 +840,25 @@ test('a surface is chosen from buttons, not read from a long list', async ({
       () => document.documentElement.scrollWidth <= innerWidth
     )
   ).toBe(true);
+});
+
+test('pressing anywhere in a table cell copies its value', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        writeText: async (value: string) => {
+          document.documentElement.dataset.copied = value;
+        },
+      },
+    });
+  });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/brand/typography');
+  const cell = page.locator('.brand-table tbody th').first();
+  const box = (await cell.boundingBox())!;
+  await cell.click({ position: { x: box.width - 6, y: box.height - 6 } });
+  await expect(page.locator('html')).toHaveAttribute(
+    'data-copied',
+    (await cell.locator('code').textContent())!
+  );
 });

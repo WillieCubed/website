@@ -88,7 +88,10 @@ function PartMilestones({ part }: PartMilestonesProps) {
   return (
     <aside className="grid content-start gap-6">
       {part.milestones.length > 0 && (
-        <section className="act-card rounded-2xl p-4" aria-label="Milestones">
+        <section
+          className="act-card tinted-shadow rounded-2xl p-4"
+          aria-label="Milestones"
+        >
           <ol className="grid list-none gap-3 p-0">
             {part.milestones.map((m) => (
               <li key={m.id} className="grid gap-related">

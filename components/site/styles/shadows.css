@@ -1,0 +1,23 @@
+/* A picture or card can color its own soft shadow by setting --shadow-tint to
+   a color. The size stays the same. On a dark page the tint is darkened, so it
+   reads as a shadow and not as a glow. Shadows resolve where they are
+   declared, so this declares them again on the element that has the tint. */
+:is(.tinted-shadow, [data-branded]) {
+  --shadow-soft-color: light-dark(
+    color-mix(
+      in srgb,
+      var(--shadow-tint, var(--shadow-soft-color-light)) 50%,
+      transparent
+    ),
+    color-mix(
+      in srgb,
+      color-mix(in srgb, var(--shadow-tint, transparent) 30%, black) 60%,
+      transparent
+    )
+  );
+  --shadow-1:
+    var(--shadow-1-near) var(--shadow-near-color),
+    var(--shadow-1-soft) var(--shadow-soft-color);
+  --card-container-hovered-shadow: var(--shadow-1);
+  --cover-container-shadow: var(--shadow-1);
+}

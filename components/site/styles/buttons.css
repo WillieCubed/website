@@ -81,6 +81,28 @@
     transition: none;
   }
 }
+/* Connected buttons: tight corners inside, round ones at the two ends. */
+.site-button-group {
+  --group-inner-radius: var(--radius-lg);
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--control-group-gap);
+}
+.site-button-group[data-size='extra-small'] {
+  --group-inner-radius: var(--radius-sm);
+}
+.site-button-group > .site-control.site-control {
+  --group-outer-radius: calc(var(--control-container-size) / 2);
+  --control-rest-radius: var(--group-inner-radius);
+}
+.site-button-group > .site-control.site-control:first-child {
+  --control-rest-radius: var(--group-outer-radius) var(--group-inner-radius)
+    var(--group-inner-radius) var(--group-outer-radius);
+}
+.site-button-group > .site-control.site-control:last-child {
+  --control-rest-radius: var(--group-inner-radius) var(--group-outer-radius)
+    var(--group-outer-radius) var(--group-inner-radius);
+}
 .site-button > svg {
   display: block;
   flex: none;
@@ -138,4 +160,7 @@
 .site-button > .site-control__surface > svg {
   display: block;
   flex: none;
+}
+.site-button-group > .site-control > .site-control__surface {
+  width: 100%;
 }

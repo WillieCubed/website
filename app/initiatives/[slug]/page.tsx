@@ -183,7 +183,10 @@ export default async function InitiativePage(
           >
             <ul className="grid list-none gap-3 p-0">
               {children.map((child) => (
-                <li key={child.slug} className="act-card rounded-2xl p-4">
+                <li
+                  key={child.slug}
+                  className="act-card tinted-shadow rounded-2xl p-4"
+                >
                   <SiteLink
                     href={child.href}
                     className="text-title-medium text-ink hover:underline"

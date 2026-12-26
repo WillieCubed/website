@@ -154,9 +154,9 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .projects-card:hover {
-    translate: 0 -3px;
-    box-shadow: 0 12px 28px -16px
-      color-mix(in srgb, var(--b-primary, var(--color-ink)) 40%, transparent);
+    --shadow-tint: var(--b-primary);
+    translate: 0 -2px;
+    box-shadow: var(--card-container-hovered-shadow);
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 import Icon from '@/components/icons/Icon';
+import Button from '@/components/site/Button';
 
 import { useHydrated } from '@/lib/dom/hydrated';
 
@@ -32,18 +33,17 @@ export default function CopyHex({ name, value }: CopyHexProps) {
     <div className="brand-copy">
       <div>
         <code>{value}</code>
-        <button
+        <Button
           type="button"
-          className="site-control"
-          data-control-size="extra-small"
+          variant="quiet"
+          iconOnly
+          size="extra-small"
           disabled={!hydrated}
           aria-label={`Copy ${name} hex value`}
           onClick={copy}
         >
-          <span className="site-control__surface">
-            <Icon name="copy" size={16} />
-          </span>
-        </button>
+          <Icon name="copy" size={16} />
+        </Button>
       </div>
       <span role="status">{status}</span>
     </div>

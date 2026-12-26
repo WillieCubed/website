@@ -25,7 +25,7 @@ export function CurfewScene({ picture, loading }: CurfewSceneProps) {
           />
         </svg>
       </div>
-      <div className="curfew-window" data-media="">
+      <div className="curfew-window tinted-shadow" data-media="">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={picture.src}

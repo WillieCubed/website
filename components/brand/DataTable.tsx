@@ -4,6 +4,8 @@ import { useId, useMemo, useState } from 'react';
 
 import CopyValue from '@/components/brand/CopyValue';
 import Icon from '@/components/icons/Icon';
+import Button from '@/components/site/Button';
+import Choices from '@/components/site/Choices';
 
 export interface DataTableColumn {
   key: string;
@@ -77,23 +79,16 @@ function TableTools({
         </label>
       )}
       {groups.length > 0 && (
-        <div
-          className="brand-table-groups"
-          role="group"
-          aria-label="Filter by group"
-        >
-          {['', ...groups].map((name) => (
-            <button
-              key={name}
-              type="button"
-              aria-pressed={group === name}
-              onClick={() => onGroup(name)}
-            >
-              {group === name && <Icon name="check" size={14} />}
-              {name === '' ? 'All' : name}
-            </button>
-          ))}
-        </div>
+        <Choices
+          kind="filter"
+          label="Filter by group"
+          options={[
+            ['', 'All'],
+            ...groups.map((name) => [name, name] as const),
+          ]}
+          value={group}
+          onChange={onGroup}
+        />
       )}
     </>
   );
@@ -115,16 +110,15 @@ function HeaderCell({ column, direction, onSort }: HeaderCellProps) {
       {column.prose ? (
         column.label
       ) : (
-        <button type="button" onClick={onSort}>
+        <Button
+          type="button"
+          variant="quiet"
+          size="extra-small"
+          onClick={onSort}
+        >
           {column.label}
-          <span
-            className="brand-table-sort"
-            data-direction={direction}
-            aria-hidden="true"
-          >
-            <Icon name="chevron-down" size={12} />
-          </span>
-        </button>
+          <Icon name="chevron-down" size={16} />
+        </Button>
       )}
     </th>
   );

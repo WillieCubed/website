@@ -76,6 +76,7 @@
        into its corners. */
     dialog.detail {
       --dh: 100svh;
+      --d-border: 0px;
       width: 100%;
       overflow-x: hidden;
       overflow-y: auto;

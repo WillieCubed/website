@@ -149,10 +149,10 @@
 .status-expanded .zone {
   --control-fill: var(--color-surface-container-high);
   --control-ink: var(--color-on-surface-variant);
-  --control-rest-radius: 12px;
-  font: 500 12px/1 var(--font-sans);
+  --control-rest-radius: var(--radius-xl);
+  font: 500 var(--text-label-medium) / 1 var(--font-sans);
   letter-spacing: 0;
-  padding: 8px;
+  padding: var(--spacing-sm);
 }
 .status-expanded .weather-picture {
   grid-column: 1;
@@ -179,17 +179,17 @@
   justify-self: end;
   z-index: 2;
   margin: 0 -8px -8px 0;
-  padding: 16px 20px;
+  padding: var(--spacing-lg) var(--spacing-xl);
 }
 .weather-reading:not(.site-control) {
   background: var(--color-primary-container);
   color: var(--color-on-primary-container);
-  border-radius: 28px 28px 10px 28px;
+  border-radius: var(--bubble-radius);
 }
 .weather-reading.site-control {
   --control-fill: var(--color-primary-container);
   --control-ink: var(--color-on-primary-container);
-  --control-rest-radius: 28px 28px 10px 28px;
+  --control-rest-radius: var(--bubble-radius);
 }
 .weather-reading.site-control :is(.temperature, .condition) {
   background: transparent;
@@ -200,7 +200,7 @@
   background: var(--color-primary-container);
   color: var(--color-on-primary-container);
   padding: 0;
-  font: 600 56px/0.95 var(--font-sans);
+  font: 600 var(--text-display-large) / 0.95 var(--font-sans);
   letter-spacing: -0.055em;
 }
 .status-expanded .unit {
@@ -305,7 +305,7 @@
     padding: var(--spacing-lg) var(--spacing-lg);
   }
   .status-expanded .temperature {
-    font-size: 48px;
+    font-size: var(--text-display-medium);
     padding: 0;
   }
   .condition {
@@ -421,7 +421,7 @@
 .status-expanded button.zone[aria-expanded='true'] {
   --control-fill: var(--color-secondary-container);
   --control-ink: var(--color-on-secondary-container);
-  --control-rest-radius: 16px;
+  --control-rest-radius: var(--radius-2xl);
 }
 .status-timezones {
   overflow: auto;
@@ -430,20 +430,6 @@
 .status-timezones__options {
   display: grid;
   gap: var(--spacing-related);
-}
-.status-timezones__options button {
-  --control-ink: var(--color-ink);
-  --control-rest-radius: 10px;
-  justify-content: space-between;
-  gap: 16px;
-  font: 500 14px/1.4 var(--font-sans);
-  padding: 8px var(--spacing-md);
-  text-align: left;
-}
-.status-timezones__options button[aria-pressed='true'] {
-  --control-fill: var(--color-secondary-container);
-  --control-ink: var(--color-on-secondary-container);
-  --control-rest-radius: 14px;
 }
 .status-timezones__time {
   font-size: var(--text-label-medium);

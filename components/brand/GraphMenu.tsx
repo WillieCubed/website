@@ -68,7 +68,7 @@ export default function GraphMenu({
               <button
                 key={option.value}
                 type="button"
-                className="brand-graph-menu__item site-control"
+                className="site-menu-item site-control"
                 aria-current={option.value === value ? 'true' : undefined}
                 data-popover-dismiss
                 onClick={() => onChange(option.value)}

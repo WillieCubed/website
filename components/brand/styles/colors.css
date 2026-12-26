@@ -1,13 +1,18 @@
+/* The label lines up with the text around it, so the button's own padding
+   reaches outside. */
 .brand-page summary {
-  display: list-item;
-  align-content: center;
-  width: fit-content;
-  padding: var(--spacing-md) 4px;
-  font-size: var(--text-body-small);
+  list-style: none;
+  margin-inline-start: calc(-1 * var(--spacing-md));
 }
-.brand-page .brand-downloads a {
-  min-height: 48px;
-  align-items: center;
+.brand-page summary::-webkit-details-marker {
+  display: none;
+}
+.brand-page summary svg {
+  transition: transform var(--control-effects-duration)
+    var(--control-effects-ease);
+}
+.brand-page details[open] > summary svg {
+  transform: rotate(180deg);
 }
 .brand-app-icon,
 .brand-avatar-preview img {
@@ -23,14 +28,7 @@
 .brand-copy > div {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-.brand-copy button {
-  --control-ink: var(--color-muted);
-  --control-rest-radius: 12px;
-  padding: 0;
-  flex: none;
+  gap: var(--spacing-xs);
 }
 .brand-copy [role='status'] {
   display: block;
@@ -200,9 +198,4 @@
   .brand-type-reading {
     grid-column: 1 / -1;
   }
-}
-
-.brand-copy .site-control__surface {
-  width: var(--control-container-size);
-  height: var(--control-container-size);
 }

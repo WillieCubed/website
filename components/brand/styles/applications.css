@@ -226,48 +226,18 @@
 .brand-header .palette-trigger {
   --site-glass-tint: var(--color-tray);
 }
-.brand-header header[data-scrolled] :is(.site-breadcrumbs, .palette-trigger) {
-  box-shadow: 0 1px 4px color-mix(in srgb, var(--color-scrim) 12%, transparent);
-}
 .brand-header .site-breadcrumbs {
   flex: 0 1 auto;
   min-height: 40px;
   margin-left: 0;
   padding: 0 12px;
   border-radius: 999px;
-  transition:
-    background-color 180ms var(--ease-site),
-    box-shadow 180ms var(--ease-site);
+  transition: background-color 180ms var(--ease-site);
 }
 .brand-header
   .site-breadcrumbs__crumb:last-child
   .site-breadcrumb-menu-trigger {
   padding-right: 0;
-}
-.brand-picker-panel {
-  padding: 4px;
-  width: 200px;
-}
-.brand-picker-panel a {
-  display: flex;
-  align-items: center;
-  min-height: 48px;
-  padding: 8px;
-  border-radius: var(--radius-lg);
-  text-decoration: none;
-}
-@media (hover: hover) {
-  .brand-picker-panel a:hover {
-    background: color-mix(in srgb, var(--color-ink) 8%, transparent);
-  }
-}
-.brand-picker-panel a:focus-visible,
-.brand-picker-panel a:active {
-  background: color-mix(in srgb, var(--color-ink) 10%, transparent);
-}
-.brand-picker-panel a:focus-visible {
-  outline: var(--control-focus-width) solid var(--color-ink);
-  outline-offset: var(--control-focus-offset);
 }
 @media (max-width: 599px) {
   .brand-header header {
@@ -285,18 +255,4 @@
   min-width: 0;
   align-items: flex-start;
   gap: var(--spacing-inline);
-}
-.brand-more-formats {
-  --control-fill: var(--color-card);
-  --control-ink: var(--color-ink);
-  --control-rest-radius: 24px;
-  --control-border: 1px solid var(--color-outline-variant);
-  width: 48px;
-  height: 48px;
-  flex: none;
-  padding: 0;
-}
-.brand-more-formats[aria-expanded='true'] {
-  --control-fill: var(--color-secondary-container);
-  --control-ink: var(--color-on-secondary-container);
 }

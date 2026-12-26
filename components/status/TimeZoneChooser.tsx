@@ -50,7 +50,7 @@ export default function TimeZoneChooser({
           <button
             key={option.value}
             type="button"
-            className="site-control"
+            className="site-menu-item site-control"
             aria-pressed={current === option.value}
             onClick={(event) => {
               onChange(option.value);

@@ -1,8 +1,8 @@
 /* The command palette and its triggers. Parts are told apart by tonal
    surfaces alone, as Material 3 Expressive does it: no divider lines and no
-   thin borders. The card sits on surface-container, the input on the
-   highest container, each group on the lowest, and the active row takes the
-   secondary container. Only things a visitor acts on sit in a container. */
+   divider borders. The card is a floating surface, the input sits in a
+   recessed container, and the active row takes the secondary container. Only
+   things a visitor acts on sit in a container. */
 
 /* Triggers */
 
@@ -45,7 +45,6 @@
 
 /* The card */
 .palette {
-  --scrim-tint: 32%;
   --scrim-filter: none;
 }
 

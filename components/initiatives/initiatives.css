@@ -66,8 +66,8 @@
 .act-card:focus-within {
   transform: translateY(-2px);
   border-color: var(--accent-live);
-  box-shadow: 0 12px 30px -18px
-    color-mix(in srgb, var(--accent-live) 60%, transparent);
+  --shadow-tint: var(--accent-live);
+  box-shadow: var(--card-container-hovered-shadow);
 }
 @media (prefers-reduced-motion: reduce) {
   .act-card,
@@ -105,11 +105,6 @@
 .site-button.initiative-site {
   --button-fill: var(--accent-live);
   --button-ink: var(--b-on-primary, var(--color-on-primary));
-}
-.initiative-site:hover,
-.initiative-site:focus-visible {
-  box-shadow: 0 10px 24px -14px
-    color-mix(in srgb, var(--accent-live) 70%, transparent);
 }
 
 .initiative-prose :is(h2, h3) {

@@ -148,10 +148,10 @@
   padding: 0;
 }
 dialog.music-review {
-  --scrim-tint: 35%;
   margin: auto;
-  border: 0;
-  background: var(--color-ground);
+  border: 1px solid var(--dialog-border-color);
+  background: var(--dialog-container-color);
+  box-shadow: var(--dialog-container-shadow);
   color: var(--color-ink);
   overflow-y: auto;
 }
@@ -496,8 +496,9 @@ html:has(.music[data-editing] .music-draft-note) {
   margin: 24px auto var(--music-publication-bottom, 24px);
   padding: 16px;
   border-radius: 28px;
-  background: var(--color-surface-container-high);
-  box-shadow: 0 4px 28px color-mix(in srgb, var(--color-scrim) 20%, transparent);
+  border: 1px solid var(--toolbar-border-color);
+  background: var(--toolbar-container-color);
+  box-shadow: var(--toolbar-container-shadow);
   gap: 4px var(--spacing-inline);
   font-size: var(--text-body-small);
   line-height: 20px;
@@ -785,6 +786,8 @@ dialog.music-review[open] {
   dialog.music-review {
     width: 100%;
     height: 100svh;
+    --dialog-container-color: var(--color-surface);
+    border: 0;
     border-radius: 0;
   }
   .music-review-header {
@@ -1003,12 +1006,11 @@ html:has(.music[data-editing] .music-draft-note) .music-admin-notices {
   flex-wrap: wrap;
   gap: var(--spacing-inline) 12px;
   padding: 12px var(--spacing-lg) 12px var(--spacing-lg);
-  border: 1px solid var(--color-outline-variant);
+  border: 1px solid var(--toolbar-border-color);
   border-radius: 18px;
-  background: var(--color-surface-container-highest);
+  background: var(--toolbar-container-color);
   color: var(--color-on-surface);
-  box-shadow: 0 10px 32px
-    color-mix(in srgb, var(--color-scrim) 18%, transparent);
+  box-shadow: var(--toolbar-container-shadow);
   pointer-events: auto;
   animation: music-notice-enter 220ms cubic-bezier(0.2, 0, 0, 1) both;
 }
@@ -1057,21 +1059,18 @@ html:has(.music[data-editing] .music-draft-note) .music-admin-notices {
   }
 }
 .music-history {
-  --scrim-tint: 53%;
-  --scrim-filter: none;
-  border: 0;
+  border: 1px solid var(--dialog-border-color);
   padding: 0;
   border-radius: 28px;
-  background: var(--color-surface);
+  background: var(--dialog-container-color);
+  box-shadow: var(--dialog-container-shadow);
   color: var(--color-on-surface);
   width: min(720px, calc(100% - 32px));
   max-height: 90dvh;
 }
 .music-history > div {
-  background: var(--color-surface);
-  border-radius: 28px;
   padding: 24px;
-  max-height: 90dvh;
+  max-height: calc(90dvh - 2px);
   overflow: auto;
   width: min(100%, 720px);
 }

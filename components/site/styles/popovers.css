@@ -29,11 +29,11 @@
   inset: auto;
   margin: 0;
   padding: var(--popover-padding);
-  border: 0;
+  border: 1px solid var(--menu-border-color);
   border-radius: calc(var(--popover-item-radius) + var(--popover-padding));
-  background: var(--color-surface-container);
+  background: var(--menu-container-color);
   color: var(--color-ink);
-  box-shadow: 0 2px 5px color-mix(in srgb, var(--color-scrim) 16%, transparent);
+  box-shadow: var(--menu-container-shadow);
   outline: none;
   opacity: 1;
   transform: none;
@@ -58,6 +58,31 @@
     transform: none;
     transition: opacity 120ms linear;
   }
+}
+/* The one menu item, for every list of choices or files in a popover. */
+.site-menu-item {
+  --control-ink: var(--color-ink);
+  --control-rest-radius: var(--popover-item-radius);
+  --control-focus-offset: calc(-1 * var(--control-focus-width));
+  justify-content: flex-start;
+  gap: var(--spacing-inline);
+  width: 100%;
+  padding: 0 var(--spacing-md);
+  font-size: var(--text-label-large);
+  font-weight: var(--text-title-small--font-weight);
+  line-height: var(--text-label-large--line-height);
+  letter-spacing: var(--text-label-large--letter-spacing);
+  text-align: start;
+  text-decoration: none;
+}
+/* A trailing value or check mark sits at the far end. */
+.site-menu-item > :last-child:not(:first-child),
+.site-menu-item[aria-current='true'] > svg {
+  margin-inline-start: auto;
+}
+.site-menu-item:is([aria-current='true'], [aria-pressed='true']) {
+  --control-fill: var(--color-secondary-container);
+  --control-ink: var(--color-on-secondary-container);
 }
 .cube-context-popover {
   width: min(240px, calc(100vw - 32px));

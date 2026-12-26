@@ -22,7 +22,7 @@ interface SurfacePickerProps {
 }
 
 /**
- * Every surface role as a button in its own color. Pressing one shows when
+ * Every surface role with a swatch of its color. Pressing one shows when
  * to use it, its tokens, and how text looks on it in light and in dark.
  */
 export default function SurfacePicker({ surfaces }: SurfacePickerProps) {
@@ -36,12 +36,14 @@ export default function SurfacePicker({ surfaces }: SurfacePickerProps) {
             key={choice.fill}
             type="button"
             aria-pressed={index === selected}
-            style={{
-              background: `var(--color-${choice.fill})`,
-              color: `var(--color-${choice.on})`,
-            }}
+            className="site-control"
             onClick={() => setSelected(index)}
           >
+            <span
+              className="brand-surface-swatch"
+              style={{ background: `var(--color-${choice.fill})` }}
+              aria-hidden="true"
+            />
             {choice.name}
             {index === selected && <Icon name="check" size={16} />}
           </button>

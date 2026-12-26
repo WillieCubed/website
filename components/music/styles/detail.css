@@ -4,20 +4,18 @@ dialog.music-detail {
   view-transition-group: contain;
   --music-detail-inset: 40px;
   --music-toolbar-height: 80px;
-  --scrim-tint: 35%;
   width: min(1080px, calc(100vw - 64px));
   max-width: none;
   height: min(800px, calc(100svh - 80px));
   max-height: none;
   margin: auto;
   padding: 0;
-  border: 0;
+  border: 1px solid var(--dialog-border-color);
   border-radius: var(--radius-3xl);
   color: var(--color-ink);
-  background: var(--color-ground);
+  background: var(--dialog-container-color);
   overflow: hidden;
-  box-shadow: 0 32px 100px -40px
-    color-mix(in srgb, var(--color-scrim) 60%, transparent);
+  box-shadow: var(--dialog-container-shadow);
 }
 html:has(dialog.music-detail[open], dialog.music-review[open]) {
   overflow: hidden;
@@ -31,11 +29,15 @@ html:has(dialog.music-detail[open], dialog.music-review[open]) {
   padding: 16px;
   color: var(--color-muted);
   font-size: 13px;
-  background: var(--color-ground);
+  background: var(--dialog-container-color);
   transition: background-color 120ms var(--music-effects);
 }
 .music-detail-bar[data-scrolled] {
-  background: var(--color-surface-container);
+  background: color-mix(
+    in srgb,
+    var(--color-ink) 8%,
+    var(--dialog-container-color)
+  );
 }
 .music-detail-position {
   display: flex;
@@ -81,29 +83,11 @@ html:has(dialog.music-detail[open], dialog.music-review[open]) {
     animation: music-background-in 120ms var(--music-effects);
   }
 }
-.music-detail-pagination {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: var(--control-group-gap);
-}
-.music-detail-bar .music-icon-button {
-  width: 48px;
-  min-width: 48px;
-  height: 48px;
-}
-.music-detail-pagination .music-icon-button:first-child {
-  --control-rest-radius: 20px 8px 8px 20px;
-}
-.music-detail-pagination .music-icon-button:last-child {
-  --control-rest-radius: 8px 20px 20px 8px;
-}
-
 .music-detail-bar .music-detail-close {
   margin-inline-start: calc(-1 * var(--control-surface-inset));
 }
 
-.music .music-detail-pagination .music-icon-button:focus-visible {
+.music .music-detail-pagination .site-control:focus-visible {
   position: relative;
   z-index: 1;
   outline-offset: var(--control-focus-offset);
@@ -561,6 +545,9 @@ html[data-music-motion='swap']::view-transition-new(music-editor) {
     width: 100%;
     height: 100svh;
     max-height: 100svh;
+    /* It fills the screen here, so nothing is behind it to float over. */
+    --dialog-container-color: var(--color-surface);
+    border: 0;
     border-radius: 0;
   }
   .music-detail-scroll {
@@ -674,9 +661,4 @@ html[data-music-motion='swap']::view-transition-new(music-editor) {
     grid-column: 1 / -1;
     margin-top: 0;
   }
-}
-
-.music-detail-pagination .site-control__surface {
-  width: var(--control-target);
-  height: var(--control-container-size);
 }

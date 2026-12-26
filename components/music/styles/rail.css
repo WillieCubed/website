@@ -21,16 +21,17 @@
   gap: var(--spacing-inline);
 }
 .music-series-nav > :is(button, a) {
-  --control-rest-radius: 16px;
+  --control-rest-radius: var(--radius-2xl);
   --control-fill: var(--color-surface-container);
   --control-ink: var(--color-ink);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
+  gap: var(--spacing-md);
+  padding: 0 var(--spacing-lg);
   text-align: left;
-  font-size: 17px;
+  font-size: var(--text-body-medium);
+  line-height: var(--text-body-medium--line-height);
 }
 
 .music-series-nav > :is(button, a) > span:last-child {
@@ -45,9 +46,9 @@
   overflow-wrap: anywhere;
 }
 .music-series-nav > :is(button, a):is([aria-pressed='true'], [data-selected]) {
-  --control-fill: var(--color-primary-container);
-  --control-ink: var(--color-on-primary-container);
-  --control-rest-radius: 24px;
+  --control-fill: var(--color-secondary-container);
+  --control-ink: var(--color-on-secondary-container);
+  --control-rest-radius: calc(var(--control-target) / 2);
   font-weight: 600;
 }
 .music-series-nav
@@ -82,9 +83,8 @@
   }
   .music-series-nav > :is(button, a) {
     margin: 0;
-    gap: 8px;
-    padding: var(--spacing-md) var(--spacing-control-inline);
-    font-size: 15px;
+    gap: var(--spacing-inline);
+    font-size: var(--text-label-large);
   }
   .music-series-nav > :is(button, a):first-child {
     margin-bottom: 0;

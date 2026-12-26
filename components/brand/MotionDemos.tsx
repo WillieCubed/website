@@ -4,6 +4,7 @@ import { type CSSProperties, type ReactNode, useState } from 'react';
 
 import CopyValue from '@/components/brand/CopyValue';
 import Icon from '@/components/icons/Icon';
+import Button from '@/components/site/Button';
 
 export interface MotionTiming {
   name: string;
@@ -29,9 +30,9 @@ interface PlayStageProps {
 }
 
 /**
- * A drawing with its Play button directly under it, on the same stage. The
- * drawing stays still until Play is pressed, and each press runs the change
- * the other way.
+ * A drawing with Play in the corner of its stage, as on a video. The drawing
+ * stays still until Play is pressed, and each press runs the change the other
+ * way.
  */
 export function PlayStage({ label, timing, kind, children }: PlayStageProps) {
   const [on, setOn] = useState(false);
@@ -45,15 +46,16 @@ export function PlayStage({ label, timing, kind, children }: PlayStageProps) {
       >
         {children}
       </div>
-      <button
+      <Button
         type="button"
+        size="extra-small"
+        iconOnly
         className="brand-motion-play"
         onClick={() => setOn((value) => !value)}
       >
-        <Icon name="play" size={14} />
-        Play
-        <span className="sr-only"> {label}</span>
-      </button>
+        <Icon name="play" size={16} />
+        <span className="sr-only">Play {label}</span>
+      </Button>
     </div>
   );
 }
@@ -199,9 +201,9 @@ export function MotionInterface({ effects, shape }: MotionInterfaceProps) {
         <span aria-hidden="true" />
         Delay alerts
       </button>
-      <button type="button" className="brand-motion-action">
+      <Button type="button" size="small" className="brand-motion-action">
         Save
-      </button>
+      </Button>
     </div>
   );
 }

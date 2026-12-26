@@ -261,6 +261,24 @@ function PaletteBody({
     onKeyDown,
   } = usePaletteSession({ data, contextCommands, open, onClose });
   const showList = rows.length > 0;
+  const hintsRef = React.useRef<HTMLParagraphElement>(null);
+
+  // The strip takes its tonal fill only while results run on beneath it, as
+  // Material 3 Expressive does for a bar that content scrolls under.
+  React.useEffect(() => {
+    const list = document.getElementById(listboxId);
+    const hints = hintsRef.current;
+    if (!list || !hints) return;
+    const sync = () => {
+      hints.toggleAttribute(
+        'data-under',
+        list.scrollHeight - list.scrollTop - list.clientHeight > 1
+      );
+    };
+    sync();
+    list.addEventListener('scroll', sync, { passive: true });
+    return () => list.removeEventListener('scroll', sync);
+  }, [listboxId, showList, rows]);
 
   return (
     <>
@@ -314,7 +332,8 @@ function PaletteBody({
       </div>
 
       <p
-        className="palette-hints -mx-3 -mt-3 -mb-3 flex flex-none gap-5 bg-surface-container px-6 py-3 text-xs leading-4 text-muted max-[599px]:-mx-2 max-[599px]:-mt-2 max-[599px]:-mb-2 max-[599px]:px-5"
+        ref={hintsRef}
+        className="palette-hints -mx-3 -mt-3 -mb-3 flex flex-none gap-5 px-6 py-3 text-xs leading-4 text-muted max-[599px]:-mx-2 max-[599px]:-mt-2 max-[599px]:-mb-2 max-[599px]:px-5"
         aria-hidden="true"
       >
         <span>

@@ -50,7 +50,7 @@ const SIZES = {
     label: 'Search',
     iconSize: 18,
     icon: 'start',
-    className: 'palette-trigger--compact site-button max-[599px]:p-0',
+    className: 'palette-trigger--compact site-button',
   },
 } as const;
 

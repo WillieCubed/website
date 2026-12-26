@@ -24,9 +24,8 @@ interface ResizeStageProps {
 }
 
 /**
- * A container whose width the reader sets. The handle under it is a native
- * range input whose thumb stays at the container's edge, so it works with a
- * pointer, touch, and the arrow keys.
+ * A container whose width the reader sets. The handle on its edge is a
+ * native range input, so it works with a pointer, touch, and the arrow keys.
  */
 export default function ResizeStage({
   label,
@@ -66,23 +65,25 @@ export default function ResizeStage({
         } as CSSProperties
       }
     >
-      <div
-        className="brand-resize-frame"
-        style={{ width: measured ? width * scale : '100%' }}
-        aria-hidden="true"
-      >
-        {children(width, scale)}
+      <div className="brand-resize-box">
+        <div
+          className="brand-resize-frame"
+          style={{ width: measured ? width * scale : '100%' }}
+          aria-hidden="true"
+        >
+          {children(width, scale)}
+        </div>
+        <input
+          type="range"
+          className="brand-resize-handle"
+          aria-label={`Width of ${label}`}
+          aria-valuetext={`${width} pixels. ${form}`}
+          min={min}
+          max={widest}
+          value={width}
+          onChange={(event) => setChosen(Number(event.target.value))}
+        />
       </div>
-      <input
-        type="range"
-        className="brand-resize-handle"
-        aria-label={`Width of ${label}`}
-        aria-valuetext={`${width} pixels. ${form}`}
-        min={min}
-        max={widest}
-        value={width}
-        onChange={(event) => setChosen(Number(event.target.value))}
-      />
       <p className="brand-resize-readout" aria-hidden="true">
         <span>{width}px</span>
         {form}

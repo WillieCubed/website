@@ -1,6 +1,6 @@
 'use client';
 
-import { type CSSProperties, useState } from 'react';
+import { type CSSProperties, type ReactNode, useState } from 'react';
 
 import CopyValue from '@/components/brand/CopyValue';
 import Icon from '@/components/icons/Icon';
@@ -13,26 +13,50 @@ export interface MotionTiming {
   easing: string;
 }
 
-interface PlayButtonProps {
-  label: string;
-  onPlay: () => void;
-}
-
-export function PlayButton({ label, onPlay }: PlayButtonProps) {
-  return (
-    <button type="button" className="brand-motion-play" onClick={onPlay}>
-      <Icon name="play" size={14} />
-      Play
-      <span className="sr-only"> {label}</span>
-    </button>
-  );
-}
-
-export const timingStyle = (timing: MotionTiming) =>
+const timingStyle = (timing: MotionTiming) =>
   ({
     '--demo-duration': timing.duration,
     '--demo-easing': timing.easing,
   }) as CSSProperties;
+
+interface PlayStageProps {
+  /** What Play runs, for the button's accessible name. */
+  label: string;
+  timing: MotionTiming;
+  kind?: string;
+  /** The drawing. Its styles read `data-on` from the element around it. */
+  children: ReactNode;
+}
+
+/**
+ * A drawing with its Play button directly under it, on the same stage. The
+ * drawing stays still until Play is pressed, and each press runs the change
+ * the other way.
+ */
+export function PlayStage({ label, timing, kind, children }: PlayStageProps) {
+  const [on, setOn] = useState(false);
+  return (
+    <div className="brand-preview brand-motion-stage" data-kind={kind}>
+      <div
+        className="brand-motion-drawing"
+        data-on={on || undefined}
+        style={timingStyle(timing)}
+        aria-hidden="true"
+      >
+        {children}
+      </div>
+      <button
+        type="button"
+        className="brand-motion-play"
+        onClick={() => setOn((value) => !value)}
+      >
+        <Icon name="play" size={14} />
+        Play
+        <span className="sr-only"> {label}</span>
+      </button>
+    </div>
+  );
+}
 
 interface DurationDemoProps {
   timing: MotionTiming;
@@ -42,21 +66,11 @@ interface DurationDemoProps {
   use: string;
 }
 
-/**
- * One duration, shown on the kind of change it is for. The stage stays still
- * until Play is pressed, and each press runs the change the other way.
- */
+/** One duration, shown on the kind of change it is for. */
 export function DurationDemo({ timing, kind, title, use }: DurationDemoProps) {
-  const [on, setOn] = useState(false);
   return (
     <figure className="brand-asset brand-motion-card">
-      <div
-        className="brand-preview brand-motion-stage"
-        data-kind={kind}
-        data-on={on || undefined}
-        style={timingStyle(timing)}
-        aria-hidden="true"
-      >
+      <PlayStage label={title} timing={timing} kind={kind}>
         {kind === 'effects' && (
           <span className="brand-motion-button">Save</span>
         )}
@@ -77,12 +91,11 @@ export function DurationDemo({ timing, kind, title, use }: DurationDemoProps) {
             <span />
           </span>
         )}
-      </div>
+      </PlayStage>
       <figcaption>
         <h4>{title}</h4>
         <p>{use}</p>
         <div className="brand-motion-controls">
-          <PlayButton label={title} onPlay={() => setOn((value) => !value)} />
           <CopyValue value={timing.duration} />
         </div>
       </figcaption>
@@ -109,18 +122,11 @@ function controlPoints(easing: string) {
  * travels with that curve when Play is pressed.
  */
 export function EasingDemo({ timing, title, use }: EasingDemoProps) {
-  const [on, setOn] = useState(false);
   const { x1, y1, x2, y2 } = controlPoints(timing.easing);
   const curve = `M0 100 C${x1 * 100} ${100 - y1 * 100} ${x2 * 100} ${100 - y2 * 100} 100 0`;
   return (
     <figure className="brand-asset brand-motion-card">
-      <div
-        className="brand-preview brand-motion-stage"
-        data-kind="easing"
-        data-on={on || undefined}
-        style={timingStyle(timing)}
-        aria-hidden="true"
-      >
+      <PlayStage label={title} timing={timing} kind="easing">
         <svg viewBox="-4 -4 108 108" className="brand-motion-curve">
           <path d="M0 0V100H100" />
           <path d={curve} />
@@ -128,12 +134,11 @@ export function EasingDemo({ timing, title, use }: EasingDemoProps) {
         <span className="brand-motion-track">
           <span className="brand-motion-dot" />
         </span>
-      </div>
+      </PlayStage>
       <figcaption>
         <h4>{title}</h4>
         <p>{use}</p>
         <div className="brand-motion-controls">
-          <PlayButton label={title} onPlay={() => setOn((value) => !value)} />
           <CopyValue value={timing.easing} />
         </div>
       </figcaption>

@@ -92,7 +92,7 @@ export const brandChapters = [
     label: 'Layout',
     title: 'Brand layout',
     description:
-      'How WillieCubed interfaces adapt to any width: constraints, rows, grids, panes, and wrapping, with examples to resize.',
+      'How WillieCubed interfaces adapt to any width: constraints, rows, grids, panes, wrapping, and control placement, with examples to resize.',
     summary:
       'How rows, grids, and panes fit any width, with examples to resize.',
   },

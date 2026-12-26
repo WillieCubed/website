@@ -23,6 +23,7 @@ SHOULD:
 - Keep one accent per surface; most of a page is neutral.
 - Prefer a sentence of plain explanation over an icon whose meaning must be guessed.
 - Show real content immediately and enhance it in place.
+- Put a control in or next to what it changes.
 
 Avoid:
 

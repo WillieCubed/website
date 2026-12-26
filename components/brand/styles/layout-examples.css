@@ -58,55 +58,64 @@
   overflow: hidden;
   border-radius: var(--radius-xl);
 }
-/* The track runs from the smallest width to the largest, so the thumb's
-   center is always at the container's edge. */
+.brand-resize-box {
+  position: relative;
+}
+/* The input lies over the container and runs from the smallest width to the
+   largest, so the thumb's center is always on the container's edge. Only the
+   thumb takes a pointer. */
 .brand-resize-handle {
-  display: block;
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--resize-min) - var(--thumb) / 2);
   width: calc(var(--resize-max) - var(--resize-min) + var(--thumb));
-  height: var(--thumb);
-  margin: var(--spacing-sm) 0 0 calc(var(--resize-min) - var(--thumb) / 2);
+  height: 100%;
+  margin: 0;
   appearance: none;
-  border-radius: var(--radius-3xl);
-  background: linear-gradient(
-      var(--scene-outline-variant),
-      var(--scene-outline-variant)
-    )
-    center / calc(100% - var(--thumb)) 2px no-repeat;
-  cursor: ew-resize;
+  background: none;
+  pointer-events: none;
   touch-action: pan-y;
 }
 .brand-resize-handle::-webkit-slider-thumb {
   width: var(--thumb);
   height: var(--thumb);
   appearance: none;
-  border: 12px solid transparent;
-  border-radius: var(--radius-3xl);
+  border: solid transparent;
+  border-width: 4px 18px;
+  /* Leaves round ends on the visible part, inside the border. */
+  border-radius: 22px / 8px;
   background: var(--scene-primary) padding-box;
+  cursor: ew-resize;
+  pointer-events: auto;
 }
 .brand-resize-handle::-moz-range-thumb {
   box-sizing: border-box;
   width: var(--thumb);
   height: var(--thumb);
-  border: 12px solid transparent;
-  border-radius: var(--radius-3xl);
+  border: solid transparent;
+  border-width: 4px 18px;
+  /* Leaves round ends on the visible part, inside the border. */
+  border-radius: 22px / 8px;
   background: var(--scene-primary) padding-box;
+  cursor: ew-resize;
+  pointer-events: auto;
 }
 .brand-resize-handle:focus-visible {
   outline: none;
 }
-/* The ring goes around the visible thumb, inside the stage's padding. */
+/* The ring goes around the thumb, inside the stage's padding. */
 .brand-resize-handle:focus-visible::-webkit-slider-thumb {
   outline: 3px solid var(--scene-primary);
-  outline-offset: -9px;
+  outline-offset: -8px;
 }
 .brand-resize-handle:focus-visible::-moz-range-thumb {
   outline: 3px solid var(--scene-primary);
-  outline-offset: -9px;
+  outline-offset: -8px;
 }
 .brand-page .brand-resize-readout {
   display: flex;
   gap: var(--spacing-md);
-  margin: 0;
+  margin: var(--spacing-md) 0 0;
   white-space: nowrap;
   color: var(--scene-on-surface);
   font-weight: 600;
@@ -431,6 +440,57 @@
   white-space: normal;
 }
 
+/* Controls and what they change. */
+.brand-place {
+  display: grid;
+  justify-items: start;
+  gap: var(--spacing-md);
+}
+.brand-place > :not(.brand-place-button) {
+  justify-self: stretch;
+}
+.brand-place-picture {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 7rem;
+  border-radius: var(--radius-lg);
+  background: var(--scene-primary-container);
+  color: var(--scene-on-primary-container);
+}
+.brand-place-picture .brand-place-button {
+  position: absolute;
+  inset-block-end: var(--spacing-sm);
+  inset-inline-end: var(--spacing-sm);
+}
+.brand-place .brand-lines {
+  margin-top: 0;
+}
+.brand-place-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  min-height: 44px;
+  padding-inline: var(--spacing-lg);
+  border-radius: var(--radius-3xl);
+  background: var(--scene-surface-container-lowest);
+  color: var(--scene-on-surface);
+  white-space: nowrap;
+  font-weight: 600;
+}
+.brand-place > .brand-place-button,
+.brand-place-row .brand-place-button {
+  background: var(--scene-surface-container-high);
+}
+.brand-place-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  font-weight: 600;
+}
+
 /* A list whose second row grows into its page. */
 .brand-open {
   --open-picture: 40px;
@@ -458,7 +518,7 @@
 .brand-open-back svg {
   flex: none;
 }
-.brand-open[data-on] .brand-open-back {
+[data-on] > .brand-open .brand-open-back {
   width: calc(18px + var(--spacing-sm));
 }
 .brand-open-view {
@@ -522,26 +582,26 @@
     scale var(--demo-duration) var(--demo-easing),
     border-radius var(--demo-duration) var(--demo-easing);
 }
-.brand-open[data-on] .brand-open-item:nth-child(1) {
+[data-on] > .brand-open .brand-open-item:nth-child(1) {
   top: calc(-1 * (var(--open-row) + var(--spacing-sm)));
 }
-.brand-open[data-on] .brand-open-item:nth-child(3) {
+[data-on] > .brand-open .brand-open-item:nth-child(3) {
   top: 14rem;
 }
-.brand-open[data-on] [data-opens] {
+[data-on] > .brand-open [data-opens] {
   inset-inline: 0;
   top: 0;
   height: 13.5rem;
   border-radius: 0;
 }
-.brand-open[data-on] [data-opens] .brand-open-picture {
+[data-on] > .brand-open [data-opens] .brand-open-picture {
   inset-block-start: 0;
   inset-inline-start: 0;
   width: 100%;
   height: 6rem;
   border-radius: 0;
 }
-.brand-open[data-on] [data-opens] .brand-open-name {
+[data-on] > .brand-open [data-opens] .brand-open-name {
   inset-block-start: 6.75rem;
   inset-inline-start: var(--spacing-lg);
   scale: 1.5;
@@ -550,7 +610,6 @@
 /* Changes of state, with their space held or not. */
 .brand-stable {
   width: min(100%, 17rem);
-  min-height: 9.5rem;
   font-size: var(--text-label-large);
   line-height: var(--text-label-large--line-height);
 }
@@ -576,13 +635,19 @@
 .brand-stable-button > span {
   grid-area: 1 / 1;
 }
-.brand-stable:not([data-on]) [data-after],
-.brand-stable[data-on] [data-before] {
+:not([data-on]) > .brand-stable [data-after],
+[data-on] > .brand-stable [data-before] {
   visibility: hidden;
 }
-.brand-stable:not([data-reserved], [data-on]) [data-after],
-.brand-stable[data-on]:not([data-reserved]) [data-before] {
+:not([data-on]) > .brand-stable:not([data-reserved]) [data-after],
+[data-on] > .brand-stable:not([data-reserved]) [data-before] {
   display: none;
+}
+.brand-stable[data-change='picture'] {
+  min-height: 9.5rem;
+}
+.brand-stable[data-change='error'] {
+  min-height: 8rem;
 }
 .brand-stable-picture {
   display: grid;
@@ -596,11 +661,11 @@
     background-color var(--demo-duration) var(--demo-easing),
     color var(--demo-duration) var(--demo-easing);
 }
-.brand-stable[data-on] .brand-stable-picture {
+[data-on] > .brand-stable .brand-stable-picture {
   background: var(--scene-primary-container);
   color: var(--scene-on-primary-container);
 }
-.brand-stable:not([data-reserved], [data-on]) .brand-stable-picture {
+:not([data-on]) > .brand-stable:not([data-reserved]) .brand-stable-picture {
   display: none;
 }
 .brand-stable-text {
@@ -616,7 +681,7 @@
   box-shadow: inset 0 0 0 1px var(--scene-outline);
   transition: box-shadow var(--demo-duration) var(--demo-easing);
 }
-.brand-stable[data-on] .brand-stable-field {
+[data-on] > .brand-stable .brand-stable-field {
   box-shadow: inset 0 0 0 2px var(--scene-error);
 }
 .brand-stable-error {
@@ -626,10 +691,10 @@
   opacity: 0;
   transition: opacity var(--demo-duration) var(--demo-easing);
 }
-.brand-stable[data-on] .brand-stable-error {
+[data-on] > .brand-stable .brand-stable-error {
   opacity: 1;
 }
-.brand-stable:not([data-reserved], [data-on]) .brand-stable-error {
+:not([data-on]) > .brand-stable:not([data-reserved]) .brand-stable-error {
   display: none;
 }
 .brand-stable[data-change='error'] .brand-stable-button {

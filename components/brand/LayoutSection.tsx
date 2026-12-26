@@ -237,6 +237,82 @@ export function WrappingExamples() {
   );
 }
 
+const TRIP_NAMES = TRIPS.map((trip) => trip.name);
+
+/** Controls with what they change, and controls apart from it. */
+export function PlacementExamples() {
+  const picture = <Icon name="map-pin" size={24} />;
+  const lines = (
+    <div className="brand-lines">
+      <span />
+      <span />
+      <span />
+    </div>
+  );
+  return (
+    <>
+      <VerdictPair>
+        <Verdict kind="do" text="Put a picture’s control on the picture.">
+          <Drawing>
+            <div className="brand-place">
+              <span className="brand-place-picture">
+                {picture}
+                <span className="brand-place-button">Replace</span>
+              </span>
+              {lines}
+            </div>
+          </Drawing>
+        </Verdict>
+        <Verdict
+          kind="dont"
+          text="Don’t put it after other content, where its label has to explain what it changes."
+        >
+          <Drawing>
+            <div className="brand-place">
+              <span className="brand-place-picture">{picture}</span>
+              {lines}
+              <span className="brand-place-button">Replace picture</span>
+            </div>
+          </Drawing>
+        </Verdict>
+      </VerdictPair>
+      <VerdictPair>
+        <Verdict kind="do" text="Give each item in a list its own control.">
+          <Drawing>
+            <div className="brand-place">
+              {TRIP_NAMES.map((name) => (
+                <span key={name} className="brand-place-row">
+                  {name}
+                  <span className="brand-place-button">Mute</span>
+                </span>
+              ))}
+            </div>
+          </Drawing>
+        </Verdict>
+        <Verdict
+          kind="dont"
+          text="Don’t collect the controls in one place, away from their items."
+        >
+          <Drawing>
+            <div className="brand-place">
+              {TRIP_NAMES.map((name) => (
+                <span key={name} className="brand-place-row">
+                  {name}
+                </span>
+              ))}
+              {TRIP_NAMES.map((name) => (
+                <span key={name} className="brand-place-button">
+                  Mute {name.toLowerCase()}
+                </span>
+              ))}
+            </div>
+          </Drawing>
+        </Verdict>
+      </VerdictPair>
+    </>
+  );
+}
+
 const TEXT_SIZES = [
   {
     scale: 1,

@@ -1,12 +1,8 @@
 'use client';
 
-import { type ReactNode, useState } from 'react';
+import type { ReactNode } from 'react';
 
-import {
-  type MotionTiming,
-  PlayButton,
-  timingStyle,
-} from '@/components/brand/MotionDemos';
+import { type MotionTiming, PlayStage } from '@/components/brand/MotionDemos';
 import { Verdict } from '@/components/brand/Verdict';
 import Icon, { type IconName } from '@/components/icons/Icon';
 
@@ -29,26 +25,10 @@ interface ListDetailDemoProps {
 
 /** A list whose second row opens into its page, and closes back into place. */
 export function ListDetailDemo({ kind, timing, text }: ListDetailDemoProps) {
-  const [on, setOn] = useState(false);
   return (
-    <Verdict
-      kind={kind}
-      text={text}
-      action={
-        <div className="brand-motion-controls">
-          <PlayButton
-            label={`list to detail, ${side(kind)}`}
-            onPlay={() => setOn((value) => !value)}
-          />
-        </div>
-      }
-    >
-      <div
-        className="brand-preview brand-motion-stage"
-        style={timingStyle(timing)}
-        aria-hidden="true"
-      >
-        <div className="brand-open" data-on={on || undefined}>
+    <Verdict kind={kind} text={text}>
+      <PlayStage label={`list to detail, ${side(kind)}`} timing={timing}>
+        <div className="brand-open">
           <span className="brand-open-bar">
             <span className="brand-open-back">
               <Icon name="arrow-left" size={18} />
@@ -77,7 +57,7 @@ export function ListDetailDemo({ kind, timing, text }: ListDetailDemoProps) {
             ))}
           </span>
         </div>
-      </div>
+      </PlayStage>
     </Verdict>
   );
 }
@@ -141,34 +121,17 @@ interface StabilityDemoProps {
 
 /** One change of state, with its space reserved or not. */
 export function StabilityDemo({ kind, change, timing }: StabilityDemoProps) {
-  const [on, setOn] = useState(false);
   return (
-    <Verdict
-      kind={kind}
-      text={STABILITY_TEXT[change][kind]}
-      action={
-        <div className="brand-motion-controls">
-          <PlayButton
-            label={`${change} change, ${side(kind)}`}
-            onPlay={() => setOn((value) => !value)}
-          />
-        </div>
-      }
-    >
-      <div
-        className="brand-preview brand-motion-stage"
-        style={timingStyle(timing)}
-        aria-hidden="true"
-      >
+    <Verdict kind={kind} text={STABILITY_TEXT[change][kind]}>
+      <PlayStage label={`${change} change, ${side(kind)}`} timing={timing}>
         <div
           className="brand-stable"
           data-change={change}
           data-reserved={kind === 'do' || undefined}
-          data-on={on || undefined}
         >
           {STABILITY_SCENES[change]}
         </div>
-      </div>
+      </PlayStage>
     </Verdict>
   );
 }

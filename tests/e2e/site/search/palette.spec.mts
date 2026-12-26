@@ -140,6 +140,22 @@ test('a query returns Pagefind results with the hit marked', async ({
   ).toBeVisible();
 });
 
+test('the hint strip takes its fill only while results run on beneath it', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.locator('.palette-trigger').first().click();
+  const list = palette(page).getByRole('listbox');
+  const hints = palette(page).locator('.palette-hints');
+  await expect(list).toBeVisible();
+  expect(await list.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(
+    true
+  );
+  await expect(hints).toHaveAttribute('data-under', '');
+  await list.evaluate((el) => el.scrollTo(0, el.scrollHeight));
+  await expect(hints).not.toHaveAttribute('data-under', '');
+});
+
 test('search recovery follows the current failed or timed-out query', async ({
   page,
 }) => {

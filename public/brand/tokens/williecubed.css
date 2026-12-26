@@ -224,6 +224,12 @@
     var(--wc-outline-variant-light),
     var(--wc-outline-variant-dark)
   );
+  --wc-outline-bright-light: var(--wc-paper-89);
+  --wc-outline-bright-dark: var(--wc-stone-42);
+  --wc-outline-bright: light-dark(
+    var(--wc-outline-bright-light),
+    var(--wc-outline-bright-dark)
+  );
   --wc-error-light: var(--wc-red-40);
   --wc-error-dark: var(--wc-red-80);
   --wc-error: light-dark(var(--wc-error-light), var(--wc-error-dark));
@@ -437,6 +443,56 @@
   --wc-radius-xl: 12px;
   --wc-radius-2xl: 16px;
   --wc-radius-full: 9999px;
+  /* Shadows, named by size. Components point to one with their own token. */
+  --wc-shadow-near-color-light: color-mix(
+    in srgb,
+    var(--wc-ink-13) 12%,
+    transparent
+  );
+  --wc-shadow-near-color-dark: color-mix(
+    in srgb,
+    var(--wc-charcoal-4) 40%,
+    transparent
+  );
+  --wc-shadow-near-color: light-dark(
+    var(--wc-shadow-near-color-light),
+    var(--wc-shadow-near-color-dark)
+  );
+  --wc-shadow-soft-color-light: color-mix(
+    in srgb,
+    var(--wc-ink-13) 16%,
+    transparent
+  );
+  --wc-shadow-soft-color-dark: color-mix(
+    in srgb,
+    var(--wc-charcoal-4) 50%,
+    transparent
+  );
+  --wc-shadow-soft-color: light-dark(
+    var(--wc-shadow-soft-color-light),
+    var(--wc-shadow-soft-color-dark)
+  );
+  --wc-shadow-none: none;
+  --wc-shadow-1-near: 0 1px 2px;
+  --wc-shadow-1-soft: 0 4px 12px;
+  --wc-shadow-1:
+    var(--wc-shadow-1-near) var(--wc-shadow-near-color),
+    var(--wc-shadow-1-soft) var(--wc-shadow-soft-color);
+  --wc-shadow-2-near: 0 2px 4px;
+  --wc-shadow-2-soft: 0 8px 24px;
+  --wc-shadow-2:
+    var(--wc-shadow-2-near) var(--wc-shadow-near-color),
+    var(--wc-shadow-2-soft) var(--wc-shadow-soft-color);
+  --wc-shadow-3-near: 0 6px 12px;
+  --wc-shadow-3-soft: 0 24px 72px;
+  --wc-shadow-3:
+    var(--wc-shadow-3-near) var(--wc-shadow-near-color),
+    var(--wc-shadow-3-soft) var(--wc-shadow-soft-color);
+  --wc-dialog-scrim-color: color-mix(
+    in srgb,
+    var(--wc-charcoal-4) 32%,
+    transparent
+  );
   --wc-motion-easing-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
   --wc-motion-easing-theme: cubic-bezier(0.22, 1, 0.36, 1);
   --wc-motion-easing-effects: cubic-bezier(0.2, 0, 0, 1);
@@ -479,6 +535,11 @@
   --wc-segmented-container-shape: var(--wc-radius-full);
   --wc-segmented-state-duration: var(--wc-motion-duration-effects);
   --wc-segmented-state-easing: var(--wc-motion-easing-effects);
+  --wc-toolbar-container-color: var(--wc-surface-bright);
+  --wc-toolbar-text-color: var(--wc-on-surface);
+  --wc-toolbar-border-color: var(--wc-outline-bright);
+  --wc-toolbar-container-shape: var(--wc-radius-full);
+  --wc-toolbar-container-shadow: var(--wc-shadow-2);
   --wc-field-resting-border-color: var(--wc-outline);
   --wc-field-container-color: var(--wc-surface-container-high);
   --wc-field-text-color: var(--wc-on-surface);
@@ -486,10 +547,11 @@
   --wc-field-focus-duration: var(--wc-motion-duration-effects);
   --wc-field-focus-easing: var(--wc-motion-easing-effects);
   --wc-field-focused-border-color: var(--wc-primary);
-  --wc-menu-container-color: var(--wc-surface-container-lowest);
+  --wc-menu-container-color: var(--wc-surface-bright);
   --wc-menu-text-color: var(--wc-on-surface);
-  --wc-menu-border-color: var(--wc-outline-variant);
+  --wc-menu-border-color: var(--wc-outline-bright);
   --wc-menu-container-shape: var(--wc-radius-xl);
+  --wc-menu-container-shadow: var(--wc-shadow-2);
   --wc-check-on-fill-color: var(--wc-primary);
   --wc-check-on-mark-color: var(--wc-on-primary);
   --wc-check-toggle-duration: var(--wc-motion-duration-effects);
@@ -504,9 +566,15 @@
   --wc-card-border-color: var(--wc-outline-variant);
   --wc-card-container-shape: var(--wc-radius-2xl);
   --wc-card-padding: var(--wc-space-panel);
-  --wc-dialog-container-color: var(--wc-surface-container-lowest);
+  --wc-card-container-shadow: var(--wc-shadow-none);
+  --wc-card-container-hovered-shadow: var(--wc-shadow-1);
+  --wc-cover-container-shape: var(--wc-radius-xl);
+  --wc-cover-container-shadow: var(--wc-shadow-1);
+  --wc-dialog-container-color: var(--wc-surface-bright);
   --wc-dialog-text-color: var(--wc-on-surface);
+  --wc-dialog-border-color: var(--wc-outline-bright);
   --wc-dialog-container-shape: var(--wc-radius-2xl);
+  --wc-dialog-container-shadow: var(--wc-shadow-3);
   --wc-panel-container-color: var(--wc-surface-container);
   --wc-panel-text-color: var(--wc-on-surface);
   --wc-panel-padding: var(--wc-space-panel);
@@ -542,6 +610,16 @@
   --wc-notice-info-label-color: var(--wc-on-info-container);
   --wc-notice-error-container-color: var(--wc-error-container);
   --wc-notice-error-label-color: var(--wc-on-error-container);
+  --wc-tooltip-container-color: var(--wc-surface-bright);
+  --wc-tooltip-text-color: var(--wc-on-surface);
+  --wc-tooltip-border-color: var(--wc-outline-bright);
+  --wc-tooltip-container-shape: var(--wc-radius-lg);
+  --wc-tooltip-container-shadow: var(--wc-shadow-2);
+  --wc-preview-container-color: var(--wc-surface-bright);
+  --wc-preview-text-color: var(--wc-on-surface);
+  --wc-preview-border-color: var(--wc-outline-bright);
+  --wc-preview-container-shape: var(--wc-radius-2xl);
+  --wc-preview-container-shadow: var(--wc-shadow-2);
   --wc-loading-placeholder-color: var(--wc-surface-container-high);
   --wc-loading-progress-bar-color: var(--wc-primary);
   --wc-loading-progress-track-color: var(--wc-outline-variant);

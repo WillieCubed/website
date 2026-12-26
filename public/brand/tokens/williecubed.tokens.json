@@ -478,6 +478,11 @@
         "$value": "{color.palette.paper-89}",
         "$description": "Dividers, and borders on cards and tables."
       },
+      "outline-bright": {
+        "$type": "color",
+        "$value": "{color.palette.paper-89}",
+        "$description": "Borders on surface-bright, around anything that floats."
+      },
       "error": {
         "$type": "color",
         "$value": "{color.palette.red-40}",
@@ -724,6 +729,11 @@
         "$type": "color",
         "$value": "{color.palette.stone-30}",
         "$description": "Dividers, and borders on cards and tables."
+      },
+      "outline-bright": {
+        "$type": "color",
+        "$value": "{color.palette.stone-42}",
+        "$description": "Borders on surface-bright, around anything that floats."
       },
       "error": {
         "$type": "color",
@@ -1257,6 +1267,276 @@
         "unit": "px"
       },
       "$description": "Buttons, chips, avatars, progress tracks."
+    }
+  },
+  "shadow": {
+    "light": {
+      "1": {
+        "$type": "shadow",
+        "$description": "Close to the surface.",
+        "$value": [
+          {
+            "color": "#1c231e1f",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 1,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 2,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          },
+          {
+            "color": "#1c231e29",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 4,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 12,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ]
+      },
+      "2": {
+        "$type": "shadow",
+        "$description": "Clearly above it.",
+        "$value": [
+          {
+            "color": "#1c231e1f",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 4,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          },
+          {
+            "color": "#1c231e29",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 8,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 24,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ]
+      },
+      "3": {
+        "$type": "shadow",
+        "$description": "Far above it.",
+        "$value": [
+          {
+            "color": "#1c231e1f",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 6,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 12,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          },
+          {
+            "color": "#1c231e29",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 24,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 72,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ]
+      }
+    },
+    "dark": {
+      "1": {
+        "$type": "shadow",
+        "$description": "Close to the surface.",
+        "$value": [
+          {
+            "color": "#0b0f0e66",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 1,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 2,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          },
+          {
+            "color": "#0b0f0e7f",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 4,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 12,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ]
+      },
+      "2": {
+        "$type": "shadow",
+        "$description": "Clearly above it.",
+        "$value": [
+          {
+            "color": "#0b0f0e66",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 4,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          },
+          {
+            "color": "#0b0f0e7f",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 8,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 24,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ]
+      },
+      "3": {
+        "$type": "shadow",
+        "$description": "Far above it.",
+        "$value": [
+          {
+            "color": "#0b0f0e66",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 6,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 12,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          },
+          {
+            "color": "#0b0f0e7f",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 24,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 72,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ]
+      }
     }
   },
   "duration": {

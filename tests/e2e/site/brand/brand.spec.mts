@@ -661,11 +661,14 @@ test('token graphs keep their height as they load', async ({ browser }) => {
           viewport: { width, height: 900 },
         });
         const page = await context.newPage();
+        let total = 0;
         await page.goto(`/brand/${path}`);
         if (javaScriptEnabled)
           await expect(page.locator('.react-flow__node').first()).toBeVisible();
-        const box = await page.locator('.brand-graph').first().boundingBox();
-        heights.push(Math.round(box!.height));
+        // Every graph on the page counts, and Colors has two.
+        for (const graph of await page.locator('.brand-graph').all())
+          total += (await graph.boundingBox())!.height;
+        heights.push(Math.round(total));
         await context.close();
       }
       expect.soft(heights[1], `${path} at ${width}px`).toBe(heights[0]);
@@ -713,7 +716,9 @@ test('the token graph follows a component token down to its value', async ({
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/brand/colors');
-  const graph = page.locator('.brand-graph');
+  const graph = page
+    .getByRole('region', { name: 'How the system works' })
+    .locator('.brand-graph');
   await expect(
     graph.getByRole('group', { name: 'Color tokens of Button, Primary' })
   ).toBeVisible();
@@ -757,6 +762,7 @@ test('each token page has a graph for its own kind of token', async ({
     ['/brand/typography', '--text-label-large--line-height'],
     ['/brand/shape', '--radius-full'],
     ['/brand/spacing', '--spacing-control-inline'],
+    ['/brand/colors', '--shadow-2'],
     ['/brand/motion', '--motion-duration-effects'],
   ]) {
     await page.goto(path);
@@ -773,6 +779,48 @@ test('each token page has a graph for its own kind of token', async ({
   await graph.getByRole('button', { name: /--button-state-easing$/ }).click();
   await expect(graph.locator('.react-flow__node.brand-flow-on')).toHaveCount(2);
   await expect(graph.locator('.react-flow__edge.brand-flow-on')).toHaveCount(1);
+});
+
+test('a shadow changes only the component whose token points to it', async ({
+  page,
+}) => {
+  for (const width of [1440, 360]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/brand/colors');
+    const picker = page.locator('.brand-shadow-picker');
+    const chosen = (name: string) =>
+      picker
+        .getByRole('group', { name: `Shadow of ${name}` })
+        .getByRole('button', { pressed: true });
+    await expect(chosen('dialog')).toHaveText('shadow-3');
+    await picker.getByRole('button', { name: 'shadow-1', exact: true }).click();
+    await expect(chosen('dialog')).toHaveText('shadow-1');
+    await choose(picker, 'Component', 'Menu');
+    await expect(chosen('menu')).toHaveText('shadow-2');
+    await expect(
+      picker.getByRole('button', { name: 'Copy --menu-container-shadow' })
+    ).toBeVisible();
+    // Light and dark each draw their own scheme's shadow.
+    const shadows = await picker
+      .locator('.brand-float-menu')
+      .evaluateAll((menus) =>
+        menus.map((menu) => getComputedStyle(menu).boxShadow)
+      );
+    expect(new Set(shadows).size).toBe(2);
+    // Every choice is in view, with none scrolled past the edge.
+    for (const choice of await picker
+      .getByRole('group', { name: 'Shadow of menu' })
+      .getByRole('button')
+      .all())
+      await expect(choice).toBeInViewport({ ratio: 1 });
+    await choose(picker, 'Component', 'Dialog');
+    await expect(chosen('dialog')).toHaveText('shadow-1');
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth
+      )
+    ).toBe(true);
+  }
 });
 
 test('a surface is chosen from buttons, not read from a long list', async ({

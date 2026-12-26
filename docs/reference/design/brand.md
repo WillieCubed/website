@@ -95,7 +95,7 @@ assets someone should use in their own work.
 
 [`brand/system/source.mjs`](../../../brand/system/source.mjs) holds the rest
 of the brand: color roles for light and dark, status and chart colors, spacing,
-radius, depth, motion, icons, two surface modes, component recipes, and the
+radius, elevation, motion, icons, two surface modes, component recipes, and the
 writing rules. Edit it, then run `pnpm brand:system`. That command writes:
 
 - `public/brand.md`: the whole system on one page, served at `/brand.md`.

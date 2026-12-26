@@ -236,6 +236,12 @@
     var(--color-outline-variant-light),
     var(--color-outline-variant-dark)
   );
+  --color-outline-bright-light: var(--color-paper-89);
+  --color-outline-bright-dark: var(--color-stone-42);
+  --color-outline-bright: light-dark(
+    var(--color-outline-bright-light),
+    var(--color-outline-bright-dark)
+  );
   --color-error-light: var(--color-red-40);
   --color-error-dark: var(--color-red-80);
   --color-error: light-dark(var(--color-error-light), var(--color-error-dark));
@@ -392,13 +398,16 @@
   --segmented-selected-container-color: var(--color-secondary-container);
   --segmented-selected-label-color: var(--color-on-secondary-container);
   --segmented-border-color: var(--color-outline);
+  --toolbar-container-color: var(--color-surface-bright);
+  --toolbar-text-color: var(--color-on-surface);
+  --toolbar-border-color: var(--color-outline-bright);
   --field-resting-border-color: var(--color-outline);
   --field-container-color: var(--color-surface-container-high);
   --field-text-color: var(--color-on-surface);
   --field-focused-border-color: var(--color-primary);
-  --menu-container-color: var(--color-surface-container-lowest);
+  --menu-container-color: var(--color-surface-bright);
   --menu-text-color: var(--color-on-surface);
-  --menu-border-color: var(--color-outline-variant);
+  --menu-border-color: var(--color-outline-bright);
   --check-on-fill-color: var(--color-primary);
   --check-on-mark-color: var(--color-on-primary);
   --check-off-border-color: var(--color-outline);
@@ -408,8 +417,9 @@
   --card-container-color: var(--color-surface-container-lowest);
   --card-text-color: var(--color-on-surface);
   --card-border-color: var(--color-outline-variant);
-  --dialog-container-color: var(--color-surface-container-lowest);
+  --dialog-container-color: var(--color-surface-bright);
   --dialog-text-color: var(--color-on-surface);
+  --dialog-border-color: var(--color-outline-bright);
   --panel-container-color: var(--color-surface-container);
   --panel-text-color: var(--color-on-surface);
   --table-container-color: var(--color-surface-container-lowest);
@@ -440,6 +450,12 @@
   --notice-info-label-color: var(--color-on-info-container);
   --notice-error-container-color: var(--color-error-container);
   --notice-error-label-color: var(--color-on-error-container);
+  --tooltip-container-color: var(--color-surface-bright);
+  --tooltip-text-color: var(--color-on-surface);
+  --tooltip-border-color: var(--color-outline-bright);
+  --preview-container-color: var(--color-surface-bright);
+  --preview-text-color: var(--color-on-surface);
+  --preview-border-color: var(--color-outline-bright);
   --loading-placeholder-color: var(--color-surface-container-high);
   --loading-progress-bar-color: var(--color-primary);
   --loading-progress-track-color: var(--color-outline-variant);
@@ -563,18 +579,79 @@
   --button-block-padding: var(--spacing-control-block);
   --button-icon-to-label: var(--spacing-inline);
   --segmented-container-shape: var(--radius-full);
+  --toolbar-container-shape: var(--radius-full);
   --field-container-shape: var(--radius-lg);
   --menu-container-shape: var(--radius-xl);
   --chip-container-shape: var(--radius-full);
   --card-container-shape: var(--radius-2xl);
   --card-padding: var(--spacing-panel);
+  --cover-container-shape: var(--radius-xl);
   --dialog-container-shape: var(--radius-2xl);
   --panel-padding: var(--spacing-panel);
   --table-container-shape: var(--radius-2xl);
   --code-container-shape: var(--radius-lg);
   --badge-container-shape: var(--radius-full);
   --notice-container-shape: var(--radius-xl);
+  --tooltip-container-shape: var(--radius-lg);
+  --preview-container-shape: var(--radius-2xl);
   --loading-progress-track-shape: var(--radius-full);
+  --shadow-near-color-light: color-mix(
+    in srgb,
+    var(--color-ink-13) 12%,
+    transparent
+  );
+  --shadow-near-color-dark: color-mix(
+    in srgb,
+    var(--color-charcoal-4) 40%,
+    transparent
+  );
+  --shadow-near-color: light-dark(
+    var(--shadow-near-color-light),
+    var(--shadow-near-color-dark)
+  );
+  --shadow-soft-color-light: color-mix(
+    in srgb,
+    var(--color-ink-13) 16%,
+    transparent
+  );
+  --shadow-soft-color-dark: color-mix(
+    in srgb,
+    var(--color-charcoal-4) 50%,
+    transparent
+  );
+  --shadow-soft-color: light-dark(
+    var(--shadow-soft-color-light),
+    var(--shadow-soft-color-dark)
+  );
+  --shadow-none: none;
+  --shadow-1-near: 0 1px 2px;
+  --shadow-1-soft: 0 4px 12px;
+  --shadow-1:
+    var(--shadow-1-near) var(--shadow-near-color),
+    var(--shadow-1-soft) var(--shadow-soft-color);
+  --shadow-2-near: 0 2px 4px;
+  --shadow-2-soft: 0 8px 24px;
+  --shadow-2:
+    var(--shadow-2-near) var(--shadow-near-color),
+    var(--shadow-2-soft) var(--shadow-soft-color);
+  --shadow-3-near: 0 6px 12px;
+  --shadow-3-soft: 0 24px 72px;
+  --shadow-3:
+    var(--shadow-3-near) var(--shadow-near-color),
+    var(--shadow-3-soft) var(--shadow-soft-color);
+  --dialog-scrim-color: color-mix(
+    in srgb,
+    var(--color-charcoal-4) 32%,
+    transparent
+  );
+  --toolbar-container-shadow: var(--shadow-2);
+  --menu-container-shadow: var(--shadow-2);
+  --card-container-shadow: var(--shadow-none);
+  --card-container-hovered-shadow: var(--shadow-1);
+  --cover-container-shadow: var(--shadow-1);
+  --dialog-container-shadow: var(--shadow-3);
+  --tooltip-container-shadow: var(--shadow-2);
+  --preview-container-shadow: var(--shadow-2);
   /* @generated brand:spacing end */
   --spacing-section-roomy: 2.5rem;
   --spacing-editor-clearance: 7rem;

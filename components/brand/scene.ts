@@ -5,16 +5,19 @@ import { system } from '@/lib/brand/system';
 type Scheme = keyof typeof system.schemes;
 
 /**
- * Every color role of one scheme as --scene-<role> custom properties. The
+ * Every color role and shadow of one scheme as --scene-<name> properties. The
  * site's tokens resolve once at the root, so an example that has to show a
  * particular scheme carries that scheme's values with it.
  */
 export function sceneVars(scheme: Scheme): CSSProperties {
   return Object.fromEntries(
-    Object.entries(system.schemes[scheme]).map(([role, value]) => [
-      `--scene-${role}`,
-      value,
-    ])
+    [
+      ...Object.entries(system.schemes[scheme]),
+      ...system.shadows.map((step) => [`shadow-${step.name}`, step[scheme]]),
+      ['shadow-none', 'none'],
+      ['shadow-near', system.shadowNear[scheme]],
+      ['scrim', system.scrim],
+    ].map(([name, value]) => [`--scene-${name}`, value])
   );
 }
 

@@ -14,6 +14,7 @@ import {
   type GraphComponent,
   type GraphToken,
   treeGraph,
+  treeHeight,
   wideGraph,
 } from '@/components/brand/token-graph';
 
@@ -50,7 +51,8 @@ function useWidth(ref: React.RefObject<HTMLElement | null>) {
  * component tokens of a variant, and every token each one points to, down
  * to a literal value. When every level fits side by side they are columns,
  * and pressing a component token marks its path. Otherwise the selected
- * variant is drawn as a tree.
+ * variant is drawn as a tree. The styles pick the height from the width, so
+ * the page keeps its length when the graph arrives.
  */
 export default function TokenGraph({
   kind,
@@ -69,6 +71,7 @@ export default function TokenGraph({
     onPart: (part) => setPicked({ ...picked, part }),
   });
   const wide = columns.width <= available;
+  const measured = available > 0;
   const graph = wide ? columns : treeGraph(input, available);
   const componentGroups: GraphMenuGroup[] = [
     ...new Set(components.map((entry) => entry.group)),
@@ -92,7 +95,13 @@ export default function TokenGraph({
     <div
       className="brand-graph"
       data-layout={wide ? 'wide' : 'tree'}
-      style={{ '--graph-height': `${graph.height}px` } as CSSProperties}
+      style={
+        {
+          '--columns-width': `${columns.width}px`,
+          '--columns-height': `${columns.height}px`,
+          '--tree-height': measured ? `${graph.height}px` : treeHeight(input),
+        } as CSSProperties
+      }
     >
       <div className="brand-graph-picks">
         <GraphMenu
@@ -115,7 +124,7 @@ export default function TokenGraph({
         )}
       </div>
       <div ref={frame} className="brand-graph-frame">
-        {available > 0 && (
+        {measured && (
           <TokenFlow
             {...graph}
             label={`${kind} tokens of ${[component.name, variant.name]

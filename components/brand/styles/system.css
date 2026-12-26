@@ -909,6 +909,7 @@
    role, and pair of values. The frame holds the graph's height before the
    graph loads, so nothing below it moves. */
 .brand-graph {
+  container-type: inline-size;
   display: grid;
   gap: var(--spacing-lg);
   padding: var(--spacing-xl);
@@ -921,7 +922,14 @@
   }
 }
 .brand-graph-frame {
-  min-height: var(--graph-height);
+  /* The columns' height where they fit, otherwise the tree's. The large
+     factor turns any shortfall in width into the tree's height. */
+  --shortfall: calc((var(--columns-width) - 100cqw) * 10000);
+  min-height: clamp(
+    var(--columns-height),
+    var(--shortfall),
+    var(--tree-height)
+  );
   overflow-x: auto;
 }
 .brand-flow {

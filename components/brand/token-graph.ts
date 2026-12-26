@@ -59,6 +59,8 @@ const GAP = 32;
  * A narrow window indents less, so a token and its value stay on one row. */
 const INDENT = { narrow: 8, wide: 16 };
 const ROW_GAP = 4;
+/** The narrowest and widest a tree is drawn. */
+const TREE = { min: 272, max: 520 };
 /** Each extra line of text in a tree row adds this much to its height. */
 const LINE = 24;
 /** Widths used to size a node to its text: a character, and the fixed parts. */
@@ -335,7 +337,7 @@ export function treeGraph(input: GraphInput, available: number): Graph {
     ...walked.links,
   ];
   const sources = new Set(links.map(([source]) => source));
-  const width = Math.min(Math.max(available, 272), 520);
+  const width = Math.min(Math.max(available, TREE.min), TREE.max);
   const indent = available < 400 ? INDENT.narrow : INDENT.wide;
   const labels = new Map(steps.map((step) => [step.id, step.text]));
   let y = 0;
@@ -368,4 +370,29 @@ export function treeGraph(input: GraphInput, available: number): Graph {
     })
   );
   return { nodes, edges, width, height: y - ROW_GAP };
+}
+
+/**
+ * A tree's height as a CSS length that follows its container's width, for
+ * before that width is known in script. Labels take more lines in a narrower
+ * tree, so the height is that of the widest tree plus a term for each width
+ * where it changes. A term is worth its full change below that width, and
+ * nothing from it up.
+ */
+export function treeHeight(input: GraphInput): string {
+  let height = treeGraph(input, TREE.max).height;
+  const terms = [`${height}px`];
+  for (let width = TREE.max - 1; width >= TREE.min; width -= 1) {
+    const next = treeGraph(input, width).height;
+    const change = next - height;
+    if (change === 0) continue;
+    const below = `(${width + 1}px - 100cqw) * 10000`;
+    terms.push(
+      change > 0
+        ? `clamp(0px, ${below}, ${change}px)`
+        : `clamp(${change}px, ${below} * -1, 0px)`
+    );
+    height = next;
+  }
+  return `calc(${terms.join(' + ')})`;
 }

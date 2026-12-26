@@ -79,7 +79,7 @@ test('the command palette results scroll with a thin bar', async ({ page }) => {
   );
 });
 
-test('the detail card scrolls its text column clear of its corners', async ({
+test('the detail card scrolls its text to its edges and its bar clear of its corners', async ({
   page,
 }) => {
   await page.goto('/?detail=rtc');
@@ -89,11 +89,14 @@ test('the detail card scrolls its text column clear of its corners', async ({
     const column = document.querySelector('.d-content')!;
     const card = dialog.getBoundingClientRect();
     const box = column.getBoundingClientRect();
+    const track = getComputedStyle(column, '::-webkit-scrollbar-track');
     return {
       dialogOverflow: getComputedStyle(dialog).overflowY,
       columnOverflow: getComputedStyle(column).overflowY,
       top: box.top - card.top,
       bottom: card.bottom - box.bottom,
+      trackTop: parseFloat(track.marginTop),
+      trackBottom: parseFloat(track.marginBottom),
       radius: parseFloat(getComputedStyle(dialog).borderTopRightRadius),
     };
   });
@@ -101,8 +104,11 @@ test('the detail card scrolls its text column clear of its corners', async ({
   expect(layout.columnOverflow).toBe('auto');
   // Twelve pixels down, an 18px corner has curved in by about a pixel, so a
   // bar that starts there stays inside the card.
-  expect(layout.top).toBeGreaterThanOrEqual(12);
-  expect(layout.bottom).toBeGreaterThanOrEqual(12);
+  expect(layout.trackTop).toBeGreaterThanOrEqual(12);
+  expect(layout.trackBottom).toBeGreaterThanOrEqual(12);
+  // Only the bar is inset. The text itself is cut by the card, not above it.
+  expect(layout.top).toBeLessThanOrEqual(1);
+  expect(layout.bottom).toBeLessThanOrEqual(1);
   expect(layout.radius).toBe(18);
 });
 

@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef } from 'react';
 
+import Icon from '@/components/icons/Icon';
 import Button from '@/components/site/Button';
 import Choices from '@/components/site/Choices';
 
@@ -55,45 +56,41 @@ export default function WritingReview({
   }, []);
   return (
     <>
-      <section className="studio-review-screen site-frame site-frame--reading pt-10">
-        <div className="flex items-center justify-between gap-4 mb-4">
-          <p
-            role="status"
-            aria-live="polite"
-            className="text-label-large text-muted"
+      <section className="studio-review-screen site-frame site-frame--reading">
+        <header className="studio-writing-header">
+          <h1
+            ref={reviewHeading}
+            tabIndex={-1}
+            className="text-headline-medium"
           >
-            {status}
-          </p>
-          <Button
-            variant="quiet"
-            size="small"
-            className="flex-none"
-            onClick={returnToWriting}
-          >
-            Back to writing
+            {review ? 'Review publication' : 'Read your writing'}
+          </h1>
+          <div className="mt-2 flex flex-wrap gap-x-4 text-label-large text-muted">
+            <p role="status" aria-live="polite">
+              {status}
+            </p>
+            {review && <p>Saved revision {reviewedRevision}</p>}
+          </div>
+          {review && (
+            <p className="mt-4 text-body-large text-muted">
+              This revision will appear at /writings/{draft.slug}.
+            </p>
+          )}
+        </header>
+        <div className="studio-preview-bar">
+          <Choices
+            className="studio-preview-tabs"
+            kind="tabs"
+            label="Writing view"
+            options={WRITING_VIEWS}
+            value={mode}
+            onChange={onViewChange}
+          />
+          <Button variant="quiet" size="small" onClick={returnToWriting}>
+            <Icon name="pen-line" size={18} />
+            <span>Edit</span>
           </Button>
         </div>
-        <h1 ref={reviewHeading} tabIndex={-1} className="text-headline-medium">
-          {review ? 'Review publication' : 'Read your writing'}
-        </h1>
-        <p className="mt-4 text-body-large text-muted">
-          {review
-            ? `This revision will appear at /writings/${draft.slug}. Website and portable versions are available below.`
-            : 'A preview of the current draft.'}
-        </p>
-        {review && (
-          <p className="mt-3 text-label-large text-muted">
-            Saved revision {reviewedRevision}
-          </p>
-        )}
-        <Choices
-          className="studio-preview-tabs"
-          kind="tabs"
-          label="Writing view"
-          options={WRITING_VIEWS}
-          value={mode}
-          onChange={onViewChange}
-        />
         {preview && (
           <>
             {mode === 'read' ? (

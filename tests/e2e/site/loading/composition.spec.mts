@@ -148,17 +148,21 @@ test('curation prioritizes playlists and keeps the same composition through load
   await expect(
     page.getByRole('button', { name: 'Reorder playlists', exact: true })
   ).toBeDisabled();
+  // The button draws 40px and answers touches across 48px.
   const creationStyle = await create.evaluate((button) => {
-    const css = getComputedStyle(button);
+    const surface = button.querySelector('.site-control__surface')!;
+    const css = getComputedStyle(surface);
     return {
       background: css.backgroundColor,
       radius: parseFloat(css.borderRadius),
-      height: button.getBoundingClientRect().height,
+      height: surface.getBoundingClientRect().height,
+      target: button.getBoundingClientRect().height,
     };
   });
   expect(creationStyle.background).not.toBe('rgba(0, 0, 0, 0)');
-  expect(creationStyle.radius).toBeGreaterThanOrEqual(24);
-  expect(creationStyle.height).toBe(56);
+  expect(creationStyle.radius).toBeGreaterThanOrEqual(20);
+  expect(creationStyle.height).toBe(40);
+  expect(creationStyle.target).toBe(48);
 
   await expect(page.locator('.music-collection-header')).toContainText(
     '1 playlist'
@@ -206,7 +210,7 @@ test('curation prioritizes playlists and keeps the same composition through load
         parseFloat(getComputedStyle(button).borderRadius)
       )
     )
-    .toBe(12);
+    .toBe(8);
   await page.screenshot({
     path: info.outputPath('music-pressed.png'),
     fullPage: false,

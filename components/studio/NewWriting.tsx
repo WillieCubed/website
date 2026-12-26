@@ -42,7 +42,7 @@ export default function NewWriting() {
     <>
       <Button
         variant="primary"
-        size="medium"
+        size="small"
         type="button"
         disabled={creating || !hydrated}
         aria-busy={creating}

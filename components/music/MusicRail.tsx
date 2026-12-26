@@ -37,12 +37,12 @@ export default function MusicRail({
         {editing && (
           <Button
             variant="primary"
-            size="medium"
+            size="small"
             className="music-new-series"
             disabled={loading}
             onClick={() => setNewSeries('')}
           >
-            <Icon name="plus" size={20} />
+            <Icon name="plus" size={18} />
             <span>Create a series</span>
           </Button>
         )}

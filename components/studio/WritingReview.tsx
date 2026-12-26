@@ -55,26 +55,27 @@ export default function WritingReview({
   }, []);
   return (
     <>
-      <section className="studio-review-screen pt-10">
-        <p
-          role="status"
-          aria-live="polite"
-          className="text-label-large text-muted mb-4"
-        >
-          {status}
-        </p>
-        <div className="studio-task-heading">
-          <h1
-            ref={reviewHeading}
-            tabIndex={-1}
-            className="text-headline-medium"
+      <section className="studio-review-screen site-frame site-frame--reading pt-10">
+        <div className="flex items-center justify-between gap-4 mb-4">
+          <p
+            role="status"
+            aria-live="polite"
+            className="text-label-large text-muted"
           >
-            {review ? 'Review publication' : 'Read your writing'}
-          </h1>
-          <Button variant="quiet" size="small" onClick={returnToWriting}>
+            {status}
+          </p>
+          <Button
+            variant="quiet"
+            size="small"
+            className="flex-none"
+            onClick={returnToWriting}
+          >
             Back to writing
           </Button>
         </div>
+        <h1 ref={reviewHeading} tabIndex={-1} className="text-headline-medium">
+          {review ? 'Review publication' : 'Read your writing'}
+        </h1>
         <p className="mt-4 text-body-large text-muted">
           {review
             ? `This revision will appear at /writings/${draft.slug}. Website and portable versions are available below.`

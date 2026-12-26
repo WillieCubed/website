@@ -31,8 +31,8 @@ const ROW_FORMS = [
   'Extra actions move into a menu',
 ] as const;
 
-/** The row's fixed measurements, from the spacing scale and touch target. */
-const TARGET = 44;
+/** The row's fixed measurements, from the spacing scale and small button. */
+const BUTTON = 40;
 const PADDING = 16;
 const GAP = 16;
 const TIGHT_GAP = 8;
@@ -47,13 +47,13 @@ interface RowParts {
 /** The narrowest container each form fits in, from the size of its text. */
 function rowNeeds({ title, labels, count }: RowParts) {
   const base = 2 * PADDING + title + GAP;
-  const buttons = count * TARGET;
+  const buttons = count * BUTTON;
   const gaps = count - 1;
   return [
     base + buttons + labels + gaps * GAP,
     base + buttons + labels + gaps * TIGHT_GAP,
     base + buttons + gaps * TIGHT_GAP,
-    base + 2 * TARGET + TIGHT_GAP,
+    base + 2 * BUTTON + TIGHT_GAP,
   ] as const;
 }
 

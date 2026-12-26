@@ -1561,9 +1561,10 @@ button.brand-flow-box:focus-visible {
 
 /* Motion examples. Each stage is still until its Play button is pressed. */
 .brand-motion-stage {
-  align-content: center;
-  gap: var(--spacing-lg);
+  position: relative;
   min-height: 14rem;
+  /* Clears the Play button in the corner, and keeps the drawing centered. */
+  padding-block: 3.5rem;
   color: var(--scene-on-surface);
 }
 .brand-motion-drawing {
@@ -1592,26 +1593,14 @@ button.brand-flow-box:focus-visible {
 .brand-space-actions .brand-scene-button {
   white-space: nowrap;
 }
-.brand-motion-play {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-sm);
-  min-height: 44px;
-  padding: var(--spacing-sm) var(--spacing-lg);
-  border: 1px solid var(--scene-outline-variant);
-  border-radius: var(--radius-3xl);
-  background: var(--scene-surface-container-lowest);
-  color: var(--scene-on-surface);
-  font: inherit;
-  font-size: var(--text-label-large);
-  font-weight: 600;
-  cursor: pointer;
+.site-button.brand-motion-play {
+  position: absolute;
+  inset-block-end: var(--spacing-sm);
+  inset-inline-start: var(--spacing-sm);
+  --button-fill: var(--scene-surface-container-high);
+  --button-ink: var(--scene-on-surface);
+  --control-focus-color: var(--scene-primary);
 }
-.brand-motion-play:hover {
-  background: var(--scene-primary-container);
-  color: var(--scene-on-primary-container);
-}
-.brand-motion-play:focus-visible,
 .brand-motion-interface button:focus-visible {
   outline: 3px solid var(--scene-primary);
   outline-offset: 2px;
@@ -1621,7 +1610,7 @@ button.brand-flow-box:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 48px;
+  height: var(--control-container-small);
   border-radius: var(--radius-3xl);
   font-size: var(--text-label-large);
   font-weight: 600;
@@ -1640,7 +1629,7 @@ button.brand-flow-box:focus-visible {
 }
 .brand-motion-morph {
   gap: var(--spacing-sm);
-  width: 48px;
+  width: var(--control-container-small);
   overflow: hidden;
   background: var(--scene-primary-container);
   color: var(--scene-on-primary-container);
@@ -1813,17 +1802,11 @@ button.brand-flow-box:focus-visible {
   inset-inline-start: calc(100% - 1.25rem - var(--spacing-xs));
   background: var(--scene-on-primary);
 }
-.brand-motion-action {
-  min-height: 48px;
-  padding-inline: var(--spacing-xl);
-  border-radius: var(--radius-3xl);
-  background: var(--scene-primary);
-  color: var(--scene-on-primary);
-  transition: background-color var(--effects-duration) var(--effects-easing);
-}
-.brand-motion-action:hover,
-.brand-motion-action:active {
-  background: var(--scene-on-primary-container);
+.site-button.brand-motion-action {
+  --button-fill: var(--scene-primary);
+  --button-ink: var(--scene-on-primary);
+  --interaction-transition: background-color var(--effects-duration)
+    var(--effects-easing);
 }
 @media (max-width: 599px) {
   .brand-motion-segments {

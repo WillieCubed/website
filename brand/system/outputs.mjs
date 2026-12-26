@@ -93,7 +93,7 @@ export function tokensCss() {
     `/* Fonts: @import url('${fonts.googleFontsCss}'); */`,
     ':root {',
     '  color-scheme: light dark;',
-    '  /* Base palette: for the logo and illustration. Interfaces use the roles below. */',
+    '  /* Base palette: for brand marks and illustration. Interfaces use the roles below. */',
     ...base,
     '  /* Tone palette: every literal color, named by family and tone. Roles point here. */',
     ...tones,
@@ -275,7 +275,7 @@ ${table(
   chart.map(([k, n, l, d]) => [`\`${k}\``, n, `\`${l}\``, `\`${d}\``])
 )}
 
-Base palette, for the logo and illustration: ${Object.entries(COLOR)
+Base palette, for brand marks and illustration: ${Object.entries(COLOR)
     .map(([, v]) => `${v.name} \`${v.hex}\``)
     .join(', ')}.
 

@@ -249,7 +249,7 @@ MUST:
 - Every interactive element is reachable and visible with the keyboard.
 - Never let buttons, tabs, filters, labels, numbers, or dates wrap by default, above all on a phone. When a row stops fitting, tighten its gaps, close the labels of widely known icons, then stack it, scroll it, or move extra actions into a menu. Paragraphs, headings, and error messages wrap. A label at an enlarged text size may take a second line, and is never cut off.
 - Size components from their content and container, so they adapt without a fixed width for each one.
-- Use the logo files as supplied; follow the logo guidelines.
+- Use brand mark files as supplied; follow their guidelines.
 
 SHOULD:
 
@@ -259,7 +259,8 @@ SHOULD:
 - Prefer a sentence of plain explanation over an icon whose meaning must be guessed.
 - Show real content immediately and enhance it in place.
 - Put a control in or next to what it changes.
-- Show where new content comes from: grow a list item into its page, grow a menu or sheet out of its button, and slide between neighbors such as days or tabs. Going back runs the same change in reverse.
+- Show where new content comes from: grow a list item into its page, grow a menu or sheet out of its button, and slide between neighbors such as days or tabs. When a label or heading stays in place and only its words change, fade the words where they are. Going back runs the same change in reverse.
+- Scroll smoothly when a link points to another part of the same page.
 - Move other items aside when one arrives, leaves, or grows, and let a person reverse a change before it finishes.
 - Make motion playful where it costs no time: an entrance that leaves the content readable, a loop while something is happening, such as music playing, or a small bounce on a reward. Things people use all day should settle without a bounce.
 
@@ -332,7 +333,7 @@ Chart series, assigned in this order:
 | `chart-5` | plum | `#754981` | `#efbafa` |
 | `chart-6` | slate | `#76838b` | `#95a3aa` |
 
-Base palette, for the logo and illustration: Accent green `#2f6f5e`, Ink `#1c231e`, Paper `#f4f5ef`, Mint `#8fd1b8`, Tray `#e7eae2`, Muted `#69736b`.
+Base palette, for brand marks and illustration: Accent green `#2f6f5e`, Ink `#1c231e`, Paper `#f4f5ef`, Mint `#8fd1b8`, Tray `#e7eae2`, Muted `#69736b`.
 
 ## Type
 
@@ -400,7 +401,7 @@ Hypertext people read: prose, links, figures, notes.
 Surfaces people operate: controls, data, results.
 
 - Compact spacing: inline and stack inside components, group between them.
-- Controls are 40px tall in dense areas and 48px elsewhere; no target is smaller than 24px.
+- Controls are 40px tall in dense areas and 48px elsewhere; every target can be pressed across at least 44px.
 - Labels in label-large; data and numbers in body-medium with tabular figures.
 - One primary action per view; everything else tonal, outlined, or quiet.
 - Results update in place. Show the previous value until the new one is ready; never replace a whole area with a spinner.

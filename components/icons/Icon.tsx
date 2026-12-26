@@ -42,6 +42,7 @@ const STROKE = {
   check: 'M20 6 9 17l-5-5',
   download: 'M12 3v12m0 0-5-5m5 5 5-5M5 21h14',
   play: 'M6 4v16l14-8z',
+  pause: 'M7 4h2v16H7zM15 4h2v16h-2z',
   'log-out': 'M9 5H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4m7-14 5 5-5 5m-7-5h12',
   x: 'M18 6 6 18M6 6l12 12',
   external:

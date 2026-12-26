@@ -46,13 +46,14 @@ export const brandOverview: BrandPage = {
 export const brandChapters = [
   {
     path: '/brand/mark',
-    subtitle: 'The cube is the brand mark and, in practice, the logo.',
+    subtitle:
+      'WillieCubed brand marks identify Willie’s work anywhere it appears.',
     label: 'Brand mark',
     title: 'Brand mark',
     description:
-      'The WillieCubed cube, Willie’s logo, and its lockups to download, with clear space, minimum sizes, and what to avoid.',
+      'WillieCubed brand marks, wordmarks, and lockups to download, with clear space, minimum sizes, and what to avoid.',
     summary:
-      'Cube, wordmark, and name lockups in SVG and PNG, with clear space and minimum sizes.',
+      'Brand marks, wordmarks, and name lockups in SVG and PNG, with clear space and minimum sizes.',
   },
   {
     path: '/brand/colors',
@@ -123,7 +124,7 @@ export const brandChapters = [
     label: 'Platform adaptation',
     title: 'Brand platform adaptation',
     description:
-      'How the WillieCubed cube and colors adapt to browsers, Home Screens, link previews, and app icons.',
+      'How WillieCubed brand marks and colors adapt to browsers, Home Screens, link previews, and app icons.',
     summary:
       'Rules for tab icons, Home Screen icons, browser color, link previews, and app icons, with every file.',
   },

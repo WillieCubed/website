@@ -1,6 +1,6 @@
 'use client';
 
-import { type CSSProperties, useEffect, useState } from 'react';
+import { type CSSProperties, useEffect, useRef, useState } from 'react';
 
 import type { BrandPageSection } from '@/lib/brand/pages';
 
@@ -19,6 +19,7 @@ interface SectionNavProps {
  */
 export default function SectionNav({ sections, effects }: SectionNavProps) {
   const [current, setCurrent] = useState<string | undefined>(undefined);
+  const list = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const ids = sections.flatMap((section) => [
@@ -54,6 +55,18 @@ export default function SectionNav({ sections, effects }: SectionNavProps) {
     };
   }, [sections]);
 
+  // In a short window the list scrolls, so it follows the marked section.
+  useEffect(() => {
+    const nav = list.current;
+    const link = nav?.querySelector('[aria-current]');
+    if (!nav || !link) return;
+    const view = nav.getBoundingClientRect();
+    const box = link.getBoundingClientRect();
+    if (box.top < view.top) nav.scrollTop -= view.top - box.top;
+    else if (box.bottom > view.bottom)
+      nav.scrollTop += box.bottom - view.bottom;
+  }, [current]);
+
   const link = (item: BrandPageSection, open = false) => (
     <a
       href={`#${item.id}`}
@@ -66,6 +79,7 @@ export default function SectionNav({ sections, effects }: SectionNavProps) {
 
   return (
     <nav
+      ref={list}
       className="brand-nav"
       aria-label="On this page"
       style={

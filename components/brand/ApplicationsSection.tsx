@@ -15,7 +15,7 @@ const REQUIREMENTS = [
     need: 'Small icon',
     where: 'Browser tabs, bookmarks, and history',
     supply:
-      'The small version of the mark, whose faces sit further apart, at 48px and under.',
+      'A small brand mark, whose faces sit further apart, at 48px and under.',
   },
   {
     need: 'Home Screen icon',
@@ -79,7 +79,7 @@ export function WebExamples() {
             <Image
               className="brand-browser-capture"
               src="/assets/brand/browser-tab.png"
-              alt="A browser window showing the cube beside the page title in its tab"
+              alt="A browser tab with a WillieCubed brand mark beside its page title"
               width={1120}
               height={560}
               sizes="(min-width: 700px) 440px, 90vw"
@@ -88,7 +88,7 @@ export function WebExamples() {
           <figcaption>
             <h4>Browser tab</h4>
             <p>
-              The icon at 16px beside the page title, captured from a Chromium
+              An icon at 16px beside a page title, captured from a Chromium
               window.
             </p>
           </figcaption>
@@ -121,8 +121,8 @@ export function WebExamples() {
           <figcaption>
             <h4>Home Screen</h4>
             <p>
-              The larger icon, among other apps once the site is saved. The grey
-              tiles stand in for those apps.
+              A larger icon among other apps, once a site is saved. Grey tiles
+              stand in for those apps.
             </p>
           </figcaption>
         </figure>
@@ -250,7 +250,7 @@ export function AndroidAppIcons() {
                 className="brand-android-icon"
                 data-shape={shape}
                 src="/brand/android/play-store-512.png"
-                alt={`Cube with a ${crop} launcher crop`}
+                alt={`WillieCubed app icon with a ${crop} launcher crop`}
                 width={512}
                 height={512}
                 sizes="120px"

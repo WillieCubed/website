@@ -82,8 +82,8 @@ export function ShapeExample() {
       <figcaption>
         <h4>A card with every radius</h4>
         <p>
-          The tile is one step tighter than the card that holds it. The field is
-          square enough to read as a place to type.
+          Inner elements are one step tighter than their container. Fields are
+          squarer than buttons, so they read as places to type.
         </p>
       </figcaption>
     </figure>

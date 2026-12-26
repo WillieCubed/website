@@ -53,7 +53,7 @@ const DURATION_DEMOS = [
     kind: 'effects',
     title: 'Effects',
     timing: timing('effects', 'effects'),
-    use: 'Hover, press, and focus. A color or opacity change that confirms the control noticed.',
+    use: 'Hover, press, and focus. A color or opacity change that confirms a control responded.',
   },
   {
     kind: 'shape',
@@ -71,7 +71,7 @@ const DURATION_DEMOS = [
     kind: 'theme',
     title: 'Theme',
     timing: timing('theme', 'theme'),
-    use: 'The whole view changing between light and dark. The largest change gets the longest time.',
+    use: 'A switch between light and dark. The largest change gets the longest time.',
   },
 ] as const;
 
@@ -85,62 +85,66 @@ const EASING_TITLES: Record<string, string> = {
 const PRINCIPLES = [
   {
     title: 'Motion should explain or delight',
-    text: 'Most motion shows what an action did. Some is there for fun, like the cube coming together on a first visit.',
+    text: 'Most motion shows what an action did. Some is there for fun, like a brand mark that assembles on a first visit.',
   },
   {
     title: 'Time matches the size of the change',
-    text: 'Feedback on a control takes 160ms. A larger change gets more time because the eye has further to follow: 350ms for a shape, 420ms for a move, 520ms for the whole scheme.',
+    text: 'Feedback on controls takes 160ms. Larger changes get more time because there is more to follow: 350ms for shapes, 420ms for moves, and 520ms for color schemes.',
   },
   {
     title: 'Elements keep their identity',
-    text: 'When the same element appears before and after a change, it moves between the two positions. It does not fade out in one place and fade in at another.',
+    text: 'Elements that appear before and after a change move between their two positions. They don’t fade out in one place and fade in at another.',
   },
   {
     title: 'Playful motion should be small',
-    text: 'A bounce suits a reward, like a heart filling. Things people use all day, like menus and tabs, should settle without one.',
+    text: 'Bounces suit rewards, like a filled heart after a like. Elements people use often, like menus and tabs, should settle without one.',
   },
 ];
 
 const AVOID = [
   {
     title: 'Motion people have to wait for',
-    text: 'People should be able to read and use the page while an entrance plays.',
+    text: 'People should be able to read and use content while an entrance plays.',
   },
   {
     title: 'Loops that mean nothing',
-    text: 'A loop should show something happening now, like music playing or a page loading. It should stop when that does.',
+    text: 'Loops should show ongoing activity, like playback or loading, and stop when it does. Demonstrations can loop too, with a control to pause them.',
   },
   {
     title: 'Interface changes longer than 520ms',
-    text: 'The scheme change is the upper limit. An entrance can take longer because nobody waits for it.',
+    text: 'Color scheme changes are the upper limit. Entrances can take longer because nobody waits for them.',
   },
   {
     title: 'Motion that takes over scrolling',
-    text: 'The page should move exactly as far as the reader scrolls it.',
+    text: 'Pages should move exactly as far as people scroll them.',
   },
   {
     title: 'Unrelated things moving at once',
-    text: 'One change is shown at a time. Only what it affects moves, so it is clear what the action did.',
+    text: 'Show one change at a time. Only what it affects should move, so it’s clear what an action did.',
   },
 ];
 
 /** Which transition to use, by where the new content comes from. */
 const PATTERNS = [
   {
-    title: 'An item in a list',
-    text: 'The item grows into its page, and Back closes it into the list again.',
+    title: 'Parent and child views',
+    text: 'Items expand into their detail views, and Back closes them into the same place.',
   },
   {
-    title: 'The next day, tab, or step',
-    text: 'The view slides in the direction the person is going. Going back slides the other way.',
+    title: 'Neighboring views',
+    text: 'Content slides in the direction of travel, as it does between days, tabs, or steps. Headings and controls that both views share stay in place, and headings fade to their new words.',
   },
   {
-    title: 'A menu, sheet, or dialog',
-    text: 'It grows out of the control that opened it and closes back into it.',
+    title: 'Menus, sheets, and dialogs',
+    text: 'Temporary surfaces grow out of the control that opened them and close back into it.',
   },
   {
-    title: 'An unrelated page',
-    text: 'The old page clears before the new one shows, so their words never overlap. The parts they share, like the top bar, stay in place.',
+    title: 'Links within a page',
+    text: 'Pages scroll smoothly to a linked section, so people can see where it sits.',
+  },
+  {
+    title: 'Unrelated views',
+    text: 'One view clears before another shows, so their words never overlap. Shared parts, like a top bar, stay in place.',
   },
 ];
 
@@ -193,12 +197,12 @@ export function NavigationExamples() {
         <ListDetailDemo
           kind="do"
           timing={timing('transition', 'standard')}
-          text="Grow the row into its page. The other rows move out of the way, and Back runs the same change in reverse."
+          text="Expand an item into its detail view, and run the same change in reverse on Back."
         />
         <ListDetailDemo
           kind="dont"
           timing={{ ...timing('transition', 'standard'), duration: '0ms' }}
-          text="Don’t cut from the list to the page. Nothing shows where the page came from or where Back leads."
+          text="Don’t switch views without a transition. Nothing shows how they relate."
         />
       </VerdictPair>
     </div>
@@ -294,13 +298,13 @@ export function ReducedMotionExample() {
         kind="transition"
         title="Standard"
         timing={standard}
-        use={`The card travels to its new column over ${standard.duration}.`}
+        use={`Elements travel to their new position over ${standard.duration}.`}
       />
       <DurationDemo
         kind="transition"
         title="Reduced motion"
         timing={{ ...standard, duration: '0ms' }}
-        use="The card appears in its new column at once."
+        use="Elements appear in their new position at once."
       />
     </div>
   );

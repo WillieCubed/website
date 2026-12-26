@@ -5,7 +5,10 @@ import Icon from '@/components/icons/Icon';
 interface VerdictProps {
   /** Whether the drawing is the right way or the wrong way. */
   kind: 'do' | 'dont';
-  /** One sentence on what the drawing gets right or wrong. */
+  /**
+   * The guideline, worded so it applies to any interface. The drawing is one
+   * case of it, so never name the drawing’s own contents (“the card”, “the day”).
+   */
   text: string;
   children: ReactNode;
 }

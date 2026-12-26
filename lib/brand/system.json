@@ -4265,13 +4265,13 @@
       {
         "label": "Design system",
         "href": "/brand.md",
-        "bytes": 16577,
+        "bytes": 16765,
         "purpose": "Every rule on one page."
       },
       {
         "label": "DESIGN.md",
         "href": "/brand/DESIGN.md",
-        "bytes": 22727,
+        "bytes": 22915,
         "purpose": "The same system in the DESIGN.md format."
       }
     ],
@@ -4279,13 +4279,13 @@
       {
         "label": "CSS custom properties",
         "href": "/brand/tokens/williecubed.css",
-        "bytes": 23741,
+        "bytes": 23744,
         "purpose": "Every token as a custom property, light and dark."
       },
       {
         "label": "Design tokens (DTCG JSON)",
         "href": "/brand/tokens/williecubed.tokens.json",
-        "bytes": 34343,
+        "bytes": 34421,
         "purpose": "The same tokens in the W3C format."
       }
     ]

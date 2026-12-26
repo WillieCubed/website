@@ -7,7 +7,7 @@
   "clearSpace": {
     "unit": "x",
     "ratio": 0.429,
-    "rule": "x is the width of one side face of the cube, which is 42.9% of the cube’s drawn height. Every file ends where its drawing ends, so leave x clear outside the file’s edge on all four sides."
+    "rule": "x is the width of one side face, which is 42.9% of a brand mark’s drawn height. Files end where their drawing ends, so leave x clear outside a file’s edge on all four sides."
   },
   "minimumSize": {
     "measure": "height",
@@ -24,7 +24,7 @@
       "note": "Use the platform files in web/, apple/, android/, and social/. They follow each platform’s template, so leave their artwork as it is."
     },
     {
-      "when": "Introducing me to people who might not know the cube",
+      "when": "Introducing me to people who might not know my brand mark",
       "use": [
         {
           "name": "willie-chalmers-iii-lockup-ink",
@@ -54,7 +54,7 @@
       ]
     },
     {
-      "when": "Naming WillieCubed where the cube is already nearby",
+      "when": "Naming WillieCubed where a brand mark is already nearby",
       "use": [
         {
           "name": "williecubed-wordmark-ink",
@@ -69,26 +69,26 @@
       ]
     },
     {
-      "when": "Showing the cube on its own",
+      "when": "Showing a brand mark on its own",
       "use": [
         {
           "name": "williecubed-mark",
-          "label": "The cube",
+          "label": "Default",
           "background": "any"
         }
       ]
     },
     {
-      "when": "Placing the cube where the tile would clash with the background",
+      "when": "Placing a brand mark where a tile would clash with its background",
       "use": [
         {
           "name": "williecubed-cube-on-light",
-          "label": "Cube on light",
+          "label": "Without a tile, on light",
           "background": "light"
         },
         {
           "name": "williecubed-cube-on-dark",
-          "label": "Cube on dark",
+          "label": "Without a tile, on dark",
           "background": "dark"
         }
       ]
@@ -111,54 +111,54 @@
     {
       "when": "Showing a mark at 48px tall or smaller",
       "use": [],
-      "note": "Use that file’s small version, whose name ends in -small. Its wider gaps keep the faces apart. Lockups and the wordmark have no small version, so keep them at or above their minimum size."
+      "note": "Use that file’s small version, whose name ends in -small. Its wider gaps keep the faces apart. Lockups and wordmarks have no small version, so keep them at or above their minimum size."
     }
   ],
   "prohibited": [
     {
       "id": "rotate",
-      "rule": "Don’t rotate or tilt the logo.",
-      "why": "The cube’s angles are what make it read as a cube."
+      "rule": "Don’t rotate or tilt brand marks.",
+      "why": "Their angles are what make them read as a cube."
     },
     {
       "id": "stretch",
-      "rule": "Don’t stretch, squash, or skew it.",
-      "why": "Scale it evenly, from a corner."
+      "rule": "Don’t stretch, squash, or skew brand marks.",
+      "why": "Scale them evenly, from a corner."
     },
     {
       "id": "recolor",
-      "rule": "Don’t recolor the faces or change their order.",
+      "rule": "Don’t recolor faces or change their order.",
       "why": "Use a one-color version when you need a single color."
     },
     {
       "id": "effects",
       "rule": "Don’t add shadows, glows, outlines, gradients, or bevels.",
-      "why": "The logo is flat on purpose."
+      "why": "Brand marks are flat on purpose."
     },
     {
       "id": "crowd",
-      "rule": "Don’t put text or other graphics inside the clear space.",
+      "rule": "Don’t put text or other graphics inside clear space.",
       "why": "Leave x clear on every side."
     },
     {
       "id": "too-small",
-      "rule": "Don’t use a regular version at 48px or smaller.",
-      "why": "Its gaps close up. Use its small version instead."
+      "rule": "Don’t use regular versions at 48px or smaller.",
+      "why": "Their gaps close up. Use small versions instead."
     },
     {
       "id": "rebuild",
-      "rule": "Don’t redraw the cube, rearrange a lockup, or set my name in another typeface.",
-      "why": "Use the files as they are."
+      "rule": "Don’t redraw brand marks, rearrange lockups, or set my name in another typeface.",
+      "why": "Use brand files as they are."
     }
   ],
   "exceptions": [
-    "Platform icon files in web/, apple/, android/, and social/ follow each platform’s own template. Clear space and minimum sizes apply to the logo files in mark/ and lockups/."
+    "Platform icon files in web/, apple/, android/, and social/ follow each platform’s own template. Clear space and minimum sizes apply to the files in mark/ and lockups/."
   ],
   "files": [
     {
       "name": "williecubed-mark",
-      "label": "The cube",
-      "use": "Default. Use wherever the mark stands alone.",
+      "label": "Default",
+      "use": "For any place a brand mark stands alone.",
       "kind": "tile",
       "background": "any",
       "width": 512,
@@ -215,8 +215,8 @@
     },
     {
       "name": "williecubed-cube-on-light",
-      "label": "Cube on light",
-      "use": "For light backgrounds without the tile.",
+      "label": "Without a tile, on light",
+      "use": "For light backgrounds that a tile would clash with.",
       "kind": "cube",
       "background": "light",
       "width": 403.52,
@@ -253,8 +253,8 @@
     },
     {
       "name": "williecubed-cube-on-dark",
-      "label": "Cube on dark",
-      "use": "For dark backgrounds without the tile.",
+      "label": "Without a tile, on dark",
+      "use": "For dark backgrounds that a tile would clash with.",
       "kind": "cube",
       "background": "dark",
       "width": 403.52,
@@ -368,7 +368,7 @@
     {
       "name": "williecubed-wordmark-ink",
       "label": "Wordmark, on light",
-      "use": "The name alone, for when the cube is already nearby.",
+      "use": "A name alone, for when a brand mark is already nearby.",
       "kind": "wordmark",
       "background": "light",
       "width": 508.8,
@@ -393,7 +393,7 @@
     {
       "name": "williecubed-wordmark-paper",
       "label": "Wordmark, on dark",
-      "use": "The name alone, for when the cube is already nearby.",
+      "use": "A name alone, for when a brand mark is already nearby.",
       "kind": "wordmark",
       "background": "dark",
       "width": 508.8,
@@ -468,7 +468,7 @@
     {
       "name": "willie-chalmers-iii-lockup-ink",
       "label": "Name lockup, on light",
-      "use": "For introducing me to people who might not know the cube.",
+      "use": "For introducing me to people who might not know my brand mark.",
       "kind": "lockup",
       "background": "light",
       "width": 1813.3,
@@ -493,7 +493,7 @@
     {
       "name": "willie-chalmers-iii-lockup-paper",
       "label": "Name lockup, on dark",
-      "use": "For introducing me to people who might not know the cube.",
+      "use": "For introducing me to people who might not know my brand mark.",
       "kind": "lockup",
       "background": "dark",
       "width": 1813.3,

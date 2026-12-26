@@ -60,7 +60,7 @@ for (const width of [320, 390, 1440]) {
     await expect(brandMenu.getByRole('heading')).toHaveCount(0);
     await expect(brandLinks.nth(0)).toHaveAttribute('href', '/brand');
     await expect(brandLinks.nth(1)).toHaveAttribute('href', '/brand/mark');
-    await expect(brandLinks.nth(7)).toHaveAttribute('href', '/brand/platforms');
+    await expect(brandLinks.nth(8)).toHaveAttribute('href', '/brand/platforms');
     await expect(
       brandMenu.getByRole('link', { name: 'Initiatives' })
     ).toHaveCount(0);

@@ -26,6 +26,8 @@ SHOULD:
 - Prefer a sentence of plain explanation over an icon whose meaning must be guessed.
 - Show real content immediately and enhance it in place.
 - Put a control in or next to what it changes.
+- Show where new content comes from: grow a list item into its page, grow a menu or sheet out of its button, and slide between neighbors such as days or tabs. Going back runs the same change in reverse.
+- Move other items aside when one arrives, leaves, or grows, and let a person reverse a change before it finishes.
 
 Avoid:
 

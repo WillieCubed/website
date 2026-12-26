@@ -8,6 +8,8 @@ import {
   NavigationExamples,
   ReducedMotionExample,
   StabilityExamples,
+  TransitionExamples,
+  TransitionPatterns,
 } from '@/components/brand/MotionSection';
 import TokenPath from '@/components/brand/TokenPath';
 
@@ -52,6 +54,26 @@ A state change names one duration token and one easing token.
 Moving between a list and an item is one change to one element. The row a person pressed becomes the page, and its picture and title travel with it.
 
 <NavigationExamples />
+
+### Choosing a transition
+
+A transition should show where the new content came from. One change gets one transition, never a slide on top of a growing card.
+
+<TransitionPatterns />
+
+<TransitionExamples scenes={['neighbor', 'menu']} />
+
+### Making room
+
+When an item arrives, leaves, or grows, the items around it should move aside for it.
+
+<TransitionExamples scenes={['remove']} />
+
+### Changing direction
+
+A person should be able to undo, close, or go back without waiting for a change to finish. This example runs slowly so the turn is easy to see.
+
+<TransitionExamples scenes={['reverse']} />
 
 ### Layout stability
 

@@ -1,6 +1,12 @@
 'use client';
 
-import { type CSSProperties, type ReactNode, useState } from 'react';
+import {
+  type CSSProperties,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 
 import CopyValue from '@/components/brand/CopyValue';
 import Icon from '@/components/icons/Icon';
@@ -25,6 +31,8 @@ interface PlayStageProps {
   label: string;
   timing: MotionTiming;
   kind?: string;
+  /** Milliseconds before the change reverses by itself, for an example of undoing one. */
+  turnAfter?: number;
   /** The drawing. Its styles read `data-on` from the element around it. */
   children: ReactNode;
 }
@@ -34,13 +42,37 @@ interface PlayStageProps {
  * stays still until Play is pressed, and each press runs the change the other
  * way.
  */
-export function PlayStage({ label, timing, kind, children }: PlayStageProps) {
+export function PlayStage({
+  label,
+  timing,
+  kind,
+  turnAfter,
+  children,
+}: PlayStageProps) {
   const [on, setOn] = useState(false);
+  const [turned, setTurned] = useState(false);
+  const turn = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(turn.current), []);
+
+  const play = () => {
+    if (turnAfter === undefined) {
+      setOn((value) => !value);
+      return;
+    }
+    clearTimeout(turn.current);
+    setOn(true);
+    turn.current = setTimeout(() => {
+      setOn(false);
+      setTurned(true);
+    }, turnAfter);
+  };
+
   return (
     <div className="brand-preview brand-motion-stage" data-kind={kind}>
       <div
         className="brand-motion-drawing"
         data-on={on || undefined}
+        data-turned={(turned && !on) || undefined}
         style={timingStyle(timing)}
         aria-hidden="true"
       >
@@ -51,7 +83,7 @@ export function PlayStage({ label, timing, kind, children }: PlayStageProps) {
         size="extra-small"
         iconOnly
         className="brand-motion-play"
-        onClick={() => setOn((value) => !value)}
+        onClick={play}
       >
         <Icon name="play" size={16} />
         <span className="sr-only">Play {label}</span>

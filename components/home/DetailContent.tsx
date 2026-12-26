@@ -1,6 +1,7 @@
 import { Constellation } from '@/components/home/Constellation';
 import Icon from '@/components/icons/Icon';
 import SiteLink from '@/components/link/SiteLink';
+import ButtonLink from '@/components/site/ButtonLink';
 
 import { isPlainClick } from '@/lib/dom/click';
 import { type Detail, type DetailMedia } from '@/lib/home/ventures';
@@ -88,11 +89,16 @@ export function Body({ detail, onOpen }: BodyProps) {
         </ul>
       )}
       <div className="d-links">
-        {detail.links.map((link) => (
-          <a key={link.href} href={link.href} className="site-control">
+        {detail.links.map((link, index) => (
+          <ButtonLink
+            key={link.href}
+            href={link.href}
+            preview={false}
+            variant={index === 0 ? 'primary' : 'tonal'}
+          >
             {link.label}
             <Icon name="outward" className="icon" />
-          </a>
+          </ButtonLink>
         ))}
       </div>
     </div>

@@ -23,17 +23,6 @@
   font-weight: 600;
   letter-spacing: -0.04em;
 }
-.ms-button {
-  --control-rest-radius: 18px;
-  gap: 12px;
-  padding: var(--spacing-md) var(--spacing-xl);
-  font-weight: 600;
-}
-.ms-button svg {
-  width: 22px;
-  height: 22px;
-  flex-shrink: 0;
-}
 
 .ms-steps {
   display: grid;
@@ -104,10 +93,7 @@
   font-size: clamp(48px, 5.6vw, 76px);
 }
 .ms-connect-button {
-  --control-rest-radius: 22px;
-  margin-top: 32px;
-  padding: var(--spacing-lg) 24px;
-  font-size: var(--text-body-large);
+  margin-top: var(--spacing-2xl);
 }
 .ms-permission {
   font-size: var(--text-body-small);
@@ -267,8 +253,10 @@
   width: min(1120px, calc(100% - 80px));
   bottom: 16px;
   margin-top: 32px;
-  padding: 16px;
-  border-radius: 26px;
+  --container-corner: var(--radius-3xl);
+  --container-gap: var(--spacing-md);
+  padding: var(--container-gap);
+  border-radius: var(--container-corner);
   background: var(--color-surface-container-high);
   box-shadow: 0 6px 32px color-mix(in srgb, var(--color-scrim) 7%, transparent);
 }
@@ -511,14 +499,6 @@
     padding: 0;
     justify-content: center;
   }
-  .ms-exit {
-    padding: var(--spacing-md) var(--spacing-lg);
-    font-size: var(--text-body-small);
-  }
-  .ms-exit svg {
-    width: 18px;
-    height: 18px;
-  }
   .ms-steps {
     gap: var(--spacing-inline);
     margin: 8px 0 32px;
@@ -620,26 +600,14 @@
     display: grid;
     grid-template-columns: auto 1fr;
     gap: var(--spacing-inline);
-    padding: 12px;
     width: calc(100% - 24px);
     margin: 0;
     bottom: var(--spacing-md);
-    border-radius: var(--radius-3xl);
   }
   .ms-actions p {
     grid-column: 1 / -1;
     grid-row: 1;
     text-align: center;
-  }
-  .ms-actions .ms-button {
-    padding: 12px;
-    gap: 8px;
-    font-size: var(--text-body-small);
-    --control-rest-radius: 16px;
-  }
-  .ms-actions .ms-button svg {
-    width: 18px;
-    height: 18px;
   }
   .ms-gallery-preview {
     padding: 20px;

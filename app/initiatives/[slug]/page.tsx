@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 
+import Icon from '@/components/icons/Icon';
 import PageWebmentions from '@/components/indieweb/PageWebmentions';
 import InitiativeBody from '@/components/initiatives/InitiativeBody';
 import Playbill from '@/components/initiatives/Playbill';
@@ -9,6 +10,7 @@ import TrailerBlock from '@/components/initiatives/TrailerBlock';
 import { initiativeBreadcrumbs } from '@/components/initiatives/breadcrumbs';
 import SiteLink from '@/components/link/SiteLink';
 import JsonLd from '@/components/seo/JsonLd';
+import ButtonLink from '@/components/site/ButtonLink';
 import SharedTitle from '@/components/site/SharedTitle';
 import TopBar from '@/components/site/TopBar';
 
@@ -96,13 +98,14 @@ function InitiativeHeading({ initiative }: InitiativeHeadingProps) {
       )}
       {initiative.website && (
         <p className="mt-6">
-          <SiteLink
+          <ButtonLink
             href={initiative.website}
-            className="initiative-site site-control gap-2 px-5 py-3 text-label-large font-semibold"
+            variant="primary"
+            className="initiative-site"
           >
             Visit {new URL(initiative.website).hostname}
-            <span aria-hidden="true">↗</span>
-          </SiteLink>
+            <Icon name="outward" />
+          </ButtonLink>
         </p>
       )}
     </header>
@@ -204,12 +207,9 @@ export default async function InitiativePage(
             <ul className="flex list-none flex-wrap gap-2 p-0">
               {links.map((link) => (
                 <li key={link.href}>
-                  <SiteLink
-                    href={link.href}
-                    className="site-control px-4 py-2 text-label-large [--control-ink:var(--color-ink)] [--control-border:1px_solid_var(--color-line)]"
-                  >
+                  <ButtonLink href={link.href} variant="outlined">
                     {link.label}
-                  </SiteLink>
+                  </ButtonLink>
                 </li>
               ))}
             </ul>

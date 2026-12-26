@@ -595,9 +595,7 @@ html[data-music-motion='swap']::view-transition-new(music-editor) {
     line-height: 19px;
   }
   .music-spotify {
-    margin-top: 16px;
-    padding: 8px 12px;
-    font-size: 13px;
+    margin-top: var(--spacing-lg);
   }
   .music-detail-series {
     gap: var(--spacing-xs) var(--spacing-sm);

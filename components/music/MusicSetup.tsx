@@ -158,28 +158,24 @@ function SetupActions({
   return (
     step > 0 && (
       <div className="ms-actions" role="group" aria-label="Setup actions">
-        <button
-          className="site-control ms-button music-tonal"
-          data-control-size="medium"
-          onClick={onBack}
-        >
-          <Icon name="arrow-left" />
+        <Button variant="tonal" size="medium" onClick={onBack}>
+          <Icon name="arrow-left" size={24} />
           Back
-        </button>
+        </Button>
         <p role="status">
           {step === 1
             ? `${selectedCount} selected`
             : 'Nothing goes live from setup.'}
         </p>
-        <button
-          className="site-control ms-button music-primary"
-          data-control-size="medium"
+        <Button
+          variant="primary"
+          size="medium"
           disabled={selectedCount === 0}
           onClick={onContinue}
         >
           {step === 1 ? 'Preview collection' : 'Continue to curation'}
-          <Icon name="arrow-right" />
-        </button>
+          <Icon name="arrow-right" size={24} />
+        </Button>
       </div>
     )
   );

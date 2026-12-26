@@ -3,7 +3,7 @@
 import type Hls from 'hls.js';
 import { useEffect, useRef, useState } from 'react';
 
-import SiteLink from '@/components/link/SiteLink';
+import ButtonLink from '@/components/site/ButtonLink';
 
 interface NativeVideoProps {
   src: string;
@@ -98,12 +98,9 @@ export default function NativeVideo({
         aria-label={description || 'Video'}
       />
       {sourceUrl && (
-        <SiteLink
-          href={sourceUrl}
-          className="site-control mt-2 px-4 text-label-medium [--control-fill:var(--color-tray)] [--control-ink:var(--color-ink)]"
-        >
+        <ButtonLink href={sourceUrl} size="small" className="mt-2">
           {failed ? 'Open video at its source' : 'Video source'}
-        </SiteLink>
+        </ButtonLink>
       )}
     </div>
   );

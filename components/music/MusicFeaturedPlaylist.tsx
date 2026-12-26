@@ -1,4 +1,5 @@
 import SiteLink from '@/components/link/SiteLink';
+import ButtonLink from '@/components/site/ButtonLink';
 
 import { isPlainClick } from '@/lib/dom/click';
 import { type PlaylistView, listeningTime } from '@/lib/music/presentation';
@@ -46,11 +47,12 @@ export default function MusicFeaturedPlaylist({
           openPlaylist={openPlaylist}
         />
       ))}
-      <SiteLink
+      <ButtonLink
         href={href(playlist.id)}
         preview={false}
         prefetch={false}
-        className="site-control music-button music-tonal music-feature-action"
+        variant="tonal"
+        className="music-feature-action"
         onClick={(event) => {
           if (!isPlainClick(event)) return;
           event.preventDefault();
@@ -58,7 +60,7 @@ export default function MusicFeaturedPlaylist({
         }}
       >
         Open playlist
-      </SiteLink>
+      </ButtonLink>
     </div>
   );
 }

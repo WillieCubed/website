@@ -3,6 +3,7 @@
 import { useState } from 'react';
 
 import Icon from '@/components/icons/Icon';
+import Button from '@/components/site/Button';
 
 import { fetchWithDeadline } from '@/lib/http/fetch';
 import { WEBMENTION_ENDPOINT } from '@/lib/indieweb/constants';
@@ -26,10 +27,14 @@ export default function WebmentionForm({ target }: WebmentionFormProps) {
 
   return (
     <div className="space-y-5">
-      <p className="text-body-medium text-muted">
-        Publish a reply that links to this post, then submit its URL.{' '}
-        <button
+      <div>
+        <p className="text-body-medium text-muted">
+          Publish a reply that links to this post, then submit its URL.
+        </p>
+        <Button
           type="button"
+          variant="quiet"
+          size="extra-small"
           onClick={async () => {
             try {
               await navigator.clipboard.writeText(target);
@@ -38,12 +43,12 @@ export default function WebmentionForm({ target }: WebmentionFormProps) {
               setCopyState('failed');
             }
           }}
-          className="site-control gap-1 px-3 align-middle text-label-large font-medium [--control-fill:var(--color-surface-container)] [--control-ink:var(--color-primary)]"
+          className="-ml-md"
         >
           <Icon name="copy" size={14} />
           {copyState === 'copied' ? 'Copied post URL' : 'Copy post URL'}
-        </button>
-      </p>
+        </Button>
+      </div>
       {copyState === 'failed' && (
         <p role="status" className="text-label-medium text-signal">
           The post URL could not be copied.
@@ -90,15 +95,15 @@ export default function WebmentionForm({ target }: WebmentionFormProps) {
             placeholder="https://your.site/reply"
             className="min-h-12 min-w-0 flex-1 rounded-full border border-line bg-card px-4 py-2 text-body-medium text-ink"
           />
-          <button
+          <Button
             type="submit"
+            variant="primary"
             aria-busy={state === 'sending'}
             style={{ minWidth: 120 }}
             disabled={state === 'sending'}
-            className="site-control px-4 py-2 text-label-large font-semibold [--control-fill:var(--color-primary)] [--control-ink:var(--color-on-primary)]"
           >
             {state === 'sending' ? 'Submitting…' : 'Submit reply'}
-          </button>
+          </Button>
         </div>
         {state !== 'idle' && state !== 'sending' && (
           <p role="status" className="text-label-medium text-muted">

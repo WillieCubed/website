@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
 import Icon from '@/components/icons/Icon';
-import SiteLink from '@/components/link/SiteLink';
 import RequestLog from '@/components/not-found/RequestLog';
+import ButtonLink from '@/components/site/ButtonLink';
 import TopBar from '@/components/site/TopBar';
 
 import { getInitiatives } from '@/lib/initiatives/index';
@@ -55,15 +55,15 @@ export default async function NotFound() {
         <h1 className="text-display-small">No page lives at this address.</h1>
         <RequestLog paths={paths} />
         <div>
-          <SiteLink
+          <ButtonLink
             preview={false}
             prefetch={false}
             href="/"
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-3 text-label-large font-semibold text-on-primary transition-colors hover:bg-primary/90"
+            variant="primary"
           >
             <Icon name="arrow-left" size={16} />
             Go home
-          </SiteLink>
+          </ButtonLink>
         </div>
       </main>
     </>

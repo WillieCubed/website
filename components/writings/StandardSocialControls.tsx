@@ -3,9 +3,11 @@
 import type { RefObject } from 'react';
 
 import Icon from '@/components/icons/Icon';
-import SiteLink from '@/components/link/SiteLink';
+import Button from '@/components/site/Button';
+import ButtonLink from '@/components/site/ButtonLink';
 import LoadingIndicator from '@/components/site/LoadingIndicator';
 import Popover from '@/components/site/Popover';
+import { buttonClass } from '@/components/site/button-class';
 
 import { site } from '@/lib/site/identity';
 
@@ -49,7 +51,10 @@ function SubscriptionOptions({
       label="Subscription options"
       disabled={pending === 'action'}
       trigger={<Icon name="chevron-down" size={22} />}
-      triggerClassName="site-control standard-social-arrow"
+      triggerClassName={buttonClass(
+        { variant: 'tonal', iconOnly: true, split: 'end' },
+        'standard-social-arrow'
+      )}
       panelClassName="standard-social-menu"
       align="end"
       width={156}
@@ -81,6 +86,7 @@ interface SocialActionButtonProps {
   active: boolean;
   signedIn: boolean;
   compact: boolean;
+  split: boolean;
   dialogId: string;
   buttonRef: RefObject<HTMLButtonElement | null>;
   onToggle: () => Promise<void>;
@@ -92,15 +98,18 @@ function SocialActionButton({
   active,
   signedIn,
   compact,
+  split,
   dialogId,
   buttonRef,
   onToggle,
 }: SocialActionButtonProps) {
   return (
-    <button
+    <Button
       ref={buttonRef}
       type="button"
-      className="site-control standard-social-action"
+      variant="tonal"
+      split={split ? 'start' : undefined}
+      className="standard-social-action"
       disabled={pending !== null || display.blocked}
       aria-pressed={active}
       aria-busy={pending === 'action'}
@@ -117,7 +126,7 @@ function SocialActionButton({
         <Icon name={display.icon} size={17} />
       )}
       <span>{display.label}</span>
-    </button>
+    </Button>
   );
 }
 
@@ -153,6 +162,7 @@ export default function StandardSocialControls({
             active={control.active}
             signedIn={signedIn}
             compact={compact}
+            split={split}
             dialogId={control.id}
             buttonRef={control.actionButton}
             onToggle={control.toggle}
@@ -199,9 +209,10 @@ function SocialFallback({ action, slug }: SocialFallbackProps) {
   const subscription = action === 'subscription';
   return (
     <div className="standard-social-actions">
-      <SiteLink
+      <ButtonLink
         preview={false}
-        className="site-control standard-social-action"
+        variant="tonal"
+        className="standard-social-action"
         href={
           subscription
             ? '/writings/feed.xml'
@@ -211,7 +222,7 @@ function SocialFallback({ action, slug }: SocialFallbackProps) {
       >
         <Icon name={subscription ? 'rss' : 'heart'} size={24} />
         <span>{subscription ? 'Subscribe by RSS' : 'Share writing'}</span>
-      </SiteLink>
+      </ButtonLink>
     </div>
   );
 }

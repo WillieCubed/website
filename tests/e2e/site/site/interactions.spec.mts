@@ -119,3 +119,30 @@ test('native search retains its action states without JavaScript', async ({
     await context.close();
   }
 });
+
+test('a button pads its icon side less and curves with its container', async ({
+  page,
+}) => {
+  await page.goto('/this-page-does-not-exist');
+  const button = page.getByRole('link', { name: 'Go home' });
+  await expect(button).toHaveCSS('padding-left', '12px');
+  await expect(button).toHaveCSS('padding-right', '16px');
+  const pill = await button.evaluate(
+    (element) => `${element.getBoundingClientRect().height / 2}px`
+  );
+  await expect(button).toHaveCSS('border-top-left-radius', pill);
+
+  const place = (corner: string, gap: string) =>
+    button.evaluate(
+      (element, [corner, gap]) => {
+        element.parentElement!.style.setProperty('--container-corner', corner);
+        element.parentElement!.style.setProperty('--container-gap', gap);
+      },
+      [corner, gap]
+    );
+  await place('24px', '12px');
+  await expect(button).toHaveCSS('border-top-left-radius', '12px');
+  // Too little is left for a parallel curve, so the button stays round.
+  await place('24px', '20px');
+  await expect(button).toHaveCSS('border-top-left-radius', pill);
+});

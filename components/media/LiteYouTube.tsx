@@ -3,6 +3,8 @@
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 
+import Button from '@/components/site/Button';
+
 import { isPlainClick } from '@/lib/dom/click';
 
 interface LiteYouTubeProps {
@@ -94,15 +96,15 @@ export default function LiteYouTube({
         <span role="status">{playerMessage[state]}</span>
         <a href={source}>Watch {title} on YouTube</a>
         {state === 'failed' && (
-          <button
+          <Button
             type="button"
-            className="site-control px-4 [--control-fill:var(--color-primary-container)] [--control-ink:var(--color-on-primary-container)]"
+            variant="tonal"
             onClick={() => {
               setState('loading');
             }}
           >
             Try player again
-          </button>
+          </Button>
         )}
       </figcaption>
     </figure>

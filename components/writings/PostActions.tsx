@@ -6,8 +6,11 @@ import BlueskyIcon from '@/components/icons/BlueskyIcon';
 import Icon from '@/components/icons/Icon';
 import WebmentionForm from '@/components/indieweb/WebmentionForm';
 import SiteLink from '@/components/link/SiteLink';
+import Button from '@/components/site/Button';
+import ButtonLink from '@/components/site/ButtonLink';
 import CloseButton from '@/components/site/CloseButton';
 import Popover from '@/components/site/Popover';
+import { buttonClass } from '@/components/site/button-class';
 
 import PostShareActions from './PostShareActions';
 import './post-actions.css';
@@ -48,10 +51,12 @@ export default function PostActions({
           role={blueskyReplyUrl ? 'group' : undefined}
           aria-label={blueskyReplyUrl ? 'Reply to this writing' : undefined}
         >
-          <button
+          <Button
             type="button"
+            variant="tonal"
+            split={blueskyReplyUrl ? 'start' : undefined}
             data-post-action
-            className="site-control post-actions-action post-actions-reply-action post-actions-reply-main"
+            className="post-actions-reply-action post-actions-reply-main"
             aria-label="Reply via IndieWeb"
             aria-expanded={replyOpen}
             aria-controls={replyId}
@@ -68,23 +73,27 @@ export default function PostActions({
             ) : (
               'Reply via IndieWeb'
             )}
-          </button>
+          </Button>
           {blueskyReplyUrl && (
-            <SiteLink
+            <ButtonLink
               href={blueskyReplyUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="site-control post-actions-action post-actions-reply-action post-actions-reply-destination"
+              variant="tonal"
+              className="post-actions-reply-action post-actions-reply-destination"
             >
               <BlueskyIcon className="size-4" />
               Reply on Bluesky
-            </SiteLink>
+            </ButtonLink>
           )}
           {blueskyReplyUrl && (
             <Popover
               label="Reply options"
               trigger={<Icon name="chevron-down" size={18} />}
-              triggerClassName="site-control post-actions-action post-actions-reply-action post-actions-split-arrow post-actions-reply-arrow"
+              triggerClassName={buttonClass(
+                { variant: 'tonal', iconOnly: true, split: 'end' },
+                'post-actions-reply-arrow'
+              )}
               panelClassName="post-actions-menu"
               width={228}
             >

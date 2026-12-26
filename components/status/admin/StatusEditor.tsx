@@ -3,6 +3,7 @@
 import { useCallback, useState } from 'react';
 
 import SiteLink from '@/components/link/SiteLink';
+import Button from '@/components/site/Button';
 
 import { useHydrated } from '@/lib/dom/hydrated';
 import type { AdminState } from '@/lib/status/admin-state';
@@ -48,12 +49,13 @@ function LocationEditor({ initial, onAccessExpired }: LocationEditorProps) {
       <header className="field-heading">
         <h2 id="location-title">Location</h2>
         <form action="/admin/status" method="get">
-          <button
+          <Button
             type="submit"
+            variant="quiet"
             name="edit"
             value={editing ? '' : '1'}
             ref={control}
-            className="site-control edit-control"
+            className="edit-control"
             data-edit-button
             aria-controls="city-field"
             disabled={pending}
@@ -65,7 +67,7 @@ function LocationEditor({ initial, onAccessExpired }: LocationEditorProps) {
             }}
           >
             {editing ? 'Cancel' : 'Edit'}
-          </button>
+          </Button>
         </form>
       </header>
       <div className="location" role="region" aria-label="Current city">
@@ -105,9 +107,9 @@ function LocationEditor({ initial, onAccessExpired }: LocationEditorProps) {
               onKeyDown={onKeyDown}
             />
             <noscript>
-              <button className="site-control" type="submit">
+              <Button variant="primary" type="submit">
                 Search cities
-              </button>
+              </Button>
             </noscript>
           </form>
         )}

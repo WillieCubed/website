@@ -35,6 +35,24 @@ interface PaletteTriggerProps {
   glass?: boolean;
 }
 
+const SIZES = {
+  rail: {
+    controlSize: 'medium',
+    label: 'Search or jump to',
+    iconSize: 20,
+    icon: undefined,
+    className:
+      'w-full max-w-[720px] gap-3 py-0 pr-6 pl-5 text-base [font-family:inherit] [line-height:inherit]',
+  },
+  compact: {
+    controlSize: undefined,
+    label: 'Search',
+    iconSize: 18,
+    icon: 'start',
+    className: 'palette-trigger--compact site-button max-[599px]:p-0',
+  },
+} as const;
+
 /**
  * Opens the command palette. The button is a tonal container that grows
  * into the palette's card and shrinks back into it on close.
@@ -46,6 +64,7 @@ export default function PaletteTrigger({
   const { open, register } = usePalette();
   const ref = useRef<HTMLButtonElement>(null);
   const shortcut = useShortcutLabel();
+  const style = SIZES[size];
 
   useEffect(() => {
     if (!ref.current) return;
@@ -65,17 +84,14 @@ export default function PaletteTrigger({
       <button
         ref={ref}
         type="submit"
-        data-control-size={size === 'rail' ? 'medium' : undefined}
-        className={`palette-trigger site-control [font-family:inherit] [line-height:inherit] no-underline ${size === 'rail' ? 'w-full max-w-[720px] gap-3 py-0 pr-6 pl-5 text-base [--control-rest-radius:28px]' : 'palette-trigger--compact gap-2 py-0 pr-4 pl-3 text-sm leading-5 font-semibold [--control-rest-radius:20px] max-[599px]:p-0'}${glass ? ' site-glass' : ''}`}
+        data-control-size={style.controlSize}
+        data-icon={style.icon}
+        className={`palette-trigger site-control no-underline ${style.className}${glass ? ' site-glass' : ''}`}
         aria-haspopup="dialog"
-        aria-label={size === 'compact' ? 'Search' : 'Search or jump to'}
+        aria-label={style.label}
         aria-keyshortcuts="Meta+K Control+K"
       >
-        <Icon
-          name="search"
-          size={size === 'rail' ? 20 : 18}
-          className="flex-none"
-        />
+        <Icon name="search" size={style.iconSize} className="flex-none" />
         <span
           className={`min-w-0 overflow-hidden text-ellipsis whitespace-nowrap${size === 'compact' ? ' max-[599px]:absolute max-[599px]:size-px max-[599px]:[clip-path:inset(50%)]' : ''}`}
         >

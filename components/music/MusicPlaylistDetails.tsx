@@ -1,5 +1,6 @@
 import Icon from '@/components/icons/Icon';
 import SpotifyIcon from '@/components/icons/SpotifyIcon';
+import ButtonLink from '@/components/site/ButtonLink';
 
 import { offersCredits, playlistEnding } from '@/lib/music/easter-eggs';
 import type {
@@ -65,8 +66,9 @@ export function MusicPlaylistSummary({
         <p className="music-detail-meta">
           {playlist.trackCount} items{runtime && ` · ${runtime}`}
         </p>
-        <a
-          className="site-control music-button music-primary music-spotify"
+        <ButtonLink
+          variant="primary"
+          className="music-spotify"
           href={playlist.url}
           target="_blank"
           rel="noopener noreferrer"
@@ -74,7 +76,7 @@ export function MusicPlaylistSummary({
           <SpotifyIcon />
           Open in Spotify
           <Icon name="external" />
-        </a>
+        </ButtonLink>
       </div>
       {note && <p className="music-playlist-note">{note}</p>}
     </div>

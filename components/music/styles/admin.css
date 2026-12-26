@@ -52,11 +52,6 @@
   color: var(--color-muted);
   font-size: var(--text-label-medium);
 }
-.music-draft-note .music-button {
-  grid-column: 1/-1;
-  justify-self: start;
-  margin-top: var(--spacing-stack);
-}
 .music-new-series-form {
   display: grid;
   gap: var(--spacing-inline);
@@ -221,11 +216,6 @@ dialog.music-review {
   .music-draft-note small {
     grid-row: 2;
   }
-  .music-draft-note .music-button {
-    grid-column: 3;
-    grid-row: 1/3;
-    margin-top: 0;
-  }
   .music-detail-scroll:has(.music-context-editor) .music-detail-art-column {
     grid-row: 1;
   }
@@ -243,10 +233,6 @@ dialog.music-review {
   .music-grid-editing .music-order-buttons {
     margin-left: -8px;
   }
-  .music-draft-note .music-button {
-    padding: var(--spacing-md) var(--spacing-md);
-    font-size: var(--text-label-medium);
-  }
   .music-draft-note > span {
     font-size: var(--text-label-medium);
   }
@@ -255,9 +241,6 @@ dialog.music-review {
   }
   .music-review-actions {
     flex-direction: column-reverse;
-  }
-  .music-review-actions .music-button {
-    width: 100%;
   }
   .music-review dl > div {
     gap: 12px;
@@ -825,10 +808,6 @@ dialog.music-review[open] {
   .music-grid-editing .music-order-buttons {
     margin: 0;
   }
-  .music[data-editing] .music-draft-note .music-button {
-    padding: var(--spacing-md) 12px;
-    font-size: 13px;
-  }
   dialog.music-review {
     width: 100%;
     height: 100svh;
@@ -872,17 +851,6 @@ dialog.music-review[open] {
   .music-review-actions > p {
     flex-basis: 100%;
     font-size: var(--text-label-medium);
-  }
-  .music-review .music-review-actions .music-button {
-    width: auto;
-    flex: 1;
-    padding: var(--spacing-md) 12px;
-    font-size: 13px;
-    gap: 8px;
-  }
-  .music-review .music-review-actions .music-button svg {
-    width: 18px;
-    height: 18px;
   }
 }
 @media (max-width: 599px) {
@@ -951,9 +919,6 @@ dialog.music-review[open] {
   }
   .music-order-label {
     display: none;
-  }
-  .music-review .music-review-actions .music-button {
-    flex-basis: 100%;
   }
 }
 
@@ -1106,9 +1071,6 @@ html:has(.music[data-editing] .music-draft-note) .music-admin-notices {
   align-items: center;
   flex-wrap: wrap;
   gap: var(--spacing-inline) 12px;
-}
-.music-admin-notice__actions .music-button {
-  padding: var(--spacing-control-block) 12px;
 }
 .music-admin-notice__actions a {
   color: var(--color-primary);

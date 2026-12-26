@@ -314,7 +314,7 @@ function PaletteBody({
       </div>
 
       <p
-        className="palette-hints m-0 flex flex-none gap-5 px-3 pt-1 pb-1 text-xs leading-4 text-muted"
+        className="palette-hints -mx-3 -mt-3 -mb-3 flex flex-none gap-5 bg-surface-container px-6 py-3 text-xs leading-4 text-muted max-[599px]:-mx-2 max-[599px]:-mt-2 max-[599px]:-mb-2 max-[599px]:px-5"
         aria-hidden="true"
       >
         <span>

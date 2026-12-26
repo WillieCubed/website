@@ -142,16 +142,38 @@
   .d-media .constellation {
     inset: 14%;
   }
-  /* Only the text column scrolls, inset from the card's edges so its bar
-     clears the rounded corners; the picture beside it stays put. The inset
-     comes out of the padding, so the text sits where it always has. */
+  /* Only the text column scrolls; the picture beside it stays put. It runs
+     to the card's own edges, so scrolled text leaves at the edge of the card
+     and never at a line inside it. */
   .d-content {
     position: relative;
-    max-height: calc(var(--dh) - 24px);
-    margin: 12px 4px 12px 0;
-    padding: 44px 28px 20px 32px;
+    max-height: var(--dh);
+    padding: calc(var(--spacing-3xl) + var(--spacing-sm)) var(--spacing-2xl)
+      var(--spacing-2xl);
     overflow-y: auto;
     overscroll-behavior: contain;
+  }
+  /* The track stops short of the card's rounded corners. Standard scrollbar
+     properties cannot inset a track, and setting them turns these off. */
+  @supports selector(::-webkit-scrollbar) {
+    .d-content.scroller {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
+    .d-content::-webkit-scrollbar {
+      width: var(--spacing-md);
+    }
+    .d-content::-webkit-scrollbar-track {
+      margin-block: var(--spacing-lg);
+    }
+    .d-content::-webkit-scrollbar-thumb {
+      border: var(--spacing-xs) solid transparent;
+      border-radius: var(--radius-full);
+      background: var(--scrollbar-thumb) padding-box;
+    }
+    .d-content:hover::-webkit-scrollbar-thumb {
+      background-color: var(--scrollbar-thumb-hover);
+    }
   }
   .d-bar {
     position: sticky;
@@ -159,22 +181,12 @@
     z-index: 3;
     height: 0;
   }
+  /* The button's touch target reaches past its drawn circle, so the circle
+     sits the standard inset from the corner. */
   .d-close {
-    --control-fill: color-mix(
-      in srgb,
-      var(--color-surface-container-lowest) 92%,
-      transparent
-    );
-    --control-ink: var(--color-ink);
     position: absolute;
-    top: var(--spacing-lg);
-    right: var(--spacing-lg);
-    width: 48px;
-    height: 48px;
-    padding: 0;
-    box-shadow: 0 1px 3px
-      color-mix(in srgb, var(--color-scrim) 20%, transparent);
-    font-size: var(--text-title-large);
+    top: calc(var(--spacing-lg) - var(--control-surface-inset));
+    right: calc(var(--spacing-lg) - var(--control-surface-inset));
   }
   .d-kicker {
     color: var(--color-muted);

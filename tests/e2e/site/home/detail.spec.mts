@@ -92,6 +92,20 @@ for (const [name, close] of closers) {
   });
 }
 
+test('scrolled text leaves at the edge of the card', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 600 });
+  await page.goto('/?detail=rtc');
+  const text = detail(page).locator('.d-content');
+  await expect(text).toBeVisible();
+  const card = (await detail(page).boundingBox())!;
+  const box = (await text.boundingBox())!;
+  expect(box.y).toBeCloseTo(card.y, 0);
+  expect(box.y + box.height).toBeCloseTo(card.y + card.height, 0);
+  expect(await text.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(
+    true
+  );
+});
+
 test('a product opened inside the detail keeps one history entry and returns focus', async ({
   page,
 }) => {

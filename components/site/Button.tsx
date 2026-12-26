@@ -1,19 +1,14 @@
 import type { ComponentProps } from 'react';
 
-import './site.css';
-import './styles/buttons.css';
+import { type ButtonStyle, buttonClass, hasSurface } from './button-class';
 
 /** Site controls share typography, hit area, focus and state treatment. */
-interface ButtonProps extends ComponentProps<'button'> {
-  variant?: 'surface' | 'outlined' | 'tonal' | 'primary' | 'quiet';
-  iconOnly?: boolean;
-  size?: 'extra-small' | 'small' | 'medium' | 'large' | 'extra-large';
-}
+interface ButtonProps extends ComponentProps<'button'>, ButtonStyle {}
 
 export default function Button({
-  variant = 'surface',
-  iconOnly = false,
-  className = '',
+  variant,
+  iconOnly,
+  className,
   size,
   children,
   ...props
@@ -22,19 +17,9 @@ export default function Button({
     <button
       data-control-size={size}
       {...props}
-      className={Array.from(
-        new Set([
-          'site-button',
-          'site-control',
-          `site-button-${variant}`,
-          ...(iconOnly ? ['site-button-icon'] : []),
-          ...className.split(' '),
-        ])
-      )
-        .filter(Boolean)
-        .join(' ')}
+      className={buttonClass({ variant, iconOnly }, className)}
     >
-      {size === 'extra-small' || size === 'small' ? (
+      {hasSurface(size) ? (
         <span className="site-control__surface">{children}</span>
       ) : (
         children

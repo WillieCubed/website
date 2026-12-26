@@ -10,8 +10,8 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 
-import Icon from '@/components/icons/Icon';
 import Button from '@/components/site/Button';
+import CloseButton from '@/components/site/CloseButton';
 import Modal from '@/components/site/Modal';
 
 import { StudioInspectorHostContext } from './StudioInspectorHost';
@@ -65,14 +65,7 @@ export default function WidgetInspector({
           <h2 id={`${id}-title`} tabIndex={-1}>
             {name}
           </h2>
-          <Button
-            variant="quiet"
-            iconOnly
-            aria-label="Close widget settings"
-            onClick={onDismiss}
-          >
-            <Icon name="x" />
-          </Button>
+          <CloseButton aria-label="Close widget settings" onClick={onDismiss} />
         </header>
         <div className="studio-inspector-content scroller">{children}</div>
         <footer className="studio-inspector-footer scroller">

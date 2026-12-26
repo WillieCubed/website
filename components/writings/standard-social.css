@@ -13,8 +13,7 @@
 }
 
 .standard-social-action,
-.standard-social-arrow,
-.standard-social-close {
+.standard-social-arrow {
   --control-rest-radius: 20px;
   --control-fill: var(--color-secondary-container);
   --control-ink: var(--color-on-secondary-container);
@@ -151,11 +150,7 @@
 }
 
 .standard-social-close {
-  width: 48px;
-  --control-rest-radius: 24px;
-  margin-right: calc(-1 * var(--spacing-md));
-  --control-fill: var(--color-surface-container-high);
-  --control-ink: var(--color-ink);
+  margin-inline-end: calc(-1 * var(--control-surface-inset));
 }
 
 .standard-social-title {

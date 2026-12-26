@@ -100,8 +100,7 @@ html:has(dialog.music-detail[open], dialog.music-review[open]) {
 }
 
 .music-detail-bar .music-detail-close {
-  --control-border: 2px solid var(--color-outline);
-  --control-rest-radius: 50%;
+  margin-inline-start: calc(-1 * var(--control-surface-inset));
 }
 
 .music .music-detail-pagination .music-icon-button:focus-visible {

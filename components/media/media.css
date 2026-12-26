@@ -107,7 +107,7 @@
 }
 
 .media-mention__excerpt {
-  margin-top: 8px;
+  margin-top: var(--spacing-xs);
   interpolate-size: allow-keywords;
 }
 
@@ -123,16 +123,19 @@
   block-size: auto;
 }
 
+/* The label lines up with the headline above it, so the button's own padding
+   reaches outside the text. */
 .media-mention__excerpt summary {
-  --control-ink: var(--color-accent);
-  --control-rest-radius: 8px;
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-related);
-  width: fit-content;
-  min-height: 48px;
+  --control-border: 0;
   list-style: none;
-  padding: 4px 8px;
+  margin-inline-start: calc(-1 * var(--spacing-md));
+}
+
+/* On a phone the button reaches the card's edge, which would cut the ring. */
+@media (max-width: 599px) {
+  .media-mention__excerpt summary {
+    --control-focus-offset: calc(-1 * var(--control-focus-width));
+  }
 }
 
 .media-mention__excerpt summary::-webkit-details-marker {
@@ -145,10 +148,6 @@
 
 .media-mention__excerpt[open] summary svg {
   transform: rotate(180deg);
-}
-
-.media-mention__excerpt blockquote {
-  padding-top: 8px;
 }
 
 .media-mention :is(a, summary):not(.site-control):focus-visible {
@@ -202,11 +201,5 @@
   .media-mention:hover .media-mention__title,
   .media-mention__publication:hover {
     color: var(--color-accent);
-  }
-}
-
-@media (pointer: coarse) {
-  .media-mention__excerpt summary {
-    min-height: 48px;
   }
 }

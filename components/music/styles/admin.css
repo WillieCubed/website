@@ -667,11 +667,6 @@ dialog.music-review[open] {
 .music-review-header p {
   max-width: 45ch;
 }
-.music-review-header .music-icon-button {
-  --control-rest-radius: 16px;
-  width: var(--control-target);
-  height: var(--control-target);
-}
 #music-review-title:focus,
 .music-review-body:focus {
   outline: none;

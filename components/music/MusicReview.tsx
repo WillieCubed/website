@@ -4,6 +4,7 @@ import { flushSync } from 'react-dom';
 
 import Icon from '@/components/icons/Icon';
 import Button from '@/components/site/Button';
+import CloseButton from '@/components/site/CloseButton';
 import Modal from '@/components/site/Modal';
 
 import { type Catalog, type PlaylistView } from '@/lib/music/presentation';
@@ -56,15 +57,7 @@ export default function MusicReview({
           </h2>
           <p>Check the order and context before applying changes.</p>
         </div>
-        <Button
-          variant="quiet"
-          size="small"
-          iconOnly
-          aria-label="Close review"
-          onClick={closeReview}
-        >
-          <Icon name="x" size={24} />
-        </Button>
+        <CloseButton aria-label="Close review" onClick={closeReview} />
       </header>
       <div
         className="music-review-body scroller"

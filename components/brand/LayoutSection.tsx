@@ -239,39 +239,48 @@ export function WrappingExamples() {
 
 const TRIP_NAMES = TRIPS.map((trip) => trip.name);
 
+const PROFILE_FIELDS = [
+  { label: 'Name', value: 'Sam Rivera' },
+  { label: 'City', value: 'Oakland' },
+];
+
 /** Controls with what they change, and controls apart from it. */
 export function PlacementExamples() {
-  const picture = <Icon name="map-pin" size={24} />;
-  const lines = (
-    <div className="brand-lines">
-      <span />
-      <span />
-      <span />
-    </div>
+  const photo = (
+    <>
+      <span className="brand-place-photo">SR</span>
+      Photo
+    </>
   );
+  const fields = PROFILE_FIELDS.map(({ label, value }) => (
+    <span key={label} className="brand-place-field">
+      <span>{label}</span>
+      {value}
+    </span>
+  ));
   return (
     <>
       <VerdictPair>
-        <Verdict kind="do" text="Put a picture’s control on the picture.">
+        <Verdict kind="do" text="Put Change beside the photo it changes.">
           <Drawing>
             <div className="brand-place">
-              <span className="brand-place-picture">
-                {picture}
-                <span className="brand-place-button">Replace</span>
+              <span className="brand-place-row">
+                {photo}
+                <span className="brand-place-button">Change</span>
               </span>
-              {lines}
+              {fields}
             </div>
           </Drawing>
         </Verdict>
         <Verdict
           kind="dont"
-          text="Don’t put it after other content, where its label has to explain what it changes."
+          text="Don’t put it after other fields, where it looks like it changes them too."
         >
           <Drawing>
             <div className="brand-place">
-              <span className="brand-place-picture">{picture}</span>
-              {lines}
-              <span className="brand-place-button">Replace picture</span>
+              <span className="brand-place-row">{photo}</span>
+              {fields}
+              <span className="brand-place-button">Change</span>
             </div>
           </Drawing>
         </Verdict>

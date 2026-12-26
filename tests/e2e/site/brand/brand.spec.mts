@@ -542,7 +542,7 @@ test('a grid adds a column as soon as every card holds a line', async ({
 }) => {
   await page.goto('/brand/layout');
   const handle = page.getByRole('slider', { name: 'Width of the grid' });
-  const cards = page.locator('.brand-cards-item strong');
+  const line = /, (\d+) characters a line$/;
   for (const [width, columns] of [
     ['559', 'One column'],
     ['560', '2 columns'],
@@ -551,12 +551,12 @@ test('a grid adds a column as soon as every card holds a line', async ({
     await handle.fill(width!);
     await expect(handle).toHaveAttribute(
       'aria-valuetext',
-      `${width} pixels. ${columns}`
+      new RegExp(`^${width} pixels\\. ${columns}, `)
     );
-    for (const count of await cards.allTextContents()) {
-      expect(Number(count)).toBeGreaterThanOrEqual(30);
-      expect(Number(count)).toBeLessThanOrEqual(65);
-    }
+    const text = (await handle.getAttribute('aria-valuetext'))!;
+    const characters = Number(line.exec(text)?.[1]);
+    expect(characters).toBeGreaterThanOrEqual(30);
+    expect(characters).toBeLessThanOrEqual(65);
   }
 });
 

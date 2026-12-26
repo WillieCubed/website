@@ -1,5 +1,7 @@
+import Image from 'next/image';
 import type { ReactNode } from 'react';
 
+import { Field, ListRow } from '@/components/brand/ExampleParts';
 import {
   GridResize,
   PanesResize,
@@ -8,7 +10,7 @@ import {
 } from '@/components/brand/LayoutDemos';
 import { Verdict, VerdictPair } from '@/components/brand/Verdict';
 import { sceneVars } from '@/components/brand/scene';
-import Icon from '@/components/icons/Icon';
+import Icon, { type IconName } from '@/components/icons/Icon';
 
 const SCENE = sceneVars('light');
 
@@ -61,7 +63,7 @@ export function RowAnatomy() {
       <div className="brand-preview brand-layout-stage" style={SCENE}>
         <div className="brand-row brand-anatomy" aria-hidden="true">
           <span className="brand-row-title">
-            Notes
+            Packing
             <Marker number={1} />
           </span>
           <span className="brand-row-button">
@@ -108,7 +110,7 @@ export function GridExample() {
   return (
     <Example
       title="Cards in a grid"
-      text="Each number is how many characters fit on a line in that card. A new column appears as soon as every card can hold 30."
+      text="A new column appears as soon as every card can hold 30 characters on a line."
     >
       <GridResize />
     </Example>
@@ -143,13 +145,115 @@ function Drawing({ children }: DrawingProps) {
   );
 }
 
-const CHIPS = ['Buses', 'Trains', 'Ferries', 'Bikes', 'Walking'];
-const TRIPS = [
-  { name: 'Harbor ferry', date: 'Dec 26', long: 'December 26, 2026' },
-  { name: 'Night bus', date: 'Dec 28', long: 'December 28, 2026' },
+interface Named {
+  icon: IconName;
+  name: string;
+}
+
+const EDITOR_ACTIONS: readonly Named[] = [
+  { icon: 'check', name: 'Save' },
+  { icon: 'eye', name: 'Preview' },
+  { icon: 'trash', name: 'Discard' },
 ];
 
-const chips = CHIPS.map((name) => <span key={name}>{name}</span>);
+const FILTERS: readonly Named[] = [
+  { icon: 'bus', name: 'Buses' },
+  { icon: 'train', name: 'Trains' },
+  { icon: 'ship', name: 'Ferries' },
+  { icon: 'bike', name: 'Bikes' },
+  { icon: 'walk', name: 'Walking' },
+];
+
+const ARRIVALS = [
+  { icon: 'bus', name: 'Night bus', wait: '6 min' },
+  { icon: 'train', name: 'Red Line', wait: '9 min' },
+  { icon: 'ship', name: 'Harbor ferry', wait: '14 min' },
+] as const;
+
+const TRIPS = [
+  {
+    icon: 'ship',
+    name: 'Harbor ferry',
+    date: 'Dec 26',
+    long: 'December 26, 2026',
+  },
+  { icon: 'bus', name: 'Night bus', date: 'Dec 28', long: 'December 28, 2026' },
+  { icon: 'train', name: 'Red Line', date: 'Jan 2', long: 'January 2, 2027' },
+] as const;
+
+interface EditorProps {
+  stacked?: boolean;
+}
+
+/** The end of an event editor: its last field, then its actions. */
+function Editor({ stacked = false }: EditorProps) {
+  return (
+    <Drawing>
+      <div className="brand-place">
+        <Field label="Event" value="Beach cleanup" icon="pen-line" />
+        <div className="brand-wrap-buttons" data-stacked={stacked || undefined}>
+          {EDITOR_ACTIONS.map(({ icon, name }, index) => (
+            <span key={name} data-main={index === 0 || undefined}>
+              <Icon name={icon} size={18} />
+              {name}
+            </span>
+          ))}
+        </div>
+      </div>
+    </Drawing>
+  );
+}
+
+interface ArrivalsProps {
+  wrapped?: boolean;
+}
+
+/** Arrivals at a stop, under the filters for them. */
+function Arrivals({ wrapped = false }: ArrivalsProps) {
+  return (
+    <Drawing>
+      <div className="brand-place brand-arrivals">
+        <div className="brand-wrap-chips" data-wrapped={wrapped || undefined}>
+          {FILTERS.map(({ icon, name }, index) => (
+            <span key={name} data-selected={index === 0 || undefined}>
+              <Icon name={icon} size={16} />
+              {name}
+            </span>
+          ))}
+        </div>
+        {ARRIVALS.map(({ icon, name, wait }) => (
+          <ListRow key={name} icon={icon} name={name}>
+            <span className="brand-list-end">{wait}</span>
+          </ListRow>
+        ))}
+      </div>
+    </Drawing>
+  );
+}
+
+interface TripsProps {
+  wrapped?: boolean;
+}
+
+/** Trips with their dates. */
+function Trips({ wrapped = false }: TripsProps) {
+  return (
+    <Drawing>
+      <div className="brand-place">
+        {TRIPS.map(({ icon, name, date, long }) => (
+          <ListRow key={name} icon={icon} name={name}>
+            <span
+              className="brand-list-end"
+              data-wrapped={wrapped || undefined}
+            >
+              {wrapped ? long : date}
+            </span>
+          </ListRow>
+        ))}
+      </div>
+    </Drawing>
+  );
+}
 
 /** The common ways a narrow container breaks a component, and the fix. */
 export function WrappingExamples() {
@@ -160,25 +264,13 @@ export function WrappingExamples() {
           kind="do"
           text="When buttons don’t fit side by side, give each one a full row."
         >
-          <Drawing>
-            <div className="brand-wrap-buttons" data-stacked>
-              <span data-main>Save changes</span>
-              <span>Preview</span>
-              <span>Discard draft</span>
-            </div>
-          </Drawing>
+          <Editor stacked />
         </Verdict>
         <Verdict
           kind="dont"
           text="Don’t let one button fall onto a second line."
         >
-          <Drawing>
-            <div className="brand-wrap-buttons">
-              <span data-main>Save changes</span>
-              <span>Preview</span>
-              <span>Discard draft</span>
-            </div>
-          </Drawing>
+          <Editor />
         </Verdict>
       </VerdictPair>
       <VerdictPair>
@@ -186,19 +278,13 @@ export function WrappingExamples() {
           kind="do"
           text="Let a row of filters scroll, and show part of the next one."
         >
-          <Drawing>
-            <div className="brand-wrap-chips">{chips}</div>
-          </Drawing>
+          <Arrivals />
         </Verdict>
         <Verdict
           kind="dont"
           text="Don’t stack filters into lines that push the content down."
         >
-          <Drawing>
-            <div className="brand-wrap-chips" data-wrapped>
-              {chips}
-            </div>
-          </Drawing>
+          <Arrivals wrapped />
         </Verdict>
       </VerdictPair>
       <VerdictPair>
@@ -206,58 +292,47 @@ export function WrappingExamples() {
           kind="do"
           text="Use a shorter date that stays on one line. The name takes the rest of the row."
         >
-          <Drawing>
-            <ul className="brand-wrap-list">
-              {TRIPS.map((trip) => (
-                <li key={trip.name}>
-                  <span>{trip.name}</span>
-                  <span>{trip.date}</span>
-                </li>
-              ))}
-            </ul>
-          </Drawing>
+          <Trips />
         </Verdict>
         <Verdict
           kind="dont"
           text="Don’t break a date, a price, or a number across lines."
         >
-          <Drawing>
-            <ul className="brand-wrap-list" data-wrapped>
-              {TRIPS.map((trip) => (
-                <li key={trip.name}>
-                  <span>{trip.name}</span>
-                  <span>{trip.long}</span>
-                </li>
-              ))}
-            </ul>
-          </Drawing>
+          <Trips wrapped />
         </Verdict>
       </VerdictPair>
     </>
   );
 }
 
-const TRIP_NAMES = TRIPS.map((trip) => trip.name);
-
-const PROFILE_FIELDS = [
-  { label: 'Name', value: 'Sam Rivera' },
-  { label: 'City', value: 'Oakland' },
-];
-
 /** Controls with what they change, and controls apart from it. */
 export function PlacementExamples() {
   const photo = (
     <>
-      <span className="brand-place-photo">SR</span>
+      <Image
+        className="brand-place-photo"
+        src="/assets/headshot.jpg"
+        width={48}
+        height={48}
+        alt=""
+        aria-hidden="true"
+      />
       Photo
     </>
   );
-  const fields = PROFILE_FIELDS.map(({ label, value }) => (
-    <span key={label} className="brand-place-field">
-      <span>{label}</span>
-      {value}
+  const change = (
+    <span className="brand-place-button">
+      <Icon name="camera" size={16} />
+      Change
     </span>
-  ));
+  );
+  const fields = (
+    <>
+      <Field label="Name" value="Willie Chalmers" />
+      <Field label="City" value="Las Vegas" icon="map-pin" />
+    </>
+  );
+  const alerts = ARRIVALS.slice(0, 2);
   return (
     <>
       <VerdictPair>
@@ -266,7 +341,7 @@ export function PlacementExamples() {
             <div className="brand-place">
               <span className="brand-place-row">
                 {photo}
-                <span className="brand-place-button">Change</span>
+                {change}
               </span>
               {fields}
             </div>
@@ -280,7 +355,7 @@ export function PlacementExamples() {
             <div className="brand-place">
               <span className="brand-place-row">{photo}</span>
               {fields}
-              <span className="brand-place-button">Change</span>
+              {change}
             </div>
           </Drawing>
         </Verdict>
@@ -289,11 +364,13 @@ export function PlacementExamples() {
         <Verdict kind="do" text="Give each item in a list its own control.">
           <Drawing>
             <div className="brand-place">
-              {TRIP_NAMES.map((name) => (
-                <span key={name} className="brand-place-row">
-                  {name}
-                  <span className="brand-place-button">Mute</span>
-                </span>
+              {alerts.map(({ icon, name }) => (
+                <ListRow key={name} icon={icon} name={name}>
+                  <span className="brand-place-button">
+                    <Icon name="bell-off" size={16} />
+                    Mute
+                  </span>
+                </ListRow>
               ))}
             </div>
           </Drawing>
@@ -304,14 +381,13 @@ export function PlacementExamples() {
         >
           <Drawing>
             <div className="brand-place">
-              {TRIP_NAMES.map((name) => (
-                <span key={name} className="brand-place-row">
-                  {name}
-                </span>
+              {alerts.map(({ icon, name }) => (
+                <ListRow key={name} icon={icon} name={name} />
               ))}
-              {TRIP_NAMES.map((name) => (
+              {alerts.map(({ name }) => (
                 <span key={name} className="brand-place-button">
-                  Mute {name.toLowerCase()}
+                  <Icon name="bell-off" size={16} />
+                  Mute {name}
                 </span>
               ))}
             </div>

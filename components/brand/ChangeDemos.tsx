@@ -2,18 +2,29 @@
 
 import type { ReactNode } from 'react';
 
+import {
+  Field,
+  type SceneName,
+  ScenePicture,
+} from '@/components/brand/ExampleParts';
 import { type MotionTiming, PlayStage } from '@/components/brand/MotionDemos';
 import { Verdict } from '@/components/brand/Verdict';
-import Icon, { type IconName } from '@/components/icons/Icon';
+import Icon from '@/components/icons/Icon';
 
 type VerdictKind = 'do' | 'dont';
 
 const side = (kind: VerdictKind) => (kind === 'do' ? 'do' : 'don’t');
 
-const PLACES: readonly { icon: IconName; name: string }[] = [
-  { icon: 'compass', name: 'City walk' },
-  { icon: 'music', name: 'Jazz night' },
-  { icon: 'sun', name: 'Beach day' },
+interface EventRow {
+  name: string;
+  time: string;
+  picture: SceneName;
+}
+
+const EVENTS: readonly EventRow[] = [
+  { name: 'Red Rock hike', time: '8:00 AM', picture: 'red-rock-day' },
+  { name: 'Art walk', time: '2:00 PM', picture: 'downtown-day' },
+  { name: 'Fountains', time: '9:00 PM', picture: 'strip-night' },
 ];
 const OPENED = 1;
 
@@ -36,21 +47,20 @@ export function ListDetailDemo({ kind, timing, text }: ListDetailDemoProps) {
             Saturday
           </span>
           <span className="brand-open-view">
-            {PLACES.map(({ icon, name }, index) => (
+            {EVENTS.map(({ name, time, picture }, index) => (
               <span
                 key={name}
                 className="brand-open-item"
                 data-opens={index === OPENED || undefined}
               >
                 <span className="brand-open-picture">
-                  <Icon name={icon} size={20} />
+                  <ScenePicture name={picture} />
                 </span>
                 <span className="brand-open-name">{name}</span>
+                <span className="brand-open-time">{time}</span>
                 {index === OPENED && (
-                  <span className="brand-lines">
-                    <span />
-                    <span />
-                    <span />
+                  <span className="brand-open-text">
+                    Galleries and studios on Main Street stay open late.
                   </span>
                 )}
               </span>
@@ -83,31 +93,45 @@ const STABILITY_TEXT: Record<StabilityKind, Record<VerdictKind, string>> = {
 const STABILITY_SCENES: Record<StabilityKind, ReactNode> = {
   label: (
     <>
-      <span className="brand-stable-button" data-main>
-        <span data-before>Save</span>
-        <span data-after>Saving changes</span>
-      </span>
-      <span className="brand-stable-button" data-still>
-        Cancel
+      <span className="brand-stable-title">Rename list</span>
+      <Field label="Name" value="Packing" />
+      <span className="brand-stable-actions">
+        <span className="brand-stable-button" data-main>
+          <span data-before>
+            <Icon name="check" size={18} />
+            Save
+          </span>
+          <span data-after>
+            <Icon name="loader" size={18} />
+            Saving changes
+          </span>
+        </span>
+        <span className="brand-stable-button" data-still>
+          Cancel
+        </span>
       </span>
     </>
   ),
   picture: (
     <>
       <span className="brand-stable-picture">
-        <Icon name="map-pin" size={24} />
+        <ScenePicture name="downtown-day" eager />
       </span>
       <span className="brand-stable-text" data-still>
-        The ferry leaves from Pier 4 every half hour.
+        <strong>Main Street closes to cars</strong>
+        Walk, bike, or take the bus on Saturday.
       </span>
     </>
   ),
   error: (
     <>
-      <span className="brand-stable-field">February 30</span>
+      <Field label="Date" value="February 30" icon="calendar" />
       <span className="brand-stable-error">Enter a real date</span>
       <span className="brand-stable-button" data-main data-still>
-        Continue
+        <span>
+          Continue
+          <Icon name="arrow-right" size={18} />
+        </span>
       </span>
     </>
   ),

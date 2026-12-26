@@ -1616,6 +1616,7 @@ button.brand-flow-box:focus-visible {
   font-weight: 600;
 }
 .brand-motion-button {
+  gap: var(--spacing-sm);
   padding-inline: var(--spacing-xl);
   background: var(--scene-surface-container-high);
   color: var(--scene-on-surface);
@@ -1627,22 +1628,54 @@ button.brand-flow-box:focus-visible {
   background: var(--scene-primary);
   color: var(--scene-on-primary);
 }
+.brand-motion-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: min(100%, 17rem);
+  min-height: 3.5rem;
+  padding-inline: var(--spacing-lg) var(--spacing-sm);
+  border: 1px solid var(--scene-outline-variant);
+  border-radius: var(--radius-xl);
+  font-size: var(--text-title-medium);
+  font-weight: 600;
+}
 .brand-motion-morph {
+  position: absolute;
+  inset-inline-end: var(--spacing-sm);
+  justify-content: start;
   gap: var(--spacing-sm);
   width: var(--control-container-small);
+  padding-inline-start: var(--spacing-md);
   overflow: hidden;
-  background: var(--scene-primary-container);
-  color: var(--scene-on-primary-container);
+  background: var(--scene-surface-container-high);
+  color: var(--scene-on-surface-variant);
+  white-space: nowrap;
+  font-weight: 400;
   transition: width var(--demo-duration) var(--demo-easing);
 }
-.brand-motion-morph span {
-  display: none;
+.brand-motion-morph svg {
+  flex: none;
 }
-[data-on] > .brand-motion-morph {
-  width: 12rem;
+[data-on] .brand-motion-morph {
+  width: calc(100% - 2 * var(--spacing-sm));
 }
-[data-on] > .brand-motion-morph span {
-  display: inline;
+.brand-motion-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-sm);
+  width: min(100%, 17rem);
+  font-size: var(--text-label-large);
+  line-height: var(--text-label-large--line-height);
+  font-weight: 600;
+}
+.brand-motion-board > :not(.brand-motion-tile) {
+  height: 6.5rem;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-xl);
+  background: var(--scene-surface-container);
+  color: var(--scene-on-surface-variant);
 }
 .brand-motion-track {
   position: relative;
@@ -1652,39 +1685,83 @@ button.brand-flow-box:focus-visible {
   border-radius: var(--radius-xl);
   background: var(--scene-surface-container-high);
 }
-.brand-motion-tile,
+.brand-motion-tile {
+  position: absolute;
+  inset-block-start: 2.25rem;
+  inset-inline-start: var(--spacing-xs);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: calc(50% - var(--spacing-md));
+  min-height: 3.5rem;
+  padding-inline: var(--spacing-sm);
+  border: 1px solid var(--scene-outline-variant);
+  border-radius: var(--radius-lg);
+  background: var(--scene-surface-container-lowest);
+  white-space: nowrap;
+}
+.brand-motion-tile svg {
+  flex: none;
+  color: var(--scene-primary);
+}
 .brand-motion-dot {
   position: absolute;
   inset-block: var(--spacing-sm);
   inset-inline-start: var(--spacing-sm);
-  width: 3rem;
-  border-radius: var(--radius-lg);
   background: var(--scene-primary);
+}
+.brand-motion-tile,
+.brand-motion-dot {
   transition: inset-inline-start var(--demo-duration) var(--demo-easing);
 }
-[data-on] :is(.brand-motion-tile, .brand-motion-dot) {
-  inset-inline-start: calc(100% - 3rem - var(--spacing-sm));
+[data-on] .brand-motion-tile {
+  inset-inline-start: calc(50% + var(--spacing-sm));
 }
 .brand-motion-scheme {
   display: grid;
-  gap: var(--spacing-md);
-  width: min(100%, 16rem);
-  padding: var(--spacing-xl);
+  gap: var(--spacing-sm);
+  justify-items: start;
+  width: min(100%, 17rem);
+  padding: var(--spacing-lg);
+  border: 1px solid var(--scene-outline-variant);
   border-radius: var(--radius-xl);
   background: var(--scene-surface);
-  box-shadow: inset 0 0 0 1px var(--scene-outline-variant);
   color: var(--scene-on-surface);
-  font-size: var(--text-headline-small);
-  font-weight: 600;
+  font-size: var(--text-body-medium);
+  line-height: var(--text-body-medium--line-height);
+}
+.brand-motion-scheme,
+.brand-motion-scheme span {
   transition:
     background-color var(--demo-duration) var(--demo-easing),
     color var(--demo-duration) var(--demo-easing);
 }
+.brand-motion-scheme span:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  justify-self: stretch;
+  font-size: var(--text-title-medium);
+  font-weight: 600;
+}
 .brand-motion-scheme span:last-child {
-  height: var(--spacing-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  min-height: var(--control-container-extra-small);
+  padding-inline: var(--spacing-md) var(--spacing-lg);
   border-radius: var(--radius-3xl);
   background: var(--scene-primary);
-  transition: background-color var(--demo-duration) var(--demo-easing);
+  color: var(--scene-on-primary);
+  font-weight: 600;
+}
+/* The icon shows the scheme the page is in. */
+.brand-motion-scheme span:first-child > svg:last-child,
+[data-on] > .brand-motion-scheme span:first-child > svg:first-child {
+  display: none;
+}
+[data-on] > .brand-motion-scheme span:first-child > svg:last-child {
+  display: block;
 }
 [data-on] > .brand-motion-scheme {
   background: var(--scene-dark-surface);
@@ -1692,6 +1769,7 @@ button.brand-flow-box:focus-visible {
 }
 [data-on] > .brand-motion-scheme span:last-child {
   background: var(--scene-dark-primary);
+  color: var(--scene-dark-on-primary);
 }
 [data-kind='easing'] > .brand-motion-drawing {
   gap: var(--spacing-lg);

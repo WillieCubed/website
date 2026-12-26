@@ -1,4 +1,5 @@
 import SiteLink from '@/components/link/SiteLink';
+import ButtonLink from '@/components/site/ButtonLink';
 
 import type { Initiative, Part } from '@/lib/initiatives/index';
 
@@ -36,13 +37,9 @@ export default function PartNav({ initiative, part }: PartNavProps) {
         )}
       </div>
       <div className="text-center">
-        <SiteLink
-          preview={false}
-          href={initiative.href}
-          className="site-control px-4 py-2 text-label-large [--control-ink:var(--color-ink)] [--control-border:1px_solid_var(--color-line)]"
-        >
+        <ButtonLink preview={false} href={initiative.href} variant="outlined">
           All of {initiative.title}
-        </SiteLink>
+        </ButtonLink>
       </div>
       <div className="text-right">
         {next != null && (

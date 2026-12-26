@@ -12,56 +12,23 @@
   min-height: 48px;
 }
 
-.standard-social-action,
-.standard-social-arrow {
-  --control-rest-radius: 20px;
-  --control-fill: var(--color-secondary-container);
-  --control-ink: var(--color-on-secondary-container);
-}
-
 .standard-social-action {
   min-width: 168px;
   position: relative;
-  gap: var(--spacing-inline);
-  padding: 8px 12px;
-  font-size: var(--text-label-large);
-  font-weight: 600;
   white-space: nowrap;
 }
 
 .standard-social-action[aria-pressed='true']:not([data-retry]) {
-  --control-fill: var(--color-primary-container);
-  --control-ink: var(--color-on-primary-container);
+  --button-fill: var(--color-primary-container);
+  --button-ink: var(--color-on-primary-container);
 }
 
 .standard-social-actions[data-split] {
   gap: var(--control-group-gap);
 }
 
-.standard-social-actions[data-split] .standard-social-action {
-  /* Oversized outer radii would also shrink the inner corners during CSS normalization. */
-  --control-rest-radius: 20px 8px 8px 20px;
-  padding-inline: 16px 12px;
-}
-
 .standard-social-arrow {
   position: relative;
-  width: 48px;
-  flex-shrink: 0;
-  --control-rest-radius: 8px 20px 20px 8px;
-}
-
-.standard-social-arrow:enabled[aria-expanded='true'] {
-  --control-rest-radius: 20px;
-}
-
-.standard-social-arrow svg {
-  transform: translateX(-1px);
-  transition: transform 220ms var(--ease-site);
-}
-
-.standard-social-arrow[aria-expanded='true'] svg {
-  transform: translateX(0) rotate(180deg);
 }
 
 .standard-social-menu {
@@ -197,17 +164,7 @@
 }
 
 .standard-social-continue {
-  display: flex;
-  align-items: center;
   justify-content: space-between;
-  min-height: 48px;
-  padding: 12px var(--spacing-lg);
-  --control-rest-radius: 14px;
-  --control-fill: var(--color-primary);
-  --control-ink: var(--color-on-primary);
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
 }
 
 .standard-social-field-error {

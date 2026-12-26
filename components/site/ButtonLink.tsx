@@ -1,6 +1,11 @@
 import SiteLink, { type SiteLinkProps } from '@/components/link/SiteLink';
 
-import { type ButtonStyle, buttonClass, hasSurface } from './button-class';
+import {
+  type ButtonStyle,
+  buttonClass,
+  hasSurface,
+  iconSides,
+} from './button-class';
 
 interface ButtonLinkProps
   extends React.PropsWithChildren<SiteLinkProps>, ButtonStyle {}
@@ -9,6 +14,7 @@ interface ButtonLinkProps
 export default function ButtonLink({
   variant,
   iconOnly,
+  split,
   className,
   size,
   children,
@@ -17,8 +23,9 @@ export default function ButtonLink({
   return (
     <SiteLink
       data-control-size={size}
+      data-icon={iconSides(children)}
       {...props}
-      className={buttonClass({ variant, iconOnly }, className)}
+      className={buttonClass({ variant, iconOnly, split }, className)}
     >
       {hasSurface(size) ? (
         <span className="site-control__surface">{children}</span>

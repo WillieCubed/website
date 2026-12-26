@@ -100,11 +100,14 @@
   --control-surface-inset: calc(
     (var(--control-target-small) - var(--control-container-extra-small)) / 2
   );
-  --control-rest-radius: 16px;
+  --control-rest-radius: calc(var(--control-container-size) / 2);
 }
 .site-control[data-control-size='small'] {
   --control-container-size: var(--control-container-small);
-  --control-rest-radius: 20px;
+  --control-surface-inset: calc(
+    (var(--control-target-small) - var(--control-container-small)) / 2
+  );
+  --control-rest-radius: calc(var(--control-container-size) / 2);
 }
 /* A surface is smaller than its semantic target; padding stays clickable. */
 .site-control:has(> .site-control__surface) {

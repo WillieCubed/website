@@ -3,6 +3,7 @@
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 
 import Icon from '@/components/icons/Icon';
+import Button from '@/components/site/Button';
 import CloseButton from '@/components/site/CloseButton';
 import Modal from '@/components/site/Modal';
 
@@ -155,16 +156,17 @@ function SignInForm({ action, slug, id, login }: SignInFormProps) {
           {error.service}
         </span>
       )}
-      <button
+      <Button
         type="submit"
+        variant="primary"
         disabled={pending}
         aria-busy={pending}
-        className="site-control standard-social-continue"
+        className="standard-social-continue"
         title={error.service}
         aria-describedby={error.service ? id + '-login-error' : undefined}
       >
         {label} <Icon name="arrow-right" size={18} />
-      </button>
+      </Button>
       <span className="sr-only" role="status">
         {announcement}
       </span>

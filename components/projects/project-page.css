@@ -51,19 +51,17 @@
   gap: 0.5rem;
   margin-top: var(--spacing-group);
 }
-.project-links a {
-  --control-fill: var(
+/* The project's own scheme, on the site's button. */
+.project-links .site-button-tonal {
+  --button-fill: var(
     --b-secondary-container,
     var(--color-surface-container-high)
   );
-  --control-ink: var(--b-on-secondary-container, var(--color-on-surface));
-  padding: 0 1rem;
-  font-size: var(--text-label-large);
-  font-weight: 600;
+  --button-ink: var(--b-on-secondary-container, var(--color-on-surface));
 }
-.project-links a.primary {
-  --control-fill: var(--b-primary, var(--color-primary));
-  --control-ink: var(--b-on-primary, var(--color-on-primary));
+.project-links .site-button-primary {
+  --button-fill: var(--b-primary, var(--color-primary));
+  --button-ink: var(--b-on-primary, var(--color-on-primary));
 }
 .project-has-hero .project-band {
   padding-bottom: 12rem;

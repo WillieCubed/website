@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 
 import SiteLink from '@/components/link/SiteLink';
+import Button from '@/components/site/Button';
 
 import { resultMeta } from '@/lib/search/meta';
 import { searchContent, searchResultPath } from '@/lib/search/server';
@@ -42,12 +43,14 @@ export default async function SiteSearch({ query = '' }: SiteSearchProps) {
           autoComplete="off"
           className="w-full rounded-lg border border-outline-variant bg-surface-container px-4 py-4 pr-24 text-body-large placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
         />
-        <button
+        <Button
           type="submit"
-          className="site-control absolute right-2 top-1/2 -translate-y-1/2 px-3 py-2 text-label-large [--control-rest-radius:12px] [--control-fill:var(--color-primary)] [--control-ink:var(--color-on-primary)]"
+          variant="primary"
+          size="small"
+          className="absolute right-2 top-1/2 -translate-y-1/2"
         >
           Search
-        </button>
+        </Button>
       </form>
 
       {response ? (

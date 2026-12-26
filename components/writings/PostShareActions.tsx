@@ -4,7 +4,9 @@ import BlueskyIcon from '@/components/icons/BlueskyIcon';
 import Icon from '@/components/icons/Icon';
 import ThreadsIcon from '@/components/icons/ThreadsIcon';
 import SiteLink from '@/components/link/SiteLink';
+import Button from '@/components/site/Button';
 import Popover from '@/components/site/Popover';
+import { buttonClass } from '@/components/site/button-class';
 
 import './post-actions.css';
 
@@ -51,11 +53,13 @@ export default function PostShareActions({
         role="group"
         aria-label="Share this writing"
       >
-        <button
+        <Button
           type="button"
+          variant="primary"
+          split="start"
           data-post-action
           onClick={sharePost}
-          className="site-control post-actions-action post-actions-split-main post-actions-share-main"
+          className="post-actions-share-main"
           aria-label={shareStatus || 'Share this writing'}
           title={shareStatus || 'Share this writing'}
         >
@@ -64,11 +68,15 @@ export default function PostShareActions({
             size={16}
           />
           <span className="post-actions-share-label">Share</span>
-        </button>
+        </Button>
         <Popover
           label="More sharing options"
           trigger={<Icon name="chevron-down" size={18} />}
-          triggerClassName="site-control post-actions-action post-actions-split-arrow"
+          triggerClassName={buttonClass({
+            variant: 'primary',
+            iconOnly: true,
+            split: 'end',
+          })}
           panelClassName="post-actions-menu"
           align="end"
           width={228}

@@ -515,17 +515,6 @@ html[data-music-motion] {
   font-size: var(--text-label-medium);
   line-height: 20px;
 }
-.music-button {
-  --control-border: 1px solid var(--color-outline-variant);
-  --control-rest-radius: 24px;
-  --control-fill: var(--color-card);
-  --control-ink: var(--color-ink);
-  gap: var(--spacing-inline);
-  padding: var(--spacing-md) var(--spacing-control-inline);
-  font-size: var(--text-label-large);
-  font-weight: 600;
-}
-
 .music-icon-button {
   --control-ink: var(--color-ink);
   display: inline-grid;
@@ -534,13 +523,6 @@ html[data-music-motion] {
   height: var(--control-target);
   flex-shrink: 0;
   padding: 0;
-}
-
-/* Tones shared by every Music button, from the gallery to setup. */
-.music-primary {
-  --control-ink: var(--color-on-primary);
-  --control-fill: var(--color-primary);
-  --control-border: 1px solid transparent;
 }
 
 .music-tonal {

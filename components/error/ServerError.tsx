@@ -1,4 +1,5 @@
 import SiteLink from '@/components/link/SiteLink';
+import Button from '@/components/site/Button';
 
 interface ServerErrorProps {
   /**
@@ -24,13 +25,9 @@ export default function ServerError({ onRetry }: ServerErrorProps) {
       </p>
       <div className="flex flex-wrap items-center gap-xl">
         {onRetry && (
-          <button
-            type="button"
-            onClick={onRetry}
-            className="site-control gap-2 px-4 py-3 text-label-large font-semibold [--control-fill:var(--color-primary)] [--control-ink:var(--color-on-primary)]"
-          >
+          <Button type="button" variant="primary" onClick={onRetry}>
             Try again
-          </button>
+          </Button>
         )}
         <SiteLink href="/" className="text-primary text-title-large">
           Return Home

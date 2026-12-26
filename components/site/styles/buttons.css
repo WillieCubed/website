@@ -3,14 +3,83 @@
   --button-ink: var(--color-ink);
   --control-fill: var(--button-fill);
   --control-ink: var(--button-ink);
-  --control-rest-radius: calc(var(--control-target) / 2);
+  --button-padding: var(--spacing-lg);
+  --button-icon-padding: var(--spacing-md);
+  --button-padding-start: var(--button-padding);
+  --button-padding-end: var(--button-padding);
   gap: var(--spacing-sm);
   min-height: var(--control-target);
-  padding: var(--spacing-sm) var(--spacing-lg);
+  padding-block: var(--spacing-sm);
+  padding-inline: var(--button-padding-start) var(--button-padding-end);
   font: inherit;
   font-size: var(--text-label-large);
   font-weight: var(--text-label-large--font-weight);
   line-height: var(--text-label-large--line-height);
+}
+/* Material 3 Expressive's side padding and icon gap for each size. */
+.site-button[data-control-size='extra-small'] {
+  --button-padding: var(--spacing-md);
+  gap: var(--spacing-xs);
+}
+.site-button[data-control-size='medium'] {
+  --button-padding: var(--spacing-xl);
+  --button-icon-padding: var(--spacing-xl);
+}
+.site-button[data-control-size='large'] {
+  --button-padding: var(--spacing-3xl);
+  --button-icon-padding: var(--spacing-3xl);
+  gap: var(--spacing-md);
+}
+.site-button[data-icon~='start'] {
+  --button-padding-start: var(--button-icon-padding);
+}
+.site-button[data-icon~='end'] {
+  --button-padding-end: var(--button-icon-padding);
+}
+/* A row of buttons along the edge of a rounded container declares the
+   container's corner and the gap to it. Its buttons then curve in parallel
+   with the container. When that leaves less than the floor, they stay fully
+   round, as they do everywhere else. */
+.site-button.site-control {
+  --button-full-radius: calc(
+    var(--control-container-size, var(--control-target)) / 2
+  );
+  --button-inner-radius: calc(
+    var(--container-corner, 0px) - var(--container-gap, 0px) -
+      var(--control-surface-inset, 0px)
+  );
+  --control-rest-radius: min(
+    var(--button-full-radius),
+    max(
+      var(--button-inner-radius),
+      (var(--radius-lg) - var(--button-inner-radius)) * 999
+    )
+  );
+}
+/* The halves of a split button face each other with tight corners. An open
+   menu half rounds out. */
+.site-button.site-control.site-button-split-start {
+  --control-rest-radius: var(--button-full-radius) var(--radius-lg)
+    var(--radius-lg) var(--button-full-radius);
+}
+.site-button.site-control.site-button-split-end {
+  --control-rest-radius: var(--radius-lg) var(--button-full-radius)
+    var(--button-full-radius) var(--radius-lg);
+}
+.site-button.site-control.site-button-split-end[aria-expanded='true'] {
+  --control-rest-radius: var(--button-full-radius);
+}
+.site-button-split-end > svg {
+  transform: translateX(-1px);
+  transition: transform var(--motion-duration-shape) var(--ease-site);
+}
+.site-button-split-end[aria-expanded='true'] > svg {
+  transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-button-split-end > svg {
+    transition: none;
+  }
 }
 .site-button > svg {
   display: block;
@@ -55,10 +124,11 @@
 
 .site-button[data-control-size] > .site-control__surface {
   width: 100%;
-  padding: var(--spacing-sm) var(--spacing-lg);
+  padding-block: var(--spacing-sm);
+  padding-inline: var(--button-padding-start) var(--button-padding-end);
 }
 .site-button[data-control-size='extra-small'] > .site-control__surface {
-  padding: var(--spacing-xs) var(--spacing-md);
+  padding-block: var(--spacing-xs);
 }
 .site-button-icon[data-control-size] > .site-control__surface {
   width: var(--control-container-size);

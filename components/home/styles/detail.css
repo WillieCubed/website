@@ -265,21 +265,7 @@
     gap: var(--spacing-inline);
     margin-top: 24px;
   }
-  .d-links a {
-    --control-fill: var(--color-tray);
-    --control-ink: var(--color-ink);
-    --control-rest-radius: 10px;
-    gap: var(--spacing-inline);
-    padding: var(--spacing-md) var(--spacing-control-inline);
-    font-size: 15px;
-    font-weight: 600;
-  }
-  .d-links a:first-child {
-    --control-fill: var(--color-ink);
-    --control-ink: var(--color-ground);
-  }
   .d-links .icon {
-    font-size: var(--text-body-medium);
     transition: translate 240ms var(--ease-site);
   }
   .d-links a:hover .icon {

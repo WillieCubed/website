@@ -2,6 +2,7 @@ import type { RefObject } from 'react';
 
 import Icon from '@/components/icons/Icon';
 import SpotifyIcon from '@/components/icons/SpotifyIcon';
+import Button from '@/components/site/Button';
 
 import { type PlaylistView } from '@/lib/music/presentation';
 
@@ -29,15 +30,16 @@ export default function MusicSetupConnect({
           Bring your Spotify playlists here. Choose what belongs, give your
           favorites room, and keep every track in its place.
         </p>
-        <button
-          className="site-control ms-button music-primary ms-connect-button"
-          data-control-size="medium"
+        <Button
+          className="ms-connect-button"
+          variant="primary"
+          size="medium"
           onClick={onConnect}
         >
           <SpotifyIcon />
           Connect Spotify
-          <Icon name="arrow-right" />
-        </button>
+          <Icon name="arrow-right" size={24} />
+        </Button>
         <p className="ms-permission">
           Read your playlists. Never change them.
           <br />

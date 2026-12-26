@@ -102,9 +102,9 @@
 }
 
 /* The link to an initiative's own website, filled in its brand primary. */
-.initiative-site {
-  --control-fill: var(--accent-live);
-  --control-ink: var(--b-on-primary, var(--color-on-primary));
+.site-button.initiative-site {
+  --button-fill: var(--accent-live);
+  --button-ink: var(--b-on-primary, var(--color-on-primary));
 }
 .initiative-site:hover,
 .initiative-site:focus-visible {

@@ -2,8 +2,8 @@ import type { ReactNode } from 'react';
 
 import Icon from '@/components/icons/Icon';
 import SpotifyIcon from '@/components/icons/SpotifyIcon';
-import SiteLink from '@/components/link/SiteLink';
 import Button from '@/components/site/Button';
+import ButtonLink from '@/components/site/ButtonLink';
 
 import type { MusicLibraryFilter } from '@/lib/music/presentation';
 import { spotifyProfileUrl } from '@/lib/site/identity';
@@ -70,15 +70,11 @@ function MusicPublicPlaceholder({ loadError }: MusicPublicPlaceholderProps) {
             <Button variant="tonal">Try again</Button>
           </form>
         )}
-        <SiteLink
-          className="site-control music-button music-public-placeholder-link"
-          href={spotifyProfileUrl}
-          target="_blank"
-        >
+        <ButtonLink variant="outlined" href={spotifyProfileUrl} target="_blank">
           <SpotifyIcon />
           Explore playlists
           <Icon name="external" />
-        </SiteLink>
+        </ButtonLink>
       </div>
     </section>
   );
@@ -160,9 +156,9 @@ export function MusicEmptyCollection({
         hasLibrary={hasLibrary}
       />
       {(editing ? hasLibrary : hasSelection) && (
-        <button className="site-control music-button" onClick={onBrowse}>
+        <Button variant="outlined" onClick={onBrowse}>
           Browse all playlists
-        </button>
+        </Button>
       )}
     </div>
   );

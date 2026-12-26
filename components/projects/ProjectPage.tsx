@@ -1,5 +1,6 @@
 import InitiativeBody from '@/components/initiatives/InitiativeBody';
 import SiteLink from '@/components/link/SiteLink';
+import ButtonLink from '@/components/site/ButtonLink';
 import TopBar from '@/components/site/TopBar';
 
 import { schemeStyleFromHex } from '@/lib/initiatives/theme';
@@ -72,15 +73,13 @@ export default function ProjectPage({
             {chips.length > 0 && (
               <div className="project-links">
                 {chips.map((chip, index) => (
-                  <SiteLink
+                  <ButtonLink
                     key={`${index}:${chip.href}`}
                     href={chip.href}
-                    className={
-                      chip.primary ? 'site-control primary' : 'site-control'
-                    }
+                    variant={chip.primary ? 'primary' : 'tonal'}
                   >
                     {chip.label}
-                  </SiteLink>
+                  </ButtonLink>
                 ))}
               </div>
             )}

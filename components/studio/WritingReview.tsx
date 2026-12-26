@@ -58,13 +58,19 @@ export default function WritingReview({
     <>
       <section className="studio-review-screen site-frame site-frame--reading">
         <header className="studio-writing-header">
-          <h1
-            ref={reviewHeading}
-            tabIndex={-1}
-            className="text-headline-medium"
-          >
-            {review ? 'Review publication' : 'Read your writing'}
-          </h1>
+          <div className="studio-review-title">
+            <h1
+              ref={reviewHeading}
+              tabIndex={-1}
+              className="text-headline-medium"
+            >
+              {review ? 'Review publication' : 'Read your writing'}
+            </h1>
+            <Button size="small" onClick={returnToWriting}>
+              <Icon name="pen-line" size={18} />
+              <span>Edit</span>
+            </Button>
+          </div>
           <div className="mt-2 flex flex-wrap gap-x-4 text-label-large text-muted">
             <p role="status" aria-live="polite">
               {status}
@@ -77,20 +83,14 @@ export default function WritingReview({
             </p>
           )}
         </header>
-        <div className="studio-preview-bar">
-          <Choices
-            className="studio-preview-tabs"
-            kind="tabs"
-            label="Writing view"
-            options={WRITING_VIEWS}
-            value={mode}
-            onChange={onViewChange}
-          />
-          <Button variant="quiet" size="small" onClick={returnToWriting}>
-            <Icon name="pen-line" size={18} />
-            <span>Edit</span>
-          </Button>
-        </div>
+        <Choices
+          className="studio-preview-tabs"
+          kind="tabs"
+          label="Writing view"
+          options={WRITING_VIEWS}
+          value={mode}
+          onChange={onViewChange}
+        />
         {preview && (
           <>
             {mode === 'read' ? (

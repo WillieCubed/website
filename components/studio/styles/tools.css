@@ -162,19 +162,30 @@
   padding: var(--spacing-lg);
   margin-block: var(--spacing-xl);
 }
-/* The tabs and the way back to the editor share one line. */
-.studio-preview-bar {
+.studio-review-title {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: var(--spacing-sm);
-  margin-block: var(--spacing-lg) var(--spacing-xl);
-  box-shadow: inset 0 -1px var(--color-outline-variant);
 }
-.studio-preview-bar > .site-button {
+.studio-review-title > .site-button {
   flex: none;
 }
+/* The narrowest phones keep the title on one line and the pencil alone. */
+@media (max-width: 359px) {
+  .studio-review-title .site-control__surface > span {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+  .studio-review-title .site-control__surface {
+    padding-inline: var(--spacing-md);
+  }
+}
 .studio-preview-tabs {
-  flex: 1;
-  min-width: 0;
+  margin-block: var(--spacing-lg) var(--spacing-xl);
 }
 .studio-selection-tools [aria-pressed='true'] {
   --control-fill: var(--color-secondary-container);

@@ -1,7 +1,7 @@
 import type { RefObject } from 'react';
 
 import Icon from '@/components/icons/Icon';
-import SiteLink from '@/components/link/SiteLink';
+import { CloseLink } from '@/components/site/CloseButton';
 
 import { isPlainClick } from '@/lib/dom/click';
 import type { MusicSeries } from '@/lib/music/types';
@@ -32,19 +32,16 @@ export default function MusicDetailNavigation({
 }: Props) {
   return (
     <div className="music-detail-bar scroller">
-      <SiteLink
+      <CloseLink
         href={closeHref}
-        preview={false}
-        className="site-control music-icon-button music-detail-close"
+        className="music-detail-close"
         onClick={(event) => {
           if (!isPlainClick(event)) return;
           event.preventDefault();
           onClose();
         }}
         aria-label="Close playlist"
-      >
-        <Icon name="x" size={24} />
-      </SiteLink>
+      />
       <PlaylistToolbarTitle
         key={`${playlistId}:${title}`}
         title={title}

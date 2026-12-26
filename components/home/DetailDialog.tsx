@@ -3,8 +3,7 @@
 import { Body, Media } from '@/components/home/DetailContent.tsx';
 import { brandStyle, useHome } from '@/components/home/HomeContext';
 import { useDetailDialog } from '@/components/home/useDetailDialog';
-import Icon from '@/components/icons/Icon';
-import SiteLink from '@/components/link/SiteLink';
+import { CloseLink } from '@/components/site/CloseButton';
 import Modal from '@/components/site/Modal';
 
 import { isPlainClick } from '@/lib/dom/click';
@@ -111,19 +110,16 @@ export function DetailDialog({
       onForcedClose={onNativeClose}
     >
       <div className="d-bar">
-        <SiteLink
+        <CloseLink
           href="/"
-          preview={false}
-          className="d-close site-control"
+          className="d-close"
           aria-label="Close"
           onClick={(event) => {
             if (!isPlainClick(event)) return;
             event.preventDefault();
             requestClose();
           }}
-        >
-          <Icon name="close" className="icon" />
-        </SiteLink>
+        />
       </div>
       <DetailContents
         openId={openId}

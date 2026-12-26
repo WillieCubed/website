@@ -868,16 +868,12 @@ test('playlist details put Close first and group position with navigation', asyn
   );
   const position = bar.locator('.music-detail-position');
   await expect(position).toHaveText('1 of 3');
-  await expect(bar.locator('.music-detail-close')).toHaveCSS(
-    'border-radius',
-    '50%'
-  );
-  await expect(bar.locator('.music-detail-close')).toHaveCSS(
-    'border-top-width',
-    '2px'
-  );
   const close = await bar
     .getByRole('link', { name: 'Close playlist' })
+    .boundingBox();
+  const closeSurface = await bar
+    .getByRole('link', { name: 'Close playlist' })
+    .locator('.site-control__surface')
     .boundingBox();
   const count = await position.boundingBox();
   const navigation = await bar
@@ -889,7 +885,8 @@ test('playlist details put Close first and group position with navigation', asyn
     (element) =>
       16 + ((element as HTMLElement).offsetWidth - element.clientWidth) / 2
   );
-  expect(close!.x - header!.x).toBeCloseTo(inset, 0);
+  expect(closeSurface!.x - header!.x).toBeCloseTo(inset, 0);
+  expect(closeSurface!.width).toBe(32);
   expect(close!.x + close!.width).toBeLessThan(count!.x);
   expect(count!.x + count!.width).toBeLessThan(navigation!.x);
   expect(

@@ -58,7 +58,7 @@
   padding: var(--spacing-sm) var(--spacing-lg);
 }
 .site-button[data-control-size='extra-small'] > .site-control__surface {
-  padding-block: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-md);
 }
 .site-button-icon[data-control-size] > .site-control__surface {
   width: var(--control-container-size);

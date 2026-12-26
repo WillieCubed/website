@@ -6,6 +6,7 @@ import BlueskyIcon from '@/components/icons/BlueskyIcon';
 import Icon from '@/components/icons/Icon';
 import WebmentionForm from '@/components/indieweb/WebmentionForm';
 import SiteLink from '@/components/link/SiteLink';
+import CloseButton from '@/components/site/CloseButton';
 import Popover from '@/components/site/Popover';
 
 import PostShareActions from './PostShareActions';
@@ -131,14 +132,11 @@ export default function PostActions({
       >
         <div className="post-actions-form-heading">
           <h2>Reply via IndieWeb</h2>
-          <button
-            type="button"
-            className="site-control post-actions-action post-actions-close"
+          <CloseButton
+            className="post-actions-close"
             aria-label="Close IndieWeb reply"
             onClick={toggleReply}
-          >
-            <Icon name="x" size={18} />
-          </button>
+          />
         </div>
         <WebmentionForm target={target} />
       </div>

@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 
-import Icon from '@/components/icons/Icon';
 import SiteLink from '@/components/link/SiteLink';
 import Button from '@/components/site/Button';
+import CloseButton from '@/components/site/CloseButton';
 
 import type { MusicPublication } from '@/lib/music/types';
 
@@ -23,15 +23,11 @@ function MusicOperationNotice({
       <p>{error}</p>
       <div className="music-admin-notice__actions">
         {children}
-        <Button
+        <CloseButton
           variant="quiet"
-          size="small"
-          iconOnly
           aria-label="Dismiss message"
           onClick={onDismiss}
-        >
-          <Icon name="x" size={18} />
-        </Button>
+        />
       </div>
     </div>
   );
@@ -90,15 +86,11 @@ export function MusicSaveNotice({
             </Button>
           )}
           {!blocked && !reconnect && (
-            <Button
+            <CloseButton
               variant="quiet"
-              size="small"
-              iconOnly
               aria-label="Dismiss message"
               onClick={() => onDismiss()}
-            >
-              <Icon name="x" size={18} />
-            </Button>
+            />
           )}
         </div>
       </div>
@@ -188,15 +180,11 @@ export function MusicPublicationNotice({
           )}
           {publication.status !== 'publishing' &&
             publication.status !== 'deploying' && (
-              <Button
+              <CloseButton
                 variant="quiet"
-                size="small"
-                iconOnly
                 aria-label="Dismiss publication message"
                 onClick={() => onDismiss()}
-              >
-                <Icon name="x" size={18} />
-              </Button>
+              />
             )}
         </div>
       </div>

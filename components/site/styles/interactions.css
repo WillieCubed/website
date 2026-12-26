@@ -97,6 +97,9 @@
 }
 .site-control[data-control-size='extra-small'] {
   --control-container-size: var(--control-container-extra-small);
+  --control-surface-inset: calc(
+    (var(--control-target-small) - var(--control-container-extra-small)) / 2
+  );
   --control-rest-radius: 16px;
 }
 .site-control[data-control-size='small'] {
@@ -121,6 +124,8 @@
   border-radius: inherit;
   color: inherit;
   pointer-events: none;
+  outline: var(--control-focus-width) solid transparent;
+  outline-offset: inherit;
   transition: var(--interaction-transition);
 }
 .site-control:is(:disabled, [aria-disabled='true']) > .site-control__surface {
@@ -151,6 +156,13 @@
   background: var(--control-target-fill, var(--control-state-fill));
 }
 .site-control:focus-visible {
+  outline-color: var(--control-focus-color, var(--color-primary));
+}
+/* The ring follows the drawn shape, not the larger touch target. */
+.site-control:has(> .site-control__surface):focus-visible {
+  outline-color: transparent;
+}
+.site-control:focus-visible > .site-control__surface {
   outline-color: var(--control-focus-color, var(--color-primary));
 }
 .site-control:focus-visible:not(:disabled):not([aria-disabled='true']),
@@ -186,6 +198,9 @@
   }
 }
 @media (forced-colors: active) {
+  .site-control__surface {
+    outline: none;
+  }
   .site-control:focus-visible {
     outline-color: Highlight;
   }

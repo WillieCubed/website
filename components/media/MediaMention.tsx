@@ -3,6 +3,7 @@ import Image from 'next/image';
 
 import Icon from '@/components/icons/Icon';
 import SiteLink from '@/components/link/SiteLink';
+import { buttonClass } from '@/components/site/button-class';
 
 import type { MediaMention as Mention } from '@/lib/media/content';
 
@@ -77,9 +78,14 @@ export default function MediaMention({ mention }: MediaMentionProps) {
           </p>
           {mention.excerpt && (
             <details className="media-mention__excerpt">
-              <summary className="site-control text-label-medium">
-                Excerpt
-                <Icon name="chevron-down" size={13} />
+              <summary
+                className={buttonClass({ variant: 'quiet' })}
+                data-control-size="extra-small"
+              >
+                <span className="site-control__surface">
+                  Excerpt
+                  <Icon name="chevron-down" size={16} />
+                </span>
               </summary>
               <blockquote className="text-body-medium">
                 “{mention.excerpt}”

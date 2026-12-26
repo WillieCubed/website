@@ -3,6 +3,7 @@
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 
 import Icon from '@/components/icons/Icon';
+import CloseButton from '@/components/site/CloseButton';
 import Modal from '@/components/site/Modal';
 
 import { fetchWithDeadline } from '@/lib/http/fetch';
@@ -194,14 +195,11 @@ export default function StandardSignInDialog({
         <span className="standard-social-dialog-icon">
           <Icon name={copy.icon} size={23} />
         </span>
-        <button
-          type="button"
-          className="site-control standard-social-close"
+        <CloseButton
+          className="standard-social-close"
           aria-label="Cancel"
           onClick={login.dismiss}
-        >
-          <Icon name="x" size={20} />
-        </button>
+        />
       </div>
       <h2 id={id + '-title'} className="standard-social-title">
         {copy.heading}

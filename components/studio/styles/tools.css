@@ -162,8 +162,19 @@
   padding: var(--spacing-lg);
   margin-block: var(--spacing-xl);
 }
+/* The tabs and the way back to the editor share one line. */
+.studio-preview-bar {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-block: var(--spacing-lg) var(--spacing-xl);
+  box-shadow: inset 0 -1px var(--color-outline-variant);
+}
+.studio-preview-bar > .site-button {
+  flex: none;
+}
 .studio-preview-tabs {
-  margin: var(--spacing-xl) 0;
+  flex: 1;
+  min-width: 0;
 }
 .studio-selection-tools [aria-pressed='true'] {
   --control-fill: var(--color-secondary-container);

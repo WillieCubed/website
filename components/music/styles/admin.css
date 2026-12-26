@@ -287,8 +287,6 @@ dialog.music-review {
 }
 .music-heading .music-new-series {
   flex-shrink: 0;
-  min-height: var(--control-target);
-  padding: var(--spacing-md) 16px;
   white-space: nowrap;
 }
 .music-library-filters {
@@ -881,9 +879,6 @@ dialog.music-review[open] {
   }
   .music[data-editing] .music-heading h1 {
     font-size: 48px;
-  }
-  .music-heading .music-new-series {
-    padding-inline: 12px;
   }
   .music-order-label {
     display: none;

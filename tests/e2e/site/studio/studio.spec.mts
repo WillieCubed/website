@@ -99,7 +99,11 @@ test('a short press visibly changes a rounded action before release', async ({
   const action = page.getByRole('button', { name: 'New writing', exact: true });
   await expect(action).toBeEnabled();
   const box = (await action.boundingBox())!;
-  expect(box.height).toBeGreaterThanOrEqual(56);
+  const surface = await action
+    .locator('.site-control__surface')
+    .evaluate((element) => element.getBoundingClientRect().height);
+  expect(box.height).toBe(48);
+  expect(surface).toBe(40);
   await action.hover();
   await page.mouse.down();
   try {
@@ -124,7 +128,7 @@ test('a short press visibly changes a rounded action before release', async ({
     expect(sample.count).toBeGreaterThan(0);
     // An oversized pill radius stays visually clamped to a semicircle during
     // a short tap, despite the computed radius already interpolating.
-    expect(sample.radius).toBeLessThan(box.height / 2);
+    expect(sample.radius).toBeLessThan(surface / 2);
     expect(await action.boundingBox()).toEqual(box);
   } finally {
     await action.evaluate((element) =>
@@ -287,7 +291,7 @@ test('the signed owner can edit, save, reload and review a private writing', asy
     path: testInfo.outputPath('studio-review-portable.png'),
     fullPage: true,
   });
-  await page.getByRole('button', { name: 'Back to writing' }).click();
+  await page.getByRole('button', { name: 'Edit', exact: true }).click();
   const results = await new AxeBuilder({ page })
     .include('.studio-editor')
     .analyze();
@@ -1417,9 +1421,7 @@ test('inline controls follow a middle paragraph and preserve selected prose', as
   await page
     .getByRole('button', { name: 'Portable preview', exact: true })
     .click();
-  await page
-    .getByRole('button', { name: 'Back to writing', exact: true })
-    .click();
+  await page.getByRole('button', { name: 'Edit', exact: true }).click();
   await expect(
     page.getByRole('textbox', { name: 'Writing content' })
   ).toBeFocused();
@@ -1528,9 +1530,7 @@ test('an unfinished image retains its file and description across tasks and prev
   await page
     .getByRole('button', { name: 'Portable preview', exact: true })
     .click();
-  await page
-    .getByRole('button', { name: 'Back to writing', exact: true })
-    .click();
+  await page.getByRole('button', { name: 'Edit', exact: true }).click();
   await expect(editor).toBeFocused();
   await expect(description).toHaveValue('A description still being composed.');
   await expect
@@ -1619,9 +1619,7 @@ test('an image upload follows edits without taking focus from a preview', async 
         description: 'A mapped image',
       });
     await expect(heading).toBeFocused();
-    await page
-      .getByRole('button', { name: 'Back to writing', exact: true })
-      .click();
+    await page.getByRole('button', { name: 'Edit', exact: true }).click();
     await expect(editor).toBeFocused();
     await expect(page.getByLabel('Image file', { exact: true })).toHaveCount(0);
   } finally {

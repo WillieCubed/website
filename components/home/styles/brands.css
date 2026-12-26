@@ -66,16 +66,25 @@
   dialog.detail[data-branded] :is(.d-kicker, .d-count b) {
     color: var(--b-primary);
   }
-  dialog.detail[data-branded] .d-links a {
-    background: var(--b-secondary-container);
-    color: var(--b-on-secondary-container);
+  dialog.detail[data-branded] .d-links .site-button-tonal {
+    --button-fill: var(--b-secondary-container);
+    --button-ink: var(--b-on-secondary-container);
   }
-  dialog.detail[data-branded] .d-links a:first-child {
-    background: var(--b-primary);
-    color: var(--b-on-primary);
+  dialog.detail[data-branded] .d-links .site-button-primary {
+    --button-fill: var(--b-primary);
+    --button-ink: var(--b-on-primary);
+  }
+  dialog.detail[data-branded] .d-close {
+    --button-fill: var(--b-surface-container-high);
+    --button-ink: var(--b-on-surface);
+    --control-focus-color: var(--b-primary);
   }
   dialog.detail[data-branded] .d-list li {
-    border-color: var(--b-outline-variant);
+    background: var(--b-surface-container-high);
+    color: var(--b-on-surface);
+  }
+  dialog.detail[data-branded] .d-list span {
+    color: var(--b-on-surface-variant);
   }
   dialog.detail[data-branded] .constellation line {
     stroke: var(--b-primary);

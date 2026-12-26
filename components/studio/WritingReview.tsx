@@ -2,13 +2,14 @@
 import { useEffect, useRef } from 'react';
 
 import Button from '@/components/site/Button';
+import Choices from '@/components/site/Choices';
 
 import { formatDate } from '@/lib/site/dates';
 import type { Draft, DraftContent } from '@/lib/studio/types';
 
 import StudioPreview from './StudioPreview';
 import type { WritingPreview } from './useWritingPublication';
-import type { WritingMode, WritingPreviewMode } from './writing-contracts';
+import type { WritingPreviewMode } from './writing-contracts';
 
 interface WritingReviewProps {
   draft: Draft;
@@ -16,7 +17,7 @@ interface WritingReviewProps {
   body: DraftContent;
   status: string;
   conflict: boolean;
-  mode: WritingMode;
+  mode: WritingPreviewMode;
   onViewChange: (mode: WritingPreviewMode) => void;
   preview: WritingPreview | null;
   review: boolean;
@@ -26,6 +27,11 @@ interface WritingReviewProps {
   published: string;
   minutes: number;
 }
+
+const WRITING_VIEWS = [
+  ['read', 'Read'],
+  ['portable', 'Portable preview'],
+] as const;
 
 export default function WritingReview({
   draft,
@@ -79,19 +85,14 @@ export default function WritingReview({
             Saved revision {reviewedRevision}
           </p>
         )}
-        <nav className="studio-preview-tabs" aria-label="Writing view">
-          {(['read', 'portable'] as const).map((item) => (
-            <Button
-              key={item}
-              variant="quiet"
-              size="small"
-              aria-pressed={mode === item}
-              onClick={() => onViewChange(item)}
-            >
-              {item === 'read' ? 'Read' : 'Portable preview'}
-            </Button>
-          ))}
-        </nav>
+        <Choices
+          className="studio-preview-tabs"
+          kind="tabs"
+          label="Writing view"
+          options={WRITING_VIEWS}
+          value={mode}
+          onChange={onViewChange}
+        />
         {preview && (
           <>
             {mode === 'read' ? (

@@ -292,31 +292,7 @@ dialog.music-review {
   white-space: nowrap;
 }
 .music-library-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 20px;
-}
-.music-library-filters button {
-  --control-fill: var(--color-surface-container);
-  --control-ink: var(--color-ink);
-  --control-rest-radius: 16px;
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: var(--spacing-md) 16px;
-  font-size: var(--text-body-small);
-}
-.music-library-filters button:is([aria-pressed='true'], [data-selected]) {
-  --control-fill: var(--color-secondary-container);
-  --control-ink: var(--color-on-secondary-container);
-  --control-rest-radius: 24px;
-  font-weight: 600;
-}
-
-.music-library-filters button span {
-  font-family: var(--font-mono);
-  font-size: var(--text-label-medium);
+  margin-bottom: var(--spacing-xl);
 }
 .music-grid-editing {
   /* Keep empty tracks so a filtered or final card matches the loading grid. */
@@ -857,14 +833,6 @@ dialog.music-review[open] {
   .music[data-editing] .music-collection-header h2 {
     font-size: var(--text-headline-medium);
   }
-  .music-library-filters {
-    gap: var(--spacing-inline);
-  }
-  .music-library-filters button {
-    padding: var(--spacing-md) 12px;
-    gap: 8px;
-    font-size: 13px;
-  }
   .music-grid-editing .music-card {
     padding: 12px;
     border-radius: var(--radius-2xl);
@@ -943,11 +911,6 @@ dialog.music-review[open] {
 .music-card-pending .music-pending-control {
   width: 5ch;
   margin: 0;
-}
-.music-library-filters button > span {
-  min-width: 3ch;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
 }
 
 .music[data-editing] .music-series-nav > :is(button, a) > span:last-child {

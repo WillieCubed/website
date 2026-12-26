@@ -1,0 +1,90 @@
+.site-choices {
+  display: flex;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.site-choices > button {
+  --control-ink: var(--color-ink);
+  flex: none;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: var(--text-label-large);
+  font-weight: var(--text-label-large--font-weight);
+  line-height: var(--text-label-large--line-height);
+  white-space: nowrap;
+  /* The row scrolls, which would cut off a ring drawn outside the button. */
+  outline-offset: calc(-1 * var(--control-focus-width));
+}
+
+/* Connected buttons: tight corners inside, round ones at the two ends. The
+   chosen one is fully round. */
+.site-choices[data-kind='filter'] {
+  gap: var(--control-group-gap);
+}
+.site-choices[data-kind='filter'] > button {
+  --control-fill: var(--color-surface-container-high);
+  --choice-round: calc(var(--control-target) / 2);
+  --control-rest-radius: var(--radius-lg);
+}
+.site-choices[data-kind='filter'] > button:first-child {
+  --control-rest-radius: var(--choice-round) var(--radius-lg) var(--radius-lg)
+    var(--choice-round);
+}
+.site-choices[data-kind='filter'] > button:last-child {
+  --control-rest-radius: var(--radius-lg) var(--choice-round)
+    var(--choice-round) var(--radius-lg);
+}
+.site-choices[data-kind='filter'] > button[aria-pressed='true'] {
+  --control-fill: var(--color-primary);
+  --control-ink: var(--color-on-primary);
+  --control-rest-radius: var(--choice-round);
+}
+
+/* Tabs: a line marks the chosen view and slides to the next one. */
+.site-choices[data-kind='tabs'] {
+  --choice-line: var(--control-focus-width);
+  position: relative;
+  box-shadow: inset 0 -1px var(--color-outline-variant);
+}
+.site-choices[data-kind='tabs'] > button {
+  --control-ink: var(--color-muted);
+  --control-rest-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  --control-pressed-radius: var(--control-rest-radius);
+}
+.site-choices[data-kind='tabs'] > button[aria-pressed='true'] {
+  --control-ink: var(--color-ink);
+  box-shadow: inset 0 calc(-1 * var(--choice-line)) var(--color-primary);
+}
+@supports (anchor-name: --choice) and (anchor-scope: --choice) {
+  .site-choices[data-kind='tabs'] {
+    anchor-scope: --choice;
+  }
+  .site-choices[data-kind='tabs'] > button[aria-pressed='true'] {
+    anchor-name: --choice;
+    box-shadow: none;
+  }
+  .site-choices[data-kind='tabs']::after {
+    content: '';
+    position: absolute;
+    position-anchor: --choice;
+    bottom: 0;
+    left: anchor(left);
+    right: anchor(right);
+    height: var(--choice-line);
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    background: var(--color-primary);
+    transition:
+      left var(--control-shape-duration) var(--control-shape-ease),
+      right var(--control-shape-duration) var(--control-shape-ease);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-choices[data-kind='tabs']::after {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .site-choices > button[aria-pressed='true'] {
+    border-color: Highlight;
+  }
+}

@@ -4,6 +4,7 @@ import Icon from '@/components/icons/Icon';
 import SpotifyIcon from '@/components/icons/SpotifyIcon';
 import Button from '@/components/site/Button';
 import ButtonLink from '@/components/site/ButtonLink';
+import Choices from '@/components/site/Choices';
 
 import type { MusicLibraryFilter } from '@/lib/music/presentation';
 import { spotifyProfileUrl } from '@/lib/site/identity';
@@ -86,6 +87,12 @@ interface LibraryFiltersProps {
   loading: boolean;
 }
 
+const LIBRARY_FILTERS = [
+  ['all', 'All'],
+  ['selected', 'In gallery'],
+  ['unselected', 'Not included'],
+] as const;
+
 export function MusicLibraryFilters({
   editing,
   libraryFilter,
@@ -95,30 +102,15 @@ export function MusicLibraryFilters({
   if (!editing) return null;
   return (
     <>
-      <div
+      <Choices
         className="music-library-filters"
-        inert={loading || undefined}
-        role="group"
-        aria-label="Library filter"
-      >
-        {(
-          [
-            ['all', 'All'],
-            ['selected', 'In gallery'],
-            ['unselected', 'Not included'],
-          ] as const
-        ).map(([value, label]) => (
-          <button
-            className="site-control"
-            key={value}
-            aria-pressed={libraryFilter === value}
-            disabled={loading}
-            onClick={() => setLibraryFilter(value)}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
+        kind="filter"
+        label="Library filter"
+        options={LIBRARY_FILTERS}
+        value={libraryFilter}
+        disabled={loading}
+        onChange={setLibraryFilter}
+      />
       <p className="sr-only">
         Include playlists in the public gallery. Open a playlist to add notes
         and series.

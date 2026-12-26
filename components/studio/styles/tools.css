@@ -163,12 +163,8 @@
   margin-block: var(--spacing-xl);
 }
 .studio-preview-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-sm);
   margin: var(--spacing-xl) 0;
 }
-.studio-preview-tabs [aria-pressed='true'],
 .studio-selection-tools [aria-pressed='true'] {
   --control-fill: var(--color-secondary-container);
   --control-ink: var(--color-on-secondary-container);

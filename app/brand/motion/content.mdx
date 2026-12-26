@@ -5,7 +5,9 @@ import {
   MotionAvoid,
   MotionPrinciples,
   MotionTokens,
+  NavigationExamples,
   ReducedMotionExample,
+  StabilityExamples,
 } from '@/components/brand/MotionSection';
 import TokenPath from '@/components/brand/TokenPath';
 
@@ -44,6 +46,18 @@ A component moves only when it is used, and only the part that changed moves.
 A state change names one duration token and one easing token.
 
 <TokenPath kind="motion" />
+
+### Navigation
+
+Moving between a list and an item is one change to one element. The row a person pressed becomes the page, and its picture and title travel with it.
+
+<NavigationExamples />
+
+### Layout stability
+
+A change of state moves nothing the person didn’t act on. Space for a longer label, a picture, or an error is there before it is needed.
+
+<StabilityExamples />
 
 ### What to avoid
 

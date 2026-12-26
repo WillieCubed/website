@@ -189,19 +189,16 @@
   .brand-overview {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .brand-overview-card:first-child {
-    grid-column: 1 / -1;
-  }
 }
-/* Seven chapters: the mark takes two columns, so both rows of four fill. */
+/* Eight chapters: the mark takes two columns, so three rows of three fill. */
 @media (min-width: 1000px) {
   .brand-overview {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .brand-overview-card:first-child {
     grid-column: span 2;
   }
-  /* A quarter-width card is narrow, so its specimen steps down to fit. */
+  /* A third-width card is narrow, so its specimen steps down to fit. */
   .brand-overview-type {
     font-size: 56px;
   }
@@ -222,6 +219,20 @@
   height: 4rem;
   border-radius: var(--radius-sm);
   background: var(--brand-green);
+}
+.brand-overview-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--spacing-sm);
+  width: 8rem;
+}
+.brand-overview-layout span {
+  height: 2.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--brand-green);
+}
+.brand-overview-layout span:first-child {
+  grid-column: 1 / -1;
 }
 .brand-overview-motion {
   width: 6rem;

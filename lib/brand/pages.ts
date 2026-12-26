@@ -87,6 +87,16 @@ export const brandChapters = [
       'Eight spacing roles from 4px to 32px, each named for the relationship it marks.',
   },
   {
+    path: '/brand/layout',
+    subtitle: 'Components size themselves from their content.',
+    label: 'Layout',
+    title: 'Brand layout',
+    description:
+      'How WillieCubed interfaces adapt to any width: constraints, rows, grids, panes, and wrapping, with examples to resize.',
+    summary:
+      'How rows, grids, and panes fit any width, with examples to resize.',
+  },
+  {
     path: '/brand/shape',
     subtitle:
       'Every corner is rounded, by an amount that depends on size and purpose.',

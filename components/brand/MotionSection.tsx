@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 
+import { ListDetailDemo, StabilityDemo } from '@/components/brand/ChangeDemos';
 import { Rules } from '@/components/brand/Chapter';
 import DataTable from '@/components/brand/DataTable';
 import {
@@ -8,6 +9,7 @@ import {
   MotionInterface,
   type MotionTiming,
 } from '@/components/brand/MotionDemos';
+import { VerdictPair } from '@/components/brand/Verdict';
 import { sceneVars } from '@/components/brand/scene';
 
 import { system } from '@/lib/brand/system';
@@ -115,10 +117,12 @@ const AVOID = [
     text: 'Parallax and scroll-triggered reveals take control of something the reader is steering.',
   },
   {
-    title: 'Several things moving at once',
-    text: 'One change is shown at a time, so it is clear what the action did.',
+    title: 'Unrelated things moving at once',
+    text: 'One change is shown at a time. Only what it affects moves, so it is clear what the action did.',
   },
 ];
+
+const STABILITY_CHANGES = ['label', 'picture', 'error'] as const;
 
 export function MotionPrinciples() {
   return <Rules items={PRINCIPLES} />;
@@ -154,6 +158,48 @@ export function EasingExamples() {
             easing: easing.value,
           }}
         />
+      ))}
+    </div>
+  );
+}
+
+/** Opening an item from a list, with and without a transition. */
+export function NavigationExamples() {
+  return (
+    <div style={EXAMPLE_COLORS}>
+      <VerdictPair>
+        <ListDetailDemo
+          kind="do"
+          timing={timing('transition', 'standard')}
+          text="Grow the row into its page. The other rows move out of the way, and Back runs the same change in reverse."
+        />
+        <ListDetailDemo
+          kind="dont"
+          timing={{ ...timing('transition', 'standard'), duration: '0ms' }}
+          text="Don’t cut from the list to the page. Nothing shows where the page came from or where Back leads."
+        />
+      </VerdictPair>
+    </div>
+  );
+}
+
+/** Three changes of state that hold their layout, beside ones that don’t. */
+export function StabilityExamples() {
+  return (
+    <div style={EXAMPLE_COLORS}>
+      {STABILITY_CHANGES.map((change) => (
+        <VerdictPair key={change}>
+          <StabilityDemo
+            kind="do"
+            change={change}
+            timing={timing('effects', 'effects')}
+          />
+          <StabilityDemo
+            kind="dont"
+            change={change}
+            timing={timing('effects', 'effects')}
+          />
+        </VerdictPair>
       ))}
     </div>
   );

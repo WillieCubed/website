@@ -168,6 +168,10 @@ header[data-folded]:not([data-folded='0']) .site-breadcrumbs__crumb--collapsed {
   font: inherit;
   line-height: inherit;
 }
+/* Inside the floating bar, a control is as round as the bar around it. */
+header[data-scrolled] .site-breadcrumbs.site-glass .site-breadcrumb {
+  --control-rest-radius: calc(var(--control-target) / 2);
+}
 .site-breadcrumb.site-control > .site-control__surface {
   flex-shrink: 1;
   min-width: 0;

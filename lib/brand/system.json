@@ -159,6 +159,13 @@
       "light": "#dfe3da",
       "dark": "#3f4945",
       "use": "Dividers, and borders on cards and tables."
+    },
+    {
+      "name": "outline-bright",
+      "label": "Outline bright",
+      "light": "#dfe3da",
+      "dark": "#5c665e",
+      "use": "Borders on surface-bright, around anything that floats."
     }
   ],
   "tokenGraph": {
@@ -993,6 +1000,259 @@
           }
         ]
       },
+      "scheme.surface-bright.light": {
+        "label": "Light",
+        "name": "--color-surface-bright-light",
+        "links": [
+          {
+            "to": "palette.paper-99"
+          }
+        ]
+      },
+      "palette.charcoal-24": {
+        "label": "Palette",
+        "name": "--color-charcoal-24",
+        "links": [
+          {
+            "value": "#363a38",
+            "swatch": "#363a38"
+          }
+        ]
+      },
+      "scheme.surface-bright.dark": {
+        "label": "Dark",
+        "name": "--color-surface-bright-dark",
+        "links": [
+          {
+            "to": "palette.charcoal-24"
+          }
+        ]
+      },
+      "color.surface-bright": {
+        "label": "Role",
+        "name": "--color-surface-bright",
+        "links": [
+          {
+            "to": "scheme.surface-bright.light"
+          },
+          {
+            "to": "scheme.surface-bright.dark"
+          }
+        ]
+      },
+      "component.toolbar-container-color": {
+        "label": "Container",
+        "name": "--toolbar-container-color",
+        "links": [
+          {
+            "to": "color.surface-bright"
+          }
+        ]
+      },
+      "component.toolbar-text-color": {
+        "label": "Text",
+        "name": "--toolbar-text-color",
+        "links": [
+          {
+            "to": "color.on-surface"
+          }
+        ]
+      },
+      "palette.paper-89": {
+        "label": "Palette",
+        "name": "--color-paper-89",
+        "links": [
+          {
+            "value": "#dfe3da",
+            "swatch": "#dfe3da"
+          }
+        ]
+      },
+      "scheme.outline-bright.light": {
+        "label": "Light",
+        "name": "--color-outline-bright-light",
+        "links": [
+          {
+            "to": "palette.paper-89"
+          }
+        ]
+      },
+      "palette.stone-42": {
+        "label": "Palette",
+        "name": "--color-stone-42",
+        "links": [
+          {
+            "value": "#5c665e",
+            "swatch": "#5c665e"
+          }
+        ]
+      },
+      "scheme.outline-bright.dark": {
+        "label": "Dark",
+        "name": "--color-outline-bright-dark",
+        "links": [
+          {
+            "to": "palette.stone-42"
+          }
+        ]
+      },
+      "color.outline-bright": {
+        "label": "Role",
+        "name": "--color-outline-bright",
+        "links": [
+          {
+            "to": "scheme.outline-bright.light"
+          },
+          {
+            "to": "scheme.outline-bright.dark"
+          }
+        ]
+      },
+      "component.toolbar-border-color": {
+        "label": "Border",
+        "name": "--toolbar-border-color",
+        "links": [
+          {
+            "to": "color.outline-bright"
+          }
+        ]
+      },
+      "component.toolbar-container-shape": {
+        "label": "Container",
+        "name": "--toolbar-container-shape",
+        "links": [
+          {
+            "to": "radius.full"
+          }
+        ]
+      },
+      "shadow.2.near": {
+        "label": "Near size",
+        "name": "--shadow-2-near",
+        "links": [
+          {
+            "value": "0 2px 4px"
+          }
+        ]
+      },
+      "shadow.near-color.light": {
+        "label": "Light",
+        "name": "--shadow-near-color-light",
+        "links": [
+          {
+            "value": "12%"
+          },
+          {
+            "to": "palette.ink-13"
+          }
+        ]
+      },
+      "palette.charcoal-4": {
+        "label": "Palette",
+        "name": "--color-charcoal-4",
+        "links": [
+          {
+            "value": "#0b0f0e",
+            "swatch": "#0b0f0e"
+          }
+        ]
+      },
+      "shadow.near-color.dark": {
+        "label": "Dark",
+        "name": "--shadow-near-color-dark",
+        "links": [
+          {
+            "value": "40%"
+          },
+          {
+            "to": "palette.charcoal-4"
+          }
+        ]
+      },
+      "shadow.near-color": {
+        "label": "Near color",
+        "name": "--shadow-near-color",
+        "links": [
+          {
+            "to": "shadow.near-color.light"
+          },
+          {
+            "to": "shadow.near-color.dark"
+          }
+        ]
+      },
+      "shadow.2.soft": {
+        "label": "Soft size",
+        "name": "--shadow-2-soft",
+        "links": [
+          {
+            "value": "0 8px 24px"
+          }
+        ]
+      },
+      "shadow.soft-color.light": {
+        "label": "Light",
+        "name": "--shadow-soft-color-light",
+        "links": [
+          {
+            "value": "16%"
+          },
+          {
+            "to": "palette.ink-13"
+          }
+        ]
+      },
+      "shadow.soft-color.dark": {
+        "label": "Dark",
+        "name": "--shadow-soft-color-dark",
+        "links": [
+          {
+            "value": "50%"
+          },
+          {
+            "to": "palette.charcoal-4"
+          }
+        ]
+      },
+      "shadow.soft-color": {
+        "label": "Soft color",
+        "name": "--shadow-soft-color",
+        "links": [
+          {
+            "to": "shadow.soft-color.light"
+          },
+          {
+            "to": "shadow.soft-color.dark"
+          }
+        ]
+      },
+      "shadow.2": {
+        "label": "Shadow",
+        "name": "--shadow-2",
+        "links": [
+          {
+            "to": "shadow.2.near"
+          },
+          {
+            "to": "shadow.near-color"
+          },
+          {
+            "to": "shadow.2.soft"
+          },
+          {
+            "to": "shadow.soft-color"
+          }
+        ]
+      },
+      "component.toolbar-container-shadow": {
+        "label": "Container",
+        "name": "--toolbar-container-shadow",
+        "links": [
+          {
+            "to": "shadow.2"
+          }
+        ]
+      },
       "component.field-resting-border-color": {
         "label": "Border",
         "name": "--field-resting-border-color",
@@ -1131,52 +1391,12 @@
           }
         ]
       },
-      "scheme.surface-container-lowest.light": {
-        "label": "Light",
-        "name": "--color-surface-container-lowest-light",
-        "links": [
-          {
-            "to": "palette.paper-99"
-          }
-        ]
-      },
-      "palette.charcoal-4": {
-        "label": "Palette",
-        "name": "--color-charcoal-4",
-        "links": [
-          {
-            "value": "#0b0f0e",
-            "swatch": "#0b0f0e"
-          }
-        ]
-      },
-      "scheme.surface-container-lowest.dark": {
-        "label": "Dark",
-        "name": "--color-surface-container-lowest-dark",
-        "links": [
-          {
-            "to": "palette.charcoal-4"
-          }
-        ]
-      },
-      "color.surface-container-lowest": {
-        "label": "Role",
-        "name": "--color-surface-container-lowest",
-        "links": [
-          {
-            "to": "scheme.surface-container-lowest.light"
-          },
-          {
-            "to": "scheme.surface-container-lowest.dark"
-          }
-        ]
-      },
       "component.menu-container-color": {
         "label": "Container",
         "name": "--menu-container-color",
         "links": [
           {
-            "to": "color.surface-container-lowest"
+            "to": "color.surface-bright"
           }
         ]
       },
@@ -1189,62 +1409,12 @@
           }
         ]
       },
-      "palette.paper-89": {
-        "label": "Palette",
-        "name": "--color-paper-89",
-        "links": [
-          {
-            "value": "#dfe3da",
-            "swatch": "#dfe3da"
-          }
-        ]
-      },
-      "scheme.outline-variant.light": {
-        "label": "Light",
-        "name": "--color-outline-variant-light",
-        "links": [
-          {
-            "to": "palette.paper-89"
-          }
-        ]
-      },
-      "palette.stone-30": {
-        "label": "Palette",
-        "name": "--color-stone-30",
-        "links": [
-          {
-            "value": "#3f4945",
-            "swatch": "#3f4945"
-          }
-        ]
-      },
-      "scheme.outline-variant.dark": {
-        "label": "Dark",
-        "name": "--color-outline-variant-dark",
-        "links": [
-          {
-            "to": "palette.stone-30"
-          }
-        ]
-      },
-      "color.outline-variant": {
-        "label": "Role",
-        "name": "--color-outline-variant",
-        "links": [
-          {
-            "to": "scheme.outline-variant.light"
-          },
-          {
-            "to": "scheme.outline-variant.dark"
-          }
-        ]
-      },
       "component.menu-border-color": {
         "label": "Border",
         "name": "--menu-border-color",
         "links": [
           {
-            "to": "color.outline-variant"
+            "to": "color.outline-bright"
           }
         ]
       },
@@ -1263,6 +1433,15 @@
         "links": [
           {
             "to": "radius.xl"
+          }
+        ]
+      },
+      "component.menu-container-shadow": {
+        "label": "Container",
+        "name": "--menu-container-shadow",
+        "links": [
+          {
+            "to": "shadow.2"
           }
         ]
       },
@@ -1308,16 +1487,6 @@
         "links": [
           {
             "to": "color.outline"
-          }
-        ]
-      },
-      "palette.stone-42": {
-        "label": "Palette",
-        "name": "--color-stone-42",
-        "links": [
-          {
-            "value": "#5c665e",
-            "swatch": "#5c665e"
           }
         ]
       },
@@ -1463,6 +1632,36 @@
           }
         ]
       },
+      "scheme.surface-container-lowest.light": {
+        "label": "Light",
+        "name": "--color-surface-container-lowest-light",
+        "links": [
+          {
+            "to": "palette.paper-99"
+          }
+        ]
+      },
+      "scheme.surface-container-lowest.dark": {
+        "label": "Dark",
+        "name": "--color-surface-container-lowest-dark",
+        "links": [
+          {
+            "to": "palette.charcoal-4"
+          }
+        ]
+      },
+      "color.surface-container-lowest": {
+        "label": "Role",
+        "name": "--color-surface-container-lowest",
+        "links": [
+          {
+            "to": "scheme.surface-container-lowest.light"
+          },
+          {
+            "to": "scheme.surface-container-lowest.dark"
+          }
+        ]
+      },
       "component.card-container-color": {
         "label": "Container",
         "name": "--card-container-color",
@@ -1478,6 +1677,46 @@
         "links": [
           {
             "to": "color.on-surface"
+          }
+        ]
+      },
+      "scheme.outline-variant.light": {
+        "label": "Light",
+        "name": "--color-outline-variant-light",
+        "links": [
+          {
+            "to": "palette.paper-89"
+          }
+        ]
+      },
+      "palette.stone-30": {
+        "label": "Palette",
+        "name": "--color-stone-30",
+        "links": [
+          {
+            "value": "#3f4945",
+            "swatch": "#3f4945"
+          }
+        ]
+      },
+      "scheme.outline-variant.dark": {
+        "label": "Dark",
+        "name": "--color-outline-variant-dark",
+        "links": [
+          {
+            "to": "palette.stone-30"
+          }
+        ]
+      },
+      "color.outline-variant": {
+        "label": "Role",
+        "name": "--color-outline-variant",
+        "links": [
+          {
+            "to": "scheme.outline-variant.light"
+          },
+          {
+            "to": "scheme.outline-variant.dark"
           }
         ]
       },
@@ -1535,12 +1774,93 @@
           }
         ]
       },
+      "shadow.none": {
+        "label": "Shadow",
+        "name": "--shadow-none",
+        "links": [
+          {
+            "value": "none"
+          }
+        ]
+      },
+      "component.card-container-shadow": {
+        "label": "Container",
+        "name": "--card-container-shadow",
+        "links": [
+          {
+            "to": "shadow.none"
+          }
+        ]
+      },
+      "shadow.1.near": {
+        "label": "Near size",
+        "name": "--shadow-1-near",
+        "links": [
+          {
+            "value": "0 1px 2px"
+          }
+        ]
+      },
+      "shadow.1.soft": {
+        "label": "Soft size",
+        "name": "--shadow-1-soft",
+        "links": [
+          {
+            "value": "0 4px 12px"
+          }
+        ]
+      },
+      "shadow.1": {
+        "label": "Shadow",
+        "name": "--shadow-1",
+        "links": [
+          {
+            "to": "shadow.1.near"
+          },
+          {
+            "to": "shadow.near-color"
+          },
+          {
+            "to": "shadow.1.soft"
+          },
+          {
+            "to": "shadow.soft-color"
+          }
+        ]
+      },
+      "component.card-container-hovered-shadow": {
+        "label": "Container, hovered",
+        "name": "--card-container-hovered-shadow",
+        "links": [
+          {
+            "to": "shadow.1"
+          }
+        ]
+      },
+      "component.cover-container-shape": {
+        "label": "Container",
+        "name": "--cover-container-shape",
+        "links": [
+          {
+            "to": "radius.xl"
+          }
+        ]
+      },
+      "component.cover-container-shadow": {
+        "label": "Container",
+        "name": "--cover-container-shadow",
+        "links": [
+          {
+            "to": "shadow.1"
+          }
+        ]
+      },
       "component.dialog-container-color": {
         "label": "Container",
         "name": "--dialog-container-color",
         "links": [
           {
-            "to": "color.surface-container-lowest"
+            "to": "color.surface-bright"
           }
         ]
       },
@@ -1550,6 +1870,15 @@
         "links": [
           {
             "to": "color.on-surface"
+          }
+        ]
+      },
+      "component.dialog-border-color": {
+        "label": "Border",
+        "name": "--dialog-border-color",
+        "links": [
+          {
+            "to": "color.outline-bright"
           }
         ]
       },
@@ -1625,6 +1954,51 @@
         "links": [
           {
             "to": "radius.2xl"
+          }
+        ]
+      },
+      "shadow.3.near": {
+        "label": "Near size",
+        "name": "--shadow-3-near",
+        "links": [
+          {
+            "value": "0 6px 12px"
+          }
+        ]
+      },
+      "shadow.3.soft": {
+        "label": "Soft size",
+        "name": "--shadow-3-soft",
+        "links": [
+          {
+            "value": "0 24px 72px"
+          }
+        ]
+      },
+      "shadow.3": {
+        "label": "Shadow",
+        "name": "--shadow-3",
+        "links": [
+          {
+            "to": "shadow.3.near"
+          },
+          {
+            "to": "shadow.near-color"
+          },
+          {
+            "to": "shadow.3.soft"
+          },
+          {
+            "to": "shadow.soft-color"
+          }
+        ]
+      },
+      "component.dialog-container-shadow": {
+        "label": "Container",
+        "name": "--dialog-container-shadow",
+        "links": [
+          {
+            "to": "shadow.3"
           }
         ]
       },
@@ -2620,6 +2994,105 @@
           }
         ]
       },
+      "component.tooltip-container-color": {
+        "label": "Container",
+        "name": "--tooltip-container-color",
+        "links": [
+          {
+            "to": "color.surface-bright"
+          }
+        ]
+      },
+      "component.tooltip-text-color": {
+        "label": "Text",
+        "name": "--tooltip-text-color",
+        "links": [
+          {
+            "to": "color.on-surface"
+          }
+        ]
+      },
+      "component.tooltip-border-color": {
+        "label": "Border",
+        "name": "--tooltip-border-color",
+        "links": [
+          {
+            "to": "color.outline-bright"
+          }
+        ]
+      },
+      "component.tooltip-label-type": {
+        "label": "Label",
+        "name": "--tooltip-label-type",
+        "links": [
+          {
+            "to": "type.label-medium"
+          }
+        ]
+      },
+      "component.tooltip-container-shape": {
+        "label": "Container",
+        "name": "--tooltip-container-shape",
+        "links": [
+          {
+            "to": "radius.lg"
+          }
+        ]
+      },
+      "component.tooltip-container-shadow": {
+        "label": "Container",
+        "name": "--tooltip-container-shadow",
+        "links": [
+          {
+            "to": "shadow.2"
+          }
+        ]
+      },
+      "component.preview-container-color": {
+        "label": "Container",
+        "name": "--preview-container-color",
+        "links": [
+          {
+            "to": "color.surface-bright"
+          }
+        ]
+      },
+      "component.preview-text-color": {
+        "label": "Text",
+        "name": "--preview-text-color",
+        "links": [
+          {
+            "to": "color.on-surface"
+          }
+        ]
+      },
+      "component.preview-border-color": {
+        "label": "Border",
+        "name": "--preview-border-color",
+        "links": [
+          {
+            "to": "color.outline-bright"
+          }
+        ]
+      },
+      "component.preview-container-shape": {
+        "label": "Container",
+        "name": "--preview-container-shape",
+        "links": [
+          {
+            "to": "radius.2xl"
+          }
+        ]
+      },
+      "component.preview-container-shadow": {
+        "label": "Container",
+        "name": "--preview-container-shadow",
+        "links": [
+          {
+            "to": "shadow.2"
+          }
+        ]
+      },
       "component.loading-placeholder-color": {
         "label": "Placeholder",
         "name": "--loading-placeholder-color",
@@ -3330,6 +3803,37 @@
         ]
       },
       {
+        "group": "Actions",
+        "name": "Floating toolbar",
+        "variants": [
+          {
+            "name": null,
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.toolbar-container-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.toolbar-text-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.toolbar-border-color"
+              },
+              {
+                "kind": "shape",
+                "token": "component.toolbar-container-shape"
+              },
+              {
+                "kind": "shadow",
+                "token": "component.toolbar-container-shadow"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "group": "Text inputs",
         "name": "Text field",
         "variants": [
@@ -3431,6 +3935,10 @@
               {
                 "kind": "shape",
                 "token": "component.menu-container-shape"
+              },
+              {
+                "kind": "shadow",
+                "token": "component.menu-container-shadow"
               }
             ]
           }
@@ -3537,6 +4045,33 @@
               {
                 "kind": "space",
                 "token": "component.card-padding"
+              },
+              {
+                "kind": "shadow",
+                "token": "component.card-container-shadow"
+              },
+              {
+                "kind": "shadow",
+                "token": "component.card-container-hovered-shadow"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Containment",
+        "name": "Cover",
+        "variants": [
+          {
+            "name": null,
+            "parts": [
+              {
+                "kind": "shape",
+                "token": "component.cover-container-shape"
+              },
+              {
+                "kind": "shadow",
+                "token": "component.cover-container-shadow"
               }
             ]
           }
@@ -3558,12 +4093,20 @@
                 "token": "component.dialog-text-color"
               },
               {
+                "kind": "color",
+                "token": "component.dialog-border-color"
+              },
+              {
                 "kind": "type",
                 "token": "component.dialog-title-type"
               },
               {
                 "kind": "shape",
                 "token": "component.dialog-container-shape"
+              },
+              {
+                "kind": "shadow",
+                "token": "component.dialog-container-shadow"
               }
             ]
           }
@@ -3908,6 +4451,72 @@
       },
       {
         "group": "Communication",
+        "name": "Tooltip",
+        "variants": [
+          {
+            "name": null,
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.tooltip-container-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.tooltip-text-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.tooltip-border-color"
+              },
+              {
+                "kind": "type",
+                "token": "component.tooltip-label-type"
+              },
+              {
+                "kind": "shape",
+                "token": "component.tooltip-container-shape"
+              },
+              {
+                "kind": "shadow",
+                "token": "component.tooltip-container-shadow"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Communication",
+        "name": "Link preview",
+        "variants": [
+          {
+            "name": null,
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.preview-container-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.preview-text-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.preview-border-color"
+              },
+              {
+                "kind": "shape",
+                "token": "component.preview-container-shape"
+              },
+              {
+                "kind": "shadow",
+                "token": "component.preview-container-shadow"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Communication",
         "name": "Loading",
         "variants": [
           {
@@ -4008,6 +4617,7 @@
       "on-surface-variant": "#5c665e",
       "outline": "#7f8981",
       "outline-variant": "#dfe3da",
+      "outline-bright": "#dfe3da",
       "error": "#b3261e",
       "on-error": "#fbfcf9",
       "error-container": "#f9dedc",
@@ -4059,6 +4669,7 @@
       "on-surface-variant": "#bfc9c4",
       "outline": "#89938e",
       "outline-variant": "#3f4945",
+      "outline-bright": "#5c665e",
       "error": "#ffb4ab",
       "on-error": "#690005",
       "error-container": "#93000a",
@@ -4199,7 +4810,89 @@
       "use": "Buttons, chips, avatars, progress tracks."
     }
   ],
-  "elevation": "Flat. Separate surfaces with a surface-container step or a 1px outline-variant border, not shadows. A shadow appears only on something floating above the page: a menu, popover, or dialog. Translucent blur is reserved for a sticky top bar.",
+  "shadows": [
+    {
+      "name": "1",
+      "look": "Close to the surface.",
+      "near": "0 1px 2px",
+      "soft": "0 4px 12px",
+      "light": "0 1px 2px #1c231e1f, 0 4px 12px #1c231e29",
+      "dark": "0 1px 2px #0b0f0e66, 0 4px 12px #0b0f0e7f"
+    },
+    {
+      "name": "2",
+      "look": "Clearly above it.",
+      "near": "0 2px 4px",
+      "soft": "0 8px 24px",
+      "light": "0 2px 4px #1c231e1f, 0 8px 24px #1c231e29",
+      "dark": "0 2px 4px #0b0f0e66, 0 8px 24px #0b0f0e7f"
+    },
+    {
+      "name": "3",
+      "look": "Far above it.",
+      "near": "0 6px 12px",
+      "soft": "0 24px 72px",
+      "light": "0 6px 12px #1c231e1f, 0 24px 72px #1c231e29",
+      "dark": "0 6px 12px #0b0f0e66, 0 24px 72px #0b0f0e7f"
+    }
+  ],
+  "shadowNear": {
+    "light": "#1c231e1f",
+    "dark": "#0b0f0e66"
+  },
+  "scrim": "#0b0f0e52",
+  "elevation": [
+    {
+      "title": "Each component names its shadow",
+      "text": "A component uses its own shadow token, which points to one of the shadow tokens. Changing one component leaves the others alone."
+    },
+    {
+      "title": "Dark surfaces need more than a shadow",
+      "text": "Shadows barely show on a dark page. Anything with a gap around it also takes surface-bright and a 1px outline-bright border, which stays visible in high contrast modes."
+    },
+    {
+      "title": "Cards rise only while in use",
+      "text": "A card at rest has no shadow. A card that can be pressed or dragged rises 2px and gains one while that happens. Touch screens skip the hover."
+    },
+    {
+      "title": "Pictures of objects can rest on a shadow",
+      "text": "Album covers, app icons, and screenshots can have a shadow at rest, and can tint its soft layer with their own color. Controls, menus, and dialogs stay neutral."
+    },
+    {
+      "title": "One thing is on top",
+      "text": "When a dialog opens, anything that floats beneath it loses its shadow."
+    }
+  ],
+  "floating": [
+    {
+      "title": "Attached or floating",
+      "text": "A bar that touches an edge of the window belongs to it: use blur and no shadow. A bar with a gap on every side floats: use a solid fill and a shadow."
+    },
+    {
+      "title": "Edges",
+      "text": "Keep 8px from the edge on phones and 16px on wider windows. Where a phone’s safe area is larger, use that instead of adding the two."
+    },
+    {
+      "title": "Size",
+      "text": "A floating element is as wide as its contents, up to the gap on each side. Extra actions go in a menu."
+    },
+    {
+      "title": "Room to scroll",
+      "text": "A page ends with enough space for its last item to scroll clear of anything that floats over it. Keyboard focus never lands behind one."
+    },
+    {
+      "title": "One at a time",
+      "text": "A phone has room for one floating bar. Wider windows can hold more, on opposite sides."
+    },
+    {
+      "title": "Opened elements",
+      "text": "A menu sits 8px from the control that opened it, and flips to the other side when it doesn’t fit."
+    },
+    {
+      "title": "Order",
+      "text": "From back to front: the page, attached bars, floating controls, menus, dialogs, then short messages."
+    }
+  ],
   "motion": {
     "easing": [
       {
@@ -4265,13 +4958,13 @@
       {
         "label": "Design system",
         "href": "/brand.md",
-        "bytes": 16765,
+        "bytes": 20118,
         "purpose": "Every rule on one page."
       },
       {
         "label": "DESIGN.md",
         "href": "/brand/DESIGN.md",
-        "bytes": 22915,
+        "bytes": 26663,
         "purpose": "The same system in the DESIGN.md format."
       }
     ],
@@ -4279,13 +4972,13 @@
       {
         "label": "CSS custom properties",
         "href": "/brand/tokens/williecubed.css",
-        "bytes": 23744,
+        "bytes": 26564,
         "purpose": "Every token as a custom property, light and dark."
       },
       {
         "label": "Design tokens (DTCG JSON)",
         "href": "/brand/tokens/williecubed.tokens.json",
-        "bytes": 34421,
+        "bytes": 40718,
         "purpose": "The same tokens in the W3C format."
       }
     ]

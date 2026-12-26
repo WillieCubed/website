@@ -155,6 +155,11 @@ export const roles = {
     'stone-30',
     'Dividers, and borders on cards and tables.',
   ],
+  'outline-bright': [
+    'paper-89',
+    'stone-42',
+    'Borders on surface-bright, around anything that floats.',
+  ],
   error: ['red-40', 'red-80', 'Errors and destructive actions.'],
   'on-error': ['paper-99', 'red-20', 'Text on error.'],
   'error-container': ['red-91', 'red-30', 'Error messages and banners.'],
@@ -238,8 +243,92 @@ export const radius = [
   ['full', '9999px', 'Buttons, chips, avatars, progress tracks.'],
 ];
 
-export const elevation =
-  'Flat. Separate surfaces with a surface-container step or a 1px outline-variant border, not shadows. A shadow appears only on something floating above the page: a menu, popover, or dialog. Translucent blur is reserved for a sticky top bar.';
+/**
+ * Shadow tokens. They say how a shadow looks and are named by size, never by
+ * use: a component points to one with a token of its own, in
+ * `componentTokens` below. Each step has two layers, a small sharp one near
+ * the surface and a large soft one, and both take their color from `colors`.
+ */
+export const shadows = {
+  /** [palette token, opacity] in light, then in dark. */
+  colors: {
+    near: [
+      ['ink-13', 12],
+      ['charcoal-4', 40],
+    ],
+    soft: [
+      ['ink-13', 16],
+      ['charcoal-4', 50],
+    ],
+  },
+  /** The offsets and blur of each layer. */
+  steps: {
+    1: { near: '0 1px 2px', soft: '0 4px 12px', look: 'Close to the surface.' },
+    2: { near: '0 2px 4px', soft: '0 8px 24px', look: 'Clearly above it.' },
+    3: { near: '0 6px 12px', soft: '0 24px 72px', look: 'Far above it.' },
+  },
+  /** What sits behind a dialog: a palette token and its opacity. */
+  scrim: ['charcoal-4', 32],
+};
+
+export const elevation = {
+  summary:
+    'Most surfaces are flat. Separate them with a surface-container step or a 1px outline-variant border. A shadow means an element sits above the page.',
+  rules: [
+    [
+      'Each component names its shadow',
+      'A component uses its own shadow token, which points to one of the shadow tokens. Changing one component leaves the others alone.',
+    ],
+    [
+      'Dark surfaces need more than a shadow',
+      'Shadows barely show on a dark page. Anything with a gap around it also takes surface-bright and a 1px outline-bright border, which stays visible in high contrast modes.',
+    ],
+    [
+      'Cards rise only while in use',
+      'A card at rest has no shadow. A card that can be pressed or dragged rises 2px and gains one while that happens. Touch screens skip the hover.',
+    ],
+    [
+      'Pictures of objects can rest on a shadow',
+      'Album covers, app icons, and screenshots can have a shadow at rest, and can tint its soft layer with their own color. Controls, menus, and dialogs stay neutral.',
+    ],
+    [
+      'One thing is on top',
+      'When a dialog opens, anything that floats beneath it loses its shadow.',
+    ],
+  ],
+};
+
+/** Where things that float over content sit. */
+export const floating = [
+  [
+    'Attached or floating',
+    'A bar that touches an edge of the window belongs to it: use blur and no shadow. A bar with a gap on every side floats: use a solid fill and a shadow.',
+  ],
+  [
+    'Edges',
+    'Keep 8px from the edge on phones and 16px on wider windows. Where a phone’s safe area is larger, use that instead of adding the two.',
+  ],
+  [
+    'Size',
+    'A floating element is as wide as its contents, up to the gap on each side. Extra actions go in a menu.',
+  ],
+  [
+    'Room to scroll',
+    'A page ends with enough space for its last item to scroll clear of anything that floats over it. Keyboard focus never lands behind one.',
+  ],
+  [
+    'One at a time',
+    'A phone has room for one floating bar. Wider windows can hold more, on opposite sides.',
+  ],
+  [
+    'Opened elements',
+    'A menu sits 8px from the control that opened it, and flips to the other side when it doesn’t fit.',
+  ],
+  [
+    'Order',
+    'From back to front: the page, attached bars, floating controls, menus, dialogs, then short messages.',
+  ],
+];
 
 export const motion = {
   easing: {
@@ -308,13 +397,19 @@ export const modes = {
  * The tokens each component is drawn with, by part. `shared` applies to
  * every variant; a variant adds or replaces parts. Each kind names tokens
  * from its own set: color roles, radius steps, type styles, spacing roles,
- * and motion tokens (`duration-` or `ease-` plus the name). Each part is a
+ * shadow steps, and motion tokens (`duration-` or `ease-` plus the name). Each part is a
  * component token, named from the component (or its `slug`), the variant,
  * the part, and the kind: `button-primary-container-color`. The brand pages
  * draw the path from a component down to literal values from this, so list
  * only what the component recipes below state.
  */
 const STATE_FEEDBACK = ['duration-effects', 'ease-effects'];
+/** The colors of anything that floats over the page. */
+const RAISED = {
+  container: 'surface-bright',
+  text: 'on-surface',
+  border: 'outline-bright',
+};
 const status = (name) => ({
   color: { container: `${name}-container`, label: `on-${name}-container` },
 });
@@ -379,6 +474,16 @@ export const componentTokens = [
     },
   },
   {
+    group: 'Actions',
+    name: 'Floating toolbar',
+    slug: 'toolbar',
+    shared: {
+      color: RAISED,
+      shape: { container: 'full' },
+      shadow: { container: '2' },
+    },
+  },
+  {
     group: 'Text inputs',
     name: 'Text field',
     slug: 'field',
@@ -397,12 +502,9 @@ export const componentTokens = [
     group: 'Text inputs',
     name: 'Menu',
     shared: {
-      color: {
-        container: 'surface-container-lowest',
-        text: 'on-surface',
-        border: 'outline-variant',
-      },
+      color: RAISED,
       shape: { container: 'xl' },
+      shadow: { container: '2' },
     },
   },
   {
@@ -439,14 +541,21 @@ export const componentTokens = [
       },
       shape: { container: '2xl' },
       space: { padding: 'panel' },
+      shadow: { container: 'none', 'container, hovered': '1' },
     },
+  },
+  {
+    group: 'Containment',
+    name: 'Cover',
+    shared: { shape: { container: 'xl' }, shadow: { container: '1' } },
   },
   {
     group: 'Containment',
     name: 'Dialog',
     shared: {
-      color: { container: 'surface-container-lowest', text: 'on-surface' },
+      color: RAISED,
       shape: { container: '2xl' },
+      shadow: { container: '3' },
       type: { title: 'headline-small' },
     },
   },
@@ -517,6 +626,26 @@ export const componentTokens = [
   },
   {
     group: 'Communication',
+    name: 'Tooltip',
+    shared: {
+      color: RAISED,
+      shape: { container: 'lg' },
+      type: { label: 'label-medium' },
+      shadow: { container: '2' },
+    },
+  },
+  {
+    group: 'Communication',
+    name: 'Link preview',
+    slug: 'preview',
+    shared: {
+      color: RAISED,
+      shape: { container: '2xl' },
+      shadow: { container: '2' },
+    },
+  },
+  {
+    group: 'Communication',
     name: 'Loading',
     shared: {
       color: {
@@ -574,7 +703,7 @@ export const components = [
   ],
   [
     'Select and menu',
-    'Trigger looks like a text field with a chevron. The menu is surface-container-lowest, 12px radius, outline-variant border, the only place a small shadow is allowed.',
+    'Trigger looks like a text field with a chevron. The menu is surface-bright, 12px radius, outline-bright border, shadow-2.',
   ],
   [
     'Checkbox, radio, switch',
@@ -582,7 +711,11 @@ export const components = [
   ],
   [
     'Card',
-    'surface-container-lowest, 1px outline-variant border, 16px radius, panel padding, no shadow. The whole card is the link when it leads somewhere.',
+    'surface-container-lowest, 1px outline-variant border, 16px radius, panel padding, no shadow at rest. The whole card is the link when it leads somewhere; it then rises 2px with shadow-1 on hover.',
+  ],
+  [
+    'Cover',
+    'A picture of an object, such as an album cover, app icon, or screenshot. 12px radius, shadow-1.',
   ],
   [
     'Table',
@@ -610,11 +743,19 @@ export const components = [
   ],
   [
     'Dialog',
-    'surface-container-lowest, 16px radius, a scrim behind at 32% black, title in headline-small, actions bottom right.',
+    'surface-bright, 16px radius, outline-bright border, shadow-3, the dialog scrim behind, title in headline-small, actions bottom right.',
   ],
   [
     'Top bar',
-    'surface color, sticky; may use a translucent blur. Title in title-large.',
+    'surface color, attached to the top edge; may use a translucent blur, and has no shadow. Title in title-large.',
+  ],
+  [
+    'Floating toolbar',
+    'surface-bright, full radius, outline-bright border, shadow-2. As wide as its buttons, with a gap on every side.',
+  ],
+  [
+    'Tooltip and link preview',
+    'surface-bright, outline-bright border, shadow-2. A tooltip has an 8px radius and label-medium text; a link preview has a 16px radius.',
   ],
   [
     'Side panel',
@@ -666,8 +807,8 @@ export const rules = {
   avoid: [
     'Purple, blue, or rainbow gradients, and gradient text.',
     'Inter, Roboto, or a system default font in place of Atkinson Hyperlegible.',
-    'Drop shadows on cards or sections.',
-    'Glassmorphism beyond a sticky top bar.',
+    'Shadows on sections, on cards at rest, or on anything attached to an edge.',
+    'Glassmorphism beyond a bar attached to an edge.',
     'Emoji in headings or as bullets.',
     'A centered hero with a large headline, a subtitle, and two buttons as the default opening.',
     'Pure black or pure white page backgrounds.',

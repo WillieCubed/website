@@ -6,7 +6,7 @@ import type {
 
 import { system } from '@/lib/brand/system';
 
-type Kind = 'color' | 'type' | 'shape' | 'space' | 'motion';
+type Kind = 'color' | 'type' | 'shape' | 'space' | 'shadow' | 'motion';
 
 /** The name of each kind, for the graph's label. */
 const KINDS: Record<Kind, string> = {
@@ -14,6 +14,7 @@ const KINDS: Record<Kind, string> = {
   type: 'Type',
   shape: 'Shape',
   space: 'Spacing',
+  shadow: 'Shadow',
   motion: 'Motion',
 };
 

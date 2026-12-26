@@ -1,0 +1,341 @@
+/* Shadows, and things that float over content. Each scene carries its own
+   scheme's values, so light and dark can stand side by side. */
+
+.brand-elevation-scene {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-width: 0;
+  min-height: 15rem;
+  padding: var(--spacing-xl);
+  overflow: hidden;
+  background: var(--scene-surface);
+  color: var(--scene-on-surface);
+  font-size: var(--text-label-large);
+}
+
+/* The three shadows, each on a plain square with its name. */
+.brand-shadow-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-lg);
+  width: min(100%, 24rem);
+}
+.brand-shadow-steps > span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: var(--radius-2xl);
+  background: var(--scene-surface-bright);
+  white-space: nowrap;
+}
+/* A square's shadow falls on the page, not on the square before it. */
+.brand-shadow-steps > :nth-child(1) {
+  z-index: 2;
+}
+.brand-shadow-steps > :nth-child(2) {
+  z-index: 1;
+}
+
+/* Everything that floats shares a surface and a border. */
+.brand-raised {
+  border: 1px solid var(--scene-outline-bright);
+  background: var(--scene-surface-bright);
+  color: var(--scene-on-surface);
+}
+.brand-float-bar {
+  display: flex;
+  gap: var(--spacing-2xs);
+  width: max-content;
+  padding: var(--spacing-2xs);
+  border-radius: var(--radius-full);
+}
+.brand-float-bar > span,
+.brand-attached > span {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+}
+.brand-float-bar > [data-main] {
+  background: var(--scene-primary-container);
+  color: var(--scene-on-primary-container);
+}
+.brand-float-menu {
+  display: grid;
+  width: max-content;
+  padding: var(--spacing-2xs);
+  border-radius: var(--radius-xl);
+}
+.brand-float-menu > span {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  height: 44px;
+  padding-inline: var(--spacing-md) var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  white-space: nowrap;
+}
+.brand-float-menu > span:first-child {
+  background: color-mix(in srgb, var(--scene-on-surface) 8%, transparent);
+}
+.brand-float-dialog {
+  display: grid;
+  gap: var(--spacing-xs);
+  width: min(100%, 18rem);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-2xl);
+}
+.brand-float-dialog > strong {
+  font-size: var(--text-title-medium);
+  line-height: var(--text-title-medium--line-height);
+}
+.brand-float-dialog > span:not([class]) {
+  color: var(--scene-on-surface-variant);
+}
+.brand-float-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-lg);
+}
+.brand-float-actions > span {
+  display: grid;
+  place-items: center;
+  height: 40px;
+  padding-inline: var(--spacing-lg);
+  border-radius: var(--radius-full);
+  color: var(--scene-primary);
+  font-weight: 600;
+}
+.brand-float-actions > span:last-child {
+  background: var(--scene-error-container);
+  color: var(--scene-on-error-container);
+}
+.brand-float-card {
+  width: min(100%, 17rem);
+  padding-block: var(--spacing-sm);
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--scene-outline-variant);
+  background: var(--scene-surface-container-lowest);
+}
+.brand-float-card > * {
+  padding-inline: var(--spacing-lg);
+}
+.brand-cover {
+  display: grid;
+  gap: var(--spacing-sm);
+  width: 9rem;
+  font-weight: 600;
+}
+.brand-cover > span {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+}
+
+/* Choosing the shadow a component points to. */
+.brand-shadow-picker {
+  grid-template-columns: minmax(0, 1fr);
+}
+.brand-shadow-choices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+}
+.brand-page .brand-shadow-choices .brand-table-groups {
+  width: max-content;
+  margin: 0;
+  padding: 0;
+}
+.brand-shadow-choices .brand-table-groups button {
+  min-height: 44px;
+}
+@media (max-width: 599px) {
+  /* All four choices fit a phone, so none is hidden past the edge. */
+  .brand-page .brand-shadow-choices .brand-table-groups {
+    width: 100%;
+  }
+  .brand-shadow-choices .brand-table-groups button {
+    flex: 1 0 auto;
+    justify-content: center;
+    padding-inline: var(--spacing-xs);
+    font-size: var(--text-label-medium);
+  }
+}
+.brand-page .brand-shadow-choices p {
+  margin: 0;
+}
+.brand-shadow-choices > :not(p, .brand-table-groups) {
+  font-size: var(--text-label-large);
+}
+.brand-elevation-scene[data-scrim]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--scene-scrim);
+}
+.brand-elevation-scene[data-scrim] > * {
+  position: relative;
+}
+.brand-elevation-scene
+  :is(.brand-float-card, .brand-raised, .brand-cover > span) {
+  transition: box-shadow var(--motion-duration-effects)
+    var(--motion-easing-effects);
+}
+
+/* A window with pictures scrolling under its bars. */
+.brand-float-window {
+  position: relative;
+  height: 17rem;
+  overflow: hidden;
+  border: 1px solid var(--scene-outline-variant);
+  border-radius: var(--radius-2xl);
+  background: var(--scene-surface);
+  color: var(--scene-on-surface);
+}
+.brand-float-pictures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-sm);
+  padding: var(--spacing-lg);
+}
+.brand-float-pictures > * {
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius-lg);
+}
+.brand-float-title {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  height: 52px;
+  /* The blur follows the window's corners. */
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+  padding-inline: var(--spacing-lg) var(--spacing-2xs);
+  background: color-mix(in srgb, var(--scene-surface) 80%, transparent);
+  font-size: var(--text-title-medium);
+  font-weight: 600;
+  backdrop-filter: saturate(180%) blur(20px);
+}
+.brand-float-title > svg {
+  margin-inline-start: auto;
+  box-sizing: content-box;
+  padding: 12px;
+}
+.brand-float-place {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0;
+  bottom: var(--spacing-sm);
+  margin-inline: auto;
+}
+.brand-attached {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-evenly;
+  background: var(--scene-surface-bright);
+}
+
+/* A phone and a wider window, with the gap each one keeps. */
+.brand-float-devices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--spacing-xl);
+}
+@media (min-width: 700px) {
+  .brand-float-devices {
+    grid-template-columns: 16rem minmax(0, 1fr);
+    align-items: end;
+  }
+}
+.brand-float-device {
+  width: 100%;
+  height: 24rem;
+}
+.brand-float-device[data-device='phone'] {
+  max-width: 16rem;
+  border: 6px solid var(--scene-on-surface);
+  border-radius: 36px;
+}
+.brand-float-device[data-device='phone'] .brand-float-title {
+  box-sizing: content-box;
+  padding-top: var(--spacing-xl);
+}
+.brand-float-device[data-device='phone'] .brand-float-pictures {
+  padding-top: 92px;
+}
+/* The phone's safe area is larger than its 8px gap, so it sets the gap. */
+.brand-float-device[data-device='phone'] .brand-float-place {
+  bottom: 34px;
+}
+.brand-float-device[data-device='phone']::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset-inline: 0;
+  bottom: 8px;
+  width: 6.5rem;
+  height: 5px;
+  margin-inline: auto;
+  border-radius: var(--radius-full);
+  background: var(--scene-on-surface);
+}
+.brand-float-device[data-device='window'] .brand-float-pictures {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+  padding-top: 68px;
+}
+.brand-float-device[data-device='window'] .brand-float-place {
+  bottom: var(--spacing-lg);
+}
+
+/* Covers with a soft shadow in their own color. */
+.brand-tints {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-lg);
+  width: min(100%, 24rem);
+}
+.brand-tints > span {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  box-shadow:
+    var(--shadow-1-near) var(--scene-shadow-near),
+    var(--shadow-1-soft) color-mix(in srgb, var(--tint) 55%, transparent);
+}
+.brand-float-groups {
+  display: grid;
+  justify-items: center;
+  gap: var(--spacing-lg);
+  width: 100%;
+}
+/* A raised surface with nothing but its shadow to set it apart. */
+.brand-float-plain {
+  background: var(--scene-surface-container);
+}
+/* A menu hangs 8px below the button that opened it. */
+.brand-float-window .brand-float-menu.brand-float-place {
+  inset: 56px var(--spacing-sm) auto auto;
+}
+/* Space between a figure or a comparison and what follows it. */
+.brand-asset + .brand-rules,
+.brand-rules + .brand-verdicts,
+.brand-shadow-scale + *,
+.brand-shadow-picker + * {
+  margin-top: var(--spacing-xl);
+}
+.brand-page .brand-shadow-choices > .brand-graph-pick {
+  width: min(100%, 18rem);
+}

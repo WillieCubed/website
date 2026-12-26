@@ -51,6 +51,8 @@ colors:
   dark-outline: "#89938e"
   outline-variant: "#dfe3da"
   dark-outline-variant: "#3f4945"
+  outline-bright: "#dfe3da"
+  dark-outline-bright: "#5c665e"
   error: "#b3261e"
   dark-error: "#ffb4ab"
   on-error: "#fbfcf9"
@@ -215,6 +217,13 @@ spacing:
   control-block: "{spacing.sm}"
   control-inline: "{spacing.lg}"
   panel: "{spacing.xl}"
+shadows:
+  "1": "0 1px 2px #1c231e1f, 0 4px 12px #1c231e29"
+  "dark-1": "0 1px 2px #0b0f0e66, 0 4px 12px #0b0f0e7f"
+  "2": "0 2px 4px #1c231e1f, 0 8px 24px #1c231e29"
+  "dark-2": "0 2px 4px #0b0f0e66, 0 8px 24px #0b0f0e7f"
+  "3": "0 6px 12px #1c231e1f, 0 24px 72px #1c231e29"
+  "dark-3": "0 6px 12px #0b0f0e66, 0 24px 72px #0b0f0e7f"
 motion:
   effects:
     duration: 160ms
@@ -268,8 +277,8 @@ Avoid:
 
 - Purple, blue, or rainbow gradients, and gradient text.
 - Inter, Roboto, or a system default font in place of Atkinson Hyperlegible.
-- Drop shadows on cards or sections.
-- Glassmorphism beyond a sticky top bar.
+- Shadows on sections, on cards at rest, or on anything attached to an edge.
+- Glassmorphism beyond a bar attached to an edge.
 - Emoji in headings or as bullets.
 - A centered hero with a large headline, a subtitle, and two buttons as the default opening.
 - Pure black or pure white page backgrounds.
@@ -306,6 +315,7 @@ Use roles, not the base palette. Each role has a light and a dark value; with CS
 | `on-surface-variant` | `#5c665e` | `#bfc9c4` | Secondary text. Meets 4.5:1 on every surface container. |
 | `outline` | `#7f8981` | `#89938e` | Input borders and dividers that must be seen. |
 | `outline-variant` | `#dfe3da` | `#3f4945` | Dividers, and borders on cards and tables. |
+| `outline-bright` | `#dfe3da` | `#5c665e` | Borders on surface-bright, around anything that floats. |
 | `error` | `#b3261e` | `#ffb4ab` | Errors and destructive actions. |
 | `on-error` | `#fbfcf9` | `#690005` | Text on error. |
 | `error-container` | `#f9dedc` | `#93000a` | Error messages and banners. |
@@ -357,7 +367,7 @@ Atkinson Hyperlegible Next for everything; Atkinson Hyperlegible Mono for code a
 | `label-medium` | 12/16px | 600 | 0.05em | Categories and compact interface labels. |
 | `label-small` | 11/16px | 600 | 0.025em | Tiny metadata with enough contrast and space. |
 
-## Space, shape, depth
+## Space and shape
 
 A 4px grid. Choose the relationship, then its size:
 
@@ -374,13 +384,52 @@ A 4px grid. Choose the relationship, then its size:
 
 Radius: 4px (links, small tags); 8px (inputs and menus); 12px (tiles and nested panels); 16px (cards, dialogs, figures); 9999px (buttons, chips, avatars, progress tracks).
 
-Depth: Flat. Separate surfaces with a surface-container step or a 1px outline-variant border, not shadows. A shadow appears only on something floating above the page: a menu, popover, or dialog. Translucent blur is reserved for a sticky top bar.
-
 Motion: 160ms for hover, press, and focus feedback; 350ms for a control changing shape; 420ms for an element moving between places; 520ms for scheme change. Easing `cubic-bezier(0.2, 0.8, 0.2, 1)` for movement, `cubic-bezier(0.2, 0, 0, 1)` for state changes, `cubic-bezier(0.34, 1.56, 0.64, 1)` for small rewards.
 
 Breakpoints: medium 600px, expanded 840px, large 1200px.
 
 Icons: Line icons on a 24px grid, 2px stroke, round caps and joins, drawn in currentColor. Lucide matches this style. Icons accompany labels; an icon-only control needs an accessible name.
+
+## Elevation
+
+Most surfaces are flat. Separate them with a surface-container step or a 1px outline-variant border. A shadow means an element sits above the page.
+
+| Shadow token | Light | Dark | Look |
+| --- | --- | --- | --- |
+| `shadow-1` | `0 1px 2px #1c231e1f, 0 4px 12px #1c231e29` | `0 1px 2px #0b0f0e66, 0 4px 12px #0b0f0e7f` | Close to the surface. |
+| `shadow-2` | `0 2px 4px #1c231e1f, 0 8px 24px #1c231e29` | `0 2px 4px #0b0f0e66, 0 8px 24px #0b0f0e7f` | Clearly above it. |
+| `shadow-3` | `0 6px 12px #1c231e1f, 0 24px 72px #1c231e29` | `0 6px 12px #0b0f0e66, 0 24px 72px #0b0f0e7f` | Far above it. |
+
+Shadow tokens are named by size. Each component points to one with its own token:
+
+| Component token | Shadow |
+| --- | --- |
+| `toolbar-container-shadow` | `shadow-2` |
+| `menu-container-shadow` | `shadow-2` |
+| `card-container-shadow` | `shadow-none` |
+| `card-container-hovered-shadow` | `shadow-1` |
+| `cover-container-shadow` | `shadow-1` |
+| `dialog-container-shadow` | `shadow-3` |
+| `tooltip-container-shadow` | `shadow-2` |
+| `preview-container-shadow` | `shadow-2` |
+
+The dialog scrim is `#0b0f0e52` in both schemes.
+
+- **Each component names its shadow:** A component uses its own shadow token, which points to one of the shadow tokens. Changing one component leaves the others alone.
+- **Dark surfaces need more than a shadow:** Shadows barely show on a dark page. Anything with a gap around it also takes surface-bright and a 1px outline-bright border, which stays visible in high contrast modes.
+- **Cards rise only while in use:** A card at rest has no shadow. A card that can be pressed or dragged rises 2px and gains one while that happens. Touch screens skip the hover.
+- **Pictures of objects can rest on a shadow:** Album covers, app icons, and screenshots can have a shadow at rest, and can tint its soft layer with their own color. Controls, menus, and dialogs stay neutral.
+- **One thing is on top:** When a dialog opens, anything that floats beneath it loses its shadow.
+
+### Floating elements
+
+- **Attached or floating:** A bar that touches an edge of the window belongs to it: use blur and no shadow. A bar with a gap on every side floats: use a solid fill and a shadow.
+- **Edges:** Keep 8px from the edge on phones and 16px on wider windows. Where a phone’s safe area is larger, use that instead of adding the two.
+- **Size:** A floating element is as wide as its contents, up to the gap on each side. Extra actions go in a menu.
+- **Room to scroll:** A page ends with enough space for its last item to scroll clear of anything that floats over it. Keyboard focus never lands behind one.
+- **One at a time:** A phone has room for one floating bar. Wider windows can hold more, on opposite sides.
+- **Opened elements:** A menu sits 8px from the control that opened it, and flips to the other side when it doesn’t fit.
+- **Order:** From back to front: the page, attached bars, floating controls, menus, dialogs, then short messages.
 
 ## Surface modes
 
@@ -416,17 +465,20 @@ Surfaces people operate: controls, data, results.
 - **Button, quiet:** Text only in primary; a surface-container-high fill appears on hover.
 - **Pressed and focus:** Pressed controls tighten from full radius to 8–16px. Focus is a 3px primary outline at a 3px offset, on keyboard focus only.
 - **Text field:** surface-container-high fill, 8px radius, 1px outline border (a boundary must reach 3:1) that becomes 2px primary on focus. Label above in label-large; help or error text below in body-small, tied to the field with aria-describedby.
-- **Select and menu:** Trigger looks like a text field with a chevron. The menu is surface-container-lowest, 12px radius, outline-variant border, the only place a small shadow is allowed.
+- **Select and menu:** Trigger looks like a text field with a chevron. The menu is surface-bright, 12px radius, outline-bright border, shadow-2.
 - **Checkbox, radio, switch:** primary when on; an outline border with an on-surface-variant mark when off. Selection never relies on color alone: add a check or a change in shape.
-- **Card:** surface-container-lowest, 1px outline-variant border, 16px radius, panel padding, no shadow. The whole card is the link when it leads somewhere.
+- **Card:** surface-container-lowest, 1px outline-variant border, 16px radius, panel padding, no shadow at rest. The whole card is the link when it leads somewhere; it then rises 2px with shadow-1 on hover.
+- **Cover:** A picture of an object, such as an album cover, app icon, or screenshot. 12px radius, shadow-1.
 - **Table:** Sits on surface-container-lowest with a 16px radius and no outer border; header row in label-medium, on-surface-variant; 1px outline-variant row dividers; numbers right-aligned with tabular figures; hovered row surface-container-high. A title and a row count sit above it, then a search field and a segmented button that filters by group. Column headers sort on press and show the direction. Split a long table by its groups, never by length. On a narrow window it scrolls sideways inside its own frame. Any value that gets pasted elsewhere copies on press and shows a copy icon.
 - **Tabs:** Labels in title-small; the active tab gets on-surface text and a 3px primary indicator under it; others on-surface-variant. Use real tabs (tablist, tab, tabpanel, arrow keys) only when they switch panels; to filter one view, use a segmented button.
 - **Segmented button:** A full-radius outline group; the selected segment gets secondary-container fill, on-secondary-container text, and a check icon.
 - **Chip and tag:** secondary-container fill, on-secondary-container text, full radius, label-medium.
 - **Badge and status:** The status role’s container fill with its on-container text, full radius, label-small. Pair color with a word or icon.
 - **Notice:** The status container color, 12px radius, an icon and one sentence; actions as quiet buttons.
-- **Dialog:** surface-container-lowest, 16px radius, a scrim behind at 32% black, title in headline-small, actions bottom right.
-- **Top bar:** surface color, sticky; may use a translucent blur. Title in title-large.
+- **Dialog:** surface-bright, 16px radius, outline-bright border, shadow-3, the dialog scrim behind, title in headline-small, actions bottom right.
+- **Top bar:** surface color, attached to the top edge; may use a translucent blur, and has no shadow. Title in title-large.
+- **Floating toolbar:** surface-bright, full radius, outline-bright border, shadow-2. As wide as its buttons, with a gap on every side.
+- **Tooltip and link preview:** surface-bright, outline-bright border, shadow-2. A tooltip has an 8px radius and label-medium text; a link preview has a 16px radius.
 - **Side panel:** surface-container, no border on the outer edge, panel padding.
 - **Empty state:** One sentence in body-large saying what will appear and one action. No illustration required.
 - **Loading:** Keep layout stable with placeholders in surface-container-high. A progress bar uses primary on a full-radius outline-variant track.

@@ -11,9 +11,14 @@ import {
   ColorProportions,
   ColorScenes,
   ColorSurfaces,
-  ElevationNote,
 } from '@/components/brand/ColorUsage';
 import { ColorBasis } from '@/components/brand/ColorsSection';
+import {
+  ElevationExamples,
+  ShadowScale,
+  ShadowTints,
+  ShadowUses,
+} from '@/components/brand/ElevationSection';
 import TokenPath from '@/components/brand/TokenPath';
 
 ## Overview
@@ -44,10 +49,6 @@ There are eight surface roles. Page, panel, card, and tray do most of the work a
 
 <ColorSurfaces />
 
-### Elevation
-
-<ElevationNote />
-
 ### Content
 
 Photos, covers, maps, and artwork bring their own color. Give them the room, run them to the edges where it fits, and keep everything around them tonal so the two don’t compete.
@@ -59,6 +60,34 @@ Photos, covers, maps, and artwork bring their own color. Give them the room, run
 The same colors work off the screen. On posters, covers, and slides, one key color fills the whole sheet, type is large, and a brand mark sits small in a corner. The four fields are green, mint, ink, and paper.
 
 <ColorGraphics />
+
+## Elevation
+
+Most surfaces are flat, and color separates them. A shadow means an element sits above the page, such as a menu, a floating toolbar, or a dialog.
+
+### Shadow tokens
+
+There are three shadows, named by size. They say how a shadow looks, not what uses it.
+
+<ShadowScale />
+
+### Choosing a shadow
+
+Each component has its own shadow token, which points to one of the three. Try another shadow on a component to see the difference.
+
+<ShadowUses />
+
+<TokenPath kind="shadow" />
+
+### Applying shadows
+
+<ElevationExamples />
+
+### Shadows with color
+
+Pictures of objects can tint their soft shadow with their own color. The size stays the same.
+
+<ShadowTints />
 
 ## Color system
 

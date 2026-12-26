@@ -364,11 +364,6 @@ export function ColorSurfaces() {
   );
 }
 
-/** How depth is shown, from the system's own rule. */
-export function ElevationNote() {
-  return <p className="brand-text">{system.elevation}</p>;
-}
-
 const CONTENT_EXAMPLES = [
   {
     title: 'Full bleed',

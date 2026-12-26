@@ -5,6 +5,8 @@ import test from 'node:test';
 
 import { plannedFiles } from '../../../brand/system/build.mjs';
 import { allRoles, contrast } from '../../../brand/system/derive.mjs';
+import { componentTokenList } from '../../../brand/system/outputs.mjs';
+import { shadows } from '../../../brand/system/source.mjs';
 
 const ROOT = join(import.meta.dirname, '../../..');
 
@@ -53,6 +55,16 @@ test('secondary text keeps 4.5:1 on every surface container', () => {
     assert.ok(contrast(light, l) >= 4.5, `light on ${name}`);
     assert.ok(contrast(dark, d) >= 4.5, `dark on ${name}`);
   }
+});
+
+test('shadow tokens are named by size, and only components name a use', () => {
+  assert.deepEqual(Object.keys(shadows.steps), ['1', '2', '3']);
+  const uses = componentTokenList().filter(({ kind }) => kind === 'shadow');
+  for (const { name, target } of uses) {
+    assert.match(name, /-shadow$/);
+    assert.ok(target === 'none' || target in shadows.steps, name);
+  }
+  assert.ok(uses.some(({ name }) => name === 'dialog-container-shadow'));
 });
 
 test('no brand file names what it will be used for', () => {

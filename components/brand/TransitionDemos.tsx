@@ -2,12 +2,20 @@
 
 import type { ReactNode } from 'react';
 
-import { ListRow } from '@/components/brand/ExampleParts';
+import { ListRow, ScenePicture } from '@/components/brand/ExampleParts';
+import Mark from '@/components/brand/Mark';
 import { type MotionTiming, PlayStage } from '@/components/brand/MotionDemos';
 import { Verdict } from '@/components/brand/Verdict';
 import Icon, { type IconName } from '@/components/icons/Icon';
 
-export type TransitionKind = 'neighbor' | 'menu' | 'remove' | 'reverse';
+export type TransitionKind =
+  | 'neighbor'
+  | 'menu'
+  | 'remove'
+  | 'reverse'
+  | 'entrance'
+  | 'loop'
+  | 'bounce';
 
 interface TransitionScene {
   /** What Play runs, for the button's accessible name. */
@@ -15,6 +23,10 @@ interface TransitionScene {
   do: string;
   dont: string;
   drawing: ReactNode;
+  /** A different drawing for the wrong way, when it needs one. */
+  wrong?: ReactNode;
+  /** Milliseconds before the example returns to rest by itself. */
+  rest?: Record<'do' | 'dont', number>;
 }
 
 interface Stop {
@@ -46,6 +58,40 @@ const MENU: readonly { icon: IconName; name: string }[] = [
   { icon: 'trash', name: 'Delete' },
 ];
 
+const SONGS = ['Night Ferry', 'Red Line', 'Neon Hills'];
+
+/** A trip’s menu, open or closed by the example around it. */
+const MENU_DRAWING = (
+  <span className="brand-window brand-menu">
+    <ListRow icon="calendar" name="Weekend trip">
+      <span className="brand-menu-button">
+        <Icon name="more-horizontal" size={18} />
+      </span>
+    </ListRow>
+    <ListRow icon="check" name="Packing" />
+    <ListRow icon="camera" name="Photos" />
+    <span className="brand-menu-list">
+      {MENU.map(({ icon, name }) => (
+        <span key={name}>
+          <Icon name={icon} size={18} />
+          {name}
+        </span>
+      ))}
+    </span>
+  </span>
+);
+
+const HOME = (
+  <>
+    <span className="brand-entrance-bar">
+      <Mark replay className="brand-entrance-mark" />
+      Willie Chalmers III
+    </span>
+    <ScenePicture name="red-rock-day" eager />
+    <strong>A morning at Red Rock</strong>
+  </>
+);
+
 const SCENES: Record<TransitionKind, TransitionScene> = {
   neighbor: {
     label: 'next day',
@@ -74,25 +120,7 @@ const SCENES: Record<TransitionKind, TransitionScene> = {
     label: 'menu',
     do: 'Grow a menu out of the button that opens it, and close it back into the button.',
     dont: 'Don’t bring a menu in from somewhere else. It hides which item it belongs to.',
-    drawing: (
-      <span className="brand-window brand-menu">
-        <ListRow icon="calendar" name="Weekend trip">
-          <span className="brand-menu-button">
-            <Icon name="more-horizontal" size={18} />
-          </span>
-        </ListRow>
-        <ListRow icon="check" name="Packing" />
-        <ListRow icon="camera" name="Photos" />
-        <span className="brand-menu-list">
-          {MENU.map(({ icon, name }) => (
-            <span key={name}>
-              <Icon name={icon} size={18} />
-              {name}
-            </span>
-          ))}
-        </span>
-      </span>
-    ),
+    drawing: MENU_DRAWING,
   },
   remove: {
     label: 'removed item',
@@ -132,6 +160,66 @@ const SCENES: Record<TransitionKind, TransitionScene> = {
       </span>
     ),
   },
+  entrance: {
+    label: 'first visit',
+    do: 'Let the cube come together in the top bar while the page is ready to read.',
+    dont: 'Don’t cover the page with an animation. People came for what’s behind it.',
+    drawing: <span className="brand-window brand-entrance">{HOME}</span>,
+    wrong: (
+      <span className="brand-window brand-entrance">
+        {HOME}
+        <span className="brand-entrance-cover">
+          <Mark replay />
+        </span>
+      </span>
+    ),
+    rest: { do: 1000, dont: 2000 },
+  },
+  loop: {
+    label: 'loop',
+    do: 'Loop while something is happening. The bars move while the song plays and stop when it’s paused.',
+    dont: 'Don’t loop a button to get attention. It pulls the eye away from everything else.',
+    drawing: (
+      <span className="brand-window brand-songs">
+        {SONGS.map((song, index) => (
+          <ListRow key={song} icon="music" name={song}>
+            {index === 0 && (
+              <span className="brand-songs-bars">
+                <span />
+                <span />
+                <span />
+              </span>
+            )}
+          </ListRow>
+        ))}
+      </span>
+    ),
+    wrong: (
+      <span className="brand-window brand-songs">
+        <ListRow icon="music" name="Desert Choir" />
+        <ListRow icon="map-pin" name="Harbor Hall" />
+        <span className="brand-songs-tickets">Get tickets</span>
+      </span>
+    ),
+  },
+  bounce: {
+    label: 'bounce',
+    do: 'Give a small reward a bounce, like a heart filling.',
+    dont: 'Don’t bounce a menu. People open it many times a day, and its words are hard to read until it settles.',
+    drawing: (
+      <span className="brand-window brand-photo">
+        <ScenePicture name="strip-night" eager />
+        <span className="brand-photo-actions">
+          <span className="brand-photo-heart">
+            <Icon name="heart" size={24} />
+            <Icon name="heart" size={24} />
+          </span>
+          <Icon name="share" size={24} />
+        </span>
+      </span>
+    ),
+    wrong: MENU_DRAWING,
+  },
 };
 
 /** How much of the move runs before the reversed example turns around. */
@@ -145,10 +233,10 @@ interface TransitionDemoProps {
 
 /** One kind of transition, run the right way or the wrong way. */
 export function TransitionDemo({ kind, scene, timing }: TransitionDemoProps) {
-  const { label, drawing, ...text } = SCENES[scene];
+  const { label, drawing, wrong, rest, ...text } = SCENES[scene];
   const side = kind === 'do' ? 'do' : 'don’t';
   const turnAfter =
-    scene === 'reverse' ? parseFloat(timing.duration) * TURN_AT : undefined;
+    scene === 'reverse' ? parseFloat(timing.duration) * TURN_AT : rest?.[kind];
   return (
     <Verdict kind={kind} text={text[kind]}>
       <PlayStage
@@ -157,7 +245,7 @@ export function TransitionDemo({ kind, scene, timing }: TransitionDemoProps) {
         turnAfter={turnAfter}
       >
         <div className="brand-transition" data-scene={scene} data-side={kind}>
-          {drawing}
+          {kind === 'dont' ? (wrong ?? drawing) : drawing}
         </div>
       </PlayStage>
     </Verdict>

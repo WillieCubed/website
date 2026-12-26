@@ -596,7 +596,7 @@ test('transition examples run, and the undo example turns around', async ({
   const figures = page
     .locator('figure')
     .filter({ has: page.locator('.brand-transition') });
-  await expect(figures).toHaveCount(8);
+  await expect(figures).toHaveCount(14);
   for (const figure of await figures.all()) {
     const drawing = figure.locator('.brand-motion-drawing');
     const scene = await figure
@@ -608,6 +608,10 @@ test('transition examples run, and the undo example turns around', async ({
       await expect(drawing).not.toHaveAttribute('data-on');
     } else {
       await expect(drawing).toHaveAttribute('data-on', 'true');
+      // The entrance comes to rest by itself, so Play can run it again.
+      if (scene === 'entrance') {
+        await expect(drawing).not.toHaveAttribute('data-on');
+      }
     }
   }
 });

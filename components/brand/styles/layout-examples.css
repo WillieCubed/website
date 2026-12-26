@@ -952,6 +952,142 @@
   opacity: 0;
 }
 
+/* Playful motion: an entrance, a loop, and a bounce. */
+.brand-entrance,
+.brand-photo {
+  padding: var(--spacing-md);
+}
+.brand-entrance {
+  /* The example is drawn in light, so the cube keeps its light colors. */
+  --color-brand-cube-top: var(--color-brand-cube-top-light);
+  --color-brand-cube-left: var(--color-brand-cube-left-light);
+  --color-brand-cube-right: var(--color-brand-cube-right-light);
+}
+.brand-entrance-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  height: 2rem;
+  font-weight: 600;
+}
+.brand-entrance-mark {
+  width: 1.25rem;
+}
+.brand-entrance .brand-picture,
+.brand-photo .brand-picture {
+  display: block;
+  width: 100%;
+  height: 7rem;
+  margin-block: var(--spacing-sm);
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+}
+.brand-photo .brand-picture {
+  height: 8rem;
+  margin-block-start: 0;
+}
+.brand-entrance-cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  background: var(--scene-surface-container-lowest);
+  visibility: hidden;
+}
+.brand-entrance-cover > svg {
+  width: 4rem;
+}
+[data-on] > .brand-transition .brand-entrance-cover {
+  visibility: visible;
+}
+
+.brand-songs {
+  padding: var(--spacing-sm) var(--spacing-md);
+}
+.brand-songs-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--spacing-2xs);
+  height: 1rem;
+  color: var(--scene-primary);
+}
+.brand-songs-bars > span {
+  width: 3px;
+  height: 100%;
+  border-radius: var(--radius-3xl);
+  background: currentColor;
+  scale: 1 0.25;
+  transform-origin: bottom;
+}
+.brand-songs-bars > span:nth-child(2) {
+  --bar-pace: 330ms;
+}
+.brand-songs-bars > span:nth-child(3) {
+  --bar-pace: 560ms;
+}
+.brand-songs-tickets {
+  display: grid;
+  place-items: center;
+  height: 2.5rem;
+  margin-block: var(--spacing-sm);
+  border-radius: var(--radius-3xl);
+  background: var(--scene-primary);
+  color: var(--scene-on-primary);
+  font-weight: 600;
+}
+@keyframes brand-song {
+  to {
+    scale: 1 1;
+  }
+}
+@keyframes brand-pulse {
+  to {
+    scale: 1.06;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-on] > .brand-transition .brand-songs-bars > span {
+    animation: brand-song var(--bar-pace, 450ms) ease-in-out infinite alternate;
+  }
+  [data-on] > .brand-transition .brand-songs-tickets {
+    animation: brand-pulse 450ms ease-in-out infinite alternate;
+  }
+}
+
+.brand-photo-actions {
+  display: flex;
+  gap: var(--spacing-lg);
+}
+.brand-photo-heart {
+  display: grid;
+}
+.brand-photo-heart > svg {
+  grid-area: 1 / 1;
+}
+.brand-photo-heart > svg:last-child {
+  fill: currentColor;
+  color: var(--scene-primary);
+  scale: 0;
+  transition: scale var(--demo-duration) var(--demo-easing);
+}
+[data-on] > .brand-transition .brand-photo-heart > svg:last-child {
+  scale: 1;
+}
+[data-scene='bounce'] .brand-menu-list {
+  inset-inline: auto var(--spacing-md);
+  clip-path: inset(0 round 12px);
+  scale: 0.2;
+  translate: 0;
+  transform-origin: top right;
+  transition:
+    scale var(--demo-duration) var(--demo-easing),
+    opacity calc(var(--demo-duration) / 3);
+}
+[data-on] > [data-scene='bounce'] .brand-menu-list {
+  scale: 1;
+}
+
 /* The wrong way to undo: each direction starts from its own end. */
 [data-scene='reverse'][data-side='dont'] .brand-motion-tile {
   transition: none;

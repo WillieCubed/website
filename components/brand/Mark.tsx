@@ -7,6 +7,8 @@ interface MarkProps {
    * per page, the one a visitor sees first.
    */
   assemble?: boolean;
+  /** Assemble the faces whenever an example around the mark is played. */
+  replay?: boolean;
   /** Read out by screen readers. Without it the mark is decoration. */
   title?: string;
 }
@@ -15,14 +17,21 @@ interface MarkProps {
  * The WillieCubed cube, drawn in the current text colour so it takes the ink
  * of wherever it sits. Its geometry matches the generated bare cube asset.
  */
-export default function Mark({ className, title, assemble }: MarkProps) {
+export default function Mark({
+  className,
+  title,
+  assemble,
+  replay,
+}: MarkProps) {
   return (
     // Cropped to the stroked shape (paths plus half the 48.5 stroke) so the
     // cube's drawn edge is its box edge and lines up with text beside it.
     <svg
       viewBox="54.24 26.78 403.52 435.92"
       className={
-        assemble ? `mark--assemble ${className ?? ''}`.trim() : className
+        [assemble && 'mark--assemble', replay && 'mark--replay', className]
+          .filter(Boolean)
+          .join(' ') || undefined
       }
       fill="currentColor"
       stroke="currentColor"

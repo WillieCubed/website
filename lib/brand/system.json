@@ -4216,6 +4216,11 @@
         "name": "effects",
         "value": "cubic-bezier(0.2, 0, 0, 1)",
         "use": "Color and opacity state changes."
+      },
+      {
+        "name": "bounce",
+        "value": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "use": "A small reward, like a heart filling."
       }
     ],
     "duration": [
@@ -4260,13 +4265,13 @@
       {
         "label": "Design system",
         "href": "/brand.md",
-        "bytes": 16227,
+        "bytes": 16577,
         "purpose": "Every rule on one page."
       },
       {
         "label": "DESIGN.md",
         "href": "/brand/DESIGN.md",
-        "bytes": 22377,
+        "bytes": 22727,
         "purpose": "The same system in the DESIGN.md format."
       }
     ],
@@ -4274,13 +4279,13 @@
       {
         "label": "CSS custom properties",
         "href": "/brand/tokens/williecubed.css",
-        "bytes": 23625,
+        "bytes": 23741,
         "purpose": "Every token as a custom property, light and dark."
       },
       {
         "label": "Design tokens (DTCG JSON)",
         "href": "/brand/tokens/williecubed.tokens.json",
-        "bytes": 34189,
+        "bytes": 34343,
         "purpose": "The same tokens in the W3C format."
       }
     ]

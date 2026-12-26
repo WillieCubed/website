@@ -1,28 +1,32 @@
 /* The cube assembling: on the first page of a visit, an opted-in mark's
    three faces fly in from an exploded view in their brand colors and settle
    into the ink. The root flag is set before first paint, once per tab. */
-.mark--assemble {
+.mark--assemble,
+.mark--replay {
   /* Lets the faces travel past the cube's own box. */
   overflow: visible;
 }
 @media (prefers-reduced-motion: no-preference) {
-  [data-cube-entrance] .mark--assemble path {
+  :is([data-cube-entrance] .mark--assemble, [data-on] .mark--replay) path {
     transform-box: fill-box;
     transform-origin: center;
     animation-duration: 620ms;
     animation-timing-function: cubic-bezier(0.22, 0.68, 0, 1.12);
     animation-fill-mode: both;
   }
-  [data-cube-entrance] .mark--assemble path:nth-of-type(1) {
+  :is([data-cube-entrance] .mark--assemble, [data-on] .mark--replay)
+    path:nth-of-type(1) {
     --cube-face: var(--color-brand-cube-top);
     animation-name: mark-assemble-top;
   }
-  [data-cube-entrance] .mark--assemble path:nth-of-type(2) {
+  :is([data-cube-entrance] .mark--assemble, [data-on] .mark--replay)
+    path:nth-of-type(2) {
     --cube-face: var(--color-brand-cube-left);
     animation-name: mark-assemble-left;
     animation-delay: 110ms;
   }
-  [data-cube-entrance] .mark--assemble path:nth-of-type(3) {
+  :is([data-cube-entrance] .mark--assemble, [data-on] .mark--replay)
+    path:nth-of-type(3) {
     --cube-face: var(--color-brand-cube-right);
     animation-name: mark-assemble-right;
     animation-delay: 220ms;

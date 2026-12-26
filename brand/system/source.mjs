@@ -249,6 +249,10 @@ export const motion = {
     ],
     theme: ['cubic-bezier(0.22, 1, 0.36, 1)', 'Light and dark scheme changes.'],
     effects: ['cubic-bezier(0.2, 0, 0, 1)', 'Color and opacity state changes.'],
+    bounce: [
+      'cubic-bezier(0.34, 1.56, 0.64, 1)',
+      'A small reward, like a heart filling.',
+    ],
   },
   duration: {
     effects: ['160ms', 'Hover, press, and focus feedback.'],
@@ -294,7 +298,7 @@ export const modes = {
       'Labels in label-large; data and numbers in body-medium with tabular figures.',
       'One primary action per view; everything else tonal, outlined, or quiet.',
       'Results update in place. Show the previous value until the new one is ready; never replace a whole area with a spinner.',
-      'Motion only for state feedback: effects duration and easing. No decorative animation.',
+      'Motion shows what an action did, using the effects duration and easing. Small playful moments are welcome when nobody has to wait for them.',
       'Wide layouts may use a side panel on surface-container; content stays on surface.',
     ],
   },
@@ -656,6 +660,7 @@ export const rules = {
     'Put a control in or next to what it changes.',
     'Show where new content comes from: grow a list item into its page, grow a menu or sheet out of its button, and slide between neighbors such as days or tabs. Going back runs the same change in reverse.',
     'Move other items aside when one arrives, leaves, or grows, and let a person reverse a change before it finishes.',
+    'Make motion playful where it costs no time: an entrance that leaves the content readable, a loop while something is happening, such as music playing, or a small bounce on a reward. Things people use all day should settle without a bounce.',
   ],
   avoid: [
     'Purple, blue, or rainbow gradients, and gradient text.',

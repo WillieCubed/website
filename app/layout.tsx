@@ -6,6 +6,7 @@ import PaletteProvider from '@/components/search/palette/PaletteProvider';
 import Fragmention from '@/components/site/Fragmention';
 import SiteFooter from '@/components/site/SiteFooter';
 import SkipLink from '@/components/site/SkipLink';
+import SmoothAnchors from '@/components/site/SmoothAnchors';
 import TraverseTransition from '@/components/site/TraverseTransition';
 
 import { PUBLICATION_URI } from '@/lib/atproto/config';
@@ -191,6 +192,7 @@ export default async function RootLayout({
           <SiteFooter />
         </PaletteProvider>
         <Fragmention />
+        <SmoothAnchors />
         <TraverseTransition />
       </body>
     </html>

@@ -9,6 +9,10 @@ import {
   MotionInterface,
   type MotionTiming,
 } from '@/components/brand/MotionDemos';
+import {
+  TransitionDemo,
+  type TransitionKind,
+} from '@/components/brand/TransitionDemos';
 import { VerdictPair } from '@/components/brand/Verdict';
 import { sceneVars } from '@/components/brand/scene';
 
@@ -123,6 +127,26 @@ const AVOID = [
   },
 ];
 
+/** Which transition to use, by where the new content comes from. */
+const PATTERNS = [
+  {
+    title: 'An item in a list',
+    text: 'The item grows into its page, and Back closes it into the list again.',
+  },
+  {
+    title: 'The next day, tab, or step',
+    text: 'The view slides in the direction the person is going. Going back slides the other way.',
+  },
+  {
+    title: 'A menu, sheet, or dialog',
+    text: 'It grows out of the control that opened it and closes back into it.',
+  },
+  {
+    title: 'An unrelated page',
+    text: 'The old page clears before the new one shows, so their words never overlap. The parts they share, like the top bar, stay in place.',
+  },
+];
+
 const STABILITY_CHANGES = ['label', 'picture', 'error'] as const;
 
 export function MotionPrinciples() {
@@ -180,6 +204,35 @@ export function NavigationExamples() {
           text="Don’t cut from the list to the page. Nothing shows where the page came from or where Back leads."
         />
       </VerdictPair>
+    </div>
+  );
+}
+
+export function TransitionPatterns() {
+  return <Rules items={PATTERNS} />;
+}
+
+/** Slower than any real change, so the moment it turns around can be seen. */
+const SLOWED = { ...timing('transition', 'standard'), duration: '1400ms' };
+
+interface TransitionExamplesProps {
+  scenes: readonly TransitionKind[];
+}
+
+/** Transitions run the right way, beside the same ones run the wrong way. */
+export function TransitionExamples({ scenes }: TransitionExamplesProps) {
+  return (
+    <div className="brand-transition-pairs" style={EXAMPLE_COLORS}>
+      {scenes.map((scene) => {
+        const pace =
+          scene === 'reverse' ? SLOWED : timing('transition', 'standard');
+        return (
+          <VerdictPair key={scene}>
+            <TransitionDemo kind="do" scene={scene} timing={pace} />
+            <TransitionDemo kind="dont" scene={scene} timing={pace} />
+          </VerdictPair>
+        );
+      })}
     </div>
   );
 }

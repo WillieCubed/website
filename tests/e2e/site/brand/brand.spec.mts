@@ -589,6 +589,29 @@ test('stable examples hold their layout and unstable ones move', async ({
   }
 });
 
+test('transition examples run, and the undo example turns around', async ({
+  page,
+}) => {
+  await page.goto('/brand/motion');
+  const figures = page
+    .locator('figure')
+    .filter({ has: page.locator('.brand-transition') });
+  await expect(figures).toHaveCount(8);
+  for (const figure of await figures.all()) {
+    const drawing = figure.locator('.brand-motion-drawing');
+    const scene = await figure
+      .locator('.brand-transition')
+      .getAttribute('data-scene');
+    await figure.getByRole('button').click();
+    if (scene === 'reverse') {
+      await expect(drawing).toHaveAttribute('data-turned', 'true');
+      await expect(drawing).not.toHaveAttribute('data-on');
+    } else {
+      await expect(drawing).toHaveAttribute('data-on', 'true');
+    }
+  }
+});
+
 test('the section list marks the section being read', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/brand/colors');

@@ -827,6 +827,157 @@
   margin-top: var(--spacing-sm);
 }
 
+/* Transitions between views, run the right way and the wrong way. */
+.brand-transition-pairs {
+  margin-top: var(--spacing-xl);
+}
+.brand-transition {
+  width: min(100%, 17rem);
+  font-size: var(--text-label-large);
+  line-height: var(--text-label-large--line-height);
+}
+.brand-transition > .brand-window {
+  position: relative;
+  display: block;
+}
+.brand-days {
+  height: 10.5rem;
+}
+.brand-days-bar {
+  position: absolute;
+  inset-block-start: var(--spacing-md);
+  inset-inline-end: 0;
+  z-index: 1;
+  display: flex;
+  gap: var(--spacing-lg);
+  padding-inline: var(--spacing-md) var(--spacing-lg);
+  /* The day's name slides under the arrows, which stay in place. */
+  background: var(--scene-surface-container-lowest);
+}
+.brand-days-page {
+  position: absolute;
+  inset: var(--spacing-md) 0 auto;
+  display: grid;
+  gap: var(--spacing-sm);
+  padding-inline: var(--spacing-lg);
+  transition:
+    translate var(--demo-duration) var(--demo-easing),
+    opacity var(--demo-duration) var(--demo-easing);
+}
+[data-side='do'] .brand-days-page:last-child {
+  translate: 100%;
+}
+[data-on] > [data-side='do'] .brand-days-page:nth-child(2) {
+  translate: -100%;
+}
+[data-on] > [data-side='do'] .brand-days-page:last-child {
+  translate: 0;
+}
+[data-side='dont'] .brand-days-page:last-child,
+[data-on] > [data-side='dont'] .brand-days-page:nth-child(2) {
+  opacity: 0;
+}
+[data-on] > [data-side='dont'] .brand-days-page:last-child {
+  opacity: 1;
+}
+
+.brand-menu,
+.brand-remove {
+  padding: var(--spacing-sm) var(--spacing-md);
+}
+.brand-menu {
+  height: 11.5rem;
+}
+.brand-menu-button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-3xl);
+  background: var(--scene-surface-container-high);
+}
+.brand-menu-list {
+  position: absolute;
+  inset-block-start: var(--spacing-md);
+  inset-inline-end: var(--spacing-md);
+  display: grid;
+  width: 9rem;
+  padding-block: var(--spacing-sm);
+  border-radius: var(--radius-xl);
+  background: var(--scene-surface-container-high);
+  font-weight: 600;
+  clip-path: inset(0 0 calc(100% - 32px) calc(100% - 32px) round 16px);
+  opacity: 0;
+  transition:
+    clip-path var(--demo-duration) var(--demo-easing),
+    translate var(--demo-duration) var(--demo-easing),
+    opacity calc(var(--demo-duration) / 3) var(--demo-easing);
+}
+.brand-menu-list > span {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  min-height: 44px;
+  padding-inline: var(--spacing-lg);
+}
+[data-side='dont'] .brand-menu-list {
+  inset-inline: var(--spacing-md) auto;
+  clip-path: none;
+  translate: -120%;
+}
+[data-on] > [data-side] .brand-menu-list {
+  clip-path: inset(0 round 12px);
+  translate: 0;
+  opacity: 1;
+}
+
+.brand-remove {
+  height: 14rem;
+}
+.brand-remove .brand-list-row {
+  height: 3rem;
+}
+.brand-remove-row {
+  display: block;
+  height: 3rem;
+  overflow: hidden;
+}
+[data-side='do'] .brand-remove-row {
+  transition:
+    height var(--demo-duration) var(--demo-easing),
+    opacity calc(var(--demo-duration) / 3) var(--demo-easing);
+}
+[data-on] > .brand-transition .brand-remove-row {
+  height: 0;
+  opacity: 0;
+}
+
+/* The wrong way to undo: each direction starts from its own end. */
+[data-scene='reverse'][data-side='dont'] .brand-motion-tile {
+  transition: none;
+}
+[data-on] > [data-scene='reverse'][data-side='dont'] .brand-motion-tile {
+  animation: brand-tile-go var(--demo-duration) var(--demo-easing);
+}
+[data-turned] > [data-scene='reverse'][data-side='dont'] .brand-motion-tile {
+  animation: brand-tile-return var(--demo-duration) var(--demo-easing);
+}
+@keyframes brand-tile-go {
+  from {
+    inset-inline-start: var(--spacing-xs);
+  }
+}
+@keyframes brand-tile-return {
+  from {
+    inset-inline-start: calc(50% + var(--spacing-sm));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-side] .brand-motion-tile {
+    animation: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .brand-resize-frame * {
     transition: none;

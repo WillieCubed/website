@@ -5,16 +5,13 @@
   inset: auto;
   margin: 0;
   padding: 0;
-  border: 0;
+  border: 1px solid var(--b-outline-variant, var(--preview-border-color));
   width: min(320px, calc(100vw - 32px));
   overflow: hidden;
   border-radius: var(--radius-2xl);
-  background: var(--b-surface-container-low, var(--color-card));
+  background: var(--b-surface-container-low, var(--preview-container-color));
   color: var(--color-ink);
-  box-shadow:
-    0 1px 0 color-mix(in srgb, var(--color-ink) 6%, transparent),
-    0 18px 40px -20px color-mix(in srgb, var(--color-ink) 45%, transparent);
-  outline: 1px solid var(--b-outline-variant, var(--color-line));
+  box-shadow: var(--preview-container-shadow);
   font-family: var(--font-sans);
   text-align: left;
   /* Explicit because pointer-events inherits, and a link inside a clickable
@@ -27,7 +24,7 @@
     transform 220ms var(--ease-site),
     background-color var(--duration-theme) var(--ease-theme),
     color var(--duration-theme) var(--ease-theme),
-    outline-color var(--duration-theme) var(--ease-theme),
+    border-color var(--duration-theme) var(--ease-theme),
     box-shadow var(--duration-theme) var(--ease-theme),
     display 220ms allow-discrete,
     overlay 220ms allow-discrete;

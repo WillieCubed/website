@@ -66,7 +66,7 @@ export default function LiteYouTube({
             className="absolute inset-0 flex items-center justify-center text-ground focus-visible:outline-ground focus-visible:-outline-offset-6"
             aria-label={`Play ${title}`}
           >
-            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-ground/90 text-ink shadow-lg">
+            <span className="flex h-16 w-16 items-center justify-center rounded-full border border-(--toolbar-border-color) bg-(--toolbar-container-color) text-ink shadow-(--toolbar-container-shadow)">
               <svg
                 viewBox="0 0 24 24"
                 width="28"

@@ -1,4 +1,5 @@
 import SectionHeading from '@/components/brand/SectionHeading';
+import { buttonClass } from '@/components/site/button-class';
 
 import { system } from '@/lib/brand/system';
 
@@ -28,8 +29,14 @@ export default function ExamplesSection() {
               <h3>{mode.name}</h3>
               <p>{mode.summary}</p>
               <p className="brand-downloads">
-                <a className="site-control" href={mode.href}>
-                  Open the {mode.name.toLowerCase()} example
+                <a
+                  className={buttonClass({ variant: 'outlined' })}
+                  data-control-size="small"
+                  href={mode.href}
+                >
+                  <span className="site-control__surface">
+                    Open the {mode.name.toLowerCase()} example
+                  </span>
                 </a>
               </p>
             </figcaption>

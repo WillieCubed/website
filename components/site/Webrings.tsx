@@ -6,6 +6,8 @@ import Icon from '@/components/icons/Icon';
 import UtdIcon from '@/components/icons/UtdIcon';
 import SiteLink from '@/components/link/SiteLink';
 
+import './styles/buttons.css';
+
 const RINGS = [
   {
     name: 'IndieWeb Webring',
@@ -176,7 +178,12 @@ export default function Webrings({ placement }: WebringsProps) {
 
 function WebringLinks() {
   return RINGS.map((ring, index) => (
-    <nav className="site-webring" aria-label={ring.name} key={ring.name}>
+    <nav
+      className="site-webring site-button-group"
+      data-size="extra-small"
+      aria-label={ring.name}
+      key={ring.name}
+    >
       <SiteLink
         preview={false}
         data-control-size="extra-small"

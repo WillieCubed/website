@@ -110,8 +110,7 @@
   position: absolute;
   width: 66%;
   aspect-ratio: 1;
-  box-shadow: 0 16px 28px
-    color-mix(in srgb, var(--color-scrim) 13%, transparent);
+  box-shadow: var(--cover-container-shadow);
   overflow: hidden;
   border-radius: 5px;
 }
@@ -257,8 +256,9 @@
   --container-gap: var(--spacing-md);
   padding: var(--container-gap);
   border-radius: var(--container-corner);
-  background: var(--color-surface-container-high);
-  box-shadow: 0 6px 32px color-mix(in srgb, var(--color-scrim) 7%, transparent);
+  border: 1px solid var(--toolbar-border-color);
+  background: var(--toolbar-container-color);
+  box-shadow: var(--toolbar-container-shadow);
 }
 .ms-shell:has(.ms-actions) {
   padding-bottom: 136px;

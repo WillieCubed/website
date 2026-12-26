@@ -1,7 +1,5 @@
 .studio-widget-inspector {
   --field-fill: var(--color-surface-container-lowest);
-  --scrim-color: var(--color-ink);
-  --scrim-tint: 32%;
   --scrim-filter: none;
   position: fixed;
   inset: auto 0 var(--inspector-keyboard-inset, 0px);

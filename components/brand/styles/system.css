@@ -354,7 +354,7 @@
   align-items: center;
   gap: var(--spacing-sm);
   max-width: 20rem;
-  min-height: 40px;
+  min-height: var(--control-target-small);
   padding-inline: var(--spacing-md);
   border: 1px solid var(--color-outline);
   border-radius: var(--radius-lg);
@@ -379,43 +379,6 @@
   color: var(--color-muted);
   opacity: 1;
 }
-.brand-table-groups {
-  display: flex;
-  overflow-x: auto;
-  max-width: 100%;
-  border: 1px solid var(--color-outline);
-  border-radius: var(--radius-3xl);
-  scrollbar-width: none;
-}
-.brand-table-groups button {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  gap: var(--spacing-xs);
-  min-height: 38px;
-  padding: 0 var(--spacing-lg);
-  border: 0;
-  background: none;
-  color: var(--color-ink);
-  font-size: var(--text-label-large);
-  font-weight: 600;
-  cursor: pointer;
-}
-.brand-table-groups button + button {
-  border-inline-start: 1px solid var(--color-outline);
-}
-.brand-table-groups button:hover {
-  background: var(--color-surface-container-high);
-}
-.brand-table-groups button[aria-pressed='true'] {
-  background: var(--color-secondary-container);
-  color: var(--color-on-secondary-container);
-}
-.brand-table-groups button:focus-visible,
-.brand-table thead button:focus-visible {
-  outline: 3px solid var(--color-accent);
-  outline-offset: -3px;
-}
 .brand-table-scroll {
   overflow-x: auto;
   margin-top: var(--spacing-md);
@@ -428,7 +391,7 @@
   text-align: left;
 }
 .brand-table :is(th, td) {
-  padding: var(--spacing-md) var(--spacing-xl) var(--spacing-md) 0;
+  padding: var(--spacing-md) var(--spacing-lg) var(--spacing-md) 0;
   border-bottom: 1px solid var(--color-outline-variant);
   vertical-align: baseline;
 }
@@ -444,37 +407,40 @@
 .brand-table thead th {
   border-bottom-color: var(--color-outline);
   color: var(--color-muted);
-  font-size: var(--text-label-medium);
+  font-size: var(--text-label-large);
   font-weight: 600;
   white-space: nowrap;
 }
-.brand-table thead button {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-xs);
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
+.brand-table thead th {
+  padding-block: 0;
+  vertical-align: middle;
 }
-.brand-table thead button:hover,
+/* The label lines up with the values under it, so the button's own padding
+   reaches outside the column. */
+.brand-table thead button {
+  margin-inline-start: calc(-1 * var(--spacing-md));
+}
+.brand-table thead [data-numeric] button {
+  margin-inline: 0 calc(-1 * var(--spacing-md));
+}
+/* A number column ends on its label, so the arrow goes before it. */
+.brand-table thead [data-numeric] button > .site-control__surface {
+  flex-direction: row-reverse;
+}
 .brand-table thead th[aria-sort] button {
-  color: var(--color-ink);
+  --control-ink: var(--color-ink);
 }
 /* The arrow shows only on the sorted column, and points the way it sorts. */
-.brand-table-sort {
-  display: inline-flex;
+.brand-table thead button svg {
   opacity: 0;
 }
-.brand-table thead button:hover .brand-table-sort {
+.brand-table thead button:is(:hover, :focus-visible) svg {
   opacity: 0.5;
 }
-.brand-table-sort[data-direction] {
+.brand-table thead [aria-sort] button svg {
   opacity: 1;
 }
-.brand-table-sort[data-direction='ascending'] {
+.brand-table thead [aria-sort='ascending'] button svg {
   rotate: 180deg;
 }
 .brand-table [data-numeric] {
@@ -564,6 +530,25 @@
 .brand-copy-value:hover svg,
 .brand-copy-value[data-status='copied'] svg {
   color: var(--color-accent);
+}
+/* In a table or a box of its own, the whole cell or box copies the value. */
+.brand-table :is(th, td):has(.brand-copy-value),
+span.brand-flow-box:has(.brand-copy-value:only-of-type) {
+  position: relative;
+}
+.brand-table .brand-copy-value {
+  position: static;
+}
+.brand-table .brand-copy-value::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.brand-table :is(th, td):has(.brand-copy-value:hover) {
+  background: color-mix(in srgb, var(--color-ink) 8%, transparent);
+}
+.brand-table .brand-copy-value:hover {
+  background: none;
 }
 /* An outline role is shown as the edge of a box on the page surface. */
 .brand-role-line {
@@ -804,8 +789,8 @@
   background: var(--scene-surface-container-high);
 }
 
-/* The surface picker: a button per surface, in that surface's own color,
-   over the details of the one selected. */
+/* The surface picker: a row per surface with its swatch, over the details of
+   the one selected. */
 .brand-surface-picker {
   display: grid;
   gap: var(--spacing-lg);
@@ -817,7 +802,9 @@
 .brand-surface-picks {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--spacing-sm);
+  gap: var(--spacing-xs);
+  /* The swatches line up with the text under them. */
+  margin-inline: calc(-1 * var(--spacing-md));
 }
 @media (min-width: 700px) {
   .brand-surface-picks {
@@ -825,30 +812,31 @@
   }
 }
 .brand-surface-picks button {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-sm);
-  min-height: 48px;
-  padding: 0 var(--spacing-lg);
-  border: 1px solid var(--color-outline);
-  border-radius: 999px;
-  font: inherit;
+  --control-ink: var(--color-ink);
+  --control-rest-radius: var(--radius-lg);
+  justify-content: flex-start;
+  gap: var(--spacing-md);
+  padding: 0 var(--spacing-md);
   font-size: var(--text-label-large);
-  font-weight: 600;
+  font-weight: var(--text-label-large--font-weight);
   white-space: nowrap;
-  cursor: pointer;
-  transition: border-color var(--effects-duration, 160ms)
-    var(--effects-easing, ease);
 }
 .brand-surface-picks button[aria-pressed='true'] {
-  border-color: var(--color-primary);
-  outline: 1px solid var(--color-primary);
+  --control-fill: var(--color-secondary-container);
+  --control-ink: var(--color-on-secondary-container);
 }
-.brand-surface-picks button:focus-visible {
-  outline: 3px solid var(--color-primary);
-  outline-offset: 3px;
+.brand-surface-picks button > svg {
+  flex: none;
+  margin-inline-start: auto;
 }
+.brand-surface-swatch {
+  flex: none;
+  width: var(--spacing-xl);
+  height: var(--spacing-xl);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-full);
+}
+
 .brand-surface-detail {
   display: grid;
   gap: var(--spacing-md);
@@ -1135,7 +1123,7 @@ button.brand-flow-box:focus-visible {
   justify-content: space-between;
   gap: var(--spacing-inline);
   padding: 0 var(--graph-menu-padding);
-  font-size: var(--text-body-large);
+  font-size: var(--text-body-small);
 }
 .brand-graph-menu-trigger[aria-expanded='true'] {
   --control-fill: var(--color-secondary-container);
@@ -1150,7 +1138,6 @@ button.brand-flow-box:focus-visible {
   transform: rotate(180deg);
 }
 .brand-graph-menu {
-  --popover-item-radius: var(--graph-menu-radius);
   box-sizing: border-box;
   max-width: min(320px, calc(100vw - 32px));
   max-height: calc(100dvh - 32px);
@@ -1171,22 +1158,6 @@ button.brand-flow-box:focus-visible {
   font-size: var(--text-label-medium);
   font-weight: 600;
 }
-.brand-graph-menu__item {
-  --control-rest-radius: var(--popover-item-radius);
-  justify-content: space-between;
-  gap: var(--spacing-inline);
-  padding: 0 var(--graph-menu-padding);
-  font-size: var(--text-body-large);
-  text-align: left;
-}
-.brand-graph-menu__item[aria-current='true'] {
-  --control-fill: color-mix(in srgb, var(--color-ink) 8%, transparent);
-}
-.brand-graph-menu__item:focus-visible {
-  --control-focus-color: var(--color-ink);
-  outline-offset: calc(-1 * var(--control-focus-width));
-}
-
 /* Color principles: one drawn example above each rule. */
 .brand-principle-grid {
   grid-template-columns: minmax(0, 1fr);

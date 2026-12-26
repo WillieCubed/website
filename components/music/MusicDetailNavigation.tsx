@@ -1,6 +1,7 @@
 import type { RefObject } from 'react';
 
 import Icon from '@/components/icons/Icon';
+import Button from '@/components/site/Button';
 import { CloseLink } from '@/components/site/CloseButton';
 
 import { isPlainClick } from '@/lib/dom/click';
@@ -56,32 +57,30 @@ export default function MusicDetailNavigation({
           </div>
         )}
         <div
-          className="music-detail-pagination"
+          className="music-detail-pagination site-button-group"
           role="group"
           aria-label="Playlist navigation"
         >
-          <button
-            className="site-control music-icon-button music-tonal"
-            data-control-size="small"
+          <Button
+            variant="tonal"
+            iconOnly
+            size="small"
             disabled={index <= 0}
             onClick={() => onOpen(ids[index - 1])}
             aria-label="Previous playlist"
           >
-            <span className="site-control__surface">
-              <Icon name="arrow-left" size={24} />
-            </span>
-          </button>
-          <button
-            className="site-control music-icon-button music-tonal"
-            data-control-size="small"
+            <Icon name="arrow-left" size={24} />
+          </Button>
+          <Button
+            variant="tonal"
+            iconOnly
+            size="small"
             disabled={index < 0 || index >= ids.length - 1}
             onClick={() => onOpen(ids[index + 1])}
             aria-label="Next playlist"
           >
-            <span className="site-control__surface">
-              <Icon name="arrow-right" size={24} />
-            </span>
-          </button>
+            <Icon name="arrow-right" size={24} />
+          </Button>
         </div>
       </div>
     </div>

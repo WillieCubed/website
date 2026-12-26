@@ -98,9 +98,10 @@ test('scrolled text leaves at the edge of the card', async ({ page }) => {
   const text = detail(page).locator('.d-content');
   await expect(text).toBeVisible();
   const card = (await detail(page).boundingBox())!;
+  const border = await detail(page).evaluate((el) => el.clientTop);
   const box = (await text.boundingBox())!;
-  expect(box.y).toBeCloseTo(card.y, 0);
-  expect(box.y + box.height).toBeCloseTo(card.y + card.height, 0);
+  expect(box.y).toBeCloseTo(card.y + border, 0);
+  expect(box.y + box.height).toBeCloseTo(card.y + card.height - border, 0);
   expect(await text.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(
     true
   );

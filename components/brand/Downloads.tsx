@@ -1,34 +1,25 @@
 import Icon from '@/components/icons/Icon';
 import SiteLink from '@/components/link/SiteLink';
 import Popover from '@/components/site/Popover';
+import { buttonClass } from '@/components/site/button-class';
 
 import { type KitDownload, formatBytes, kit } from '@/lib/brand/kit';
 
-/**
- * A kit file. These are files, not pages, so they stay plain anchors, like
- * the feed links in the footer: a SiteLink would prefetch each one as a
- * route and look it up for a hover card it cannot have.
- */
-interface DownloadProps {
+interface DownloadLabelProps {
   file: KitDownload;
   showSize?: boolean;
   label?: string;
   shortLabel?: string;
 }
 
-function Download({
+function DownloadLabel({
   file,
   showSize = false,
   label,
   shortLabel,
-}: DownloadProps) {
+}: DownloadLabelProps) {
   return (
-    <a
-      className="site-control"
-      href={file.href}
-      download
-      aria-label={shortLabel ? label : undefined}
-    >
+    <>
       <Icon name="download" size={16} />
       {shortLabel ? (
         <>
@@ -41,19 +32,62 @@ function Download({
       {showSize && (
         <span className="brand-size">{formatBytes(file.bytes)}</span>
       )}
+    </>
+  );
+}
+
+interface DownloadProps extends DownloadLabelProps {
+  /** The one download a page is about. */
+  primary?: boolean;
+}
+
+/**
+ * A kit file. These are files, not pages, so they stay plain anchors, like
+ * the feed links in the footer: a SiteLink would prefetch each one as a
+ * route and look it up for a hover card it cannot have.
+ */
+function Download({ primary = false, ...content }: DownloadProps) {
+  return (
+    <a
+      className={buttonClass({ variant: primary ? 'primary' : 'outlined' })}
+      data-control-size={primary ? undefined : 'small'}
+      data-icon="start"
+      href={content.file.href}
+      download
+      aria-label={content.shortLabel ? content.label : undefined}
+    >
+      {primary ? (
+        <DownloadLabel {...content} />
+      ) : (
+        <span className="site-control__surface">
+          <DownloadLabel {...content} />
+        </span>
+      )}
     </a>
   );
 }
+
 interface DownloadsProps {
   files: KitDownload[];
   showSize?: boolean;
+  /** The one download a page is about. */
+  primary?: boolean;
 }
 
-export function Downloads({ files, showSize = false }: DownloadsProps) {
+export function Downloads({
+  files,
+  showSize = false,
+  primary = false,
+}: DownloadsProps) {
   return (
     <p className="brand-downloads">
       {files.map((file) => (
-        <Download key={file.href} file={file} showSize={showSize} />
+        <Download
+          key={file.href}
+          file={file}
+          showSize={showSize}
+          primary={primary}
+        />
       ))}
     </p>
   );
@@ -92,12 +126,24 @@ export function AssetDownloads({
         <Popover
           label="More formats"
           trigger={<Icon name="more-horizontal" size={18} />}
-          triggerClassName="brand-more-formats site-control"
-          panelClassName="brand-picker-panel"
+          triggerClassName={buttonClass({
+            variant: 'outlined',
+            iconOnly: true,
+          })}
+          controlSize="small"
+          panelClassName=""
+          width={200}
           align="end"
         >
           {other.map((file) => (
-            <Download key={file.href} file={file} />
+            <a
+              key={file.href}
+              className="site-menu-item site-control"
+              href={file.href}
+              download
+            >
+              <DownloadLabel file={file} />
+            </a>
           ))}
         </Popover>
       )}
@@ -170,8 +216,16 @@ export function PlatformFiles({ title }: PlatformFilesProps) {
   return (
     <div className="brand-platform">
       <details>
-        <summary className="site-control" aria-label={`${title}: browse files`}>
-          {title}: files and setup
+        <summary
+          className={buttonClass({ variant: 'quiet' })}
+          data-control-size="extra-small"
+          data-icon="end"
+          aria-label={`${title}: browse files`}
+        >
+          <span className="site-control__surface">
+            {title}: files and setup
+            <Icon name="chevron-down" size={16} />
+          </span>
         </summary>
         <h4>{title}</h4>
         <PlatformGuidance title={title} />

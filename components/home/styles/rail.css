@@ -130,9 +130,7 @@
     overflow: hidden;
     border-radius: 9px;
     background: var(--color-tray);
-    box-shadow:
-      0 1px 2px color-mix(in srgb, var(--color-scrim) 12%, transparent),
-      0 3px 8px -2px color-mix(in srgb, var(--color-scrim) 18%, transparent);
+    box-shadow: var(--cover-container-shadow);
     font-style: normal;
     transition:
       rotate 460ms var(--ease-site),
@@ -173,12 +171,8 @@
     rotate: -12deg;
     translate: -22px -2px;
   }
-  button.focus[data-branded]:is(:hover, :focus-visible, .hit):not(:disabled)
-    .stack
-    i:last-child {
-    box-shadow:
-      0 1px 2px color-mix(in srgb, var(--b-primary) 20%, transparent),
-      0 6px 14px -4px color-mix(in srgb, var(--b-primary) 50%, transparent);
+  button.focus[data-branded]:is(:hover, :focus-visible, .hit):not(:disabled) {
+    --shadow-tint: var(--b-primary);
   }
   button.focus:active:not(:disabled) .stack {
     scale: 0.92;

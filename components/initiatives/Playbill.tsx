@@ -43,7 +43,7 @@ export default function Playbill({
               aria-current={part.status === 'active' ? 'step' : undefined}
             >
               <article
-                className={`act-card relative flex h-full flex-col rounded-2xl ${compact ? 'p-3' : 'p-5'}`}
+                className={`act-card tinted-shadow relative flex h-full flex-col rounded-2xl ${compact ? 'p-3' : 'p-5'}`}
               >
                 <p className="act-kicker text-label-medium">
                   {partLabel} {part.number}

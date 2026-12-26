@@ -469,8 +469,8 @@ html[data-music-motion] {
     box-shadow 160ms var(--music-effects);
 }
 .music-series-cover:focus-visible .music-series-cover-frame {
-  transform: translateY(-3px) rotate(-3deg);
-  box-shadow: 0 5px 12px color-mix(in srgb, var(--color-ink) 14%, transparent);
+  transform: translateY(-2px) rotate(-3deg);
+  box-shadow: var(--card-container-hovered-shadow);
 }
 .music-series-cover:active .music-series-cover-frame {
   transform: scale(0.94);
@@ -523,12 +523,6 @@ html[data-music-motion] {
   height: var(--control-target);
   flex-shrink: 0;
   padding: 0;
-}
-
-.music-tonal {
-  --control-border: 1px solid transparent;
-  --control-fill: var(--color-secondary-container);
-  --control-ink: var(--color-on-secondary-container);
 }
 
 .music-icon-button svg {
@@ -598,9 +592,9 @@ html[data-music-motion] {
   flex-shrink: 0;
 }
 .music-scroll-cue {
-  --control-border: 1px solid var(--color-outline-variant);
+  --control-border: 1px solid var(--toolbar-border-color);
   --control-rest-radius: 24px;
-  --control-fill: var(--color-surface-container);
+  --control-fill: var(--toolbar-container-color);
   --control-ink: var(--color-ink);
   position: fixed;
   z-index: 20;
@@ -611,8 +605,7 @@ html[data-music-motion] {
   align-items: center;
   gap: 8px;
   padding: var(--spacing-md) 16px;
-  box-shadow: 0 4px 18px -8px
-    color-mix(in srgb, var(--color-scrim) 40%, transparent);
+  box-shadow: var(--toolbar-container-shadow);
   font-size: 13px;
   font-weight: 600;
   animation: music-content-in 220ms var(--music-effects) both;
@@ -622,13 +615,12 @@ html:has(dialog[open]) .music-scroll-cue {
 }
 @media (hover: hover) and (pointer: fine) {
   .music-series-cover:hover:not(:active) .music-series-cover-frame {
-    transform: translateY(-3px) rotate(-3deg);
-    box-shadow: 0 5px 12px color-mix(in srgb, var(--color-ink) 14%, transparent);
+    transform: translateY(-2px) rotate(-3deg);
+    box-shadow: var(--card-container-hovered-shadow);
   }
   .music-card-open:hover:not(:active) .music-art-frame {
-    transform: translateY(-5px) scale(1.012);
-    box-shadow: 0 16px 28px -18px
-      color-mix(in srgb, var(--color-scrim) 45%, transparent);
+    transform: translateY(-2px);
+    box-shadow: var(--card-container-hovered-shadow);
   }
   .music-card-open:hover .music-card-caption h3 {
     color: var(--color-primary);
@@ -637,15 +629,14 @@ html:has(dialog[open]) .music-scroll-cue {
     > .music-card:not(.music-card-pending):has(
       > .music-card-open:hover:not(:active)
     ) {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
     border-radius: 18px;
     background: color-mix(
       in srgb,
       var(--color-on-surface) 8%,
       var(--color-surface-container)
     );
-    box-shadow: 0 6px 16px -8px
-      color-mix(in srgb, var(--color-scrim) 28%, transparent);
+    box-shadow: var(--card-container-hovered-shadow);
   }
   .music-grid:not(.music-grid-editing) .music-card-open:hover .music-art-frame {
     transform: none;

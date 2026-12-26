@@ -52,12 +52,8 @@ html:has(dialog.detail[open]) {
    it instead: it lifts in as the view opens, holds through a swap, and
    settles away as the view closes into its tile, rather than popping at
    either end. */
-:root {
-  --detail-shadow: 0 40px 80px -40px
-    color-mix(in srgb, var(--color-scrim) 55%, transparent);
-}
 html[data-detail-morph]::view-transition-image-pair(card) {
-  box-shadow: var(--detail-shadow);
+  box-shadow: var(--dialog-container-shadow);
 }
 html[data-detail-morph='open']::view-transition-image-pair(card) {
   animation: detail-lift 480ms cubic-bezier(0.2, 0.8, 0.2, 1) both;

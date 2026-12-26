@@ -78,7 +78,7 @@ export default async function InitiativesPage() {
             return (
               <li
                 key={item.slug}
-                className="initiative act-card h-entry relative overflow-hidden rounded-2xl"
+                className="initiative act-card tinted-shadow h-entry relative overflow-hidden rounded-2xl"
                 style={schemeStyleFromHex(item.brand)}
               >
                 {item.cover && (

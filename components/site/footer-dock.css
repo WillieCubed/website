@@ -644,10 +644,6 @@
 }
 /* Connected extra-small group: 2px gaps, 4px inner corners, round ends. The
    32px surfaces fill each segment; targets extend to 44px vertically. */
-.site-webring {
-  display: flex;
-  gap: var(--control-group-gap);
-}
 .site-footer[data-dock] .site-webrings {
   --ring-from: 0.5;
   --ring-shown: clamp(
@@ -668,19 +664,12 @@
   --control-target: var(--ring-target);
   --control-ink: var(--color-ink);
   --control-fill: var(--color-surface-container-highest);
-  --control-rest-radius: 4px;
   width: 32px;
   min-width: 32px;
   height: var(--ring-target);
   padding: 0;
   text-decoration: none;
   touch-action: manipulation;
-}
-.site-footer .site-webring .site-webring__link:first-child {
-  --control-rest-radius: 16px 4px 4px 16px;
-}
-.site-footer .site-webring .site-webring__link:last-child {
-  --control-rest-radius: 4px 16px 16px 4px;
 }
 .site-footer .site-webring__link > .site-control__surface {
   width: 100%;
@@ -704,12 +693,12 @@
   inset: auto;
   margin: 0;
   max-width: min(260px, calc(100vw - 24px));
-  border: 0;
+  border: 1px solid var(--tooltip-border-color);
   border-radius: 14px;
   padding: var(--spacing-sm) var(--spacing-md);
   color: var(--color-ink);
-  background: var(--color-surface-container);
-  box-shadow: 0 2px 5px color-mix(in srgb, var(--color-scrim) 16%, transparent);
+  background: var(--tooltip-container-color);
+  box-shadow: var(--tooltip-container-shadow);
   font: 400 13px/18px var(--font-sans);
   pointer-events: auto;
 }

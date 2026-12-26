@@ -22,7 +22,7 @@ export default function BrandIntro() {
           WillieCubed brand
         </h1>
         <p>{INTRO}</p>
-        <Downloads files={[kit.archive]} showSize />
+        <Downloads files={[kit.archive]} showSize primary />
       </div>
     </section>
   );

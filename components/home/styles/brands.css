@@ -35,10 +35,8 @@
   .tile[data-branded]:is(.hover, .hit) :is(.count b, .hint i, .hint span) {
     color: var(--b-primary);
   }
-  .tile[data-branded]:is(.hover, .hit) .shot {
-    box-shadow:
-      0 1px 0 color-mix(in srgb, var(--color-scrim) 5%, transparent),
-      0 22px 44px -22px color-mix(in srgb, var(--b-primary) 55%, transparent);
+  .tile[data-branded]:is(.hover, .hit) {
+    --shadow-tint: var(--b-primary);
   }
   .tile[data-branded]:is(.hover, .hit) .constellation line {
     stroke: var(--b-primary);

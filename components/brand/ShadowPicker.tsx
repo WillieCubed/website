@@ -4,7 +4,7 @@ import { type ReactNode, useState } from 'react';
 
 import CopyValue from '@/components/brand/CopyValue';
 import GraphMenu from '@/components/brand/GraphMenu';
-import Icon from '@/components/icons/Icon';
+import Choices from '@/components/site/Choices';
 
 export interface ShadowComponent {
   name: string;
@@ -26,31 +26,6 @@ interface ShadowPickerProps {
   steps: readonly string[];
   /** Each scheme's name with the styles its scene needs. */
   schemes: readonly { name: string; style: React.CSSProperties }[];
-}
-
-interface ChoicesProps {
-  label: string;
-  options: readonly string[];
-  value: number;
-  onChange: (index: number) => void;
-}
-
-function Choices({ label, options, value, onChange }: ChoicesProps) {
-  return (
-    <div className="brand-table-groups" role="group" aria-label={label}>
-      {options.map((option, index) => (
-        <button
-          key={option}
-          type="button"
-          aria-pressed={index === value}
-          onClick={() => onChange(index)}
-        >
-          {index === value && <Icon name="check" size={14} />}
-          {option}
-        </button>
-      ))}
-    </div>
-  );
 }
 
 /**
@@ -105,13 +80,20 @@ export default function ShadowPicker({
         <p>{component.text}</p>
         <CopyValue value={component.token} />
         <Choices
+          kind="filter"
+          className="brand-shadow-steps"
           label={`Shadow of ${component.name.toLowerCase()}`}
-          options={steps.map((name) =>
-            name === 'none' ? 'None' : `shadow-${name}`
-          )}
-          value={picks[selected]}
-          onChange={(index) =>
-            setPicks(picks.map((pick, at) => (at === selected ? index : pick)))
+          options={steps.map((name) => [
+            name,
+            name === 'none' ? 'None' : `shadow-${name}`,
+          ])}
+          value={step}
+          onChange={(name) =>
+            setPicks(
+              picks.map((pick, at) =>
+                at === selected ? steps.indexOf(name) : pick
+              )
+            )
           }
         />
       </figcaption>

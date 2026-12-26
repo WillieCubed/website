@@ -653,6 +653,9 @@
   --tooltip-container-shadow: var(--shadow-2);
   --preview-container-shadow: var(--shadow-2);
   /* @generated brand:spacing end */
+  /* A speech bubble: round, with a tight corner where it points. */
+  --bubble-radius: var(--radius-3xl) var(--radius-3xl) var(--radius-lg)
+    var(--radius-3xl);
   --spacing-section-roomy: 2.5rem;
   --spacing-editor-clearance: 7rem;
   --spacing-fold-preview: 9.5rem;

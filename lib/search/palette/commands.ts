@@ -62,7 +62,7 @@ function goTo(data: PaletteData): Command[] {
         title: page.label,
         detail: page.description,
         group: 'Go to',
-        keywords: [],
+        keywords: page.keywords ?? [],
         kind: 'page',
         href: page.path,
         featured: true,

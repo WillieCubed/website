@@ -13,6 +13,7 @@ const PAGES = [
   { path: '/writings', heading: 'Writings' },
   { path: '/initiatives', heading: 'Initiatives' },
   { path: '/media', heading: 'Media' },
+  { path: '/quotes', heading: 'Quotes' },
   { path: '/music', heading: 'Music' },
   { path: '/search', heading: 'Search' },
 ];

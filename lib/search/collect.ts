@@ -9,6 +9,7 @@ import { loadAllInitiatives, partTitle } from '@/lib/initiatives/load';
 import { getMediaMentions } from '@/lib/media/content';
 import { type Project, loadAllProjects } from '@/lib/projects';
 import { projectFacts } from '@/lib/projects/facts';
+import { formatAttribution, getQuotes } from '@/lib/quotes';
 import { stripMdxSyntax } from '@/lib/text/strip-mdx';
 import { writingText } from '@/lib/writings/content';
 import { type WritingData } from '@/lib/writings/index';
@@ -90,14 +91,21 @@ export function pageToItem(page: EntityCard): SearchableItem {
     path: page.href,
     title: page.href === '/' ? 'Home' : page.title,
     description: page.description,
-    // Most static pages have only their description. Media has source text
-    // worth finding by publisher or headline without duplicating the excerpt.
+    // Most static pages have only their description. Media and quotes hold
+    // source lines worth finding directly without duplicating the excerpt.
     content:
       page.href === '/media'
         ? getMediaMentions({ includeDrafts: false })
             .map((mention) => `${mention.publication}: ${mention.title}`)
             .join('\n')
-        : '',
+        : page.href === '/quotes'
+          ? getQuotes()
+              .map(
+                (quote) =>
+                  `${quote.text} — ${formatAttribution(quote.attribution)}`
+              )
+              .join('\n')
+          : '',
     tags: [],
     published: UNDATED,
     type: 'page',

@@ -13,6 +13,7 @@ async function meta(page: Page, selector: string) {
 
 const PAGES = [
   { path: '/writings', title: 'Writings' },
+  { path: '/quotes', title: 'Quotes' },
   { path: '/initiatives', title: 'Initiatives' },
   { path: '/brand', title: 'Brand' },
   { path: '/brand/mark', title: 'Brand mark' },

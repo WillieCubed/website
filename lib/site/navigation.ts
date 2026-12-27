@@ -5,6 +5,8 @@ export interface SitePage {
   description: string;
   /** False while the page is parked for a rebuild. */
   routed: boolean;
+  /** Extra search terms matched by the command palette. */
+  keywords?: string[];
 }
 
 /**
@@ -39,6 +41,20 @@ export const sitePages: SitePage[] = [
     path: '/media',
     label: 'Media',
     description: 'Media mentions and appearances by Willie Chalmers III.',
+    routed: true,
+  },
+  {
+    path: '/quotes',
+    label: 'Quotes',
+    description: 'Willie Quotes Board — lines and passages Willie keeps close.',
+    keywords: [
+      'quotes',
+      'quotes board',
+      'willie quotes',
+      'board',
+      'passages',
+      'hamilton',
+    ],
     routed: true,
   },
   {

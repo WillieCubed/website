@@ -123,6 +123,12 @@ test('typing finds commands by title first, and each place once', () => {
 
   const writings = matchCommands(commands, 'writ');
   assert.equal(writings[0].href, '/writings');
+
+  const quotes = matchCommands(commands, 'quotes');
+  assert.equal(quotes[0].href, '/quotes');
+
+  const quotesBoard = matchCommands(commands, 'quotes board');
+  assert.equal(quotesBoard[0].href, '/quotes');
 });
 
 test('the typed word coffee lists the writing but runs the egg on Enter', () => {

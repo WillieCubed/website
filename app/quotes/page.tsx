@@ -14,7 +14,7 @@ export const metadata = pageMetadata({
   description: quotesPage.description,
   path: quotesPage.path,
   image: '/quotes/opengraph-image',
-  imageAlt: 'Willie Quotes Board — lines and passages Willie keeps close.',
+  imageAlt: 'Quotes collected by Willie Chalmers III.',
 });
 
 export default function QuotesPage() {
@@ -33,7 +33,6 @@ export default function QuotesPage() {
       >
         <header className="quotes-header">
           <h1 className="quotes-title">{quotesPage.label}</h1>
-          <p className="quotes-lead">Lines and passages I keep close.</p>
         </header>
         <section
           aria-label="Collected quotes"

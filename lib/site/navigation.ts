@@ -46,7 +46,7 @@ export const sitePages: SitePage[] = [
   {
     path: '/quotes',
     label: 'Quotes',
-    description: 'Willie Quotes Board — lines and passages Willie keeps close.',
+    description: 'Quotes collected by Willie Chalmers III.',
     keywords: [
       'quotes',
       'quotes board',

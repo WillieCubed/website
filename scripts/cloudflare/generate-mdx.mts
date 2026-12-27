@@ -32,6 +32,20 @@ export async function generateMdx() {
     return paths.sort();
   }
 
+  async function mdxSourceForFile(path: string): Promise<{
+    kind: 'writing' | 'narrative';
+    content: string;
+  } | null> {
+    const kind = path.includes('/content/writings/') ? 'writing' : 'narrative';
+    const { data, content: rawContent } = matter(await readFile(path, 'utf8'));
+    if (kind === 'writing' && data.contentFormat) return null;
+    const isTrimmedBody =
+      path.includes('/content/projects/') || path.includes('/content/quotes/');
+    const content = isTrimmedBody ? rawContent.trim() : rawContent;
+    if (path.includes('/content/quotes/') && content === '') return null;
+    return { kind, content };
+  }
+
   // The compiler's function body is inserted as static module code below. It is
   // never passed to Function/eval in the Worker, where both are prohibited.
   Object.assign(process.env, { NODE_ENV: 'production' });
@@ -39,13 +53,11 @@ export async function generateMdx() {
     ...(await files(join(root, 'content/writings'))),
     ...(await files(join(root, 'content/projects'))),
     ...(await files(join(root, 'content/initiatives'))),
+    ...(await files(join(root, 'content/quotes'))),
   ]) {
-    const kind = path.includes('/content/writings/') ? 'writing' : 'narrative';
-    const { data, content: rawContent } = matter(await readFile(path, 'utf8'));
-    if (kind === 'writing' && data.contentFormat) continue;
-    const content = path.includes('/content/projects/')
-      ? rawContent.trim()
-      : rawContent;
+    const source = await mdxSourceForFile(path);
+    if (!source) continue;
+    const { kind, content } = source;
     const key = createHash('sha256')
       .update(`${kind}\0${content}`)
       .digest('hex');

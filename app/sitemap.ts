@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 
 import { getInitiatives } from '@/lib/initiatives/index';
 import { getPublishedProjects } from '@/lib/projects';
+import { getQuotes } from '@/lib/quotes';
 import { buildSitemap } from '@/lib/seo/sitemap';
 import { getAllWritings } from '@/lib/writings/index';
 
@@ -15,5 +16,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getAllWritings(false),
     getPublishedProjects(),
   ]);
-  return buildSitemap({ initiatives, writings, projects });
+  const quotes = getQuotes({ includeDrafts: false });
+  return buildSitemap({ initiatives, writings, projects, quotes });
 }

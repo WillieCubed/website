@@ -2,6 +2,7 @@ import { hasImageDescription } from '@/lib/accessibility/alt-policy';
 import { formatRange } from '@/lib/initiatives/dates';
 import { type Initiative, getInitiatives } from '@/lib/initiatives/index';
 import { type Project, getPublishedProjects } from '@/lib/projects';
+import { type Quote, formatAttribution, getQuotes } from '@/lib/quotes';
 import { formatDate } from '@/lib/site/dates';
 import { isInternalHref } from '@/lib/site/urls';
 import { type WritingData, getAllWritings } from '@/lib/writings/index';
@@ -35,7 +36,8 @@ export async function getEntityRegistry(): Promise<EntityCard[]> {
     getInitiatives(),
     getPublishedProjects(),
   ]);
-  return entityCards(writings, initiatives, projects);
+  const quotes = getQuotes({ includeDrafts: false });
+  return entityCards(writings, initiatives, projects, quotes);
 }
 
 /**
@@ -94,13 +96,24 @@ function initiativeCards(initiative: Initiative): EntityCard[] {
 export function entityCards(
   writings: WritingData[],
   initiatives: Initiative[],
-  projects: Project[] = []
+  projects: Project[] = [],
+  quotes: Quote[] = []
 ): EntityCard[] {
   const cards: EntityCard[] = [
     ...STATIC_PAGES,
     ...VENTURE_CARDS,
     ...projectCards(projects),
   ];
+
+  for (const quote of quotes) {
+    cards.push({
+      href: quote.href,
+      kind: 'page',
+      title: quote.attribution.author,
+      description: quote.text,
+      meta: formatAttribution(quote.attribution),
+    });
+  }
 
   for (const writing of writings) {
     cards.push({

@@ -3,11 +3,6 @@ import { type Page, expect, test } from '@playwright/test';
 
 import { expectSingleFooterRow } from '../site/footer-row-contract.mts';
 
-const VERBATIM_HAMILTON_TEXT =
-  'If you got skin in the game, you stay in the game. But you don’t get to win unless you play in the game. Oh, you get love for it, you get hate for it. You get nothing if you wait for it, wait for it, wait.';
-const VERBATIM_HAMILTON_AUTHOR = 'Lin-Manuel Miranda';
-const VERBATIM_HAMILTON_WORK = 'Hamilton';
-
 async function expectNoAxeViolations(page: Page) {
   const { violations } = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
@@ -25,6 +20,25 @@ function readPngDimensions(buffer: Buffer): { width: number; height: number } {
     width: buffer.readUInt32BE(16),
     height: buffer.readUInt32BE(20),
   };
+}
+
+async function firstQuoteMeta(page: Page) {
+  const entry = page.locator('article.quote-entry[id]').first();
+  await expect(entry).toBeVisible();
+  const slug = await entry.getAttribute('id');
+  expect(slug).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+  const text =
+    (await entry.locator('blockquote p').textContent())?.trim() ?? '';
+  const author =
+    (await entry.locator('.quote-author').textContent())?.trim() ?? '';
+  const work = (await entry.locator('.quote-work').textContent())?.trim() ?? '';
+  const source =
+    (await entry.locator('.quote-source').textContent())?.trim() ?? '';
+  expect(text.length).toBeGreaterThan(0);
+  expect(author.length).toBeGreaterThan(0);
+  expect(work.length).toBeGreaterThan(0);
+  expect(source.length).toBeGreaterThan(work.length);
+  return { slug: slug!, text, author, work, source };
 }
 
 for (const mode of ['light', 'dark'] as const) {
@@ -51,18 +65,7 @@ for (const mode of ['light', 'dark'] as const) {
       await expect(
         page.getByRole('heading', { level: 1, name: 'Quotes' })
       ).toBeVisible();
-      await expect(page.locator('#skin-in-the-game blockquote p')).toHaveText(
-        VERBATIM_HAMILTON_TEXT
-      );
-      await expect(page.locator('#skin-in-the-game .quote-author')).toHaveText(
-        VERBATIM_HAMILTON_AUTHOR
-      );
-      await expect(page.locator('#skin-in-the-game .quote-work')).toHaveText(
-        VERBATIM_HAMILTON_WORK
-      );
-      await expect(
-        page.locator('#skin-in-the-game .quote-source')
-      ).toContainText('("The Room Where It Happens"), 2015.');
+      await firstQuoteMeta(page);
 
       const audit = await page.evaluate(() => {
         const board = document.querySelector<HTMLElement>('.quotes-board');
@@ -205,7 +208,7 @@ test('auto prefers-color-scheme switches surface and ink tokens without a toggle
   expect(light.ink).not.toBe(dark.ink);
 });
 
-test('/quotes works without JavaScript and hides the JS-only copy button', async ({
+test('/quotes works without JavaScript with a working fragment link button', async ({
   browser,
   baseURL,
 }) => {
@@ -217,28 +220,28 @@ test('/quotes works without JavaScript and hides the JS-only copy button', async
     const page = await context.newPage();
     const response = await page.goto('/quotes');
     expect(response?.status()).toBe(200);
-    await expect(page.locator('#skin-in-the-game blockquote p')).toHaveText(
-      VERBATIM_HAMILTON_TEXT
+    const { slug } = await firstQuoteMeta(page);
+    await expect(page.locator(`#${slug} a.quote-link-button`)).toHaveAttribute(
+      'href',
+      `#${slug}`
     );
-    await expect(
-      page.locator('#skin-in-the-game a.quote-anchor')
-    ).toHaveAttribute('href', '#skin-in-the-game');
-    await expect(page.locator('.quote-copy-button')).toHaveCount(0);
   } finally {
     await context.close();
   }
 });
 
-test('deep link #skin-in-the-game, copy announcement, 200% zoom, and reduced motion', async ({
+test('deep link, copy announcement, 200% zoom, reduced motion, and dedicated quote page', async ({
   page,
   context,
 }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/quotes#skin-in-the-game');
+  await page.goto('/quotes');
+  const { slug, author, text } = await firstQuoteMeta(page);
 
-  const quote = page.locator('#skin-in-the-game');
+  await page.goto(`/quotes#${slug}`);
+  const quote = page.locator(`#${slug}`);
   await expect(quote).toBeVisible();
   const topBarBottom = await page
     .locator('.site-top-bar, header, nav[aria-label="Breadcrumb"]')
@@ -248,24 +251,35 @@ test('deep link #skin-in-the-game, copy announcement, 200% zoom, and reduced mot
   expect(quoteTop).toBeGreaterThanOrEqual(topBarBottom - 4);
 
   const transitionDuration = await page
-    .locator('.quote-anchor')
+    .locator(`#${slug} .quote-link-button`)
     .evaluate((el) => getComputedStyle(el).transitionDuration);
   expect(
     transitionDuration.split(',').every((value) => parseFloat(value) <= 0.001)
   ).toBe(true);
 
-  const copyButton = page.locator('#skin-in-the-game .quote-copy-button');
+  const copyButton = page.locator(`#${slug} .quote-link-button`);
   await expect(copyButton).toBeVisible();
   await copyButton.click();
   await expect(
-    page.locator('#skin-in-the-game [role="status"][aria-live="polite"]')
-  ).toHaveText('Copied link to quote by Lin-Manuel Miranda.');
+    page.locator(`#${slug} [role="status"][aria-live="polite"]`)
+  ).toHaveText(`Copied link to quote by ${author}.`);
 
   await page.addStyleTag({ content: 'html { font-size: 200%; }' });
   const zoomOverflow = await page.evaluate(
     () => document.documentElement.scrollWidth - window.innerWidth
   );
   expect(zoomOverflow).toBeLessThanOrEqual(1);
+
+  const detailResponse = await page.goto(`/quotes/${slug}`);
+  expect(detailResponse?.status()).toBe(200);
+  await expect(page.locator(`#${slug} blockquote p`)).toHaveText(text);
+  await expect(
+    page.getByRole('heading', { level: 1, name: author })
+  ).toBeVisible();
+  await expectNoAxeViolations(page);
+
+  const missingResponse = await page.goto('/quotes/does-not-exist');
+  expect(missingResponse?.status()).toBe(404);
 });
 
 test('command palette finds Quotes and navigates to /quotes', async ({
@@ -295,12 +309,13 @@ test('command palette finds Quotes and navigates to /quotes', async ({
 });
 
 test('Quotes Board OG preview routes return 1200x630 PNGs and 404 on unknown slugs', async ({
+  page,
   request,
 }) => {
-  for (const path of [
-    '/quotes/opengraph-image',
-    '/quotes/og/skin-in-the-game',
-  ]) {
+  await page.goto('/quotes');
+  const { slug } = await firstQuoteMeta(page);
+
+  for (const path of ['/quotes/opengraph-image', `/quotes/og/${slug}`]) {
     const response = await request.get(path);
     expect(response.status()).toBe(200);
     expect(response.headers()['content-type']).toContain('image/png');

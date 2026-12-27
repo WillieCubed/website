@@ -99,10 +99,15 @@ export function pageToItem(page: EntityCard): SearchableItem {
             .map((mention) => `${mention.publication}: ${mention.title}`)
             .join('\n')
         : page.href === '/quotes'
-          ? getQuotes()
-              .map(
-                (quote) =>
-                  `${quote.text} — ${formatAttribution(quote.attribution)}`
+          ? getQuotes({ includeDrafts: false })
+              .map((quote) =>
+                [
+                  quote.text,
+                  formatAttribution(quote.attribution),
+                  stripMdxSyntax(quote.body),
+                ]
+                  .filter(Boolean)
+                  .join(' — ')
               )
               .join('\n')
           : '',

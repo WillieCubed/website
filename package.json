@@ -25,7 +25,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "pretypecheck": "tsx scripts/cloudflare/generate-mdx.mts",
     "check": "pnpm test && pnpm lint && pnpm typecheck && pnpm build",
-    "content:check": "tsx scripts/content/check-images.mts && tsx scripts/content/check-quotes.mts",
+    "content:check": "tsx scripts/content/check.mts",
     "media:fetch": "tsx scripts/media/fetch.mts fetch",
     "format": "prettier --write .",
     "brand:build": "node brand/build.mjs",

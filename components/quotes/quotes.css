@@ -182,8 +182,6 @@
 
 .quote-reflection {
   max-inline-size: 62ch;
-  padding-top: var(--spacing-xl);
-  border-top: 1px solid var(--color-outline-variant);
   font-family: var(--font-quotes-body);
   font-size: var(--text-body-large);
   line-height: 1.65;
@@ -261,6 +259,25 @@
 
   .quotes-stream--single .quote-entry--anchor {
     padding-block: var(--spacing-xl) var(--spacing-2xl);
+  }
+
+  .quotes-detail {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--spacing-xl);
+    row-gap: var(--spacing-xl);
+  }
+
+  .quotes-detail .quote-entry {
+    grid-column: 1 / 13;
+  }
+
+  .quotes-detail .quote-reflection {
+    grid-column: 2 / 10;
+  }
+
+  .quotes-detail .quote-back-nav {
+    grid-column: 2 / 10;
+    margin-inline-start: calc(-1 * var(--spacing-md));
   }
 }
 

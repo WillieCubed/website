@@ -14,7 +14,6 @@ export const metadata = pageMetadata({
   description: quotesPage.description,
   path: quotesPage.path,
   image: '/quotes/opengraph-image',
-  imageAlt: 'Quotes collected by Willie Chalmers III.',
 });
 
 export default function QuotesPage() {

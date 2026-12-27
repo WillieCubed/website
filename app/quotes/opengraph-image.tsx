@@ -1,7 +1,7 @@
 import { getQuotes } from '@/lib/quotes';
 import { renderQuoteImage } from '@/lib/seo/og/render';
 
-export const alt = 'Quotes collected by Willie Chalmers III.';
+export const alt = 'Quotes';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 

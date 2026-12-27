@@ -3,6 +3,7 @@ import type { MetadataRoute } from 'next';
 import { brandChapters } from '@/lib/brand/pages';
 import type { Initiative } from '@/lib/initiatives/index';
 import type { Project } from '@/lib/projects';
+import type { Quote } from '@/lib/quotes';
 import { routedPages } from '@/lib/site/navigation';
 import { canonicalUrl } from '@/lib/site/urls';
 import type { WritingData } from '@/lib/writings/index';
@@ -55,6 +56,7 @@ export function buildSitemap(input: {
   writings: WritingData[];
   initiatives: Initiative[];
   projects?: Project[];
+  quotes?: Quote[];
 }): MetadataRoute.Sitemap {
   const published = publishedSitemapContent(input);
   const initiatives = published.initiatives.flatMap((item) => [
@@ -78,5 +80,8 @@ export function buildSitemap(input: {
     ...(input.projects ?? [])
       .filter((project) => !project.draft && project.visibility !== 'hidden')
       .map((project) => entry(project.href, project.updated)),
+    ...(input.quotes ?? [])
+      .filter((quote) => !quote.draft)
+      .map((quote) => entry(quote.href, quote.updated)),
   ];
 }

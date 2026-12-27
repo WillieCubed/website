@@ -1,12 +1,16 @@
-export { DEFAULT_QUOTES_PATH, getQuoteBySlug, getQuotes } from './content';
+export {
+  DEFAULT_QUOTES_DIR,
+  type QuoteQueryOptions,
+  getQuote,
+  getQuoteBySlug,
+  getQuotes,
+} from './content';
 export {
   QUOTE_PROMINENCES,
   type Quote,
   type QuoteAttribution,
   type QuoteProminence,
   formatAttribution,
-  parseQuotesFile,
-  quoteAttributionSchema,
-  quoteSchema,
-  quotesFileSchema,
+  parseQuoteDocument,
+  quoteFrontmatterSchema,
 } from './schema';

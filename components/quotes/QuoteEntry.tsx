@@ -1,17 +1,21 @@
 import SiteLink from '@/components/link/SiteLink';
+import SharedTitle from '@/components/site/SharedTitle';
+import { buttonClass } from '@/components/site/button-class';
 
 import type { Quote } from '@/lib/quotes';
 
-import QuoteCopyButton from './QuoteCopyButton';
+import QuoteLinkButton from './QuoteLinkButton';
 
 interface QuoteEntryProps {
   quote: Quote;
 }
 
 export default function QuoteEntry({ quote }: QuoteEntryProps) {
-  const { slug, prominence, text, attribution, note } = quote;
+  const { slug, href, prominence, text, attribution, body } = quote;
   const hasContext =
     attribution.context !== undefined && attribution.context !== '';
+  const hasNote = body.length > 0;
+  const quoteText = <p>{text}</p>;
 
   return (
     <article
@@ -26,7 +30,13 @@ export default function QuoteEntry({ quote }: QuoteEntryProps) {
           </span>
         )}
         <blockquote className="quote-text">
-          <p>{text}</p>
+          {hasNote ? (
+            <SharedTitle id={`quote-${slug}`} size="small">
+              {quoteText}
+            </SharedTitle>
+          ) : (
+            quoteText
+          )}
         </blockquote>
         <figcaption className="quote-meta">
           <div className="quote-attribution">
@@ -38,20 +48,24 @@ export default function QuoteEntry({ quote }: QuoteEntryProps) {
               {hasContext ? ` (${attribution.context})` : ''},{' '}
               {attribution.year}.
             </span>
-            {note !== undefined && note !== '' && (
-              <p className="quote-note">{note}</p>
-            )}
           </div>
-          <div className="quote-actions">
-            <SiteLink
-              href={`#${slug}`}
-              preview={false}
-              className="quote-anchor"
-              aria-label={`Direct link to quote by ${attribution.author}`}
-            >
-              #
-            </SiteLink>
-            <QuoteCopyButton slug={slug} author={attribution.author} />
+          <div className="quote-meta-actions">
+            {hasNote && (
+              <SiteLink
+                href={href}
+                preview={false}
+                data-control-size="small"
+                className={buttonClass(
+                  { variant: 'outlined', size: 'small' },
+                  'quote-note-link no-underline'
+                )}
+              >
+                <span className="site-control__surface">
+                  <span>Read note</span>
+                </span>
+              </SiteLink>
+            )}
+            <QuoteLinkButton slug={slug} author={attribution.author} />
           </div>
         </figcaption>
       </figure>

@@ -19,7 +19,7 @@ const PAGE_SOURCES = [
   '/',
   '/:page(projects|brand|search|writings|initiatives|media|quotes|music|sitemap|status|colophon|500)',
   '/brand/:chapter(mark|colors|typography|spacing|layout|shape|motion|platforms)',
-  '/:section(writings|initiatives|projects)/:slug((?!opengraph-image$)[^/.]+)',
+  '/:section(writings|initiatives|projects|quotes)/:slug((?!opengraph-image$)[^/.]+)',
   '/initiatives/:slug([^/.]+)/:part(part-\\d+)',
   '/writings/tags/:tag([^/.]+)',
   '/admin/status',

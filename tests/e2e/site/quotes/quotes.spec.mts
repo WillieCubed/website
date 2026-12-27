@@ -357,3 +357,48 @@ test('/sitemap Browse includes /brand and /quotes while omitting brand subchapte
   await expect(browse.locator('a[href="/brand/mark"]')).toHaveCount(0);
   await expect(browse.locator('a[href="/brand/spacing"]')).toHaveCount(0);
 });
+
+test('quote typography scales smoothly across viewports and quote mark stays tightly bounded', async ({
+  page,
+}) => {
+  const sizes: Array<{ title: number; mark: number; text: number }> = [];
+  for (const vp of [
+    { width: 390, height: 844 },
+    { width: 768, height: 1024 },
+    { width: 1440, height: 900 },
+  ]) {
+    await page.setViewportSize(vp);
+    await page.goto('/quotes');
+    await page.evaluate(() => document.fonts.ready);
+    const measured = await page.evaluate(() => {
+      const readSize = (selector: string) => {
+        const el = document.querySelector(selector);
+        if (!el) throw new Error(`Missing ${selector}`);
+        return parseFloat(getComputedStyle(el).fontSize);
+      };
+      return {
+        title: readSize('.quotes-title'),
+        mark: readSize('.quote-mark'),
+        text: readSize('.quote-entry--anchor .quote-text p'),
+      };
+    });
+    sizes.push(measured);
+    if (vp.width === 390) {
+      const markBox = await page.locator('.quote-mark').first().boundingBox();
+      expect(markBox).not.toBeNull();
+      expect(markBox!.width).toBeLessThan(160);
+    }
+  }
+
+  expect(sizes[1].title).toBeGreaterThan(sizes[0].title);
+  expect(sizes[2].title).toBeGreaterThan(sizes[1].title);
+  expect(sizes[1].mark).toBeGreaterThan(sizes[0].mark);
+  expect(sizes[2].mark).toBeGreaterThan(sizes[1].mark);
+  expect(sizes[1].text).toBeGreaterThan(sizes[0].text);
+  expect(sizes[2].text).toBeGreaterThan(sizes[1].text);
+
+  const { slug } = await firstQuoteMeta(page);
+  await page.locator(`#${slug} a.quote-note-link`).click();
+  await expect(page).toHaveURL(new RegExp(`/quotes/${slug}$`));
+  await expect(page.locator(`#${slug} .quote-mark`)).toBeVisible();
+});

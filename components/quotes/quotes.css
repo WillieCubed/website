@@ -22,7 +22,7 @@
 .quotes-title {
   margin: 0;
   font-family: var(--font-quotes-display);
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
   font-weight: 600;
   line-height: 1.02;
   letter-spacing: -0.045em;
@@ -57,8 +57,10 @@
 
 .quote-mark {
   display: block;
+  inline-size: fit-content;
+  justify-self: start;
   font-family: var(--font-quotes-display);
-  font-size: clamp(4rem, 9vw, 7rem);
+  font-size: clamp(4rem, 2.7rem + 5.4vw, 7rem);
   font-weight: 600;
   line-height: 0.65;
   letter-spacing: -0.04em;
@@ -78,7 +80,7 @@
 
 .quote-entry--anchor .quote-text p {
   font-family: var(--font-quotes-display);
-  font-size: clamp(1.75rem, 3.8vw, 3.25rem);
+  font-size: clamp(1.75rem, 1.1rem + 2.7vw, 3.25rem);
   font-weight: 500;
   line-height: 1.15;
   letter-spacing: -0.03em;
@@ -88,7 +90,7 @@
 
 .quote-entry--feature .quote-text p {
   font-family: var(--font-quotes-display);
-  font-size: clamp(1.375rem, 2.5vw, 2.25rem);
+  font-size: clamp(1.375rem, 1rem + 1.55vw, 2.25rem);
   font-weight: 500;
   line-height: 1.24;
   letter-spacing: -0.025em;

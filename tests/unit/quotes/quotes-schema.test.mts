@@ -172,3 +172,34 @@ test('parseQuoteDocument rejects missing fields, empty quote, unknown tier, and 
     /slug/i
   );
 });
+
+test('parseQuoteDocument accepts valid http(s) source URLs and rejects invalid or unsafe ones', () => {
+  const withSource = parseQuoteDocument(
+    'with-source',
+    `---\nprominence: anchor\nquote: Text.\nauthor: A\nwork: W\ncontext: '"Part One"'\nsource: https://example.com/source\nyear: 2025\n---\n`
+  );
+  assert.equal(withSource.attribution.source, 'https://example.com/source');
+
+  const withoutSource = parseQuoteDocument(
+    'without-source',
+    `---\nprominence: feature\nquote: Text.\nauthor: A\nwork: W\nyear: 2025\n---\n`
+  );
+  assert.equal(withoutSource.attribution.source, undefined);
+
+  assert.throws(
+    () =>
+      parseQuoteDocument(
+        'js-source',
+        `---\nprominence: anchor\nquote: Text.\nauthor: A\nwork: W\nsource: javascript:alert(1)\nyear: 2025\n---\n`
+      ),
+    /source/i
+  );
+  assert.throws(
+    () =>
+      parseQuoteDocument(
+        'bad-source',
+        `---\nprominence: anchor\nquote: Text.\nauthor: A\nwork: W\nsource: not-a-url\nyear: 2025\n---\n`
+      ),
+    /source/i
+  );
+});

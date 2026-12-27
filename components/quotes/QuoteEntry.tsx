@@ -4,6 +4,7 @@ import { buttonClass } from '@/components/site/button-class';
 
 import type { Quote } from '@/lib/quotes';
 
+import QuoteAttributionLine from './QuoteAttributionLine';
 import QuoteLinkButton from './QuoteLinkButton';
 
 interface QuoteEntryProps {
@@ -12,8 +13,6 @@ interface QuoteEntryProps {
 
 export default function QuoteEntry({ quote }: QuoteEntryProps) {
   const { slug, href, prominence, text, attribution, body } = quote;
-  const hasContext =
-    attribution.context !== undefined && attribution.context !== '';
   const hasNote = body.length > 0;
   const quoteText = <p>{text}</p>;
 
@@ -29,7 +28,7 @@ export default function QuoteEntry({ quote }: QuoteEntryProps) {
             “
           </span>
         )}
-        <blockquote className="quote-text">
+        <blockquote className="quote-text" cite={attribution.source}>
           {hasNote ? (
             <SharedTitle id={`quote-${slug}`} size="small">
               {quoteText}
@@ -43,11 +42,7 @@ export default function QuoteEntry({ quote }: QuoteEntryProps) {
             <span id={`${slug}-author`} className="quote-author">
               {attribution.author}
             </span>
-            <span className="quote-source">
-              <cite className="quote-work">{attribution.work}</cite>
-              {hasContext ? ` (${attribution.context})` : ''},{' '}
-              {attribution.year}.
-            </span>
+            <QuoteAttributionLine attribution={attribution} />
           </div>
           <div className="quote-meta-actions">
             {hasNote && (

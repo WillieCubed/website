@@ -326,3 +326,34 @@ test('Quotes Board OG preview routes return 1200x630 PNGs and 404 on unknown slu
   const missing = await request.get('/quotes/og/does-not-exist');
   expect(missing.status()).toBe(404);
 });
+
+test('quote attribution source links open in a new tab and match blockquote cite', async ({
+  page,
+}) => {
+  await page.goto('/quotes');
+  const { slug } = await firstQuoteMeta(page);
+  const indexQuote = page.locator(`#${slug} blockquote`);
+  const indexCite = await indexQuote.getAttribute('cite');
+  expect(indexCite).toMatch(/^https?:\/\//);
+  const indexLink = page.locator(`#${slug} a.quote-source-link`);
+  await expect(indexLink).toHaveAttribute('href', indexCite!);
+  await expect(indexLink).toHaveAttribute('target', '_blank');
+
+  await page.goto(`/quotes/${slug}`);
+  const detailQuote = page.locator(`#${slug} blockquote`);
+  await expect(detailQuote).toHaveAttribute('cite', indexCite!);
+  const detailLink = page.locator(`#${slug} a.quote-source-link`);
+  await expect(detailLink).toHaveAttribute('href', indexCite!);
+  await expect(detailLink).toHaveAttribute('target', '_blank');
+});
+
+test('/sitemap Browse includes /brand and /quotes while omitting brand subchapters', async ({
+  page,
+}) => {
+  await page.goto('/sitemap');
+  const browse = page.locator('section[aria-labelledby="sitemap-browse"]');
+  await expect(browse.locator('a[href="/brand"]')).toBeVisible();
+  await expect(browse.locator('a[href="/quotes"]')).toBeVisible();
+  await expect(browse.locator('a[href="/brand/mark"]')).toHaveCount(0);
+  await expect(browse.locator('a[href="/brand/spacing"]')).toHaveCount(0);
+});

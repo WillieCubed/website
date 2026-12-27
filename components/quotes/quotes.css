@@ -153,6 +153,12 @@
   font-style: italic;
 }
 
+.quote-source-link {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .quote-note {
   margin: 0;
   padding-top: var(--spacing-sm);

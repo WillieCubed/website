@@ -20,6 +20,12 @@ export const quoteFrontmatterSchema = z.strictObject({
   author: nonEmptyText,
   work: nonEmptyText,
   context: nonEmptyText.optional(),
+  source: z
+    .string()
+    .trim()
+    .url()
+    .regex(/^https?:\/\//, 'Source must be an http(s) URL.')
+    .optional(),
   year: z.union([z.number().int().min(-3000).max(2100), nonEmptyText]),
   order: z.number().int().default(100),
   updated: z.iso.date().optional(),
@@ -30,6 +36,7 @@ export interface QuoteAttribution {
   author: string;
   work: string;
   context?: string;
+  source?: string;
   year: number | string;
 }
 
@@ -71,6 +78,9 @@ export function parseQuoteDocument(slug: string, rawMarkdown: string): Quote {
       work: frontmatter.work,
       ...(frontmatter.context !== undefined
         ? { context: frontmatter.context }
+        : {}),
+      ...(frontmatter.source !== undefined
+        ? { source: frontmatter.source }
         : {}),
       year: frontmatter.year,
     },

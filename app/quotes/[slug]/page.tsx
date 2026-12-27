@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 
 import InitiativeBody from '@/components/initiatives/InitiativeBody';
 import SiteLink from '@/components/link/SiteLink';
+import QuoteAttributionLine from '@/components/quotes/QuoteAttributionLine';
 import QuoteLinkButton from '@/components/quotes/QuoteLinkButton';
 import { dmSansFont, spaceGroteskFont } from '@/components/quotes/fonts';
 import '@/components/quotes/quotes.css';
@@ -43,8 +44,6 @@ export default async function QuoteDetailPage(
   if (!quote) notFound();
 
   const { attribution, body, text, href } = quote;
-  const hasContext =
-    attribution.context !== undefined && attribution.context !== '';
   const hasNote = body.length > 0;
   const quoteText = <p>{text}</p>;
 
@@ -70,7 +69,7 @@ export default async function QuoteDetailPage(
             <span className="quote-mark" aria-hidden="true">
               “
             </span>
-            <blockquote className="quote-text">
+            <blockquote className="quote-text" cite={attribution.source}>
               {hasNote ? (
                 <SharedTitle id={`quote-${quote.slug}`} size="large">
                   {quoteText}
@@ -84,11 +83,7 @@ export default async function QuoteDetailPage(
                 <h1 id={`${quote.slug}-author`} className="quote-author">
                   {attribution.author}
                 </h1>
-                <span className="quote-source">
-                  <cite className="quote-work">{attribution.work}</cite>
-                  {hasContext ? ` (${attribution.context})` : ''},{' '}
-                  {attribution.year}.
-                </span>
+                <QuoteAttributionLine attribution={attribution} />
               </div>
               <QuoteLinkButton
                 slug={quote.slug}

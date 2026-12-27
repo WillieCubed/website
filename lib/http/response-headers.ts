@@ -17,7 +17,7 @@ export interface HeaderRule {
  */
 const PAGE_SOURCES = [
   '/',
-  '/:page(projects|brand|search|writings|initiatives|media|music|sitemap|status|colophon|500)',
+  '/:page(projects|brand|search|writings|initiatives|media|quotes|music|sitemap|status|colophon|500)',
   '/brand/:chapter(mark|colors|typography|spacing|layout|shape|motion|platforms)',
   '/:section(writings|initiatives|projects)/:slug((?!opengraph-image$)[^/.]+)',
   '/initiatives/:slug([^/.]+)/:part(part-\\d+)',

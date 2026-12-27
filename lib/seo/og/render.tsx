@@ -2,10 +2,12 @@ import { ImageResponse } from 'next/og';
 import { readFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 
+import type { Quote } from '@/lib/quotes';
 import { site } from '@/lib/site/identity';
 
 import EntityImage, { type EntityImageProps } from './EntityImage';
-import { loadOgFonts } from './fonts';
+import QuoteImage from './QuoteImage';
+import { loadOgFonts, loadQuotesOgFonts } from './fonts';
 
 const OG_SIZE = { width: 1200, height: 630 };
 
@@ -49,4 +51,16 @@ export async function publicImageDataUri(
 export async function renderEntityImage(props: EntityImageProps) {
   const fonts = await loadOgFonts();
   return new ImageResponse(<EntityImage {...props} />, { ...OG_SIZE, fonts });
+}
+
+/** Renders the Quotes Board social card using Space Grotesk and DM Sans. */
+export async function renderQuoteImage(quote: Quote) {
+  const [fonts, mark] = await Promise.all([
+    loadQuotesOgFonts(),
+    publicImageDataUri('/brand/mark/png/williecubed-mark-small-48.png'),
+  ]);
+  return new ImageResponse(<QuoteImage quote={quote} mark={mark} />, {
+    ...OG_SIZE,
+    fonts,
+  });
 }

@@ -1,0 +1,326 @@
+.quotes-board {
+  --font-quotes-display:
+    var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif;
+  --font-quotes-body: var(--font-dm-sans), 'DM Sans', system-ui, sans-serif;
+  --font-sans: var(--font-quotes-body);
+  --font-display: var(--font-quotes-display);
+
+  font-family: var(--font-quotes-body);
+  color: var(--color-on-surface);
+  padding-block: var(--spacing-2xl) var(--spacing-3xl);
+  display: grid;
+  gap: var(--spacing-2xl);
+}
+
+.quotes-header {
+  display: grid;
+  gap: var(--spacing-md);
+  padding-bottom: var(--spacing-xl);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.quotes-title {
+  margin: 0;
+  font-family: var(--font-quotes-display);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  color: var(--color-on-surface);
+}
+
+.quotes-lead {
+  margin: 0;
+  max-inline-size: 38ch;
+  font-family: var(--font-quotes-body);
+  font-size: var(--text-body-large);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-on-surface-variant);
+}
+
+.quotes-stream {
+  display: grid;
+  gap: var(--spacing-3xl);
+}
+
+.quotes-stream--single {
+  padding-block: var(--spacing-xl) var(--spacing-2xl);
+}
+
+.quote-entry {
+  scroll-margin-top: 6rem;
+  margin: 0;
+  position: relative;
+}
+
+.quote-entry:target {
+  outline: 2px solid var(--color-primary);
+  outline-offset: var(--spacing-lg);
+}
+
+.quote-figure {
+  margin: 0;
+  display: grid;
+  gap: var(--spacing-xl);
+}
+
+.quote-mark {
+  display: block;
+  font-family: var(--font-quotes-display);
+  font-size: clamp(4rem, 9vw, 7rem);
+  font-weight: 600;
+  line-height: 0.65;
+  letter-spacing: -0.04em;
+  color: var(--color-primary);
+  user-select: none;
+  margin-bottom: calc(-1 * var(--spacing-md));
+}
+
+.quote-text {
+  margin: 0;
+}
+
+.quote-text p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.quote-entry--anchor .quote-text p {
+  font-family: var(--font-quotes-display);
+  font-size: clamp(1.75rem, 3.8vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  max-inline-size: 30ch;
+  color: var(--color-on-surface);
+}
+
+.quote-entry--feature .quote-text p {
+  font-family: var(--font-quotes-display);
+  font-size: clamp(1.375rem, 2.5vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+  max-inline-size: 32ch;
+  color: var(--color-on-surface);
+}
+
+.quote-entry--aside {
+  background: var(--color-surface-container-low);
+  padding: var(--spacing-xl);
+}
+
+.quote-entry--aside .quote-text p {
+  font-family: var(--font-quotes-body);
+  font-size: var(--text-body-large);
+  font-weight: 400;
+  line-height: 1.55;
+  max-inline-size: 46ch;
+  color: var(--color-on-surface);
+}
+
+.quote-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md) var(--spacing-xl);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+.quote-attribution {
+  display: grid;
+  gap: var(--spacing-xs);
+  font-family: var(--font-quotes-body);
+  color: var(--color-on-surface);
+}
+
+.quote-author {
+  font-size: var(--text-body-large);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.quote-source {
+  font-size: var(--text-body-medium);
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--color-on-surface-variant);
+}
+
+.quote-entry--aside .quote-author {
+  font-size: var(--text-body-medium);
+}
+
+.quote-entry--aside .quote-source {
+  font-size: var(--text-body-small);
+}
+
+.quote-work {
+  font-style: italic;
+}
+
+.quote-note {
+  margin: 0;
+  padding-top: var(--spacing-sm);
+  max-inline-size: 52ch;
+  font-family: var(--font-quotes-body);
+  font-size: var(--text-body-small);
+  line-height: 1.5;
+  color: var(--color-on-surface-variant);
+}
+
+.quote-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex-shrink: 0;
+  margin-inline-start: calc(-1 * var(--spacing-sm));
+}
+
+.quote-anchor,
+.quote-copy-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding-inline: var(--spacing-sm);
+  font-family: var(--font-quotes-body);
+  font-size: var(--text-label-large);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--color-on-surface-variant);
+  background: transparent;
+  border: 1px solid transparent;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color var(--motion-duration-effects) var(--motion-easing-effects),
+    border-color var(--motion-duration-effects) var(--motion-easing-effects),
+    background-color var(--motion-duration-effects) var(--motion-easing-effects);
+}
+
+.quote-anchor {
+  font-family: var(--font-quotes-display);
+  font-size: var(--text-title-medium);
+  font-weight: 600;
+}
+
+.quote-anchor:hover,
+.quote-copy-button:hover {
+  color: var(--color-on-surface);
+  background: var(--color-surface-container-low);
+}
+
+.quote-anchor:focus-visible,
+.quote-copy-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  color: var(--color-on-surface);
+}
+
+.quote-copy-button[data-copied='true'] {
+  color: var(--color-primary);
+  border-color: var(--color-outline-variant);
+}
+
+.quotes-sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (min-width: 840px) {
+  .quotes-board {
+    padding-block: var(--spacing-3xl);
+    gap: var(--spacing-3xl);
+  }
+
+  .quotes-header {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: end;
+    column-gap: var(--spacing-xl);
+    padding-bottom: var(--spacing-2xl);
+  }
+
+  .quotes-title {
+    grid-column: 1 / 7;
+  }
+
+  .quotes-lead {
+    grid-column: 8 / 13;
+    justify-self: end;
+    text-align: right;
+    padding-bottom: var(--spacing-sm);
+  }
+
+  .quotes-stream {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--spacing-xl);
+    row-gap: var(--spacing-3xl);
+  }
+
+  .quote-entry--anchor {
+    grid-column: 1 / 13;
+  }
+
+  .quote-entry--anchor .quote-figure {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--spacing-xl);
+    row-gap: var(--spacing-2xl);
+    align-items: start;
+  }
+
+  .quote-entry--anchor .quote-mark {
+    grid-column: 1 / 2;
+    margin-bottom: 0;
+    padding-top: var(--spacing-xs);
+  }
+
+  .quote-entry--anchor .quote-text {
+    grid-column: 2 / 13;
+  }
+
+  .quote-entry--anchor .quote-meta {
+    grid-column: 2 / 13;
+  }
+
+  .quote-actions {
+    margin-inline-start: 0;
+    margin-inline-end: calc(-1 * var(--spacing-sm));
+  }
+
+  .quote-entry--feature {
+    grid-column: 2 / 10;
+  }
+
+  .quote-entry--feature:nth-of-type(even) {
+    grid-column: 3 / 11;
+  }
+
+  .quote-entry--aside {
+    grid-column: 6 / 13;
+  }
+
+  .quotes-stream--single .quote-entry--anchor {
+    padding-block: var(--spacing-xl) var(--spacing-2xl);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quotes-board,
+  .quotes-board * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

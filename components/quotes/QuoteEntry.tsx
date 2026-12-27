@@ -14,6 +14,11 @@ interface QuoteEntryProps {
 export default function QuoteEntry({ quote }: QuoteEntryProps) {
   const { slug, href, prominence, text, attribution, body } = quote;
   const hasNote = body.length > 0;
+  const quoteMark = (
+    <span className="quote-mark" aria-hidden="true">
+      “
+    </span>
+  );
   const quoteText = <p>{text}</p>;
 
   return (
@@ -23,11 +28,14 @@ export default function QuoteEntry({ quote }: QuoteEntryProps) {
       aria-labelledby={`${slug}-author`}
     >
       <figure className="quote-figure">
-        {prominence === 'anchor' && (
-          <span className="quote-mark" aria-hidden="true">
-            “
-          </span>
-        )}
+        {prominence === 'anchor' &&
+          (hasNote ? (
+            <SharedTitle id={`quote-mark-${slug}`} size="small">
+              {quoteMark}
+            </SharedTitle>
+          ) : (
+            quoteMark
+          ))}
         <blockquote className="quote-text" cite={attribution.source}>
           {hasNote ? (
             <SharedTitle id={`quote-${slug}`} size="small">

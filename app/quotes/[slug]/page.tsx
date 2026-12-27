@@ -45,6 +45,11 @@ export default async function QuoteDetailPage(
 
   const { attribution, body, text, href } = quote;
   const hasNote = body.length > 0;
+  const quoteMark = (
+    <span className="quote-mark" aria-hidden="true">
+      “
+    </span>
+  );
   const quoteText = <p>{text}</p>;
 
   return (
@@ -66,9 +71,13 @@ export default async function QuoteDetailPage(
           aria-labelledby={`${quote.slug}-author`}
         >
           <figure className="quote-figure">
-            <span className="quote-mark" aria-hidden="true">
-              “
-            </span>
+            {hasNote && quote.prominence === 'anchor' ? (
+              <SharedTitle id={`quote-mark-${quote.slug}`} size="large">
+                {quoteMark}
+              </SharedTitle>
+            ) : (
+              quoteMark
+            )}
             <blockquote className="quote-text" cite={attribution.source}>
               {hasNote ? (
                 <SharedTitle id={`quote-${quote.slug}`} size="large">

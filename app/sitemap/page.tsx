@@ -4,6 +4,7 @@ import Icon from '@/components/icons/Icon';
 import SiteLink from '@/components/link/SiteLink';
 import TopBar, { COLUMN } from '@/components/site/TopBar';
 
+import { brandChapters } from '@/lib/brand/pages';
 import { STATIC_PAGES } from '@/lib/entities/pages';
 import {
   type PublicResource,
@@ -104,6 +105,10 @@ export default async function SitemapPage() {
   );
 }
 
+const BRAND_CHAPTER_PATHS = new Set<string>(
+  brandChapters.map((chapter) => chapter.path)
+);
+
 function BrowseDirectory() {
   return (
     <section aria-labelledby="sitemap-browse">
@@ -111,7 +116,9 @@ function BrowseDirectory() {
         Browse
       </h2>
       <ul className="sitemap-links sitemap-grid">
-        {STATIC_PAGES.filter(({ href }) => href !== page.path).map((item) => (
+        {STATIC_PAGES.filter(
+          ({ href }) => href !== page.path && !BRAND_CHAPTER_PATHS.has(href)
+        ).map((item) => (
           <li key={item.href}>
             <SitemapLink
               href={item.href}

@@ -13,6 +13,7 @@ export type ButtonVariant =
   | 'outlined'
   | 'tonal'
   | 'primary'
+  | 'danger'
   | 'quiet';
 export type ButtonSize =
   | 'extra-small'

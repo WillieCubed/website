@@ -1,0 +1,31 @@
+---
+interface Props {
+  href?: string;
+  label?: string;
+}
+
+const { href = '#main', label = 'Skip to content' } = Astro.props;
+---
+
+<a class="site-skip-link" href={href} data-site-skip-link>
+  {label}
+</a>
+
+<script>
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-site-skip-link]')) {
+    if (link.dataset.skipBound === 'true') continue;
+    link.dataset.skipBound = 'true';
+    link.addEventListener('click', (event) => {
+      const targetId = link.getAttribute('href')?.replace(/^#/, '') ?? 'main';
+      const target =
+        document.getElementById(targetId) ??
+        Array.from(document.querySelectorAll<HTMLElement>('main')).find(
+          (el) => el.getClientRects().length > 0,
+        );
+      if (!target) return;
+      event.preventDefault();
+      if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+      target.focus();
+    });
+  }
+</script>

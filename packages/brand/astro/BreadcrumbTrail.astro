@@ -1,0 +1,228 @@
+---
+import CubeMark from './CubeMark.astro';
+
+export interface BreadcrumbMenuItem {
+  label: string;
+  href: string;
+  current?: boolean;
+}
+
+export interface BreadcrumbCrumb {
+  label: string;
+  href?: string;
+  items?: BreadcrumbMenuItem[];
+  current?: boolean;
+}
+
+interface Props {
+  idPrefix: string;
+  homeLabel: string;
+  homeHref?: string;
+  showCube?: boolean;
+  hideHomeLabel?: boolean;
+  crumbs: BreadcrumbCrumb[];
+  class?: string;
+}
+
+const {
+  idPrefix,
+  homeLabel,
+  homeHref = '/',
+  showCube = false,
+  hideHomeLabel = false,
+  crumbs,
+  class: className,
+} = Astro.props;
+---
+
+<nav class:list={['site-breadcrumbs', className]} aria-label="Breadcrumb">
+  <div class="site-breadcrumb-item site-breadcrumb-item--home">
+    <a class="site-breadcrumb site-breadcrumb-name site-control" href={homeHref}>
+      <span class="site-control__surface">
+        {showCube && <CubeMark class="wc-breadcrumb-cube" size="small" />}
+        <span class:list={['site-breadcrumb-name__label', { 'wc-sr-only': hideHomeLabel }]}>
+          {homeLabel}
+        </span>
+      </span>
+    </a>
+  </div>
+
+  {crumbs.map((crumb, index) => {
+    const isLast = index === crumbs.length - 1;
+    const hasMenu = Boolean(crumb.items && crumb.items.length > 0);
+    const menuId = `${idPrefix}-crumb-${index}`;
+
+    return (
+      <div class="site-breadcrumbs__crumb">
+        <span class="site-breadcrumb-sep" aria-hidden="true">/</span>
+        <div class="site-breadcrumb-item">
+          {hasMenu ? (
+            <>
+              <button
+                type="button"
+                class="site-breadcrumb site-breadcrumb-menu-trigger site-control"
+                popovertarget={menuId}
+                aria-controls={menuId}
+                aria-expanded="false"
+                aria-haspopup="menu"
+                aria-current={crumb.current ? 'page' : undefined}
+                data-breadcrumb-trigger
+              >
+                <span class="site-control__surface">
+                  <span class="site-breadcrumb-menu__label">{crumb.label}</span>
+                  {isLast && (
+                    <span class="site-breadcrumb-menu__icon" aria-hidden="true">
+                      <svg
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    </span>
+                  )}
+                </span>
+              </button>
+              <div
+                id={menuId}
+                class="site-popover site-breadcrumb-menu"
+                popover="auto"
+                role="menu"
+                aria-label={`${crumb.label} destinations`}
+                data-breadcrumb-menu
+              >
+                <nav class="site-breadcrumb-menu__items" aria-label={`${crumb.label} destinations`}>
+                  {crumb.items?.map((item) => (
+                    <a
+                      class="site-breadcrumb-menu__link"
+                      role="menuitem"
+                      href={item.href}
+                      aria-current={item.current ? 'page' : undefined}
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                </nav>
+              </div>
+            </>
+          ) : crumb.href ? (
+            <a
+              class="site-breadcrumb site-control"
+              href={crumb.href}
+              aria-current={crumb.current ? 'page' : undefined}
+            >
+              <span class="site-control__surface">
+                <span class="site-breadcrumb-menu__label">{crumb.label}</span>
+              </span>
+            </a>
+          ) : (
+            <span class="site-breadcrumb-current" aria-current="page">
+              {crumb.label}
+            </span>
+          )}
+        </div>
+      </div>
+    );
+  })}
+</nav>
+
+<style>
+  .wc-breadcrumb-cube {
+    width: 24px;
+    height: 24px;
+    flex: none;
+  }
+  .wc-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>
+
+<script>
+  const menus = Array.from(document.querySelectorAll<HTMLElement>('[data-breadcrumb-menu]'));
+  for (const menu of menus) {
+    if (menu.dataset.breadcrumbBound === 'true') continue;
+    menu.dataset.breadcrumbBound = 'true';
+
+    const getTrigger = () =>
+      document.querySelector<HTMLElement>(`[popovertarget="${menu.id}"]`);
+
+    const positionMenu = (trigger: HTMLElement) => {
+      const rect = trigger.getBoundingClientRect();
+      const surface = trigger.querySelector<HTMLElement>('.site-control__surface');
+      const label = trigger.querySelector<HTMLElement>('.site-breadcrumb-menu__label');
+      const firstLink = menu.querySelector<HTMLElement>('.site-breadcrumb-menu__link');
+      const anchor = surface ? surface.getBoundingClientRect() : rect;
+      const menuRect = menu.getBoundingClientRect();
+      const pad = 16;
+      const linkOffset =
+        label && firstLink
+          ? firstLink.getBoundingClientRect().left -
+            menuRect.left +
+            parseFloat(getComputedStyle(firstLink).paddingLeft)
+          : 0;
+      const preferredLeft =
+        label && firstLink ? label.getBoundingClientRect().left - linkOffset : anchor.left;
+      const maxLeft = Math.max(pad, window.innerWidth - menuRect.width - pad);
+      const left = Math.min(Math.max(pad, preferredLeft), maxLeft);
+      const belowTop = anchor.bottom + 4;
+      const fitsBelow = belowTop + menuRect.height <= window.innerHeight - pad;
+      const top = fitsBelow ? belowTop : Math.max(pad, anchor.top - menuRect.height - 4);
+      menu.style.left = `${Math.round(left)}px`;
+      menu.style.top = `${Math.round(top)}px`;
+    };
+
+    const onResize = () => {
+      const trigger = getTrigger();
+      if (trigger && menu.matches(':popover-open')) positionMenu(trigger);
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+
+    menu.addEventListener('keydown', (event) => {
+      const items = Array.from(menu.querySelectorAll<HTMLElement>('[role="menuitem"]'));
+      if (items.length === 0) return;
+      const idx = items.indexOf(document.activeElement as HTMLElement);
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        items[(idx + 1 + items.length) % items.length]?.focus();
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        items[(idx - 1 + items.length) % items.length]?.focus();
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        items[0]?.focus();
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        items.at(-1)?.focus();
+      }
+    });
+
+    menu.addEventListener('toggle', (event) => {
+      const toggleEvent = event as ToggleEvent;
+      const trigger = getTrigger();
+      if (!trigger) return;
+      const open = toggleEvent.newState === 'open';
+      trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        positionMenu(trigger);
+        if (trigger.matches(':focus-visible')) {
+          menu.querySelector<HTMLElement>('[role="menuitem"]')?.focus({ preventScroll: true });
+        }
+      } else if (menu.contains(document.activeElement)) {
+        trigger.focus({ preventScroll: true });
+      }
+    });
+  }
+</script>

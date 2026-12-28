@@ -1,0 +1,36 @@
+---
+interface Props {
+  id: string;
+  titleId?: string;
+  class?: string;
+}
+
+const { id, titleId, class: className } = Astro.props;
+---
+
+<dialog
+  id={id}
+  class:list={['site-dialog', className]}
+  aria-labelledby={titleId}
+  data-site-dialog
+>
+  <slot />
+</dialog>
+
+<script>
+  for (const dialog of document.querySelectorAll<HTMLDialogElement>('[data-site-dialog]')) {
+    if (dialog.dataset.dialogBound === 'true') continue;
+    dialog.dataset.dialogBound = 'true';
+
+    let pointerDownOnBackdrop = false;
+    dialog.addEventListener('pointerdown', (event) => {
+      pointerDownOnBackdrop = event.target === dialog;
+    });
+    dialog.addEventListener('click', (event) => {
+      if (pointerDownOnBackdrop && event.target === dialog) {
+        dialog.close('backdrop');
+      }
+      pointerDownOnBackdrop = false;
+    });
+  }
+</script>

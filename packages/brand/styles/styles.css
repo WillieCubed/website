@@ -1515,7 +1515,6 @@ html[data-site-mode='preview'] .site-private-indicator + .site-topbar-search {
   --scrollbar-thumb: color-mix(in srgb, var(--color-outline) 50%, transparent);
   --scrollbar-thumb-hover: var(--color-outline);
   scrollbar-color: var(--scrollbar-thumb) transparent;
-  scrollbar-gutter: stable;
 }
 
 main:focus {

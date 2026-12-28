@@ -573,6 +573,11 @@
   --spacing-control-inline: var(--spacing-lg);
   --spacing-panel: var(--spacing-xl);
   --radius-full: 9999px;
+  --icon-size-xs: 12px;
+  --icon-size-sm: 16px;
+  --icon-size-md: 18px;
+  --icon-size-lg: 20px;
+  --icon-size-xl: 24px;
   --button-container-shape: var(--radius-full);
   --button-container-pressed-shape: var(--radius-lg);
   --button-inline-padding: var(--spacing-control-inline);

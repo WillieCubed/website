@@ -443,6 +443,11 @@
   --wc-radius-xl: 12px;
   --wc-radius-2xl: 16px;
   --wc-radius-full: 9999px;
+  --wc-icon-size-xs: 12px;
+  --wc-icon-size-sm: 16px;
+  --wc-icon-size-md: 18px;
+  --wc-icon-size-lg: 20px;
+  --wc-icon-size-xl: 24px;
   /* Shadows, named by size. Components point to one with their own token. */
   --wc-shadow-near-color-light: color-mix(
     in srgb,

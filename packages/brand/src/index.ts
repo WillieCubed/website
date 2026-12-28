@@ -4,6 +4,19 @@
  * dependencies so any Astro, React, Worker, or static build can consume it.
  */
 
+export {
+  FILL_ICONS,
+  ICON_SIZES,
+  STROKE_ICONS,
+  iconStrokeWidth,
+  isFilledIcon,
+  resolveIconSize,
+  type FillIconName,
+  type IconName,
+  type IconSize,
+  type StrokeIconName,
+} from './icons.js';
+
 export const AUTHOR_URL = 'https://willie.page/';
 export const AUTHOR_NAME = 'Willie Chalmers III';
 export const BRAND_NAME = 'WillieCubed';

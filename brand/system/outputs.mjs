@@ -14,6 +14,7 @@ import {
   elevation,
   floating,
   fonts,
+  iconSizes,
   icons,
   identity,
   links,
@@ -117,6 +118,9 @@ export function tokensCss() {
     ),
   ];
   const rad = radius.map(([k, v]) => `  --wc-radius-${k}: ${v};`);
+  const iconSizeCss = Object.entries(iconSizes).map(
+    ([k, [v]]) => `  --wc-icon-size-${k}: ${v};`
+  );
   const mot = [
     ...Object.entries(motion.easing).map(
       ([k, [v]]) => `  --wc-motion-easing-${k}: ${v};`
@@ -156,6 +160,7 @@ export function tokensCss() {
     ...type,
     ...space,
     ...rad,
+    ...iconSizeCss,
     '  /* Shadows, named by size. Components point to one with their own token. */',
     ...shadowTokens('--wc-', (tone) => `--wc-${tone}`).map(
       ([name, value]) => `  ${name}: ${value};`
@@ -557,6 +562,7 @@ export function siteCssRegions() {
     ),
     // The framework supplies the other radius steps at the same sizes.
     `  --radius-full: ${radius.find(([k]) => k === 'full')[1]};`,
+    ...Object.entries(iconSizes).map(([k, [v]]) => `  --icon-size-${k}: ${v};`),
     ...uniqueTokens()
       .filter(({ kind }) => kind === 'space' || kind === 'shape')
       .map(
@@ -1081,6 +1087,7 @@ const PACKAGE_TOKEN_ALIASES = [
   [/^--color-(.+)$/, 'var(--wc-$1)'],
   [/^--spacing-(.+)$/, 'var(--wc-space-$1)'],
   [/^--radius-(.+)$/, 'var(--wc-radius-$1)'],
+  [/^--icon-size-(.+)$/, 'var(--wc-icon-size-$1)'],
   [/^--text-(.+)$/, 'var(--wc-text-$1)'],
   [/^--font-(.+)$/, 'var(--wc-font-$1)'],
   [/^--ease-site$/, 'var(--wc-motion-easing-standard)'],

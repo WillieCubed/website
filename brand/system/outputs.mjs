@@ -1090,6 +1090,7 @@ const PACKAGE_TOKEN_ALIASES = [
   [/^--dialog-(.+)$/, 'var(--wc-dialog-$1)'],
   [/^--notice-(.+)$/, 'var(--wc-notice-$1)'],
   [/^--card-(.+)$/, 'var(--wc-card-$1)'],
+  [/^--field-(.+)$/, 'var(--wc-field-$1)'],
   [/^--loading-(.+)$/, 'var(--wc-loading-$1)'],
   [/^--shell-max$/, '1480px'],
   [/^--shell-gutter$/, 'var(--wc-space-lg)'],

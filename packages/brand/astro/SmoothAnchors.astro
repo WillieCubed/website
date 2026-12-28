@@ -1,0 +1,31 @@
+---
+// Click-scoped smooth scrolling for same-page hash anchors matching willie.page.
+---
+
+<script>
+  const win = window as Window & { __wcSmoothAnchorsBound?: boolean };
+  if (!win.__wcSmoothAnchorsBound) {
+    win.__wcSmoothAnchorsBound = true;
+    const FALLBACK_MS = 3000;
+    const root = document.documentElement;
+    let timer: number | undefined;
+    const reset = () => {
+      if (timer !== undefined) window.clearTimeout(timer);
+      timer = undefined;
+      root.style.scrollBehavior = '';
+    };
+    const follow = (event: MouseEvent) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey) return;
+      if (event.shiftKey || event.altKey) return;
+      const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+      if (!(link instanceof HTMLAnchorElement) || link.hash === '') return;
+      const here = location.origin + location.pathname + location.search;
+      if (link.origin + link.pathname + link.search !== here) return;
+      if (timer !== undefined) window.clearTimeout(timer);
+      root.style.scrollBehavior = 'smooth';
+      timer = window.setTimeout(reset, FALLBACK_MS);
+    };
+    document.addEventListener('click', follow, { capture: true });
+    document.addEventListener('scrollend', reset);
+  }
+</script>

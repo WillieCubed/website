@@ -1059,8 +1059,12 @@ const PACKAGE_STYLE_SOURCES = [
   'components/site/styles/choices.css',
   'components/site/styles/popovers.css',
   'components/site/styles/breadcrumbs.css',
+  'components/site/styles/fields.css',
+  'components/site/styles/dialogs.css',
+  'components/site/loading.css',
   'components/site/styles/frames.css',
   'components/site/styles/shadows.css',
+  'components/site/styles/transitions.css',
   'components/site/styles/accessibility.css',
 ];
 
@@ -1083,6 +1087,10 @@ const PACKAGE_TOKEN_ALIASES = [
   [/^--motion-(.+)$/, 'var(--wc-motion-$1)'],
   [/^--shadow-(.+)$/, 'var(--wc-shadow-$1)'],
   [/^--menu-(.+)$/, 'var(--wc-menu-$1)'],
+  [/^--dialog-(.+)$/, 'var(--wc-dialog-$1)'],
+  [/^--notice-(.+)$/, 'var(--wc-notice-$1)'],
+  [/^--card-(.+)$/, 'var(--wc-card-$1)'],
+  [/^--loading-(.+)$/, 'var(--wc-loading-$1)'],
   [/^--shell-max$/, '1480px'],
   [/^--shell-gutter$/, 'var(--wc-space-lg)'],
 ];

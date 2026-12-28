@@ -72,6 +72,10 @@ test('@williecubed/brand helpers emit exact button classes, SVG marks, and autho
     'site-button site-control site-button-primary'
   );
   assert.equal(
+    buttonClass({ variant: 'danger' }),
+    'site-button site-control site-button-danger'
+  );
+  assert.equal(
     buttonClass({ variant: 'tonal', iconOnly: true, split: 'start' }, 'extra'),
     'site-button site-control site-button-tonal site-button-icon site-button-split-start extra'
   );

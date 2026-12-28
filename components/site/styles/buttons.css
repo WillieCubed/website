@@ -115,6 +115,10 @@
   --button-fill: var(--color-primary);
   --button-ink: var(--color-on-primary);
 }
+.site-button-danger {
+  --button-fill: var(--color-error);
+  --button-ink: var(--color-on-error);
+}
 .site-button-quiet {
   --button-fill: transparent;
   --button-ink: var(--color-on-surface-variant);

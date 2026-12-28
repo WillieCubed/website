@@ -1,0 +1,37 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  align?: 'start' | 'center';
+  headingTag?: 'h1' | 'h2' | 'h3';
+  class?: string;
+}
+
+const {
+  title,
+  description,
+  align = 'start',
+  headingTag = 'h2',
+  class: className,
+} = Astro.props;
+const Heading = headingTag;
+---
+
+<section
+  class:list={['site-empty', className]}
+  data-align={align === 'center' ? 'center' : undefined}
+>
+  {Astro.slots.has('art') && (
+    <div class="site-empty__art" aria-hidden="true">
+      <slot name="art" />
+    </div>
+  )}
+  <Heading class="site-empty__title">{title}</Heading>
+  {description && <p class="site-empty__body">{description}</p>}
+  <slot />
+  {Astro.slots.has('actions') && (
+    <div class="site-empty__actions">
+      <slot name="actions" />
+    </div>
+  )}
+</section>

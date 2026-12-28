@@ -32,6 +32,9 @@
   --dialog-scrim-color: var(--wc-dialog-scrim-color);
   --dialog-text-color: var(--wc-dialog-text-color);
   --ease-site: var(--wc-motion-easing-standard);
+  --field-container-color: var(--wc-field-container-color);
+  --field-container-shape: var(--wc-field-container-shape);
+  --field-text-color: var(--wc-field-text-color);
   --font-mono: var(--wc-font-mono);
   --font-sans: var(--wc-font-sans);
   --loading-placeholder-color: var(--wc-loading-placeholder-color);
@@ -1119,8 +1122,9 @@ html[data-site-mode='preview'] .site-private-indicator + .site-topbar-search {
   text-align: left;
 }
 
-/* Filled Material form fields shared across WillieCubed apps and studio UIs. */
+/* Filled Material form fields and selects shared across WillieCubed apps. */
 .site-field {
+  position: relative;
   display: grid;
   gap: var(--spacing-inline);
   padding: var(--spacing-md) var(--spacing-lg);
@@ -1165,25 +1169,93 @@ html[data-site-mode='preview'] .site-private-indicator + .site-topbar-search {
   color: var(--color-on-surface-variant);
   cursor: default;
 }
-.site-field input[type='search']::-webkit-search-decoration {
-  display: none;
+/* Suppress unstyled native number spinners and WebKit search clear buttons;
+   use a real .site-control close button via .site-field__row and .site-field__clear. */
+.site-field input[type='number'] {
+  appearance: textfield;
 }
+.site-field input[type='number']::-webkit-inner-spin-button,
+.site-field input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.site-field input[type='search']::-webkit-search-decoration,
 .site-field input[type='search']::-webkit-search-cancel-button {
   -webkit-appearance: none;
   appearance: none;
-  width: var(--spacing-xl);
-  height: var(--spacing-xl);
-  margin-inline-start: var(--spacing-sm);
-  border-radius: var(--radius-full);
-  background-color: var(--color-on-surface-variant);
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E")
-    center / var(--spacing-lg) var(--spacing-lg) no-repeat;
-  cursor: pointer;
-  transition: background-color var(--motion-duration-effects)
-    var(--motion-easing-effects);
+  display: none;
 }
-.site-field input[type='search']::-webkit-search-cancel-button:hover {
-  background-color: var(--color-ink);
+.site-field__row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-inline);
+  min-width: 0;
+}
+.site-field__row > input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.site-field__clear {
+  margin-block: calc(-1 * var(--spacing-md));
+  margin-inline-end: calc(-1 * var(--spacing-sm));
+}
+.site-field__clear[hidden] {
+  display: none;
+}
+.site-field > select {
+  padding-inline-end: var(--spacing-xl);
+  appearance: none;
+  cursor: pointer;
+}
+.site-field:has(> select)::after,
+.site-select::after {
+  content: '';
+  position: absolute;
+  width: var(--spacing-lg);
+  height: var(--spacing-lg);
+  pointer-events: none;
+  background-color: var(--color-on-surface-variant);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+.site-field:has(> select)::after {
+  right: var(--spacing-lg);
+  bottom: var(--spacing-md);
+  height: var(--spacing-xl);
+}
+.site-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-target-small);
+}
+.site-select > select {
+  width: 100%;
+  min-height: var(--control-container-small);
+  padding: 0 var(--spacing-2xl) 0 var(--spacing-md);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--field-container-shape);
+  background: var(--field-container-color);
+  color: var(--field-text-color);
+  font: inherit;
+  font-size: var(--text-label-large);
+  font-weight: var(--text-title-small--font-weight);
+  line-height: var(--text-label-large--line-height);
+  appearance: none;
+  cursor: pointer;
+}
+.site-select > select:focus-visible {
+  outline: var(--control-focus-width) solid var(--color-primary);
+  outline-offset: var(--control-focus-offset);
+}
+.site-select::after {
+  right: var(--spacing-md);
+}
+@media (forced-colors: active) {
+  .site-field:has(> select)::after,
+  .site-select::after {
+    background-color: ButtonText;
+  }
 }
 .site-field__hint {
   font-size: var(--text-label-medium);

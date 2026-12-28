@@ -1,6 +1,6 @@
 {
   "name": "@williecubed/brand",
-  "version": "0.2.3",
+  "version": "0.3.0",
   "description": "WillieCubed brand tokens, shared site control styles, marks, and identity components published from willie.page.",
   "license": "MIT",
   "type": "module",
@@ -28,6 +28,7 @@
     "./astro/CubeMark.astro": "./astro/CubeMark.astro",
     "./astro/Dialog.astro": "./astro/Dialog.astro",
     "./astro/EmptyState.astro": "./astro/EmptyState.astro",
+    "./astro/Icon.astro": "./astro/Icon.astro",
     "./astro/LoadingIndicator.astro": "./astro/LoadingIndicator.astro",
     "./astro/SkipLink.astro": "./astro/SkipLink.astro",
     "./astro/SmoothAnchors.astro": "./astro/SmoothAnchors.astro"

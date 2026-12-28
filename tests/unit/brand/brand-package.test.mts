@@ -15,6 +15,7 @@ import {
   authorLinkHtml,
   buttonClass,
   cubeMarkSvg,
+  detectIconSides,
   hasButtonSurface,
   iconStrokeWidth,
   isFilledIcon,
@@ -121,4 +122,16 @@ test('@williecubed/brand helpers emit exact button classes, SVG marks, and autho
   assert.equal(isFilledIcon('plus'), false);
   assert.ok('arrow-up-right' in STROKE_ICONS);
   assert.ok('outward' in FILL_ICONS);
+
+  const iconSvg =
+    '<svg class="wc-icon" viewBox="0 0 24 24"><path d="M0 0"/></svg>';
+  assert.equal(detectIconSides(`${iconSvg} Quick log`), 'start');
+  assert.equal(detectIconSides(`Next ${iconSvg}`), 'end');
+  assert.equal(detectIconSides(`${iconSvg} Both ${iconSvg}`), 'start end');
+  assert.equal(detectIconSides(`${iconSvg}${iconSvg} Share`), 'start');
+  assert.equal(detectIconSides(iconSvg), undefined);
+  assert.equal(
+    detectIconSides('<svg class="site-loading"><circle/></svg> Save'),
+    undefined
+  );
 });

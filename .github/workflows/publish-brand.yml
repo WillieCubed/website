@@ -1,0 +1,66 @@
+# Publishes @williecubed/brand to GitHub Packages when its version advances on main
+# or when triggered manually.
+name: Publish @williecubed/brand
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'packages/brand/**'
+      - 'brand/**'
+      - 'components/site/styles/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: publish-brand
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish @williecubed/brand
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://npm.pkg.github.com
+          scope: '@williecubed'
+
+      - uses: pnpm/action-setup@v6
+        with:
+          cache: true
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm brand:system --check
+      - run: pnpm exec tsc -p packages/brand/tsconfig.json
+      - run: pnpm exec tsx --env-file=tests/unit/test.env --test tests/unit/brand/*.test.mts
+
+      - name: Check if version is already published
+        id: version
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION=$(node -p "JSON.parse(require('node:fs').readFileSync('packages/brand/package.json', 'utf8')).version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if npm view "@williecubed/brand@$VERSION" version --registry=https://npm.pkg.github.com >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Version $VERSION is already published."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish package
+        if: steps.version.outputs.exists == 'false'
+        working-directory: packages/brand
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm publish --access restricted --registry https://npm.pkg.github.com

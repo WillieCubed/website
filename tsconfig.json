@@ -51,6 +51,7 @@
     ".open-next",
     ".generated",
     ".studio",
-    ".wrangler"
+    ".wrangler",
+    "packages/brand/dist"
   ]
 }

@@ -1,0 +1,44 @@
+---
+import {
+  buttonClass,
+  hasButtonSurface,
+  type ButtonSize,
+  type ButtonVariant,
+} from '../dist/index.js';
+
+interface Props {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  iconOnly?: boolean;
+  split?: 'start' | 'end';
+  href?: string;
+  class?: string;
+  [attribute: string]: unknown;
+}
+
+const {
+  variant = 'surface',
+  size,
+  iconOnly = false,
+  split,
+  href,
+  class: className = '',
+  ...rest
+} = Astro.props;
+
+const Tag = href ? 'a' : 'button';
+const needsSurface = hasButtonSurface(size);
+const classes = buttonClass({ variant, iconOnly, split }, className);
+---
+
+<Tag href={href} class={classes} data-control-size={size} {...rest}>
+  {
+    needsSurface ? (
+      <span class="site-control__surface">
+        <slot />
+      </span>
+    ) : (
+      <slot />
+    )
+  }
+</Tag>

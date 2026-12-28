@@ -2,6 +2,7 @@
 .site-dialog {
   max-width: min(440px, calc(100vw - var(--spacing-2xl)));
   width: 100%;
+  margin: auto;
   padding: var(--spacing-xl);
   border: 1px solid var(--dialog-border-color);
   border-radius: var(--dialog-container-shape);

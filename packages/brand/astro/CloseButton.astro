@@ -1,0 +1,34 @@
+---
+import type { ButtonVariant } from '../dist/index.js';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  'aria-label': string;
+  variant?: ButtonVariant;
+  href?: string;
+  class?: string;
+  [attribute: string]: unknown;
+}
+
+const {
+  'aria-label': ariaLabel,
+  variant = 'surface',
+  href,
+  class: className = '',
+  ...rest
+} = Astro.props;
+---
+
+<Button
+  variant={variant}
+  size="extra-small"
+  iconOnly
+  type={href ? undefined : 'button'}
+  href={href}
+  aria-label={ariaLabel}
+  class={className}
+  {...rest}
+>
+  <Icon name="x" />
+</Button>

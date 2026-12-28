@@ -4958,13 +4958,13 @@
       {
         "label": "Design system",
         "href": "/brand.md",
-        "bytes": 20118,
+        "bytes": 20256,
         "purpose": "Every rule on one page."
       },
       {
         "label": "DESIGN.md",
         "href": "/brand/DESIGN.md",
-        "bytes": 26663,
+        "bytes": 26801,
         "purpose": "The same system in the DESIGN.md format."
       }
     ],
@@ -4972,7 +4972,7 @@
       {
         "label": "CSS custom properties",
         "href": "/brand/tokens/williecubed.css",
-        "bytes": 26564,
+        "bytes": 26699,
         "purpose": "Every token as a custom property, light and dark."
       },
       {

@@ -357,8 +357,28 @@ export const breakpoints = {
   large: '1200px',
 };
 
+export const iconSizes = {
+  xs: ['12px', 'Micro chevrons inside compact breadcrumb triggers.'],
+  sm: [
+    '16px',
+    'Inline text links, extra-small labeled buttons, menu items, compact badges.',
+  ],
+  md: [
+    '18px',
+    'Small labeled buttons, extra-small icon-only buttons, title-large links, pager arrows.',
+  ],
+  lg: [
+    '20px',
+    'Small icon-only buttons, medium labeled buttons, close buttons, search fields.',
+  ],
+  xl: [
+    '24px',
+    'Medium and large icon-only buttons, large buttons, navigation dock icons.',
+  ],
+};
+
 export const icons =
-  'Line icons on a 24px grid, 2px stroke, round caps and joins, drawn in currentColor. Lucide matches this style. Icons accompany labels; an icon-only control needs an accessible name.';
+  'Line icons on a 24px grid, 2px stroke (2.25px at 14px and below for optical weight), round caps and joins, drawn in currentColor. Lucide matches this style. Use the icon size scale (12, 16, 18, 20, 24px); buttons size their own icons automatically. Icons accompany labels; an icon-only control needs an accessible name.';
 
 /**
  * Two surface modes share every token. A page uses one, or nests one inside

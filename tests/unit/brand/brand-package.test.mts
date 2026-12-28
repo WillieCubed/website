@@ -8,11 +8,17 @@ import {
   AUTHOR_NAME,
   AUTHOR_URL,
   BRAND_NAME,
+  FILL_ICONS,
+  ICON_SIZES,
+  STROKE_ICONS,
   authorHeadHtml,
   authorLinkHtml,
   buttonClass,
   cubeMarkSvg,
   hasButtonSurface,
+  iconStrokeWidth,
+  isFilledIcon,
+  resolveIconSize,
 } from '../../../packages/brand/src/index.ts';
 
 const ROOT = process.cwd();
@@ -101,4 +107,18 @@ test('@williecubed/brand helpers emit exact button classes, SVG marks, and autho
   const projectLink = authorLinkHtml({ variant: 'project' });
   assert.match(projectLink, /rel="author"/);
   assert.match(projectLink, new RegExp(BRAND_NAME));
+
+  assert.equal(resolveIconSize('xs'), 12);
+  assert.equal(resolveIconSize('sm'), 16);
+  assert.equal(resolveIconSize('md'), 18);
+  assert.equal(resolveIconSize('lg'), 20);
+  assert.equal(resolveIconSize('xl'), 24);
+  assert.equal(ICON_SIZES.md, 18);
+  assert.equal(iconStrokeWidth(12), 2.25);
+  assert.equal(iconStrokeWidth(14), 2.25);
+  assert.equal(iconStrokeWidth(16), 2);
+  assert.equal(isFilledIcon('github'), true);
+  assert.equal(isFilledIcon('plus'), false);
+  assert.ok('arrow-up-right' in STROKE_ICONS);
+  assert.ok('outward' in FILL_ICONS);
 });

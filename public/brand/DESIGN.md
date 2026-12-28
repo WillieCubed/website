@@ -388,7 +388,7 @@ Motion: 160ms for hover, press, and focus feedback; 350ms for a control changing
 
 Breakpoints: medium 600px, expanded 840px, large 1200px.
 
-Icons: Line icons on a 24px grid, 2px stroke, round caps and joins, drawn in currentColor. Lucide matches this style. Icons accompany labels; an icon-only control needs an accessible name.
+Icons: Line icons on a 24px grid, 2px stroke (2.25px at 14px and below for optical weight), round caps and joins, drawn in currentColor. Lucide matches this style. Use the icon size scale (12, 16, 18, 20, 24px); buttons size their own icons automatically. Icons accompany labels; an icon-only control needs an accessible name.
 
 ## Elevation
 

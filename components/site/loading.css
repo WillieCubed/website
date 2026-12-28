@@ -3,7 +3,7 @@
   flex: none;
   width: 24px;
   height: 24px;
-  color: var(--color-ink);
+  color: currentColor;
   animation: loading-rotate 1400ms linear infinite;
 }
 @keyframes loading-rotate {

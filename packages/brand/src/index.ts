@@ -8,6 +8,7 @@ export {
   FILL_ICONS,
   ICON_SIZES,
   STROKE_ICONS,
+  detectIconSides,
   iconStrokeWidth,
   isFilledIcon,
   resolveIconSize,

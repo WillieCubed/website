@@ -127,3 +127,30 @@ export function resolveIconSize(size: number | IconSize = 'sm'): number {
 export function iconStrokeWidth(size: number | IconSize = 'sm'): number {
   return resolveIconSize(size) <= 14 ? 2.25 : 2;
 }
+
+/**
+ * Inspects rendered button slot HTML to set `data-icon="start"` or `"end"`
+ * automatically so icon sides get tighter padding without manual attributes.
+ */
+export function detectIconSides(html: string): string | undefined {
+  const trimmed = html.trim();
+  if (!trimmed) return undefined;
+  const startMatch =
+    /^<svg\b[^>]*\bclass="[^"]*\bwc-icon\b[^"]*"[^>]*>[\s\S]*?<\/svg>/.exec(
+      trimmed
+    );
+  const lastSvgStart = trimmed.lastIndexOf('<svg');
+  const tail = lastSvgStart >= 0 ? trimmed.slice(lastSvgStart) : '';
+  const endMatch =
+    /^<svg\b[^>]*\bclass="[^"]*\bwc-icon\b[^"]*"[^>]*>[\s\S]*?<\/svg>$/.exec(
+      tail
+    );
+  const sides: string[] = [];
+  if (startMatch && trimmed.slice(startMatch[0].length).trim().length > 0) {
+    sides.push('start');
+  }
+  if (endMatch && trimmed.slice(0, lastSvgStart).trim().length > 0) {
+    sides.push('end');
+  }
+  return sides.length > 0 ? sides.join(' ') : undefined;
+}

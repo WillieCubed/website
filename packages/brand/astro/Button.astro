@@ -1,6 +1,7 @@
 ---
 import {
   buttonClass,
+  detectIconSides,
   hasButtonSurface,
   type ButtonSize,
   type ButtonVariant,
@@ -29,16 +30,27 @@ const {
 const Tag = href ? 'a' : 'button';
 const needsSurface = hasButtonSurface(size);
 const classes = buttonClass({ variant, iconOnly, split }, className);
+const slotHtml = await Astro.slots.render('default');
+const iconSides =
+  !iconOnly && rest['data-icon'] === undefined
+    ? detectIconSides(slotHtml)
+    : undefined;
 ---
 
-<Tag href={href} class={classes} data-control-size={size} {...rest}>
+<Tag
+  href={href}
+  class={classes}
+  data-control-size={size}
+  data-icon={iconSides}
+  {...rest}
+>
   {
     needsSurface ? (
       <span class="site-control__surface">
-        <slot />
+        <Fragment set:html={slotHtml} />
       </span>
     ) : (
-      <slot />
+      <Fragment set:html={slotHtml} />
     )
   }
 </Tag>

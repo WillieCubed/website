@@ -352,18 +352,10 @@
   --button-icon-size: var(--icon-size-xl);
   gap: var(--spacing-md);
 }
-.site-button[data-icon~='start'],
-.site-button:not(.site-button-icon):has(> .wc-icon:first-child),
-.site-button:not(.site-button-icon):has(
-    > .site-control__surface > .wc-icon:first-child
-  ) {
+.site-button[data-icon~='start'] {
   --button-padding-start: var(--button-icon-padding);
 }
-.site-button[data-icon~='end'],
-.site-button:not(.site-button-icon):has(> .wc-icon:last-child),
-.site-button:not(.site-button-icon):has(
-    > .site-control__surface > .wc-icon:last-child
-  ) {
+.site-button[data-icon~='end'] {
   --button-padding-end: var(--button-icon-padding);
 }
 /* A row of buttons along the edge of a rounded container declares the

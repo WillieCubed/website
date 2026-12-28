@@ -1,0 +1,100 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import test from 'node:test';
+
+import {
+  AUTHOR_NAME,
+  AUTHOR_URL,
+  BRAND_NAME,
+  authorHeadHtml,
+  authorLinkHtml,
+  buttonClass,
+  cubeMarkSvg,
+  hasButtonSurface,
+} from '../../../packages/brand/src/index.ts';
+
+const ROOT = process.cwd();
+const PKG_DIR = join(ROOT, 'packages/brand');
+
+test('@williecubed/brand package exports exist and styles stay in sync with the brand kit', () => {
+  execFileSync(join(ROOT, 'node_modules/.bin/tsc'), [
+    '-p',
+    join(PKG_DIR, 'tsconfig.json'),
+  ]);
+  const pkg = JSON.parse(
+    readFileSync(join(PKG_DIR, 'package.json'), 'utf8')
+  ) as {
+    name: string;
+    exports: Record<string, string | { default: string; types?: string }>;
+  };
+
+  assert.equal(pkg.name, '@williecubed/brand');
+  for (const target of Object.values(pkg.exports)) {
+    const paths =
+      typeof target === 'string'
+        ? [target]
+        : [target.default, ...(target.types ? [target.types] : [])];
+    for (const rel of paths) {
+      assert.equal(
+        existsSync(join(PKG_DIR, rel)),
+        true,
+        `Missing package export target: ${rel}`
+      );
+    }
+  }
+
+  const kitTokens = readFileSync(
+    join(ROOT, 'public/brand/tokens/williecubed.css'),
+    'utf8'
+  );
+  const pkgTokens = readFileSync(join(PKG_DIR, 'styles/tokens.css'), 'utf8');
+  assert.equal(pkgTokens, kitTokens);
+
+  const pkgStyles = readFileSync(join(PKG_DIR, 'styles/styles.css'), 'utf8');
+  const combined = `${pkgTokens}\n${pkgStyles}`;
+  const defined = new Set(
+    [...combined.matchAll(/(--[a-z0-9-]+)\s*:/g)].map((m) => m[1])
+  );
+  const usedStrict = [...pkgStyles.matchAll(/var\((--[a-z0-9-]+)\)/g)].map(
+    (m) => m[1]
+  );
+  const unresolved = [...new Set(usedStrict)].filter(
+    (name) => !defined.has(name)
+  );
+  assert.deepEqual(unresolved, []);
+});
+
+test('@williecubed/brand helpers emit exact button classes, SVG marks, and author metadata', () => {
+  assert.equal(
+    buttonClass({ variant: 'primary' }),
+    'site-button site-control site-button-primary'
+  );
+  assert.equal(
+    buttonClass({ variant: 'tonal', iconOnly: true, split: 'start' }, 'extra'),
+    'site-button site-control site-button-tonal site-button-icon site-button-split-start extra'
+  );
+  assert.equal(hasButtonSurface('extra-small'), true);
+  assert.equal(hasButtonSurface('small'), true);
+  assert.equal(hasButtonSurface('medium'), false);
+
+  const bareSmall = cubeMarkSvg({ size: 'small', tone: 'light' });
+  assert.match(bareSmall, /viewBox="0 0 385\.52 415\.92"/);
+  assert.match(bareSmall, /stroke-width="35"/);
+
+  const tiled = cubeMarkSvg({ size: 'small', tiled: true });
+  assert.match(tiled, /rx="112" fill="#2f6f5e"/);
+
+  const head = authorHeadHtml({
+    siteName: 'Willie Metrics',
+    siteUrl: 'https://metrics.willie.page/',
+    includeJsonLd: true,
+  });
+  assert.match(head, new RegExp(`<link rel="author" href="${AUTHOR_URL}"`));
+  assert.match(head, new RegExp(AUTHOR_NAME));
+
+  const projectLink = authorLinkHtml({ variant: 'project' });
+  assert.match(projectLink, /rel="author"/);
+  assert.match(projectLink, new RegExp(BRAND_NAME));
+});

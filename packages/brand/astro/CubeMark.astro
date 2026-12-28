@@ -1,0 +1,107 @@
+---
+/**
+ * Official WillieCubed cube mark from willie.page/brand. Uses the kit's exact
+ * regular and -small geometries; never recolors, rotates, or stretches.
+ */
+import { CUBE_FACE_COLORS, CUBE_MARK_GEOMETRY, type CubeSize } from '../dist/index.js';
+
+interface Props {
+  class?: string;
+  tone?: 'auto' | 'light' | 'dark' | 'black' | 'white' | 'mono';
+  size?: CubeSize;
+  tiled?: boolean;
+}
+
+const { class: className, tone = 'auto', size = 'regular', tiled = false } = Astro.props;
+const isSmall = size === 'small';
+const tiledGeom = isSmall ? CUBE_MARK_GEOMETRY.tiled.small : CUBE_MARK_GEOMETRY.tiled.regular;
+const bareGeom = isSmall ? CUBE_MARK_GEOMETRY.small : CUBE_MARK_GEOMETRY.regular;
+
+const fixedMono = tone === 'black' ? '#000000' : tone === 'white' ? '#ffffff' : undefined;
+const lightColors = tone === 'mono' ? CUBE_FACE_COLORS.black : CUBE_FACE_COLORS.light;
+const darkColors = tone === 'mono' ? CUBE_FACE_COLORS.white : CUBE_FACE_COLORS.dark;
+const cssTone = tone === 'mono' ? 'auto' : tone;
+---
+
+<span class:list={['wc-cube-mark', className]} data-tone={tiled ? 'tiled' : cssTone} aria-hidden="true">
+  {tiled ? (
+    <svg viewBox={tiledGeom.viewBox} focusable="false">
+      <rect width="512" height="512" rx={tiledGeom.tileRadius} fill={tiledGeom.tileFill} />
+      {tiledGeom.faces.map((d, idx) => (
+        <path
+          d={d}
+          fill={tiledGeom.colors[idx]}
+          stroke={tiledGeom.colors[idx]}
+          stroke-width={tiledGeom.strokeWidth}
+          stroke-linejoin="round"
+        />
+      ))}
+    </svg>
+  ) : fixedMono ? (
+    <svg viewBox={bareGeom.viewBox} focusable="false">
+      {bareGeom.faces.map((d) => (
+        <path
+          d={d}
+          fill={fixedMono}
+          stroke={fixedMono}
+          stroke-width={bareGeom.strokeWidth}
+          stroke-linejoin="round"
+        />
+      ))}
+    </svg>
+  ) : (
+    <>
+      <svg class="wc-cube-light" viewBox={bareGeom.viewBox} focusable="false">
+        {bareGeom.faces.map((d, idx) => (
+          <path
+            d={d}
+            fill={lightColors[idx]}
+            stroke={lightColors[idx]}
+            stroke-width={bareGeom.strokeWidth}
+            stroke-linejoin="round"
+          />
+        ))}
+      </svg>
+      <svg class="wc-cube-dark" viewBox={bareGeom.viewBox} focusable="false">
+        {bareGeom.faces.map((d, idx) => (
+          <path
+            d={d}
+            fill={darkColors[idx]}
+            stroke={darkColors[idx]}
+            stroke-width={bareGeom.strokeWidth}
+            stroke-linejoin="round"
+          />
+        ))}
+      </svg>
+    </>
+  )}
+</span>
+
+<style>
+  .wc-cube-mark {
+    display: inline-block;
+    flex: none;
+  }
+
+  .wc-cube-mark svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .wc-cube-mark[data-tone='light'] .wc-cube-dark,
+  .wc-cube-mark[data-tone='dark'] .wc-cube-light,
+  .wc-cube-mark[data-tone='auto'] .wc-cube-dark {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .wc-cube-mark[data-tone='auto'] .wc-cube-light {
+      display: none;
+    }
+
+    .wc-cube-mark[data-tone='auto'] .wc-cube-dark {
+      display: block;
+    }
+  }
+</style>

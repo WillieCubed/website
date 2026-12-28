@@ -1053,6 +1053,100 @@ export function systemJson(sizes) {
   };
 }
 
+const PACKAGE_STYLE_SOURCES = [
+  'components/site/styles/interactions.css',
+  'components/site/styles/buttons.css',
+  'components/site/styles/choices.css',
+  'components/site/styles/popovers.css',
+  'components/site/styles/breadcrumbs.css',
+  'components/site/styles/frames.css',
+  'components/site/styles/shadows.css',
+  'components/site/styles/accessibility.css',
+];
+
+// The site's component stylesheets reference tokens without the kit's `wc-`
+// prefix. Each rule maps a site name onto the matching kit token (or site
+// shell constant) so the published package carries the site's CSS verbatim.
+const PACKAGE_TOKEN_ALIASES = [
+  [/^--color-ink$/, 'var(--wc-on-surface)'],
+  [/^--color-line$/, 'var(--wc-outline-variant)'],
+  [/^--color-card$/, 'var(--wc-surface-container-lowest)'],
+  [/^--color-muted$/, 'var(--wc-on-surface-variant)'],
+  [/^--color-tray$/, 'var(--wc-surface-container-high)'],
+  [/^--color-accent$/, 'var(--wc-primary)'],
+  [/^--color-(.+)$/, 'var(--wc-$1)'],
+  [/^--spacing-(.+)$/, 'var(--wc-space-$1)'],
+  [/^--radius-(.+)$/, 'var(--wc-radius-$1)'],
+  [/^--text-(.+)$/, 'var(--wc-text-$1)'],
+  [/^--font-(.+)$/, 'var(--wc-font-$1)'],
+  [/^--ease-site$/, 'var(--wc-motion-easing-standard)'],
+  [/^--motion-(.+)$/, 'var(--wc-motion-$1)'],
+  [/^--shadow-(.+)$/, 'var(--wc-shadow-$1)'],
+  [/^--menu-(.+)$/, 'var(--wc-menu-$1)'],
+  [/^--shell-max$/, '1480px'],
+  [/^--shell-gutter$/, 'var(--wc-space-lg)'],
+];
+
+/**
+ * The unified stylesheet published by the brand package. Imports the generated
+ * token sheet, binds the site's short custom property names to the --wc-*
+ * tokens, and appends every shared site primitive stylesheet verbatim.
+ */
+export function brandPackageStylesCss() {
+  const root = path.join(
+    path.dirname(fileURLToPath(import.meta.url)),
+    '..',
+    '..'
+  );
+  const tokensText = tokensCss();
+  const kitTokens = new Set(
+    [...tokensText.matchAll(/(--wc-[a-z0-9-]+)\s*:/g)].map((m) => m[1])
+  );
+  const sources = PACKAGE_STYLE_SOURCES.map((rel) =>
+    fs.readFileSync(path.join(root, rel), 'utf8')
+  );
+  const combined = sources.join('\n');
+  const defined = new Set(
+    [...combined.matchAll(/(--[a-z0-9-]+)\s*:/g)].map((m) => m[1])
+  );
+  // Names with a fallback (e.g. var(--container-corner, 0px)) are optional
+  // caller inputs rather than required brand tokens.
+  const used = [...combined.matchAll(/var\((--[a-z0-9-]+)\)/g)].map(
+    (m) => m[1]
+  );
+  const aliases = [...new Set(used)]
+    .filter((name) => !defined.has(name))
+    .sort()
+    .map((name) => {
+      const hit = PACKAGE_TOKEN_ALIASES.find(([rx]) => rx.test(name));
+      if (!hit)
+        throw new Error(`brandPackageStylesCss: no mapping for ${name}`);
+      const value = name.replace(hit[0], hit[1]);
+      const targetRef = value.match(/^var\((--wc-[a-z0-9-]+)\)$/)?.[1];
+      if (targetRef && !kitTokens.has(targetRef)) {
+        throw new Error(
+          `brandPackageStylesCss: ${name} mapped to missing kit token ${targetRef}`
+        );
+      }
+      return `  ${name}: ${value};`;
+    });
+  return [
+    `/* WillieCubed brand styles. ${cssStamp} */`,
+    "@import './tokens.css';",
+    `:root {\n${aliases.join('\n')}\n}`,
+    ...sources,
+  ].join('\n');
+}
+
+/** Files generated into packages/brand/ so the npm package never drifts. */
+export function brandPackageFiles() {
+  return [
+    ['styles/tokens.css', tokensCss()],
+    ['styles/tokens.json', JSON.stringify(tokensJson(), null, 2) + '\n'],
+    ['styles/styles.css', brandPackageStylesCss()],
+  ];
+}
+
 /**
  * Brand kit files, as [relative path, contents, purpose]. The logo
  * generator writes these too, so a full rebuild keeps them in the kit.

@@ -1,0 +1,18 @@
+---
+import { AUTHOR_URL, authorJsonLd } from '../dist/index.js';
+
+interface Props {
+  siteName?: string;
+  siteUrl?: string;
+  includeJsonLd?: boolean;
+}
+
+const { siteName, siteUrl, includeJsonLd = false } = Astro.props;
+const jsonLd =
+  includeJsonLd && siteName && siteUrl
+    ? JSON.stringify(authorJsonLd({ siteName, siteUrl })).replaceAll('<', '\\u003c')
+    : null;
+---
+
+<link rel="author" href={AUTHOR_URL} />
+{jsonLd && <script type="application/ld+json" set:html={jsonLd} />}

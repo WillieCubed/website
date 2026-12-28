@@ -1,0 +1,85 @@
+---
+import { AUTHOR_NAME, AUTHOR_URL, BRAND_NAME } from '../dist/index.js';
+import CubeMark from './CubeMark.astro';
+
+interface Props {
+  variant?: 'project' | 'author';
+  class?: string;
+}
+
+const { variant = 'project', class: className } = Astro.props;
+---
+
+{variant === 'author' ? (
+  <a class:list={['wc-author-lockup', 'h-card', className]} rel="author" href={AUTHOR_URL}>
+    <CubeMark class="wc-author-tile" size="small" tiled />
+    <span class="wc-author-name">{AUTHOR_NAME}</span>
+  </a>
+) : (
+  <p class:list={['wc-author-credit', className]}>
+    <CubeMark class="wc-author-cube" tone="mono" size="small" />
+    <span>
+      A{' '}
+      <a class="wc-author-link h-card" rel="author" href={AUTHOR_URL}>
+        {BRAND_NAME}
+      </a>{' '}
+      project
+    </span>
+  </p>
+)}
+
+<style>
+  .wc-author-credit {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: var(--wc-on-surface-variant, currentColor);
+    font-size: var(--wc-text-title-small, 14px);
+    line-height: 1.4;
+  }
+
+  .wc-author-cube {
+    width: 14px;
+    height: 15px;
+    opacity: 0.72;
+  }
+
+  .wc-author-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    color: var(--wc-on-surface, currentColor);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .wc-author-link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .wc-author-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    min-height: 24px;
+    color: currentColor;
+    font: inherit;
+    font-size: max(14px, 0.875em);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .wc-author-lockup:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .wc-author-tile {
+    width: max(16px, 1.25em);
+    height: max(16px, 1.25em);
+  }
+</style>

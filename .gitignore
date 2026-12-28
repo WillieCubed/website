@@ -16,6 +16,7 @@
 .cloudflare/
 next-env.d.ts
 /out/
+packages/brand/dist/
 
 # production
 /build

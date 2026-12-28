@@ -1,0 +1,42 @@
+{
+  "name": "@williecubed/brand",
+  "version": "0.1.0",
+  "description": "WillieCubed brand tokens, shared site control styles, marks, and identity components published from willie.page.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/WillieCubed/website.git",
+    "directory": "packages/brand"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./styles/styles.css",
+    "./tokens.css": "./styles/tokens.css",
+    "./tokens.json": "./styles/tokens.json",
+    "./astro/Button.astro": "./astro/Button.astro",
+    "./astro/CubeMark.astro": "./astro/CubeMark.astro",
+    "./astro/AuthorLink.astro": "./astro/AuthorLink.astro",
+    "./astro/AuthorHead.astro": "./astro/AuthorHead.astro"
+  },
+  "files": [
+    "dist",
+    "styles",
+    "astro",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

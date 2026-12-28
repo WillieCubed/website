@@ -15,6 +15,7 @@ import * as prettier from 'prettier';
 import {
   applyCssRegions,
   brandFiles,
+  brandPackageFiles,
   brief,
   systemJson,
   themeTs,
@@ -87,12 +88,19 @@ export async function plannedFiles() {
   const formatted = await Promise.all(
     files.map(async ([rel, data]) => [rel, await format(rel, data)])
   );
+  const packageFormatted = await Promise.all(
+    brandPackageFiles().map(async ([rel, data]) => [
+      `packages/brand/${rel}`,
+      await format(`packages/brand/${rel}`, data),
+    ])
+  );
   const all = [
     ...formatted,
     ...(await formattedBrandFiles()).map(([rel, data]) => [
       `public/brand/${rel}`,
       data,
     ]),
+    ...packageFormatted,
   ];
   const sizes = Object.fromEntries(
     all

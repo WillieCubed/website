@@ -14,4 +14,4 @@ Published from `WillieCubed/website` (`packages/brand`) directly alongside the `
 - `@williecubed/brand/astro/CubeMark.astro`
 - `@williecubed/brand/astro/AuthorLink.astro`
 - `@williecubed/brand/astro/AuthorHead.astro`
-- `@williecubed/brand` — `buttonClass`, `hasButtonSurface`, `cubeMarkSvg`, `authorHeadHtml`, `authorJsonLd`, `authorLinkHtml`, and `CUBE_MARK_GEOMETRY`.
+- `@williecubed/brand` — `buttonClass`, `hasButtonSurface`, `cubeMarkSvg`, `brandIconSvg`, `authorHeadHtml`, `authorJsonLd`, `authorLinkHtml`, `CUBE_MARK_GEOMETRY`, and standalone MCP App helpers (`BRAND_TOKENS_CSS`, `BRAND_EMBED_CSS`, `BRAND_FONTS_STYLESHEET_URL`, `BRAND_FONT_CSP_DOMAINS`, `mcpAppResourceCsp`, `mcpAppHeadHtml`).

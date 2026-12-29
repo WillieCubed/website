@@ -90,7 +90,10 @@ export const STROKE_ICONS = {
   database:
     'M3 5a9 3 0 1 0 18 0 9 3 0 1 0-18 0M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0',
   activity: 'M22 12h-4l-3 9L9 3l-3 9H2',
+  'alert-triangle':
+    'M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01',
   info: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 16v-4M12 8h.01',
+  pin: 'M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16h14v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z',
   'user-circle':
     'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 7a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17.925 20.056a6 6 0 0 0-11.851.001',
 } as const;
@@ -153,4 +156,56 @@ export function detectIconSides(html: string): string | undefined {
     sides.push('end');
   }
   return sides.length > 0 ? sides.join(' ') : undefined;
+}
+
+export interface BrandIconSvgOptions {
+  size?: number | IconSize;
+  className?: string;
+  title?: string;
+  ariaHidden?: boolean;
+}
+
+function escapeIconXml(value: string): string {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&apos;');
+}
+
+function iconA11yAttrs(
+  title: string | undefined,
+  ariaHidden: boolean
+): { attrs: string; titleEl: string } {
+  if (ariaHidden) return { attrs: ' aria-hidden="true"', titleEl: '' };
+  if (!title) return { attrs: '', titleEl: '' };
+  return {
+    attrs: ' role="img"',
+    titleEl: `<title>${escapeIconXml(title)}</title>`,
+  };
+}
+
+/**
+ * Renders a canonical WillieCubed icon as an inline SVG string for Workers,
+ * standalone HTML, and SEP-1865 MCP Apps.
+ */
+export function brandIconSvg(
+  name: IconName,
+  options: BrandIconSvgOptions = {}
+): string {
+  const px = resolveIconSize(options.size ?? 'sm');
+  const filled = isFilledIcon(name);
+  const path = filled ? FILL_ICONS[name] : STROKE_ICONS[name];
+  const className = options.className
+    ? `wc-icon ${options.className}`
+    : 'wc-icon';
+  const a11y = iconA11yAttrs(
+    options.title,
+    options.ariaHidden ?? !options.title
+  );
+  const paintAttrs = filled
+    ? 'fill="currentColor"'
+    : `fill="none" stroke="currentColor" stroke-width="${iconStrokeWidth(px)}" stroke-linecap="round" stroke-linejoin="round"`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="${escapeIconXml(className)}" width="${px}" height="${px}" viewBox="0 0 24 24" ${paintAttrs}${a11y.attrs}>${a11y.titleEl}<path d="${path}" /></svg>`;
 }

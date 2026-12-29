@@ -16,6 +16,7 @@ import {
   applyCssRegions,
   brandFiles,
   brandPackageFiles,
+  brandPackageGeneratedTokensTs,
   brief,
   systemJson,
   themeTs,
@@ -94,6 +95,18 @@ export async function plannedFiles() {
       await format(`packages/brand/${rel}`, data),
     ])
   );
+  const formattedPkgTokens = packageFormatted.find(
+    ([rel]) => rel === 'packages/brand/styles/tokens.css'
+  )?.[1];
+  if (formattedPkgTokens) {
+    packageFormatted.push([
+      'packages/brand/src/generated-tokens.ts',
+      await format(
+        'packages/brand/src/generated-tokens.ts',
+        brandPackageGeneratedTokensTs(formattedPkgTokens)
+      ),
+    ]);
+  }
   const all = [
     ...formatted,
     ...(await formattedBrandFiles()).map(([rel, data]) => [

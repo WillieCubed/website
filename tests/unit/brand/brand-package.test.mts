@@ -78,6 +78,7 @@ test('@williecubed/brand package exports exist and styles stay in sync with the 
     (name) => !defined.has(name)
   );
   assert.deepEqual(unresolved, []);
+  assert.match(pkgStyles, /\.site-control\s*\{[^}]*text-decoration:\s*none;/);
 });
 
 test('@williecubed/brand helpers emit exact button classes, SVG marks, and author metadata', () => {

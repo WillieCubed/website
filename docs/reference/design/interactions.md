@@ -185,6 +185,21 @@ items inside it. Opening and closing can use the documented container
 transition. Transition snapshots must retain the same radius and clipping as
 the live container.
 
+Modal dialogs that use `Dialog.astro` keep one close control. Pair
+`.site-dialog__header` and `.site-dialog__close` so the 48px touch target
+centers optically on the title's first line and aligns its 32px drawn circle to
+the content edge, and do not add a duplicate bottom `Close` button when that
+header close control is present. When dialog content scrolls, mark the scroll
+region with `.site-dialog__scroll` and `data-site-dialog-scroll`, mark fixed
+top chrome with `data-site-dialog-chrome="top"`, and mark the bottom bar with
+`.site-dialog__footer`. Following Material 3 Expressive scroll-aware
+separation, fixed chrome shares the dialog's resting background with no divider
+line while content fits, and transitions to a 1px `--color-outline-variant`
+divider with `--color-surface-container-low` only while content overflows past
+that edge. Dispatch `site-dialog:sync-scroll` on the dialog when tab switches
+or dynamic updates change content height. Keep `.site-dialog__actions` on one
+non-wrapping row.
+
 ## Motion and verification
 
 Control motion consumes shared effect and shape tokens. The CSS spring curve

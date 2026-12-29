@@ -79,6 +79,25 @@ test('@williecubed/brand package exports exist and styles stay in sync with the 
   );
   assert.deepEqual(unresolved, []);
   assert.match(pkgStyles, /\.site-control\s*\{[^}]*text-decoration:\s*none;/);
+  assert.match(pkgStyles, /\.site-dialog__header\s*\{/);
+  assert.match(pkgStyles, /\.site-dialog__close\s*\{/);
+  assert.match(pkgStyles, /\.site-dialog__scroll\s*\{/);
+  assert.match(
+    pkgStyles,
+    /\.site-dialog__footer\s*\{[^}]*border-top:\s*1px solid transparent;[^}]*background:\s*transparent;/
+  );
+  assert.match(
+    pkgStyles,
+    /\.site-dialog\[data-scroll-bottom='true'\] \.site-dialog__footer\s*\{/
+  );
+  assert.match(
+    pkgStyles,
+    /\.site-dialog\[data-scroll-top='true'\] \[data-site-dialog-chrome='top'\]\s*\{/
+  );
+  assert.match(
+    pkgStyles,
+    /\.site-dialog__actions\s*\{[^}]*flex-wrap:\s*nowrap;/
+  );
 });
 
 test('@williecubed/brand helpers emit exact button classes, SVG marks, and author metadata', () => {

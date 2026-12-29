@@ -190,6 +190,7 @@
   --control-state-fill: var(--control-fill, transparent);
   background: var(--control-target-fill, var(--control-state-fill));
   color: var(--control-ink, currentColor);
+  text-decoration: none;
   outline: var(--control-focus-width) solid transparent;
   outline-offset: var(--control-focus-offset);
   cursor: pointer;

@@ -5,13 +5,26 @@
  */
 
 export {
+  BRAND_EMBED_CSS,
+  BRAND_FONTS_STYLESHEET_URL,
+  BRAND_FONT_CSP_DOMAINS,
+  BRAND_TOKENS_CSS,
+  mcpAppHeadHtml,
+  mcpAppResourceCsp,
+  type McpAppHeadHtmlOptions,
+  type McpAppResourceCsp,
+  type McpAppResourceCspOptions,
+} from './embed.js';
+export {
   FILL_ICONS,
   ICON_SIZES,
   STROKE_ICONS,
+  brandIconSvg,
   detectIconSides,
   iconStrokeWidth,
   isFilledIcon,
   resolveIconSize,
+  type BrandIconSvgOptions,
   type FillIconName,
   type IconName,
   type IconSize,

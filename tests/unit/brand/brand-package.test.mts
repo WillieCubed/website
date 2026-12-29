@@ -7,18 +7,25 @@ import test from 'node:test';
 import {
   AUTHOR_NAME,
   AUTHOR_URL,
+  BRAND_EMBED_CSS,
+  BRAND_FONTS_STYLESHEET_URL,
+  BRAND_FONT_CSP_DOMAINS,
   BRAND_NAME,
+  BRAND_TOKENS_CSS,
   FILL_ICONS,
   ICON_SIZES,
   STROKE_ICONS,
   authorHeadHtml,
   authorLinkHtml,
+  brandIconSvg,
   buttonClass,
   cubeMarkSvg,
   detectIconSides,
   hasButtonSurface,
   iconStrokeWidth,
   isFilledIcon,
+  mcpAppHeadHtml,
+  mcpAppResourceCsp,
   resolveIconSize,
 } from '../../../packages/brand/src/index.ts';
 
@@ -134,4 +141,51 @@ test('@williecubed/brand helpers emit exact button classes, SVG marks, and autho
     detectIconSides('<svg class="site-loading"><circle/></svg> Save'),
     undefined
   );
+});
+
+test('@williecubed/brand standalone MCP App helpers stay token-pure and complete', () => {
+  const pkgTokens = readFileSync(join(PKG_DIR, 'styles/tokens.css'), 'utf8');
+  assert.equal(BRAND_TOKENS_CSS, pkgTokens);
+
+  const defined = new Set(
+    [...BRAND_TOKENS_CSS.matchAll(/(--wc-[a-z0-9-]+)\s*:/g)].map((m) => m[1])
+  );
+  const used = [...BRAND_EMBED_CSS.matchAll(/var\((--wc-[a-z0-9-]+)\)/g)].map(
+    (m) => m[1]
+  );
+  const unresolved = [...new Set(used)].filter((name) => !defined.has(name));
+  assert.deepEqual(unresolved, []);
+
+  assert.equal(/#[0-9a-fA-F]{3,8}\b/.test(BRAND_EMBED_CSS), false);
+  assert.equal(/text-transform:\s*uppercase/i.test(BRAND_EMBED_CSS), false);
+
+  assert.match(brandIconSvg('check', { size: 'xs' }), /stroke-width="2\.25"/);
+  assert.match(
+    brandIconSvg('alert-triangle', { size: 'sm' }),
+    /stroke-width="2"/
+  );
+  assert.match(brandIconSvg('pin', { size: 'sm' }), /aria-hidden="true"/);
+
+  const csp = mcpAppResourceCsp({
+    siteUrl: 'https://metrics.willie.page/api/mcp',
+    extraResourceDomains: ['https://fonts.googleapis.com'],
+  });
+  assert.deepEqual(csp.resourceDomains, [
+    ...BRAND_FONT_CSP_DOMAINS,
+    'https://metrics.willie.page',
+  ]);
+
+  const head = mcpAppHeadHtml({
+    title: 'Metrics <card>',
+    siteOrigin: 'https://metrics.willie.page',
+    extraCss: '.demo { display: grid; }',
+  });
+  assert.match(head, /<title>Metrics &lt;card&gt;<\/title>/);
+  assert.ok(head.includes(BRAND_FONTS_STYLESHEET_URL));
+  assert.match(
+    head,
+    /https:\/\/metrics\.willie\.page\/fonts\/AtkinsonHyperlegibleNext-Regular\.ttf/
+  );
+  assert.match(head, /--wc-primary:/);
+  assert.match(head, /\.demo \{ display: grid; \}/);
 });

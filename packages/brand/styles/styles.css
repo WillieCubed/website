@@ -24,6 +24,7 @@
   --color-secondary-container: var(--wc-secondary-container);
   --color-surface-container-high: var(--wc-surface-container-high);
   --color-surface-container-highest: var(--wc-surface-container-highest);
+  --color-surface-container-low: var(--wc-surface-container-low);
   --color-tray: var(--wc-surface-container-high);
   --dialog-border-color: var(--wc-dialog-border-color);
   --dialog-container-color: var(--wc-dialog-container-color);
@@ -1357,6 +1358,25 @@ html[data-site-mode='preview'] .site-private-indicator + .site-topbar-search {
     opacity: 0;
   }
 }
+.site-dialog__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+}
+.site-dialog__header .site-dialog__title {
+  margin: 0;
+}
+.site-dialog__close {
+  flex: none;
+  /* Center the 48px touch target on the title's first line and align its 32px drawn circle to the content edge. */
+  margin-block-start: calc(
+    (var(--text-title-large--line-height) - var(--control-target-small)) / 2
+  );
+  margin-inline-end: calc(
+    (var(--control-container-extra-small) - var(--control-target-small)) / 2
+  );
+}
 .site-dialog__title {
   margin: 0 0 var(--spacing-inline);
   font-size: var(--text-title-large);
@@ -1369,9 +1389,38 @@ html[data-site-mode='preview'] .site-private-indicator + .site-topbar-search {
   line-height: var(--text-body-medium--line-height);
   color: var(--color-on-surface-variant);
 }
+.site-dialog__scroll {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.site-dialog__footer {
+  border-top: 1px solid transparent;
+  background: transparent;
+  transition:
+    background-color var(--motion-duration-effects) var(--motion-easing-effects),
+    border-color var(--motion-duration-effects) var(--motion-easing-effects);
+}
+[data-site-dialog-chrome='top'] {
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  transition:
+    background-color var(--motion-duration-effects) var(--motion-easing-effects),
+    border-color var(--motion-duration-effects) var(--motion-easing-effects);
+}
+/* MD3 Expressive: separate fixed chrome with a hairline and tonal shift only while content overflows. */
+.site-dialog[data-scroll-top='true'] [data-site-dialog-chrome='top'] {
+  border-bottom-color: var(--color-outline-variant);
+  background: var(--color-surface-container-low);
+}
+.site-dialog[data-scroll-bottom='true'] .site-dialog__footer {
+  border-top-color: var(--color-outline-variant);
+  background: var(--color-surface-container-low);
+}
 .site-dialog__actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: flex-end;
   gap: var(--spacing-inline);

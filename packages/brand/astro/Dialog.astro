@@ -32,5 +32,40 @@ const { id, titleId, class: className } = Astro.props;
       }
       pointerDownOnBackdrop = false;
     });
+
+    const scrollEl = dialog.querySelector<HTMLElement>('[data-site-dialog-scroll]');
+    if (scrollEl) {
+      let frame = 0;
+      const syncScrollState = () => {
+        if (!dialog.open) return;
+        const overflow = scrollEl.scrollHeight - scrollEl.clientHeight;
+        dialog.dataset.scrollTop = String(overflow > 1 && scrollEl.scrollTop > 1);
+        dialog.dataset.scrollBottom = String(
+          overflow > 1 && overflow - scrollEl.scrollTop > 1
+        );
+      };
+      const scheduleSync = () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(syncScrollState);
+      };
+      scrollEl.addEventListener('scroll', syncScrollState, { passive: true });
+      window.addEventListener('resize', scheduleSync, { passive: true });
+      dialog.addEventListener('site-dialog:sync-scroll', scheduleSync);
+      const resizeObserver = new ResizeObserver(scheduleSync);
+      resizeObserver.observe(scrollEl);
+      for (const child of scrollEl.children) {
+        resizeObserver.observe(child);
+      }
+      const mutationObserver = new MutationObserver(scheduleSync);
+      mutationObserver.observe(dialog, {
+        attributes: true,
+        attributeFilter: ['open'],
+      });
+      mutationObserver.observe(scrollEl, {
+        attributes: true,
+        subtree: true,
+        attributeFilter: ['hidden'],
+      });
+    }
   }
 </script>

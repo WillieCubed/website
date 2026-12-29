@@ -105,7 +105,7 @@ export const typeScale = [
   {
     name: 'body-small',
     size: 14,
-    lineHeight: 16,
+    lineHeight: 20,
     weight: 400,
     letterSpacing: '0.04em',
     use: 'A short supporting note; use body medium for longer text.',

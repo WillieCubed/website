@@ -403,7 +403,7 @@
   --wc-text-body-medium--letter-spacing: 0em;
   --wc-text-body-medium--font-family: var(--wc-font-display);
   --wc-text-body-small: 14px;
-  --wc-text-body-small--line-height: 16px;
+  --wc-text-body-small--line-height: 20px;
   --wc-text-body-small--font-weight: 400;
   --wc-text-body-small--letter-spacing: 0.04em;
   --wc-text-body-small--font-family: var(--wc-font-display);

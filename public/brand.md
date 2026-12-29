@@ -120,7 +120,7 @@ Atkinson Hyperlegible Next for everything; Atkinson Hyperlegible Mono for code a
 | `title-small` | 14/20px | 500 | 0.01em | A compact row or supporting title. |
 | `body-large` | 18/28px | 400 | 0em | An introduction or optional subtitle below a title. |
 | `body-medium` | 16/24px | 400 | 0em | The default for paragraphs and sustained reading. |
-| `body-small` | 14/16px | 400 | 0.04em | A short supporting note; use body medium for longer text. |
+| `body-small` | 14/20px | 400 | 0.04em | A short supporting note; use body medium for longer text. |
 | `label-large` | 14/20px | 600 | 0.01em | Buttons, prominent links, and navigation. |
 | `label-medium` | 12/16px | 600 | 0.05em | Categories and compact interface labels. |
 | `label-small` | 11/16px | 600 | 0.025em | Tiny metadata with enough contrast and space. |

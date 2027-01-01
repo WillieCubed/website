@@ -1,7 +1,12 @@
 import Image from 'next/image';
 import type { ReactNode } from 'react';
 
-import { Field, ListRow } from '@/components/brand/ExampleParts';
+import {
+  Field,
+  ListRow,
+  type SceneName,
+  ScenePicture,
+} from '@/components/brand/ExampleParts';
 import {
   GridResize,
   PanesResize,
@@ -181,6 +186,15 @@ const TRIPS = [
   { icon: 'train', name: 'Red Line', date: 'Jan 2', long: 'January 2, 2027' },
 ] as const;
 
+const ALBUM: readonly SceneName[] = [
+  'strip-night',
+  'red-rock-day',
+  'downtown-night',
+  'strip-day',
+  'red-rock-night',
+  'downtown-day',
+];
+
 interface EditorProps {
   stacked?: boolean;
 }
@@ -302,6 +316,161 @@ export function WrappingExamples() {
         </Verdict>
       </VerdictPair>
     </>
+  );
+}
+
+const RULES: readonly (Named & { note: string })[] = [
+  { icon: 'calendar', name: 'Friday review', note: 'Every week' },
+  { icon: 'mail', name: 'Reply to friends', note: 'Every morning' },
+  { icon: 'music', name: 'Practice piano', note: 'Twice a week' },
+];
+
+const COSTS = [
+  { name: 'Hosting', month: '$48.00', year: '$312.40' },
+  { name: 'Design tools', month: '$15.00', year: '$180.00' },
+  { name: 'Domains', month: '$14.20', year: '$96.80' },
+] as const;
+
+interface SeparationProps {
+  divided?: boolean;
+}
+
+/** Items that open, with the second one selected. */
+function FilledList({ divided = false }: SeparationProps) {
+  return (
+    <Drawing>
+      <div className="brand-filled-list" data-divided={divided || undefined}>
+        {RULES.map(({ icon, name, note }, index) => (
+          <span
+            key={name}
+            className="brand-filled-item"
+            data-selected={index === 1 || undefined}
+          >
+            <Icon name={icon} size={20} />
+            <span>
+              <strong>{name}</strong>
+              {note}
+            </span>
+            {index === 1 && <Icon name="check" size={20} />}
+          </span>
+        ))}
+      </div>
+    </Drawing>
+  );
+}
+
+/** Costs by month and by year. */
+function SpacedTable({ divided = false }: SeparationProps) {
+  return (
+    <Drawing>
+      <table className="brand-spaced-table" data-divided={divided || undefined}>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Month</th>
+            <th>Year</th>
+          </tr>
+        </thead>
+        <tbody>
+          {COSTS.map(({ name, month, year }) => (
+            <tr key={name}>
+              <td>{name}</td>
+              <td>{month}</td>
+              <td>{year}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Drawing>
+  );
+}
+
+/** What separates the items of a list, and the rows of a table. */
+export function RowSeparation() {
+  return (
+    <>
+      <VerdictPair>
+        <Verdict
+          kind="do"
+          text="Give each list item its own fill, with a small gap between them. Round all four corners of the selected one."
+        >
+          <FilledList />
+        </Verdict>
+        <Verdict
+          kind="dont"
+          text="Don’t draw dividers between list items. Repeated lines add clutter without adding meaning."
+        >
+          <FilledList divided />
+        </Verdict>
+      </VerdictPair>
+      <VerdictPair>
+        <Verdict
+          kind="do"
+          text="Separate table rows with spacing, and keep them on one surface."
+        >
+          <SpacedTable />
+        </Verdict>
+        <Verdict
+          kind="dont"
+          text="Don’t draw a line under every table row. Aligned columns already guide the eye."
+        >
+          <SpacedTable divided />
+        </Verdict>
+      </VerdictPair>
+    </>
+  );
+}
+
+interface AlbumProps {
+  children: ReactNode;
+}
+
+/** An album with something over its lower edge. */
+function Album({ children }: AlbumProps) {
+  return (
+    <Drawing>
+      <div className="brand-album">
+        <span className="brand-album-pictures">
+          {ALBUM.map((name) => (
+            <ScenePicture key={name} name={name} />
+          ))}
+        </span>
+        {children}
+      </div>
+    </Drawing>
+  );
+}
+
+/** A change that can be undone, and a question that wasn’t needed. */
+export function UndoExamples() {
+  return (
+    <VerdictPair>
+      <Verdict
+        kind="do"
+        text="Make the change, say what happened, and offer Undo."
+      >
+        <Album>
+          <span className="brand-raised brand-undo">
+            Photo deleted
+            <span>Undo</span>
+          </span>
+        </Album>
+      </Verdict>
+      <Verdict
+        kind="dont"
+        text="Don’t ask for confirmation when a change can be undone."
+      >
+        <Album>
+          <span className="brand-raised brand-undo-question">
+            <strong>Delete this photo?</strong>
+            <span>
+              <span>Cancel</span>
+              <span>Delete</span>
+            </span>
+          </span>
+        </Album>
+      </Verdict>
+    </VerdictPair>
   );
 }
 

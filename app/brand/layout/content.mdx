@@ -9,6 +9,8 @@ import {
   PlacementExamples,
   RowAnatomy,
   RowExample,
+  RowSeparation,
+  UndoExamples,
   WrappingExamples,
 } from '@/components/brand/LayoutSection';
 
@@ -52,11 +54,23 @@ Paragraphs, headings, and error messages can wrap. Controls shouldn’t, because
 
 <WrappingExamples />
 
+## Lists and tables
+
+Items in a list each open or do something, so each one has its own fill. A table is read as one piece, so its rows share a card and only spacing separates them. Neither needs dividers.
+
+<RowSeparation />
+
 ## Control placement
 
 Controls should sit in or next to what they change. People can then tell what a control does before pressing it, and see its result without looking away.
 
 <PlacementExamples />
+
+## Undo and confirmation
+
+Changes should happen as soon as someone asks for them, with a way to undo them for at least 10 seconds. A question before every change slows people down, and they learn to press past it. Save questions for changes that can’t be undone, like sending, paying, or deleting forever.
+
+<UndoExamples />
 
 ## Floating elements
 

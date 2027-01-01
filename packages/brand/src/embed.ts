@@ -69,7 +69,6 @@ body {
 .wc-card {
   background: var(--wc-card-container-color);
   color: var(--wc-card-text-color);
-  border: 1px solid var(--wc-card-border-color);
   border-radius: var(--wc-card-container-shape);
   padding: var(--wc-card-padding);
   box-shadow: var(--wc-card-container-shadow);

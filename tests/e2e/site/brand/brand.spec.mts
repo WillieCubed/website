@@ -116,7 +116,7 @@ test('brand downloads, navigation, and disclosures work', async ({ page }) => {
   // windows. The top bar's menu moves between pages at every width.
   const wide = (page.viewportSize()?.width ?? 0) >= 1200;
   const sections = page.getByRole('navigation', { name: 'On this page' });
-  await expect(sections.getByRole('link')).toHaveCount(wide ? 2 : 0);
+  await expect(sections.getByRole('link')).toHaveCount(wide ? 3 : 0);
   await page
     .getByRole('button', { name: 'Open menu for Brand', exact: true })
     .click();
@@ -736,9 +736,9 @@ test('the token graph follows a component token down to its value', async ({
 
   await page.setViewportSize({ width: 390, height: 900 });
   await choose(graph, 'Component', 'Card');
-  // The card, then under each of three component tokens: a role, two scheme
+  // The card, then under each of two component tokens: a role, two scheme
   // tokens, and two palette tokens, which hold the colors.
-  await expect(graph.locator('.react-flow__node')).toHaveCount(19);
+  await expect(graph.locator('.react-flow__node')).toHaveCount(13);
   // A value copies on press, like a token name.
   await expect(
     graph.getByRole('button', { name: 'Copy #fbfcf9' }).first()

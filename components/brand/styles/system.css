@@ -385,27 +385,31 @@
 }
 .brand-table table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: var(--text-body-small);
   font-variant-numeric: tabular-nums;
   text-align: left;
 }
 .brand-table :is(th, td) {
   padding: var(--spacing-md) var(--spacing-lg) var(--spacing-md) 0;
-  border-bottom: 1px solid var(--color-outline-variant);
   vertical-align: baseline;
 }
 .brand-table :is(th, td):last-child {
   padding-right: 0;
 }
-.brand-table tbody tr:last-child :is(th, td) {
-  border-bottom: 0;
+/* The hovered row's fill reaches past the text on both sides, so the text
+   stays lined up with the table's title. */
+.brand-table tbody tr {
+  border-radius: var(--radius-lg);
 }
 .brand-table tbody tr:hover {
   background: var(--color-surface-container-high);
+  box-shadow:
+    calc(-1 * var(--spacing-md)) 0 0 var(--color-surface-container-high),
+    var(--spacing-md) 0 0 var(--color-surface-container-high);
 }
 .brand-table thead th {
-  border-bottom-color: var(--color-outline);
   color: var(--color-muted);
   font-size: var(--text-label-large);
   font-weight: 600;
@@ -870,7 +874,6 @@ span.brand-flow-box:has(.brand-copy-value:only-of-type) {
   align-items: center;
   justify-content: space-between;
   gap: var(--spacing-md);
-  border-bottom: 1px solid var(--color-outline-variant);
 }
 .brand-surface-detail dt {
   color: var(--color-muted);
@@ -1337,13 +1340,11 @@ button.brand-flow-box:focus-visible {
   display: grid;
   max-width: 52rem;
   margin: 0;
-  border-top: 1px solid var(--color-outline-variant);
 }
 .brand-rules > div {
   display: grid;
   gap: var(--spacing-xs);
-  padding-block: var(--spacing-lg);
-  border-bottom: 1px solid var(--color-outline-variant);
+  padding-block: var(--spacing-md);
 }
 .brand-rules dt {
   color: var(--color-ink);
@@ -1356,15 +1357,11 @@ button.brand-flow-box:focus-visible {
   font-size: var(--text-body-medium);
   line-height: 1.5;
 }
-/* A summary on the card surface, like a table: no rule above or below. */
+/* A summary on the card surface, like a table. */
 .brand-rules[data-surface='card'] {
   padding: var(--spacing-xs) var(--spacing-xl);
-  border-top: 0;
   border-radius: var(--radius-2xl);
   background: var(--color-card);
-}
-.brand-rules[data-surface='card'] > div:last-child {
-  border-bottom: 0;
 }
 @media (min-width: 700px) {
   .brand-rules > div {
@@ -1884,4 +1881,15 @@ button.brand-flow-box:focus-visible {
 }
 .brand-flow-on .brand-flow-kind {
   color: inherit;
+}
+
+.brand-character-group {
+  margin-top: var(--spacing-xl);
+}
+.brand-character-group > h3 {
+  margin: 0 0 var(--spacing-sm);
+  color: var(--color-ink);
+  font-size: var(--text-title-large);
+  line-height: var(--text-title-large--line-height);
+  font-weight: var(--text-title-large--font-weight);
 }

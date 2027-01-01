@@ -1,6 +1,6 @@
 {
   "name": "@williecubed/brand",
-  "version": "0.5.2",
+  "version": "0.6.0",
   "description": "WillieCubed brand tokens, shared site control styles, marks, and identity components published from willie.page.",
   "license": "MIT",
   "type": "module",

@@ -1,6 +1,8 @@
 import { Rules } from '@/components/brand/Chapter';
 import DataTable from '@/components/brand/DataTable';
+import { Verdict, VerdictPair } from '@/components/brand/Verdict';
 import { sceneVars } from '@/components/brand/scene';
+import Icon from '@/components/icons/Icon';
 
 import { system } from '@/lib/brand/system';
 
@@ -18,8 +20,8 @@ const RULES = [
     text: 'A small corner on a card looks sharp, and a large corner on a tag looks swollen. Pick the step that matches how big the element is.',
   },
   {
-    title: 'Pressable controls are fully round',
-    text: 'Buttons, chips, and toggles use the full radius. Fields that take typed text use 8px, so a place to type never looks like a thing to press.',
+    title: 'Pressable labels are fully round',
+    text: 'Buttons, chips, and toggles use the full radius. Badges and tags can’t be pressed, so they use 4px. Fields that take typed text use 8px, so a place to type never looks like a thing to press.',
   },
   {
     title: 'Inner corners are tighter',
@@ -57,6 +59,65 @@ export function ShapeScale() {
 
 export function ShapeRules() {
   return <Rules items={RULES} />;
+}
+
+interface OrderProps {
+  /** Draws the status with the shape of a control. */
+  round?: boolean;
+}
+
+/** An order with its status, which informs, and its filters, which press. */
+function Order({ round = false }: OrderProps) {
+  return (
+    <div
+      className="brand-preview brand-layout-stage"
+      style={sceneVars('light')}
+      aria-hidden="true"
+    >
+      <span className="brand-order">
+        <span className="brand-order-chips">
+          <span data-selected>
+            <Icon name="check" size={16} />
+            Open
+          </span>
+          <span>Sent</span>
+          <span>Paid</span>
+        </span>
+        <span className="brand-order-row">
+          <strong>Print order</strong>
+          <span className="brand-order-badge" data-round={round || undefined}>
+            Paid
+          </span>
+        </span>
+        <span className="brand-order-row">
+          <strong>Sticker sheet</strong>
+          <span className="brand-order-badge" data-round={round || undefined}>
+            Sent
+          </span>
+        </span>
+      </span>
+    </div>
+  );
+}
+
+/** How corners tell a control from a label. */
+export function ShapeMeaning() {
+  return (
+    <VerdictPair>
+      <Verdict
+        kind="do"
+        text="Give labels that only inform 4px corners, and keep full rounding for what can be pressed."
+      >
+        <Order />
+      </Verdict>
+      <Verdict
+        kind="dont"
+        text="Don’t give statuses the shape of a control. People will try to press them."
+      >
+        <Order round />
+      </Verdict>
+    </VerdictPair>
+  );
 }
 
 /** One card that uses every step, each element labelled with its radius. */

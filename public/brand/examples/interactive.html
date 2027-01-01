@@ -624,11 +624,16 @@
         --wc-chip-container-shape: var(--wc-radius-full);
         --wc-card-container-color: var(--wc-surface-container-lowest);
         --wc-card-text-color: var(--wc-on-surface);
-        --wc-card-border-color: var(--wc-outline-variant);
         --wc-card-container-shape: var(--wc-radius-2xl);
         --wc-card-padding: var(--wc-space-panel);
         --wc-card-container-shadow: var(--wc-shadow-none);
         --wc-card-container-hovered-shadow: var(--wc-shadow-1);
+        --wc-object-container-color: var(--wc-surface-bright);
+        --wc-object-text-color: var(--wc-on-surface);
+        --wc-object-border-color: var(--wc-outline-bright);
+        --wc-object-container-shape: var(--wc-radius-xl);
+        --wc-object-container-shadow: var(--wc-shadow-1);
+        --wc-object-container-hovered-shadow: var(--wc-shadow-2);
         --wc-cover-container-shape: var(--wc-radius-xl);
         --wc-cover-container-shadow: var(--wc-shadow-1);
         --wc-dialog-container-color: var(--wc-surface-bright);
@@ -639,12 +644,26 @@
         --wc-panel-container-color: var(--wc-surface-container);
         --wc-panel-text-color: var(--wc-on-surface);
         --wc-panel-padding: var(--wc-space-panel);
+        --wc-list-item-resting-container-color: var(
+          --wc-surface-container-lowest
+        );
+        --wc-list-item-resting-text-color: var(--wc-on-surface);
+        --wc-list-item-resting-outer-corners-shape: var(--wc-radius-2xl);
+        --wc-list-item-resting-inner-corners-shape: var(--wc-radius-sm);
+        --wc-list-state-duration: var(--wc-motion-duration-effects);
+        --wc-list-state-easing: var(--wc-motion-easing-effects);
+        --wc-list-item-hovered-container-color: var(
+          --wc-surface-container-high
+        );
+        --wc-list-item-selected-container-color: var(--wc-primary-container);
+        --wc-list-item-selected-text-color: var(--wc-on-primary-container);
+        --wc-list-item-selected-all-corners-shape: var(--wc-radius-2xl);
         --wc-table-container-color: var(--wc-surface-container-lowest);
         --wc-table-text-color: var(--wc-on-surface);
         --wc-table-header-text-color: var(--wc-on-surface-variant);
-        --wc-table-row-divider-color: var(--wc-outline-variant);
         --wc-table-container-shape: var(--wc-radius-2xl);
         --wc-table-row-hovered-row-fill-color: var(--wc-surface-container-high);
+        --wc-table-row-hovered-row-fill-shape: var(--wc-radius-lg);
         --wc-code-container-color: var(--wc-surface-container);
         --wc-code-text-color: var(--wc-on-surface);
         --wc-code-container-shape: var(--wc-radius-lg);
@@ -655,13 +674,16 @@
         --wc-top-bar-text-color: var(--wc-on-surface);
         --wc-badge-success-container-color: var(--wc-success-container);
         --wc-badge-success-label-color: var(--wc-on-success-container);
-        --wc-badge-container-shape: var(--wc-radius-full);
+        --wc-badge-container-shape: var(--wc-radius-sm);
         --wc-badge-warning-container-color: var(--wc-warning-container);
         --wc-badge-warning-label-color: var(--wc-on-warning-container);
         --wc-badge-info-container-color: var(--wc-info-container);
         --wc-badge-info-label-color: var(--wc-on-info-container);
         --wc-badge-error-container-color: var(--wc-error-container);
         --wc-badge-error-label-color: var(--wc-on-error-container);
+        --wc-tag-container-color: var(--wc-secondary-container);
+        --wc-tag-label-color: var(--wc-on-secondary-container);
+        --wc-tag-container-shape: var(--wc-radius-sm);
         --wc-notice-success-container-color: var(--wc-success-container);
         --wc-notice-success-label-color: var(--wc-on-success-container);
         --wc-notice-container-shape: var(--wc-radius-xl);
@@ -974,7 +996,6 @@
       }
       .card {
         padding: var(--wc-space-panel);
-        border: 1px solid var(--wc-outline-variant);
         border-radius: var(--wc-radius-2xl);
         background: var(--wc-surface-container-lowest);
       }
@@ -998,7 +1019,7 @@
         align-items: center;
         gap: var(--wc-space-related);
         padding: var(--wc-space-related) var(--wc-space-sm);
-        border-radius: 9999px;
+        border-radius: var(--wc-radius-sm);
         font-size: var(--wc-text-label-small);
         line-height: var(--wc-text-label-small--line-height);
         font-weight: 600;
@@ -1031,12 +1052,12 @@
       }
       table {
         width: 100%;
-        border-collapse: collapse;
+        border-collapse: separate;
+        border-spacing: 0;
         font-variant-numeric: tabular-nums;
       }
       th {
         padding: var(--wc-space-sm) var(--wc-space-md);
-        border-bottom: 1px solid var(--wc-outline-variant);
         color: var(--wc-on-surface-variant);
         font-size: var(--wc-text-label-medium);
         font-weight: 600;
@@ -1045,10 +1066,15 @@
       }
       td {
         padding: var(--wc-space-md);
-        border-bottom: 1px solid var(--wc-outline-variant);
       }
-      tbody tr:hover {
+      tbody tr:hover td {
         background: var(--wc-surface-container-high);
+      }
+      td:first-child {
+        border-radius: var(--wc-radius-lg) 0 0 var(--wc-radius-lg);
+      }
+      td:last-child {
+        border-radius: 0 var(--wc-radius-lg) var(--wc-radius-lg) 0;
       }
       .num {
         text-align: right;

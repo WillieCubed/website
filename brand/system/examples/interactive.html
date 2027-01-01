@@ -289,7 +289,6 @@
       }
       .card {
         padding: var(--wc-space-panel);
-        border: 1px solid var(--wc-outline-variant);
         border-radius: var(--wc-radius-2xl);
         background: var(--wc-surface-container-lowest);
       }
@@ -313,7 +312,7 @@
         align-items: center;
         gap: var(--wc-space-related);
         padding: var(--wc-space-related) var(--wc-space-sm);
-        border-radius: 9999px;
+        border-radius: var(--wc-radius-sm);
         font-size: var(--wc-text-label-small);
         line-height: var(--wc-text-label-small--line-height);
         font-weight: 600;
@@ -346,12 +345,12 @@
       }
       table {
         width: 100%;
-        border-collapse: collapse;
+        border-collapse: separate;
+        border-spacing: 0;
         font-variant-numeric: tabular-nums;
       }
       th {
         padding: var(--wc-space-sm) var(--wc-space-md);
-        border-bottom: 1px solid var(--wc-outline-variant);
         color: var(--wc-on-surface-variant);
         font-size: var(--wc-text-label-medium);
         font-weight: 600;
@@ -360,10 +359,15 @@
       }
       td {
         padding: var(--wc-space-md);
-        border-bottom: 1px solid var(--wc-outline-variant);
       }
-      tbody tr:hover {
+      tbody tr:hover td {
         background: var(--wc-surface-container-high);
+      }
+      td:first-child {
+        border-radius: var(--wc-radius-lg) 0 0 var(--wc-radius-lg);
+      }
+      td:last-child {
+        border-radius: 0 var(--wc-radius-lg) var(--wc-radius-lg) 0;
       }
       .num {
         text-align: right;

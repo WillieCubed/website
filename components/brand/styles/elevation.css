@@ -116,14 +116,68 @@
   color: var(--scene-on-error-container);
 }
 .brand-float-card {
+  display: grid;
+  gap: var(--spacing-2xs);
   width: min(100%, 17rem);
-  padding-block: var(--spacing-sm);
   border-radius: var(--radius-2xl);
-  border: 1px solid var(--scene-outline-variant);
-  background: var(--scene-surface-container-lowest);
 }
 .brand-float-card > * {
-  padding-inline: var(--spacing-lg);
+  padding: var(--spacing-xs) var(--spacing-lg);
+  border-radius: var(--radius-sm);
+  background: var(--scene-surface-container-lowest);
+}
+.brand-float-card > :first-child {
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+.brand-float-card > :last-child {
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}
+/* Postcards overlap and tilt like a handful of real ones. */
+.brand-postcards {
+  display: flex;
+  justify-content: center;
+}
+.brand-postcards > span {
+  display: grid;
+  gap: var(--spacing-xs);
+  width: 7rem;
+  padding: var(--spacing-sm);
+  border: 1px solid var(--scene-outline-bright);
+  border-radius: var(--radius-xl);
+  background: var(--scene-surface-bright);
+  color: var(--scene-on-surface);
+  font-size: var(--text-label-medium);
+  font-weight: 600;
+  text-align: center;
+}
+.brand-postcards .brand-picture {
+  aspect-ratio: 1;
+  border-radius: var(--radius-sm);
+}
+.brand-postcards:not([data-flat]) > span + span {
+  margin-inline-start: calc(-1 * var(--spacing-xl));
+}
+.brand-postcards:not([data-flat]) > :nth-child(1) {
+  rotate: -6deg;
+}
+.brand-postcards:not([data-flat]) > :nth-child(2) {
+  z-index: 1;
+  rotate: 2deg;
+  translate: 0 calc(-1 * var(--spacing-sm));
+}
+.brand-postcards:not([data-flat]) > :nth-child(3) {
+  rotate: 7deg;
+}
+.brand-postcards[data-flat] {
+  gap: var(--spacing-sm);
+}
+.brand-postcards[data-flat] > span {
+  flex: 0 1 6rem;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--scene-surface-container-high);
 }
 .brand-cover {
   display: grid;

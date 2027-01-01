@@ -401,7 +401,7 @@
       "tertiary": {
         "$type": "color",
         "$value": "{color.palette.clay-46}",
-        "$description": "A warm counterpoint, used sparingly for emphasis."
+        "$description": "A warm accent. Save it for warnings, pictures, and charts."
       },
       "on-tertiary": {
         "$type": "color",
@@ -411,7 +411,7 @@
       "tertiary-container": {
         "$type": "color",
         "$value": "{color.palette.clay-90}",
-        "$description": "Warm callouts."
+        "$description": "Warning callouts."
       },
       "on-tertiary-container": {
         "$type": "color",
@@ -476,7 +476,7 @@
       "outline-variant": {
         "$type": "color",
         "$value": "{color.palette.paper-89}",
-        "$description": "Dividers, and borders on cards and tables."
+        "$description": "Dividers between unrelated sections, and quiet borders."
       },
       "outline-bright": {
         "$type": "color",
@@ -653,7 +653,7 @@
       "tertiary": {
         "$type": "color",
         "$value": "{color.palette.clay-80}",
-        "$description": "A warm counterpoint, used sparingly for emphasis."
+        "$description": "A warm accent. Save it for warnings, pictures, and charts."
       },
       "on-tertiary": {
         "$type": "color",
@@ -663,7 +663,7 @@
       "tertiary-container": {
         "$type": "color",
         "$value": "{color.palette.clay-31}",
-        "$description": "Warm callouts."
+        "$description": "Warning callouts."
       },
       "on-tertiary-container": {
         "$type": "color",
@@ -728,7 +728,7 @@
       "outline-variant": {
         "$type": "color",
         "$value": "{color.palette.stone-30}",
-        "$description": "Dividers, and borders on cards and tables."
+        "$description": "Dividers between unrelated sections, and quiet borders."
       },
       "outline-bright": {
         "$type": "color",
@@ -1234,7 +1234,7 @@
         "value": 4,
         "unit": "px"
       },
-      "$description": "Links, small tags."
+      "$description": "Links, tags, badges, and corners between list items."
     },
     "lg": {
       "$type": "dimension",
@@ -1546,7 +1546,7 @@
         "value": 160,
         "unit": "ms"
       },
-      "$description": "Hover, press, and focus feedback."
+      "$description": "Hover, press, and focus feedback, and anything opened from the keyboard."
     },
     "shape": {
       "$type": "duration",

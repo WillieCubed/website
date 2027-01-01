@@ -103,7 +103,7 @@
           "label": "Warm callout",
           "light": "#f3dfd4",
           "dark": "#72372f",
-          "use": "Warm callouts."
+          "use": "Warning callouts."
         }
       ]
     },
@@ -158,7 +158,7 @@
       "label": "Outline variant",
       "light": "#dfe3da",
       "dark": "#3f4945",
-      "use": "Dividers, and borders on cards and tables."
+      "use": "Dividers between unrelated sections, and quiet borders."
     },
     {
       "name": "outline-bright",
@@ -1680,55 +1680,6 @@
           }
         ]
       },
-      "scheme.outline-variant.light": {
-        "label": "Light",
-        "name": "--color-outline-variant-light",
-        "links": [
-          {
-            "to": "palette.paper-89"
-          }
-        ]
-      },
-      "palette.stone-30": {
-        "label": "Palette",
-        "name": "--color-stone-30",
-        "links": [
-          {
-            "value": "#3f4945",
-            "swatch": "#3f4945"
-          }
-        ]
-      },
-      "scheme.outline-variant.dark": {
-        "label": "Dark",
-        "name": "--color-outline-variant-dark",
-        "links": [
-          {
-            "to": "palette.stone-30"
-          }
-        ]
-      },
-      "color.outline-variant": {
-        "label": "Role",
-        "name": "--color-outline-variant",
-        "links": [
-          {
-            "to": "scheme.outline-variant.light"
-          },
-          {
-            "to": "scheme.outline-variant.dark"
-          }
-        ]
-      },
-      "component.card-border-color": {
-        "label": "Border",
-        "name": "--card-border-color",
-        "links": [
-          {
-            "to": "color.outline-variant"
-          }
-        ]
-      },
       "radius.2xl": {
         "label": "Radius",
         "name": "--radius-2xl",
@@ -1834,6 +1785,60 @@
         "links": [
           {
             "to": "shadow.1"
+          }
+        ]
+      },
+      "component.object-container-color": {
+        "label": "Container",
+        "name": "--object-container-color",
+        "links": [
+          {
+            "to": "color.surface-bright"
+          }
+        ]
+      },
+      "component.object-text-color": {
+        "label": "Text",
+        "name": "--object-text-color",
+        "links": [
+          {
+            "to": "color.on-surface"
+          }
+        ]
+      },
+      "component.object-border-color": {
+        "label": "Border",
+        "name": "--object-border-color",
+        "links": [
+          {
+            "to": "color.outline-bright"
+          }
+        ]
+      },
+      "component.object-container-shape": {
+        "label": "Container",
+        "name": "--object-container-shape",
+        "links": [
+          {
+            "to": "radius.xl"
+          }
+        ]
+      },
+      "component.object-container-shadow": {
+        "label": "Container",
+        "name": "--object-container-shadow",
+        "links": [
+          {
+            "to": "shadow.1"
+          }
+        ]
+      },
+      "component.object-container-hovered-shadow": {
+        "label": "Container, hovered",
+        "name": "--object-container-hovered-shadow",
+        "links": [
+          {
+            "to": "shadow.2"
           }
         ]
       },
@@ -2079,111 +2084,21 @@
           }
         ]
       },
-      "component.table-container-color": {
+      "component.list-item-resting-container-color": {
         "label": "Container",
-        "name": "--table-container-color",
+        "name": "--list-item-resting-container-color",
         "links": [
           {
             "to": "color.surface-container-lowest"
           }
         ]
       },
-      "component.table-text-color": {
+      "component.list-item-resting-text-color": {
         "label": "Text",
-        "name": "--table-text-color",
+        "name": "--list-item-resting-text-color",
         "links": [
           {
             "to": "color.on-surface"
-          }
-        ]
-      },
-      "component.table-header-text-color": {
-        "label": "Header text",
-        "name": "--table-header-text-color",
-        "links": [
-          {
-            "to": "color.on-surface-variant"
-          }
-        ]
-      },
-      "component.table-row-divider-color": {
-        "label": "Row divider",
-        "name": "--table-row-divider-color",
-        "links": [
-          {
-            "to": "color.outline-variant"
-          }
-        ]
-      },
-      "component.table-header-type": {
-        "label": "Header",
-        "name": "--table-header-type",
-        "links": [
-          {
-            "to": "type.label-medium"
-          }
-        ]
-      },
-      "component.table-container-shape": {
-        "label": "Container",
-        "name": "--table-container-shape",
-        "links": [
-          {
-            "to": "radius.2xl"
-          }
-        ]
-      },
-      "component.table-row-hovered-row-fill-color": {
-        "label": "Row fill",
-        "name": "--table-row-hovered-row-fill-color",
-        "links": [
-          {
-            "to": "color.surface-container-high"
-          }
-        ]
-      },
-      "component.code-container-color": {
-        "label": "Container",
-        "name": "--code-container-color",
-        "links": [
-          {
-            "to": "color.surface-container"
-          }
-        ]
-      },
-      "component.code-text-color": {
-        "label": "Text",
-        "name": "--code-text-color",
-        "links": [
-          {
-            "to": "color.on-surface"
-          }
-        ]
-      },
-      "component.code-container-shape": {
-        "label": "Container",
-        "name": "--code-container-shape",
-        "links": [
-          {
-            "to": "radius.lg"
-          }
-        ]
-      },
-      "component.tabs-active-label-color": {
-        "label": "Label",
-        "name": "--tabs-active-label-color",
-        "links": [
-          {
-            "to": "color.on-surface"
-          }
-        ]
-      },
-      "component.tabs-active-indicator-color": {
-        "label": "Indicator",
-        "name": "--tabs-active-indicator-color",
-        "links": [
-          {
-            "to": "color.primary"
           }
         ]
       },
@@ -2241,6 +2156,213 @@
           },
           {
             "to": "type.title-small.letter-spacing"
+          }
+        ]
+      },
+      "component.list-title-type": {
+        "label": "Title",
+        "name": "--list-title-type",
+        "links": [
+          {
+            "to": "type.title-small"
+          }
+        ]
+      },
+      "component.list-supporting-text-type": {
+        "label": "Supporting text",
+        "name": "--list-supporting-text-type",
+        "links": [
+          {
+            "to": "type.body-small"
+          }
+        ]
+      },
+      "component.list-item-resting-outer-corners-shape": {
+        "label": "Outer corners",
+        "name": "--list-item-resting-outer-corners-shape",
+        "links": [
+          {
+            "to": "radius.2xl"
+          }
+        ]
+      },
+      "radius.sm": {
+        "label": "Radius",
+        "name": "--radius-sm",
+        "links": [
+          {
+            "value": "4px"
+          }
+        ]
+      },
+      "component.list-item-resting-inner-corners-shape": {
+        "label": "Inner corners",
+        "name": "--list-item-resting-inner-corners-shape",
+        "links": [
+          {
+            "to": "radius.sm"
+          }
+        ]
+      },
+      "component.list-state-duration": {
+        "label": "State",
+        "name": "--list-state-duration",
+        "links": [
+          {
+            "to": "motion.duration-effects"
+          }
+        ]
+      },
+      "component.list-state-easing": {
+        "label": "State",
+        "name": "--list-state-easing",
+        "links": [
+          {
+            "to": "motion.ease-effects"
+          }
+        ]
+      },
+      "component.list-item-hovered-container-color": {
+        "label": "Container",
+        "name": "--list-item-hovered-container-color",
+        "links": [
+          {
+            "to": "color.surface-container-high"
+          }
+        ]
+      },
+      "component.list-item-selected-container-color": {
+        "label": "Container",
+        "name": "--list-item-selected-container-color",
+        "links": [
+          {
+            "to": "color.primary-container"
+          }
+        ]
+      },
+      "component.list-item-selected-text-color": {
+        "label": "Text",
+        "name": "--list-item-selected-text-color",
+        "links": [
+          {
+            "to": "color.on-primary-container"
+          }
+        ]
+      },
+      "component.list-item-selected-all-corners-shape": {
+        "label": "All corners",
+        "name": "--list-item-selected-all-corners-shape",
+        "links": [
+          {
+            "to": "radius.2xl"
+          }
+        ]
+      },
+      "component.table-container-color": {
+        "label": "Container",
+        "name": "--table-container-color",
+        "links": [
+          {
+            "to": "color.surface-container-lowest"
+          }
+        ]
+      },
+      "component.table-text-color": {
+        "label": "Text",
+        "name": "--table-text-color",
+        "links": [
+          {
+            "to": "color.on-surface"
+          }
+        ]
+      },
+      "component.table-header-text-color": {
+        "label": "Header text",
+        "name": "--table-header-text-color",
+        "links": [
+          {
+            "to": "color.on-surface-variant"
+          }
+        ]
+      },
+      "component.table-header-type": {
+        "label": "Header",
+        "name": "--table-header-type",
+        "links": [
+          {
+            "to": "type.label-medium"
+          }
+        ]
+      },
+      "component.table-container-shape": {
+        "label": "Container",
+        "name": "--table-container-shape",
+        "links": [
+          {
+            "to": "radius.2xl"
+          }
+        ]
+      },
+      "component.table-row-hovered-row-fill-color": {
+        "label": "Row fill",
+        "name": "--table-row-hovered-row-fill-color",
+        "links": [
+          {
+            "to": "color.surface-container-high"
+          }
+        ]
+      },
+      "component.table-row-hovered-row-fill-shape": {
+        "label": "Row fill",
+        "name": "--table-row-hovered-row-fill-shape",
+        "links": [
+          {
+            "to": "radius.lg"
+          }
+        ]
+      },
+      "component.code-container-color": {
+        "label": "Container",
+        "name": "--code-container-color",
+        "links": [
+          {
+            "to": "color.surface-container"
+          }
+        ]
+      },
+      "component.code-text-color": {
+        "label": "Text",
+        "name": "--code-text-color",
+        "links": [
+          {
+            "to": "color.on-surface"
+          }
+        ]
+      },
+      "component.code-container-shape": {
+        "label": "Container",
+        "name": "--code-container-shape",
+        "links": [
+          {
+            "to": "radius.lg"
+          }
+        ]
+      },
+      "component.tabs-active-label-color": {
+        "label": "Label",
+        "name": "--tabs-active-label-color",
+        "links": [
+          {
+            "to": "color.on-surface"
+          }
+        ]
+      },
+      "component.tabs-active-indicator-color": {
+        "label": "Indicator",
+        "name": "--tabs-active-indicator-color",
+        "links": [
+          {
+            "to": "color.primary"
           }
         ]
       },
@@ -2575,7 +2697,7 @@
         "name": "--badge-container-shape",
         "links": [
           {
-            "to": "radius.full"
+            "to": "radius.sm"
           }
         ]
       },
@@ -2913,6 +3035,42 @@
           }
         ]
       },
+      "component.tag-container-color": {
+        "label": "Container",
+        "name": "--tag-container-color",
+        "links": [
+          {
+            "to": "color.secondary-container"
+          }
+        ]
+      },
+      "component.tag-label-color": {
+        "label": "Label",
+        "name": "--tag-label-color",
+        "links": [
+          {
+            "to": "color.on-secondary-container"
+          }
+        ]
+      },
+      "component.tag-label-type": {
+        "label": "Label",
+        "name": "--tag-label-type",
+        "links": [
+          {
+            "to": "type.label-medium"
+          }
+        ]
+      },
+      "component.tag-container-shape": {
+        "label": "Container",
+        "name": "--tag-container-shape",
+        "links": [
+          {
+            "to": "radius.sm"
+          }
+        ]
+      },
       "component.notice-success-container-color": {
         "label": "Container",
         "name": "--notice-success-container-color",
@@ -3108,6 +3266,46 @@
         "links": [
           {
             "to": "color.primary"
+          }
+        ]
+      },
+      "scheme.outline-variant.light": {
+        "label": "Light",
+        "name": "--color-outline-variant-light",
+        "links": [
+          {
+            "to": "palette.paper-89"
+          }
+        ]
+      },
+      "palette.stone-30": {
+        "label": "Palette",
+        "name": "--color-stone-30",
+        "links": [
+          {
+            "value": "#3f4945",
+            "swatch": "#3f4945"
+          }
+        ]
+      },
+      "scheme.outline-variant.dark": {
+        "label": "Dark",
+        "name": "--color-outline-variant-dark",
+        "links": [
+          {
+            "to": "palette.stone-30"
+          }
+        ]
+      },
+      "color.outline-variant": {
+        "label": "Role",
+        "name": "--color-outline-variant",
+        "links": [
+          {
+            "to": "scheme.outline-variant.light"
+          },
+          {
+            "to": "scheme.outline-variant.dark"
           }
         ]
       },
@@ -3994,7 +4192,7 @@
       },
       {
         "group": "Selection",
-        "name": "Chip and tag",
+        "name": "Chip",
         "variants": [
           {
             "name": null,
@@ -4035,10 +4233,6 @@
                 "token": "component.card-text-color"
               },
               {
-                "kind": "color",
-                "token": "component.card-border-color"
-              },
-              {
                 "kind": "shape",
                 "token": "component.card-container-shape"
               },
@@ -4053,6 +4247,41 @@
               {
                 "kind": "shadow",
                 "token": "component.card-container-hovered-shadow"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Containment",
+        "name": "Object card",
+        "variants": [
+          {
+            "name": null,
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.object-container-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.object-text-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.object-border-color"
+              },
+              {
+                "kind": "shape",
+                "token": "component.object-container-shape"
+              },
+              {
+                "kind": "shadow",
+                "token": "component.object-container-shadow"
+              },
+              {
+                "kind": "shadow",
+                "token": "component.object-container-hovered-shadow"
               }
             ]
           }
@@ -4137,6 +4366,107 @@
       },
       {
         "group": "Containment",
+        "name": "List",
+        "variants": [
+          {
+            "name": "Item, resting",
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.list-item-resting-container-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.list-item-resting-text-color"
+              },
+              {
+                "kind": "type",
+                "token": "component.list-title-type"
+              },
+              {
+                "kind": "type",
+                "token": "component.list-supporting-text-type"
+              },
+              {
+                "kind": "shape",
+                "token": "component.list-item-resting-outer-corners-shape"
+              },
+              {
+                "kind": "shape",
+                "token": "component.list-item-resting-inner-corners-shape"
+              },
+              {
+                "kind": "motion",
+                "token": "component.list-state-duration"
+              },
+              {
+                "kind": "motion",
+                "token": "component.list-state-easing"
+              }
+            ]
+          },
+          {
+            "name": "Item, hovered",
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.list-item-hovered-container-color"
+              },
+              {
+                "kind": "type",
+                "token": "component.list-title-type"
+              },
+              {
+                "kind": "type",
+                "token": "component.list-supporting-text-type"
+              },
+              {
+                "kind": "motion",
+                "token": "component.list-state-duration"
+              },
+              {
+                "kind": "motion",
+                "token": "component.list-state-easing"
+              }
+            ]
+          },
+          {
+            "name": "Item, selected",
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.list-item-selected-container-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.list-item-selected-text-color"
+              },
+              {
+                "kind": "type",
+                "token": "component.list-title-type"
+              },
+              {
+                "kind": "type",
+                "token": "component.list-supporting-text-type"
+              },
+              {
+                "kind": "shape",
+                "token": "component.list-item-selected-all-corners-shape"
+              },
+              {
+                "kind": "motion",
+                "token": "component.list-state-duration"
+              },
+              {
+                "kind": "motion",
+                "token": "component.list-state-easing"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Containment",
         "name": "Table",
         "variants": [
           {
@@ -4153,10 +4483,6 @@
               {
                 "kind": "color",
                 "token": "component.table-header-text-color"
-              },
-              {
-                "kind": "color",
-                "token": "component.table-row-divider-color"
               },
               {
                 "kind": "type",
@@ -4188,12 +4514,12 @@
                 "token": "component.table-header-text-color"
               },
               {
-                "kind": "color",
-                "token": "component.table-row-divider-color"
-              },
-              {
                 "kind": "type",
                 "token": "component.table-header-type"
+              },
+              {
+                "kind": "shape",
+                "token": "component.table-row-hovered-row-fill-shape"
               },
               {
                 "kind": "shape",
@@ -4370,6 +4696,33 @@
               {
                 "kind": "shape",
                 "token": "component.badge-container-shape"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Communication",
+        "name": "Tag",
+        "variants": [
+          {
+            "name": null,
+            "parts": [
+              {
+                "kind": "color",
+                "token": "component.tag-container-color"
+              },
+              {
+                "kind": "color",
+                "token": "component.tag-label-color"
+              },
+              {
+                "kind": "type",
+                "token": "component.tag-label-type"
+              },
+              {
+                "kind": "shape",
+                "token": "component.tag-container-shape"
               }
             ]
           }
@@ -4787,7 +5140,7 @@
     {
       "name": "sm",
       "value": "4px",
-      "use": "Links, small tags."
+      "use": "Links, tags, badges, and corners between list items."
     },
     {
       "name": "lg",
@@ -4851,12 +5204,12 @@
       "text": "Shadows barely show on a dark page. Anything with a gap around it also takes surface-bright and a 1px outline-bright border, which stays visible in high contrast modes."
     },
     {
-      "title": "Cards rise only while in use",
-      "text": "A card at rest has no shadow. A card that can be pressed or dragged rises 2px and gains one while that happens. Touch screens skip the hover."
+      "title": "Most cards rise only while in use",
+      "text": "A card at rest is a fill with no border or shadow. A card that can be pressed or dragged rises 2px and gains a shadow while that happens. Touch screens skip the hover."
     },
     {
-      "title": "Pictures of objects can rest on a shadow",
-      "text": "Album covers, app icons, and screenshots can have a shadow at rest, and can tint its soft layer with their own color. Controls, menus, and dialogs stay neutral."
+      "title": "Objects can rest on a shadow",
+      "text": "Elements that stand for an object, such as postcards, album covers, tickets, or the steps of a diagram, can have a shadow at rest. They can overlap or tilt when they are shown as a collection. A picture can tint its soft layer with its own color. Controls, menus, and dialogs stay neutral."
     },
     {
       "title": "One thing is on top",
@@ -4893,6 +5246,49 @@
       "text": "From back to front: the page, attached bars, floating controls, menus, dialogs, then short messages."
     }
   ],
+  "character": {
+    "summary": "Products share the parts people learn once. Everything else should come from what the product is for, so no two look like copies.",
+    "shared": [
+      {
+        "title": "Color and type",
+        "text": "The color roles, both schemes, and the typefaces."
+      },
+      {
+        "title": "Controls",
+        "text": "Buttons, fields, menus, and dialogs look and work the same everywhere."
+      },
+      {
+        "title": "Navigation",
+        "text": "Breadcrumbs, Back, and keyboard shortcuts work the same way."
+      },
+      {
+        "title": "Access",
+        "text": "Contrast, target sizes, reduced motion, and keyboard use."
+      }
+    ],
+    "own": [
+      {
+        "title": "Layout",
+        "text": "Arrange the page around its main task, not around a layout another product uses."
+      },
+      {
+        "title": "A main object",
+        "text": "Give the page one thing to remember, such as a map, a chart, a cover, or a wall of photos."
+      },
+      {
+        "title": "Depth",
+        "text": "Collections of objects can overlap, tilt, or float. Records and numbers can stay flat."
+      },
+      {
+        "title": "Density and type",
+        "text": "Something read slowly gets space and large type. Something scanned gets compact rows and monospace for IDs and dates."
+      },
+      {
+        "title": "Play",
+        "text": "Choose a small surprise that only makes sense in this product, drawn from its real content."
+      }
+    ]
+  },
   "motion": {
     "easing": [
       {
@@ -4920,7 +5316,7 @@
       {
         "name": "effects",
         "value": "160ms",
-        "use": "Hover, press, and focus feedback."
+        "use": "Hover, press, and focus feedback, and anything opened from the keyboard."
       },
       {
         "name": "shape",
@@ -4958,13 +5354,13 @@
       {
         "label": "Design system",
         "href": "/brand.md",
-        "bytes": 20256,
+        "bytes": 23250,
         "purpose": "Every rule on one page."
       },
       {
         "label": "DESIGN.md",
         "href": "/brand/DESIGN.md",
-        "bytes": 26801,
+        "bytes": 29779,
         "purpose": "The same system in the DESIGN.md format."
       }
     ],
@@ -4972,13 +5368,13 @@
       {
         "label": "CSS custom properties",
         "href": "/brand/tokens/williecubed.css",
-        "bytes": 26699,
+        "bytes": 27815,
         "purpose": "Every token as a custom property, light and dark."
       },
       {
         "label": "Design tokens (DTCG JSON)",
         "href": "/brand/tokens/williecubed.tokens.json",
-        "bytes": 40718,
+        "bytes": 40841,
         "purpose": "The same tokens in the W3C format."
       }
     ]

@@ -90,7 +90,6 @@ const nextConfig: NextConfig = {
     '/api/music/**': ['./content/music/catalog.json'],
     '/api/studio/**': [
       './.studio/browser-runtime.js',
-      './.github/pull_request_template.md',
       './content/music/catalog.json',
     ],
   },

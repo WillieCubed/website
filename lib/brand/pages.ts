@@ -41,7 +41,11 @@ export const brandOverview: BrandPage = {
   label: 'Overview',
   title: OVERVIEW.label,
   description: OVERVIEW.description,
-  sections: [section('examples', 'Examples'), section('files', 'Files')],
+  sections: [
+    section('character', 'Character'),
+    section('examples', 'Examples'),
+    section('files', 'Files'),
+  ],
   markdownAlternate: '/brand.md',
 };
 

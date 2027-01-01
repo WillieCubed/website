@@ -150,7 +150,6 @@
   gap: var(--spacing-md);
   justify-items: start;
   padding: var(--spacing-xl);
-  border: 1px solid var(--card-border-color);
   border-radius: var(--card-container-shape);
   background: var(--card-container-color);
   color: var(--card-text-color);

@@ -1,6 +1,6 @@
 # WillieCubed design system
 
-Warm paper, deep green ink, one typeface family, flat surfaces with thin borders, and generous space. Calm by default, with small moments of play.
+Warm paper, deep green ink, one typeface family, filled surfaces, and generous space. Calm by default, with small moments of play.
 
 Version 1.0.0. Generated from brand/system/source.mjs; canonical copy at https://willie.page/brand.md. Tokens: [CSS](https://willie.page/brand/tokens/williecubed.css), [JSON](https://willie.page/brand/tokens/williecubed.tokens.json). Example pages: [reading](https://willie.page/brand/examples/reading.html), [interactive](https://willie.page/brand/examples/interactive.html). Logo rules: [guidelines](https://willie.page/brand/guidelines.md).
 
@@ -22,12 +22,15 @@ SHOULD:
 
 - Be fun without being obnoxious: one small surprise that rewards attention beats constant animation.
 - Let type and space carry hierarchy before color does.
-- Keep one accent per surface; most of a page is neutral.
-- Prefer a sentence of plain explanation over an icon whose meaning must be guessed.
+- Keep one accent per surface, and make it green. Save orange for a real warning; most of a page is neutral.
+- Leave an icon without a label only when it is widely known, such as search, close, share, or play. Anything else shows its label.
+- Do what someone asks at once and offer Undo in a short message for at least 10 seconds. Ask first only when a change can’t be undone, such as sending, paying, or deleting forever.
+- Give each product a character of its own. Share the parts that people learn once, and design the rest around what the product is for.
 - Show real content immediately and enhance it in place.
 - Put a control in or next to what it changes.
-- Show where new content comes from: grow a list item into its page, grow a menu or sheet out of its button, and slide between neighbors such as days or tabs. When a label or heading stays in place and only its words change, fade the words where they are. Going back runs the same change in reverse.
-- Scroll smoothly when a link points to another part of the same page.
+- Show where new content comes from: grow an item into its page from a first-level or visual list, slide a short way from a deep list or one used all day, grow a menu or sheet out of its button, and slide between neighbors such as days or tabs. When a label or heading stays in place and only its words change, fade the words where they are. Going back runs the same change in reverse.
+- Scroll smoothly when a link points to another part of the same page. When it is more than three screens away, jump to one screen from it and scroll the rest.
+- Open menus, dialogs, and search in 160ms when someone opens them from the keyboard.
 - Move other items aside when one arrives, leaves, or grows, and let a person reverse a change before it finishes.
 - Make motion playful where it costs no time: an entrance that leaves the content readable, a loop while something is happening, such as music playing, or a small bounce on a reward. Things people use all day should settle without a bounce.
 
@@ -35,7 +38,8 @@ Avoid:
 
 - Purple, blue, or rainbow gradients, and gradient text.
 - Inter, Roboto, or a system default font in place of Atkinson Hyperlegible.
-- Shadows on sections, on cards at rest, or on anything attached to an edge.
+- Shadows on sections, on ordinary cards at rest, or on anything attached to an edge.
+- Dividers between the rows of a list or a table.
 - Glassmorphism beyond a bar attached to an edge.
 - Emoji in headings or as bullets.
 - A centered hero with a large headline, a subtitle, and two buttons as the default opening.
@@ -57,9 +61,9 @@ Use roles, not the base palette. Each role has a light and a dark value; with CS
 | `on-secondary` | `#fbfcf9` | `#1e352e` | Text on secondary. |
 | `secondary-container` | `#d5e7df` | `#374e46` | Chips, tags, quiet selected states. |
 | `on-secondary-container` | `#263d35` | `#d0e8de` | Text on secondary-container. |
-| `tertiary` | `#a05a3c` | `#ffb4a8` | A warm counterpoint, used sparingly for emphasis. |
+| `tertiary` | `#a05a3c` | `#ffb4a8` | A warm accent. Save it for warnings, pictures, and charts. |
 | `on-tertiary` | `#fbfcf9` | `#53211a` | Text on tertiary. |
-| `tertiary-container` | `#f3dfd4` | `#72372f` | Warm callouts. |
+| `tertiary-container` | `#f3dfd4` | `#72372f` | Warning callouts. |
 | `on-tertiary-container` | `#3b1e12` | `#ffd9d2` | Text on tertiary-container. |
 | `surface` | `#f4f5ef` | `#111413` | The page background. |
 | `surface-dim` | `#e1e3dc` | `#111413` | A recessed page area. |
@@ -72,7 +76,7 @@ Use roles, not the base palette. Each role has a light and a dark value; with CS
 | `on-surface` | `#1c231e` | `#e1e3e0` | Body text and icons. |
 | `on-surface-variant` | `#5c665e` | `#bfc9c4` | Secondary text. Meets 4.5:1 on every surface container. |
 | `outline` | `#7f8981` | `#89938e` | Input borders and dividers that must be seen. |
-| `outline-variant` | `#dfe3da` | `#3f4945` | Dividers, and borders on cards and tables. |
+| `outline-variant` | `#dfe3da` | `#3f4945` | Dividers between unrelated sections, and quiet borders. |
 | `outline-bright` | `#dfe3da` | `#5c665e` | Borders on surface-bright, around anything that floats. |
 | `error` | `#b3261e` | `#ffb4ab` | Errors and destructive actions. |
 | `on-error` | `#fbfcf9` | `#690005` | Text on error. |
@@ -140,9 +144,9 @@ A 4px grid. Choose the relationship, then its size:
 | `control-inline` | 16px | Control padding along the inline axis. |
 | `panel` | 24px | Content inset within a panel or card. |
 
-Radius: 4px (links, small tags); 8px (inputs and menus); 12px (tiles and nested panels); 16px (cards, dialogs, figures); 9999px (buttons, chips, avatars, progress tracks).
+Radius: 4px (links, tags, badges, and corners between list items); 8px (inputs and menus); 12px (tiles and nested panels); 16px (cards, dialogs, figures); 9999px (buttons, chips, avatars, progress tracks).
 
-Motion: 160ms for hover, press, and focus feedback; 350ms for a control changing shape; 420ms for an element moving between places; 520ms for scheme change. Easing `cubic-bezier(0.2, 0.8, 0.2, 1)` for movement, `cubic-bezier(0.2, 0, 0, 1)` for state changes, `cubic-bezier(0.34, 1.56, 0.64, 1)` for small rewards.
+Motion: 160ms for hover, press, and focus feedback, and anything opened from the keyboard; 350ms for a control changing shape; 420ms for an element moving between places; 520ms for scheme change. Easing `cubic-bezier(0.2, 0.8, 0.2, 1)` for movement, `cubic-bezier(0.2, 0, 0, 1)` for state changes, `cubic-bezier(0.34, 1.56, 0.64, 1)` for small rewards.
 
 Breakpoints: medium 600px, expanded 840px, large 1200px.
 
@@ -150,7 +154,7 @@ Icons: Line icons on a 24px grid, 2px stroke (2.25px at 14px and below for optic
 
 ## Elevation
 
-Most surfaces are flat. Separate them with a surface-container step or a 1px outline-variant border. A shadow means an element sits above the page.
+Fill containers with a surface-container step, with no border. A shadow means an element sits above the page or stands for an object.
 
 | Shadow token | Light | Dark | Look |
 | --- | --- | --- | --- |
@@ -166,6 +170,8 @@ Shadow tokens are named by size. Each component points to one with its own token
 | `menu-container-shadow` | `shadow-2` |
 | `card-container-shadow` | `shadow-none` |
 | `card-container-hovered-shadow` | `shadow-1` |
+| `object-container-shadow` | `shadow-1` |
+| `object-container-hovered-shadow` | `shadow-2` |
 | `cover-container-shadow` | `shadow-1` |
 | `dialog-container-shadow` | `shadow-3` |
 | `tooltip-container-shadow` | `shadow-2` |
@@ -175,8 +181,8 @@ The dialog scrim is `#0b0f0e52` in both schemes.
 
 - **Each component names its shadow:** A component uses its own shadow token, which points to one of the shadow tokens. Changing one component leaves the others alone.
 - **Dark surfaces need more than a shadow:** Shadows barely show on a dark page. Anything with a gap around it also takes surface-bright and a 1px outline-bright border, which stays visible in high contrast modes.
-- **Cards rise only while in use:** A card at rest has no shadow. A card that can be pressed or dragged rises 2px and gains one while that happens. Touch screens skip the hover.
-- **Pictures of objects can rest on a shadow:** Album covers, app icons, and screenshots can have a shadow at rest, and can tint its soft layer with their own color. Controls, menus, and dialogs stay neutral.
+- **Most cards rise only while in use:** A card at rest is a fill with no border or shadow. A card that can be pressed or dragged rises 2px and gains a shadow while that happens. Touch screens skip the hover.
+- **Objects can rest on a shadow:** Elements that stand for an object, such as postcards, album covers, tickets, or the steps of a diagram, can have a shadow at rest. They can overlap or tilt when they are shown as a collection. A picture can tint its soft layer with its own color. Controls, menus, and dialogs stay neutral.
 - **One thing is on top:** When a dialog opens, anything that floats beneath it loses its shadow.
 
 ### Floating elements
@@ -208,16 +214,35 @@ Hypertext people read: prose, links, figures, notes.
 Surfaces people operate: controls, data, results.
 
 - Compact spacing: inline and stack inside components, group between them.
-- Controls are 40px tall in dense areas and 48px elsewhere; every target can be pressed across at least 44px.
+- Controls are 48px tall, 40px in dense areas, and 32px inside content, such as on a picture or in a list item. Every target can be pressed across at least 44px.
 - Labels in label-large; data and numbers in body-medium with tabular figures.
 - One primary action per view; everything else tonal, outlined, or quiet.
 - Results update in place. Show the previous value until the new one is ready; never replace a whole area with a spinner.
 - Motion shows what an action did, using the effects duration and easing. Small playful moments are welcome when nobody has to wait for them.
 - Wide layouts may use a side panel on surface-container; content stays on surface.
 
+## Character
+
+Products share the parts people learn once. Everything else should come from what the product is for, so no two look like copies.
+
+Shared by every product:
+
+- **Color and type:** The color roles, both schemes, and the typefaces.
+- **Controls:** Buttons, fields, menus, and dialogs look and work the same everywhere.
+- **Navigation:** Breadcrumbs, Back, and keyboard shortcuts work the same way.
+- **Access:** Contrast, target sizes, reduced motion, and keyboard use.
+
+Chosen by each product:
+
+- **Layout:** Arrange the page around its main task, not around a layout another product uses.
+- **A main object:** Give the page one thing to remember, such as a map, a chart, a cover, or a wall of photos.
+- **Depth:** Collections of objects can overlap, tilt, or float. Records and numbers can stay flat.
+- **Density and type:** Something read slowly gets space and large type. Something scanned gets compact rows and monospace for IDs and dates.
+- **Play:** Choose a small surprise that only makes sense in this product, drawn from its real content.
+
 ## Components
 
-- **Button, primary:** Filled primary with on-primary text, full radius, label-large, 40–48px tall, padding control-inline. One per view.
+- **Button, primary:** Filled primary with on-primary text, full radius, label-large, 48px tall, 40px in dense areas, or 32px inside content. Padding control-inline. One per view.
 - **Button, tonal:** primary-container fill with on-primary-container text. The default for secondary actions.
 - **Button, outlined:** Transparent with a 1px outline border and on-surface text.
 - **Button, quiet:** Text only in primary; a surface-container-high fill appears on hover.
@@ -225,20 +250,23 @@ Surfaces people operate: controls, data, results.
 - **Text field:** surface-container-high fill, 8px radius, 1px outline border (a boundary must reach 3:1) that becomes 2px primary on focus. Label above in label-large; help or error text below in body-small, tied to the field with aria-describedby.
 - **Select and menu:** Trigger looks like a text field with a chevron. The menu is surface-bright, 12px radius, outline-bright border, shadow-2.
 - **Checkbox, radio, switch:** primary when on; an outline border with an on-surface-variant mark when off. Selection never relies on color alone: add a check or a change in shape.
-- **Card:** surface-container-lowest, 1px outline-variant border, 16px radius, panel padding, no shadow at rest. The whole card is the link when it leads somewhere; it then rises 2px with shadow-1 on hover.
+- **Card:** surface-container-lowest, 16px radius, panel padding, no border, no shadow at rest. The whole card is the link when it leads somewhere; it then rises 2px with shadow-1 on hover.
+- **Object card:** Stands for an object, such as a postcard, a ticket, or a step in a diagram. surface-bright, 12px radius, outline-bright border, shadow-1 at rest and shadow-2 on hover. Objects in a collection can overlap, tilt, or float in space.
 - **Cover:** A picture of an object, such as an album cover, app icon, or screenshot. 12px radius, shadow-1.
-- **Table:** Sits on surface-container-lowest with a 16px radius and no outer border; header row in label-medium, on-surface-variant; 1px outline-variant row dividers; numbers right-aligned with tabular figures; hovered row surface-container-high. A title and a row count sit above it, then a search field and a segmented button that filters by group. Column headers sort on press and show the direction. Split a long table by its groups, never by length. On a narrow window it scrolls sideways inside its own frame. Any value that gets pasted elsewhere copies on press and shows a copy icon.
+- **List:** Each item has its own surface-container-lowest fill, with a 4px gap and no dividers. Outer corners are 16px and inner corners 4px. A hovered item is surface-container-high. A selected item is primary-container with 16px corners all around and a check icon. Inside a card, where the item and the card would share a color, use the next surface-container step.
+- **Table:** Sits on surface-container-lowest with a 16px radius and no outer border; header row in label-medium, on-surface-variant; rows separated by spacing, with no dividers; numbers right-aligned with tabular figures; hovered row surface-container-high with an 8px radius. A title sits above it, then a search field and a segmented button that filters by group. Column headers sort on press and show the direction. Split a long table by its groups, never by length. On a narrow window it scrolls sideways inside its own frame. Any value that gets pasted elsewhere copies on press and shows a copy icon.
 - **Tabs:** Labels in title-small; the active tab gets on-surface text and a 3px primary indicator under it; others on-surface-variant. Use real tabs (tablist, tab, tabpanel, arrow keys) only when they switch panels; to filter one view, use a segmented button.
 - **Segmented button:** A full-radius outline group; the selected segment gets secondary-container fill, on-secondary-container text, and a check icon.
-- **Chip and tag:** secondary-container fill, on-secondary-container text, full radius, label-medium.
-- **Badge and status:** The status role’s container fill with its on-container text, full radius, label-small. Pair color with a word or icon.
+- **Chip:** Can be pressed. secondary-container fill, on-secondary-container text, full radius, label-medium.
+- **Tag:** Can’t be pressed. The same colors and type as a chip, with a 4px radius.
+- **Badge and status:** The status role’s container fill with its on-container text, 4px radius, label-small. It can’t be pressed. Pair color with a word or icon.
 - **Notice:** The status container color, 12px radius, an icon and one sentence; actions as quiet buttons.
 - **Dialog:** surface-bright, 16px radius, outline-bright border, shadow-3, the dialog scrim behind, title in headline-small, actions bottom right.
 - **Top bar:** surface color, attached to the top edge; may use a translucent blur, and has no shadow. Title in title-large.
 - **Floating toolbar:** surface-bright, full radius, outline-bright border, shadow-2. As wide as its buttons, with a gap on every side.
 - **Tooltip and link preview:** surface-bright, outline-bright border, shadow-2. A tooltip has an 8px radius and label-medium text; a link preview has a 16px radius.
 - **Side panel:** surface-container, no border on the outer edge, panel padding.
-- **Empty state:** One sentence in body-large saying what will appear and one action. No illustration required.
+- **Empty state:** An icon or graphic, one sentence in body-large saying what will appear, and one action.
 - **Loading:** Keep layout stable with placeholders in surface-container-high. A progress bar uses primary on a full-radius outline-variant track.
 - **Code:** Mono font, surface-container fill, 8px radius; inline code at 0.9em.
 - **Chart:** Series take the categorical colors in order; gridlines outline-variant; axis labels label-medium in on-surface-variant. Never rely on hue alone: label series directly, and add a marker or pattern where series touch.
@@ -254,6 +282,7 @@ Plain and direct. Say what you mean in as few words as it takes, to a reader you
 - Use literal statements, not metaphors or aphorisms standing in for a claim.
 - Keep sentences short. Avoid long appositives set off with em dashes.
 - Do not describe what you are about to say. Say it.
+- Leave out text that explains what the interface already shows.
 - Use sentence case for headings, buttons, and labels.
 - Buttons name the action with a verb: “Save draft”, not “OK”.
 - Error messages say what happened and what to do next.

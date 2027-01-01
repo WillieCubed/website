@@ -96,6 +96,35 @@ function Settings({ rows, shadow = 'none' }: SettingsProps) {
   );
 }
 
+const POSTCARDS: readonly { picture: SceneName; place: string }[] = [
+  { picture: 'red-rock-day', place: 'Red Rock' },
+  { picture: 'strip-night', place: 'The Strip' },
+  { picture: 'downtown-day', place: 'Downtown' },
+];
+
+interface PostcardsProps {
+  /** Lines the cards up with no depth, as if they were rows of data. */
+  flat?: boolean;
+  shadow?: string;
+}
+
+/** A small collection of postcards. */
+function Postcards({
+  flat = false,
+  shadow = 'var(--scene-shadow-1)',
+}: PostcardsProps) {
+  return (
+    <span className="brand-postcards" data-flat={flat || undefined}>
+      {POSTCARDS.map(({ picture, place }) => (
+        <span key={place} style={flat ? undefined : shadowOf(shadow)}>
+          <ScenePicture name={picture} />
+          {place}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 /** The three shadows side by side, then their values. */
 export function ShadowScale() {
   return (
@@ -165,8 +194,8 @@ const COMPONENTS: readonly Omit<ShadowComponent, 'shadow'>[] = [
         className="brand-raised brand-float-dialog"
         style={shadowOf(EXAMPLE)}
       >
-        <strong>Delete 3 photos?</strong>
-        <span>They stay in the trash for 30 days.</span>
+        <strong>Delete 3 photos forever?</strong>
+        <span>This can’t be undone.</span>
         <span className="brand-float-actions">
           <span>Cancel</span>
           <span>Delete</span>
@@ -202,8 +231,14 @@ const COMPONENTS: readonly Omit<ShadowComponent, 'shadow'>[] = [
   {
     name: 'Card',
     token: 'card-container-shadow',
-    text: 'A card at rest is separated from the page by its surface color.',
+    text: 'A card at rest is separated from the page by its fill.',
     drawing: <Settings rows={SETTINGS} shadow={EXAMPLE} />,
+  },
+  {
+    name: 'Object card',
+    token: 'object-container-shadow',
+    text: 'An object card stands for something that can be held, so it can rest on a small shadow.',
+    drawing: <Postcards shadow={EXAMPLE} />,
   },
 ];
 
@@ -271,6 +306,24 @@ export function ElevationExamples() {
                 />
               ))}
             </span>
+          </Scene>
+        </Verdict>
+      </VerdictPair>
+      <VerdictPair>
+        <Verdict
+          kind="do"
+          text="Give a collection of objects some depth. They can overlap and tilt like the real ones."
+        >
+          <Scene>
+            <Postcards />
+          </Scene>
+        </Verdict>
+        <Verdict
+          kind="dont"
+          text="Don’t flatten objects into plain tiles. They lose what makes them worth collecting."
+        >
+          <Scene>
+            <Postcards flat />
           </Scene>
         </Verdict>
       </VerdictPair>

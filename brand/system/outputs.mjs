@@ -9,6 +9,7 @@ import {
   COLOR,
   VERSION,
   breakpoints,
+  character,
   componentTokens,
   components,
   elevation,
@@ -446,6 +447,18 @@ ${Object.values(modes)
       `### ${m.name}\n\n${m.summary}\n\n${m.rules.map((r) => `- ${r}`).join('\n')}`
   )
   .join('\n\n')}
+
+## Character
+
+${character.summary}
+
+Shared by every product:
+
+${character.shared.map(([title, text]) => `- **${title}:** ${text}`).join('\n')}
+
+Chosen by each product:
+
+${character.own.map(([title, text]) => `- **${title}:** ${text}`).join('\n')}
 
 ## Components
 
@@ -1016,6 +1029,11 @@ export function systemJson(sizes) {
     scrim: translucent(shadows.scrim),
     elevation: elevation.rules.map(([title, text]) => ({ title, text })),
     floating: floating.map(([title, text]) => ({ title, text })),
+    character: {
+      summary: character.summary,
+      shared: character.shared.map(([title, text]) => ({ title, text })),
+      own: character.own.map(([title, text]) => ({ title, text })),
+    },
     motion: {
       easing: Object.entries(motion.easing).map(([name, [value, use]]) => ({
         name,

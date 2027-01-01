@@ -89,7 +89,7 @@ const PRINCIPLES = [
   },
   {
     title: 'Time matches the size of the change',
-    text: 'Feedback on controls takes 160ms. Larger changes get more time because there is more to follow: 350ms for shapes, 420ms for moves, and 520ms for color schemes.',
+    text: 'Feedback on controls takes 160ms, and so does anything opened from the keyboard, because people who use shortcuts already know what is coming. Larger changes get more time because there is more to follow: 350ms for shapes, 420ms for moves, and 520ms for color schemes.',
   },
   {
     title: 'Elements keep their identity',
@@ -127,8 +127,12 @@ const AVOID = [
 /** Which transition to use, by where the new content comes from. */
 const PATTERNS = [
   {
-    title: 'Parent and child views',
+    title: 'First-level and visual lists',
     text: 'Items expand into their detail views, and Back closes them into the same place.',
+  },
+  {
+    title: 'Deep or often-used lists',
+    text: 'The detail view slides in a short way from the side, and Back slides it out again. A full expansion gets slow when people repeat it all day.',
   },
   {
     title: 'Neighboring views',
@@ -140,7 +144,7 @@ const PATTERNS = [
   },
   {
     title: 'Links within a page',
-    text: 'Pages scroll smoothly to a linked section, so people can see where it sits.',
+    text: 'Pages scroll smoothly to a linked section, so people can see where it sits. When it is more than three screens away, the page jumps to one screen from it and scrolls the rest.',
   },
   {
     title: 'Unrelated views',

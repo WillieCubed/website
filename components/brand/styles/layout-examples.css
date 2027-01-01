@@ -1135,3 +1135,183 @@
     transition: none;
   }
 }
+
+/* Items with their own fills, and the same list cut up by dividers. */
+.brand-filled-list {
+  display: grid;
+  gap: var(--spacing-2xs);
+}
+.brand-filled-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--radius-sm);
+  background: var(--scene-surface-container-high);
+  white-space: nowrap;
+}
+.brand-filled-item > svg {
+  flex: none;
+}
+.brand-filled-item > span {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  color: var(--scene-on-surface-variant);
+  font-size: var(--text-body-small);
+  line-height: 20px;
+}
+.brand-filled-item strong {
+  color: var(--scene-on-surface);
+  font-size: var(--text-body-medium);
+  line-height: 22px;
+}
+.brand-filled-item:first-child {
+  border-start-start-radius: var(--radius-2xl);
+  border-start-end-radius: var(--radius-2xl);
+}
+.brand-filled-item:last-child {
+  border-end-start-radius: var(--radius-2xl);
+  border-end-end-radius: var(--radius-2xl);
+}
+.brand-filled-item[data-selected] {
+  border-radius: var(--radius-2xl);
+  background: var(--scene-primary-container);
+}
+.brand-filled-item[data-selected],
+.brand-filled-item[data-selected] :is(span, strong) {
+  color: var(--scene-on-primary-container);
+}
+.brand-filled-list[data-divided] {
+  gap: 0;
+}
+.brand-filled-list[data-divided] > .brand-filled-item {
+  border-radius: 0;
+  background: none;
+}
+.brand-filled-list[data-divided] > .brand-filled-item + .brand-filled-item {
+  border-top: 1px solid var(--scene-outline);
+}
+
+.brand-spaced-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  text-align: start;
+  white-space: nowrap;
+}
+.brand-spaced-table :is(th, td) {
+  padding: var(--spacing-sm) var(--spacing-xs);
+}
+.brand-spaced-table th {
+  color: var(--scene-on-surface-variant);
+  font-size: var(--text-label-medium);
+  font-weight: 600;
+  text-align: start;
+}
+.brand-spaced-table td:first-child {
+  font-weight: 600;
+}
+.brand-spaced-table :is(th, td):not(:first-child) {
+  text-align: end;
+}
+.brand-spaced-table[data-divided] tr {
+  border-bottom: 1px solid var(--scene-outline);
+}
+
+/* A short message that offers Undo, and a question in its place. */
+.brand-album {
+  position: relative;
+  display: grid;
+  height: 12rem;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+}
+.brand-album-pictures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-2xs);
+}
+.brand-album-pictures .brand-picture {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+.brand-undo,
+.brand-undo-question {
+  position: absolute;
+  inset-inline: var(--spacing-sm);
+  white-space: nowrap;
+}
+.brand-undo {
+  inset-block-end: var(--spacing-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding-inline: var(--spacing-lg);
+  border-radius: var(--radius-xl);
+}
+.brand-undo > span,
+.brand-undo-question > span {
+  color: var(--scene-primary);
+  font-weight: 600;
+}
+.brand-undo-question {
+  inset-block: auto var(--spacing-xl);
+  display: grid;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-2xl);
+}
+.brand-undo-question > span {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-xl);
+}
+
+/* Filters that press, and statuses that only inform. */
+.brand-order {
+  display: grid;
+  gap: var(--spacing-md);
+  width: min(100%, 17rem);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-2xl);
+  background: var(--scene-surface-container-lowest);
+  white-space: nowrap;
+}
+.brand-order-chips {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+.brand-order-chips > span {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  min-height: 32px;
+  padding-inline: var(--spacing-md);
+  border-radius: var(--radius-full);
+  background: var(--scene-surface-container-high);
+  font-weight: 600;
+}
+.brand-order-chips > [data-selected] {
+  background: var(--scene-secondary-container);
+  color: var(--scene-on-secondary-container);
+}
+.brand-order-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand-order-badge {
+  padding: var(--spacing-2xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  background: var(--scene-success-container);
+  color: var(--scene-on-success-container);
+  font-size: var(--text-label-small);
+  font-weight: 600;
+}
+.brand-order-badge[data-round] {
+  border-radius: var(--radius-full);
+}

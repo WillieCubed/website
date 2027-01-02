@@ -253,6 +253,74 @@ test('Escape during the opening morph closes once it ends', async ({
   await expect(palette(page)).toBeHidden();
 });
 
+test('opening from the keyboard uses the 160ms duration and pointer click keeps 420ms', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.waitForFunction(() => {
+    const trigger = document.querySelector('.palette-trigger');
+    return (
+      !!trigger &&
+      Object.keys(trigger).some((key) => key.startsWith('__reactProps'))
+    );
+  });
+  await page.evaluate(
+    () =>
+      new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve)))
+  );
+  await page.keyboard.press('ControlOrMeta+k');
+  const keyboardSample = await page.waitForFunction(() => {
+    if (
+      !document.querySelector<HTMLDialogElement>('dialog.palette')?.open ||
+      !document.documentElement.matches(':active-view-transition')
+    ) {
+      return null;
+    }
+    return {
+      trigger: document.documentElement.dataset.paletteTrigger ?? null,
+      duration: getComputedStyle(
+        document.documentElement,
+        '::view-transition-group(palette)'
+      ).animationDuration,
+    };
+  });
+  expect(await keyboardSample.jsonValue()).toEqual({
+    trigger: 'keyboard',
+    duration: '0.16s',
+  });
+  await settled(page);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.dataset.paletteTrigger ?? null
+    )
+  ).toBeNull();
+
+  await page.keyboard.press('Escape');
+  await settled(page);
+
+  await page.locator('.palette-trigger').first().click();
+  const pointerSample = await page.waitForFunction(() => {
+    if (
+      !document.querySelector<HTMLDialogElement>('dialog.palette')?.open ||
+      !document.documentElement.matches(':active-view-transition')
+    ) {
+      return null;
+    }
+    return {
+      trigger: document.documentElement.dataset.paletteTrigger ?? null,
+      duration: getComputedStyle(
+        document.documentElement,
+        '::view-transition-group(palette)'
+      ).animationDuration,
+    };
+  });
+  expect(await pointerSample.jsonValue()).toEqual({
+    trigger: null,
+    duration: '0.42s',
+  });
+  await settled(page);
+});
+
 test('the open palette passes axe', async ({ page }) => {
   await page.goto('/');
   await page.locator('.palette-trigger').first().click();

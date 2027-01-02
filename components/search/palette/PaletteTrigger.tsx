@@ -64,6 +64,7 @@ export default function PaletteTrigger({
 }: PaletteTriggerProps) {
   const { open, register } = usePalette();
   const ref = useRef<HTMLButtonElement>(null);
+  const keyboardRef = useRef(false);
   const shortcut = useShortcutLabel();
   const style = SIZES[size];
 
@@ -79,7 +80,9 @@ export default function PaletteTrigger({
       className="palette-trigger-form"
       onSubmit={(event) => {
         event.preventDefault();
-        open(ref.current);
+        const keyboard = keyboardRef.current;
+        keyboardRef.current = false;
+        open(ref.current, { keyboard });
       }}
     >
       <button
@@ -91,6 +94,14 @@ export default function PaletteTrigger({
         aria-haspopup="dialog"
         aria-label={style.label}
         aria-keyshortcuts="Meta+K Control+K"
+        onPointerDown={() => {
+          keyboardRef.current = false;
+        }}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            keyboardRef.current = true;
+          }
+        }}
       >
         <Icon name="search" size={style.iconSize} className="flex-none" />
         <span

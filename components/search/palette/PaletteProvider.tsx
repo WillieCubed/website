@@ -27,9 +27,13 @@ import Palette from './Palette';
 /** The shared element name the trigger and the palette's card trade. */
 const MORPH_NAME = 'palette';
 
+interface OpenOptions {
+  keyboard?: boolean;
+}
+
 interface PaletteApi {
   /** Opens the palette, morphing out of `from` when it is on screen. */
-  open: (from?: HTMLElement | null) => void;
+  open: (from?: HTMLElement | null, options?: OpenOptions) => void;
   close: (options?: CloseOptions) => Promise<void>;
   /** Lets a trigger offer itself as the morph source for ⌘K. */
   register: (trigger: HTMLElement) => () => void;
@@ -49,8 +53,34 @@ interface QueuedPaletteClose {
 }
 interface QueuedPaletteOpen {
   open: HTMLElement | null | undefined;
+  keyboard?: boolean;
 }
 type QueuedPaletteOperation = QueuedPaletteClose | QueuedPaletteOpen;
+
+async function runOpenTransition(
+  update: () => void,
+  keyboard: boolean
+): Promise<void> {
+  if (keyboard) document.documentElement.dataset.paletteTrigger = 'keyboard';
+  try {
+    await transition(update);
+  } finally {
+    delete document.documentElement.dataset.paletteTrigger;
+  }
+}
+
+function findMorphSource(
+  from: HTMLElement | null | undefined,
+  triggers: Set<HTMLElement>,
+  dialog: HTMLDialogElement
+): HTMLElement | null {
+  return (
+    [from, ...triggers].find(
+      (element): element is HTMLElement =>
+        !!element && inViewport(element) && !underModal(element, dialog)
+    ) ?? null
+  );
+}
 
 /**
  * Owns the command palette: whether it is open, the ⌘K / Ctrl+K shortcut on
@@ -80,7 +110,8 @@ export default function PaletteProvider({ children }: React.PropsWithChildren) {
   // Declared before either morph so each can hand over what arrived while
   // it ran; the ref keeps the latest pair without a dependency cycle.
   const morphsRef = useRef({
-    open: (_from?: HTMLElement | null) => Promise.resolve(),
+    open: (_from?: HTMLElement | null, _options?: OpenOptions) =>
+      Promise.resolve(),
     close: (_options?: CloseOptions) => Promise.resolve(),
   });
   const runQueued = () => {
@@ -88,49 +119,49 @@ export default function PaletteProvider({ children }: React.PropsWithChildren) {
     queuedRef.current = null;
     if (!queued) return;
     if ('close' in queued) void morphsRef.current.close(queued.close);
-    else void morphsRef.current.open(queued.open);
+    else
+      void morphsRef.current.open(queued.open, { keyboard: queued.keyboard });
   };
 
-  const openPalette = useCallback(async (from?: HTMLElement | null) => {
-    const dialog = dialogRef.current;
-    if (!dialog || openRef.current) return;
-    if (busyRef.current) {
-      queuedRef.current = { open: from };
-      return;
-    }
-    busyRef.current = true;
-    openRef.current = true;
-    loadPlaces().then(setData, () => undefined);
-    const focused = document.activeElement;
-    returnFocusRef.current =
-      from ?? (focused instanceof HTMLElement ? focused : null);
-    // ⌘K has no element of its own, so it grows out of the page's trigger
-    // when one is on screen and simply appears when none is.
-    const source =
-      [from, ...triggers.current].find(
-        (element): element is HTMLElement =>
-          !!element && inViewport(element) && !underModal(element, dialog)
-      ) ?? null;
-    sourceRef.current = source;
-    if (source) source.style.viewTransitionName = MORPH_NAME;
-    await transition(() => {
-      if (source) {
-        source.style.viewTransitionName = '';
-        source.style.visibility = 'hidden';
+  const openPalette = useCallback(
+    async (from?: HTMLElement | null, options?: OpenOptions) => {
+      const dialog = dialogRef.current;
+      if (!dialog || openRef.current) return;
+      if (busyRef.current) {
+        queuedRef.current = { open: from, keyboard: options?.keyboard };
+        return;
       }
-      flushSync(() => {
-        setSession((value) => value + 1);
-        setOpen(true);
-      });
-      dialog.style.viewTransitionName = MORPH_NAME;
-      if (!dialog.open) dialog.showModal();
-    });
-    // The name only matters while a transition captures it; left on, it
-    // would join any other transition on the page, such as a detail view's.
-    dialog.style.viewTransitionName = '';
-    busyRef.current = false;
-    runQueued();
-  }, []);
+      busyRef.current = true;
+      openRef.current = true;
+      loadPlaces().then(setData, () => undefined);
+      const focused = document.activeElement;
+      returnFocusRef.current =
+        from ?? (focused instanceof HTMLElement ? focused : null);
+      // ⌘K has no element of its own, so it grows out of the page's trigger
+      // when one is on screen and simply appears when none is.
+      const source = findMorphSource(from, triggers.current, dialog);
+      sourceRef.current = source;
+      if (source) source.style.viewTransitionName = MORPH_NAME;
+      await runOpenTransition(() => {
+        if (source) {
+          source.style.viewTransitionName = '';
+          source.style.visibility = 'hidden';
+        }
+        flushSync(() => {
+          setSession((value) => value + 1);
+          setOpen(true);
+        });
+        dialog.style.viewTransitionName = MORPH_NAME;
+        if (!dialog.open) dialog.showModal();
+      }, Boolean(options?.keyboard));
+      // The name only matters while a transition captures it; left on, it
+      // would join any other transition on the page, such as a detail view's.
+      dialog.style.viewTransitionName = '';
+      busyRef.current = false;
+      runQueued();
+    },
+    []
+  );
 
   const restorePaletteFocus = (restore: boolean) => {
     if (restore) returnFocusRef.current?.focus({ preventScroll: true });
@@ -188,7 +219,7 @@ export default function PaletteProvider({ children }: React.PropsWithChildren) {
       if (!isPaletteShortcut(event)) return;
       event.preventDefault();
       if (openRef.current) void closePalette();
-      else void openPalette(null);
+      else void openPalette(null, { keyboard: true });
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -196,7 +227,7 @@ export default function PaletteProvider({ children }: React.PropsWithChildren) {
 
   const api = useMemo<PaletteApi>(
     () => ({
-      open: (from) => void openPalette(from),
+      open: (from, options) => void openPalette(from, options),
       close: (options) => closePalette(options),
       register,
       registerCommands,

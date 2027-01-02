@@ -116,7 +116,7 @@
 ::view-transition-group(palette) {
   overflow: clip;
   border-radius: 28px;
-  animation-duration: 420ms;
+  animation-duration: var(--motion-duration-transition);
   animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 ::view-transition-image-pair(palette) {
@@ -129,6 +129,11 @@
   object-fit: none;
   object-position: left top;
   animation-duration: 260ms;
+}
+html[data-palette-trigger='keyboard']::view-transition-group(palette),
+html[data-palette-trigger='keyboard']::view-transition-old(palette),
+html[data-palette-trigger='keyboard']::view-transition-new(palette) {
+  animation-duration: var(--motion-duration-effects);
 }
 
 /* Reduced motion skips the morph (PaletteProvider) and crossfades the card

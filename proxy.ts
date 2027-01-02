@@ -43,7 +43,9 @@ export function proxy(request: NextRequest) {
     ) {
       const target = request.nextUrl.clone();
       target.pathname = '/brand.md';
-      return withVaryAccept(NextResponse.rewrite(target));
+      // Redirect instead of rewriting: Cloudflare serves the static Markdown asset
+      // before Next.js runs, so an internal rewrite misses it and returns 404.
+      return withVaryAccept(NextResponse.redirect(target, 302));
     }
     return NextResponse.next();
   }

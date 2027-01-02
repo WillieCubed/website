@@ -1,9 +1,28 @@
 import { NextRequest, NextResponse } from 'next/server';
 
+import { prefersMarkdown } from '@/lib/http/accept-markdown';
 import { authorizeStudio } from '@/lib/studio/auth';
 import { isPrivatePreview, privateHeaders } from '@/lib/studio/config';
 import { StudioError } from '@/lib/studio/errors';
 import { tagPath } from '@/lib/writings/tags';
+
+const BRAND_MARKDOWN_PATH =
+  /^\/brand(?:\/(?:mark|colors|typography|spacing|layout|shape|motion|platforms))?$/;
+
+function withVaryAccept(response: NextResponse): NextResponse {
+  const existing = response.headers.get('Vary');
+  if (!existing) {
+    response.headers.set('Vary', 'Accept');
+  } else if (
+    !existing
+      .split(',')
+      .map((value) => value.trim().toLowerCase())
+      .includes('accept')
+  ) {
+    response.headers.set('Vary', `${existing}, Accept`);
+  }
+  return response;
+}
 
 export function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
@@ -17,6 +36,14 @@ export function proxy(request: NextRequest) {
       target.searchParams.delete('tag');
       target.pathname = tagPath(tag);
       return NextResponse.redirect(target, 308);
+    }
+    if (
+      BRAND_MARKDOWN_PATH.test(path) &&
+      prefersMarkdown(request.headers.get('accept'))
+    ) {
+      const target = request.nextUrl.clone();
+      target.pathname = '/brand.md';
+      return withVaryAccept(NextResponse.rewrite(target));
     }
     return NextResponse.next();
   }

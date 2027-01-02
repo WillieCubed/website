@@ -205,6 +205,27 @@ test('public widget documents stay sandboxed when opened directly and reveal no 
   }
 });
 
+test('brand pages advertise /brand.md and vary by Accept while other pages do not', () => {
+  for (const path of ['/brand', '/brand/colors', '/brand/motion']) {
+    const headers = headersFor(path);
+    const link = headers.get('Link') ?? '';
+    assert.ok(
+      link.includes('</brand.md>; rel="alternate"; type="text/markdown"'),
+      `${path} advertises /brand.md`
+    );
+    assert.equal(headers.get('Vary'), 'Accept', path);
+    assert.equal(
+      headers.get('Cross-Origin-Opener-Policy'),
+      'same-origin-allow-popups',
+      path
+    );
+  }
+  for (const path of ['/', '/projects', '/writings/a-slug']) {
+    const link = headersFor(path).get('Link') ?? '';
+    assert.ok(!link.includes('/brand.md'), `${path} omits /brand.md`);
+  }
+});
+
 test('studio pages do not advertise public discovery endpoints', () => {
   assert.equal(headersFor('/studio').get('Link'), undefined);
   assert.equal(headersFor('/studio/private-writing').get('Link'), undefined);

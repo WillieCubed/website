@@ -25,6 +25,8 @@ export interface PageMetadataInput {
   section?: string;
   /** Label and value pairs Slack shows under the link preview (first two). */
   labels?: Array<[label: string, value: string]>;
+  /** Alternate machine-readable Markdown representation of this page. */
+  markdownAlternate?: string;
 }
 
 function toIso(value: Date | string): string {
@@ -113,6 +115,14 @@ function articleMetadata(
   };
 }
 
+function buildAlternates(
+  path: string,
+  markdownAlternate?: string
+): Metadata['alternates'] {
+  if (!markdownAlternate) return { canonical: path };
+  return { canonical: path, types: { 'text/markdown': markdownAlternate } };
+}
+
 function socialDescription(title: string, description: string) {
   return description && description !== title ? description : undefined;
 }
@@ -145,6 +155,7 @@ export function pageMetadata({
   tags,
   section,
   labels,
+  markdownAlternate,
 }: PageMetadataInput): Metadata {
   // Next.js replaces a parent's openGraph and twitter objects wholesale
   // when a page sets its own, so the site-level fields are repeated here.
@@ -172,7 +183,7 @@ export function pageMetadata({
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: buildAlternates(path, markdownAlternate),
     openGraph,
     twitter: {
       card: 'summary_large_image',

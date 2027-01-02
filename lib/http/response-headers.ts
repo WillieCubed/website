@@ -17,14 +17,24 @@ export interface HeaderRule {
  */
 const PAGE_SOURCES = [
   '/',
-  '/:page(projects|brand|search|writings|initiatives|media|quotes|music|sitemap|status|colophon|500)',
-  '/brand/:chapter(mark|colors|typography|spacing|layout|shape|motion|platforms)',
+  '/:page(projects|search|writings|initiatives|media|quotes|music|sitemap|status|colophon|500)',
   '/:section(writings|initiatives|projects|quotes)/:slug((?!opengraph-image$)[^/.]+)',
   '/initiatives/:slug([^/.]+)/:part(part-\\d+)',
   '/writings/tags/:tag([^/.]+)',
   '/admin/status',
   '/admin',
 ];
+
+const BRAND_PAGE_SOURCES = [
+  '/brand',
+  '/brand/:chapter(mark|colors|typography|spacing|layout|shape|motion|platforms)',
+];
+
+const BRAND_ALTERNATE_LINK = {
+  rel: 'alternate',
+  href: '/brand.md',
+  type: 'text/markdown',
+} as const;
 
 /**
  * Headers sent with every response. The framework configuration serves them.
@@ -86,6 +96,17 @@ export const siteHeaders: HeaderRule[] = [
       // Pages only. The IndieAuth routes are route handlers and must never
       // get it: a client that opens sign-in in a popup reads window.opener
       // once the popup lands back on its redirect page.
+      { key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' },
+    ],
+  })),
+  ...BRAND_PAGE_SOURCES.map((source) => ({
+    source,
+    headers: [
+      {
+        key: 'Link',
+        value: linkHeader([...ENDPOINT_DISCOVERY_LINKS, BRAND_ALTERNATE_LINK]),
+      },
+      { key: 'Vary', value: 'Accept' },
       { key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' },
     ],
   })),

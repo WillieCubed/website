@@ -98,6 +98,16 @@ test('@williecubed/brand package exports exist and styles stay in sync with the 
     pkgStyles,
     /\.site-dialog__actions\s*\{[^}]*flex-wrap:\s*nowrap;/
   );
+  assert.match(pkgStyles, /\.site-field\s*\{[^}]*align-content:\s*start;/);
+  assert.match(
+    pkgStyles,
+    /\.site-field:has\(> select\)::after\s*\{[^}]*top:\s*calc\(/
+  );
+  assert.match(pkgStyles, /\.site-notice\s*\{[^}]*--notice-ink:/);
+  assert.match(
+    pkgStyles,
+    /\.site-notice \.site-button-tonal\s*\{[^}]*--button-ink:\s*var\(--notice-ink\);/
+  );
 });
 
 test('@williecubed/brand helpers emit exact button classes, SVG marks, and author metadata', () => {

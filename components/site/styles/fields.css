@@ -2,6 +2,7 @@
 .site-field {
   position: relative;
   display: grid;
+  align-content: start;
   gap: var(--spacing-inline);
   padding: var(--spacing-md) var(--spacing-lg);
   border-radius: var(--radius-2xl);
@@ -96,8 +97,11 @@
 }
 .site-field:has(> select)::after {
   right: var(--spacing-lg);
-  bottom: var(--spacing-md);
-  height: var(--spacing-xl);
+  top: calc(
+    var(--spacing-md) + var(--text-label-large--line-height) +
+      var(--spacing-inline)
+  );
+  height: var(--text-body-medium--line-height);
 }
 .site-select {
   position: relative;

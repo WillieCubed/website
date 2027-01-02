@@ -224,7 +224,14 @@
 }
 .brand-header .site-breadcrumbs,
 .brand-header .palette-trigger {
-  --site-glass-tint: var(--color-tray);
+  --site-glass-tint: var(--toolbar-container-color);
+}
+/* Once the page scrolls, both controls float over it like any toolbar. The
+   edge is a shadow too, so it takes no room as it appears. */
+.brand-header header[data-scrolled] :is(.site-breadcrumbs, .palette-trigger) {
+  box-shadow:
+    0 0 0 1px var(--toolbar-border-color),
+    var(--toolbar-container-shadow);
 }
 .brand-header .site-breadcrumbs {
   flex: 0 1 auto;
@@ -232,7 +239,9 @@
   margin-left: 0;
   padding: 0 12px;
   border-radius: 999px;
-  transition: background-color 180ms var(--ease-site);
+  transition:
+    background-color var(--motion-duration-effects) var(--motion-easing-effects),
+    box-shadow var(--motion-duration-effects) var(--motion-easing-effects);
 }
 .brand-header
   .site-breadcrumbs__crumb:last-child

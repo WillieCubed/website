@@ -16,6 +16,8 @@ export interface BrandPage {
    * A chapter leaves this out: its sections are the headings of its MDX.
    */
   sections?: readonly BrandPageSection[];
+  /** Alternate machine-readable Markdown spec advertised in page metadata. */
+  markdownAlternate?: string;
 }
 
 export interface BrandPageSection {
@@ -40,6 +42,7 @@ export const brandOverview: BrandPage = {
   title: OVERVIEW.label,
   description: OVERVIEW.description,
   sections: [section('examples', 'Examples'), section('files', 'Files')],
+  markdownAlternate: '/brand.md',
 };
 
 /** The chapters under /brand, in reading order: identity, system, use. */
@@ -136,7 +139,7 @@ export type BrandChapterPath = (typeof brandChapters)[number]['path'];
 export function brandChapter(path: BrandChapterPath): BrandPage {
   const chapter = brandChapters.find((item) => item.path === path);
   if (!chapter) throw new Error(`No brand chapter at ${path}`);
-  return chapter;
+  return { ...chapter, markdownAlternate: '/brand.md' };
 }
 
 /** Every brand page, overview first. */

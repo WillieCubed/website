@@ -36,9 +36,19 @@ export const ENDPOINT_DISCOVERY_LINKS = [
   { rel: 'hub', href: WEBSUB_HUB },
 ] as const;
 
+export interface LinkHeaderEntry {
+  rel: string;
+  href: string;
+  type?: string;
+}
+
 /** Links as one RFC 8288 `Link` header value. */
-export function linkHeader(
-  links: ReadonlyArray<{ rel: string; href: string }>
-): string {
-  return links.map(({ rel, href }) => `<${href}>; rel="${rel}"`).join(', ');
+export function linkHeader(links: ReadonlyArray<LinkHeaderEntry>): string {
+  return links
+    .map(({ rel, href, type }) =>
+      type
+        ? `<${href}>; rel="${rel}"; type="${type}"`
+        : `<${href}>; rel="${rel}"`
+    )
+    .join(', ');
 }
